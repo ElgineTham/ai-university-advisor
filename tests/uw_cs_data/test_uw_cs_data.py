@@ -1,4 +1,4 @@
-"""Black-box tests for specs/uw-cs-catalog-data.md (AC-1 .. AC-20)."""
+"""Black-box tests for specs/uw-cs-catalog-data.md (AC-1 .. AC-22)."""
 import datetime
 import json
 import re
@@ -369,3 +369,77 @@ def test_ac20_catalog_gen_ed_names(raw):
     cat = load_catalog(JSON_PATH)
     expected = [c["code"] for c in raw["gen_ed"]["categories"]]
     assert list(cat.gen_ed_names) == expected
+
+
+# ---------------- AC-21 ----------------
+AREAS = ("A&H", "SSc", "NSc")
+
+
+def _aoi_tag_problems(courses):
+    """Return {course_id: problem} for violations of the AC-21 tag rule."""
+    bad = {}
+    for cid, c in courses.items():
+        tags = c.get("gen_ed", [])
+        has_area = any(t in AREAS for t in tags)
+        has_aoi = "AoI" in tags
+        if has_area and not has_aoi:
+            bad[cid] = "missing AoI"
+        elif has_aoi and not has_area:
+            bad[cid] = "AoI without A&H/SSc/NSc"
+        elif has_aoi and tags.count("AoI") != 1:
+            bad[cid] = "AoI appears more than once"
+        elif has_aoi and tags[-1] != "AoI":
+            bad[cid] = "AoI not last"
+    return bad
+
+
+def test_ac21_aoi_category(raw):
+    cats = raw["gen_ed"]["categories"]
+    aoi = [c for c in cats if c.get("code") == "AoI"]
+    assert len(aoi) == 1, f"expected exactly one AoI category, got {aoi}"
+    assert aoi[0]["credits"] == 15 and type(aoi[0]["credits"]) is int, aoi[0]
+    assert aoi[0]["name"] == "Areas of Inquiry (any of A&H, SSc, NSc)", aoi[0]
+    codes = [c["code"] for c in cats]
+    assert codes.count("NSc") == 1, codes
+    assert codes.index("AoI") == codes.index("NSc") + 1, f"AoI must follow NSc: {codes}"
+
+
+def test_ac21_course_tag_rule(courses):
+    bad = _aoi_tag_problems(courses)
+    assert not bad, f"courses violating AoI tag rule: {bad}"
+
+
+@pytest.mark.parametrize(
+    "tags,ok",
+    [
+        (["NSc", "RSN"], False),
+        (["RSN", "AoI"], False),
+        (["NSc", "AoI", "RSN"], False),
+        (["A&H", "AoI"], True),
+        (["A&H", "AoI", "AoI"], False),
+        (["SSc", "RSN", "AoI"], True),
+        (["RSN"], True),
+        ([], True),
+    ],
+)
+def test_ac21_tag_rule_selfcheck(tags, ok):
+    assert (not _aoi_tag_problems({"X 100": {"gen_ed": tags}})) == ok
+
+
+# ---------------- AC-22 ----------------
+def test_ac22_aoi_coverage_and_slot(raw, courses):
+    plan = make_plan(load_catalog(JSON_PATH), "AU2026", "SP2030", completed=[], max_credits=18)
+    planned = [cid for q in plan.quarters for cid in q.courses]
+    slots = [s for q in plan.quarters for s in q.slots]
+    assert len(planned) == len(set(planned)), "course planned twice"
+    course_credits = sum(
+        courses[cid]["credits"]
+        for cid in planned
+        if any(t in AREAS for t in courses[cid].get("gen_ed", []))
+    )
+    slot_credits = 5 * sum(1 for s in slots if s in AREAS + ("AoI",))
+    coverage = course_credits + slot_credits
+    assert coverage >= 75, (
+        f"AoI coverage {coverage} < 75 (courses {course_credits}, slots {slot_credits})"
+    )
+    assert "AoI" in slots, f"no AoI slot in plan; slots: {slots}"

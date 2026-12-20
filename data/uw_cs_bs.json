@@ -317,7 +317,8 @@
    "offered_verified": false,
    "source": "https://www.washington.edu/students/crscat/amath.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "AMATH 352": {
@@ -337,7 +338,8 @@
    "offered_verified": false,
    "source": "https://www.washington.edu/students/crscat/amath.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "BIOEN 423": {
@@ -377,7 +379,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/biol.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "CHEM 142": {
@@ -394,7 +397,8 @@
    "source": "https://www.washington.edu/students/crscat/chem.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CHEM 143": {
@@ -408,7 +412,8 @@
    "source": "https://www.washington.edu/students/crscat/chem.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CHEM 145": {
@@ -427,7 +432,8 @@
    "source": "https://www.washington.edu/students/crscat/chem.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CHEM E 476": {
@@ -468,7 +474,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 122": {
@@ -485,7 +492,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 123": {
@@ -502,7 +510,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 142": {
@@ -518,7 +527,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 143": {
@@ -536,7 +546,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 160": {
@@ -553,7 +564,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "CSE 163": {
@@ -1455,7 +1467,8 @@
    "source": "https://www.washington.edu/students/crscat/cse.html",
    "gen_ed": [
     "A&H",
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "CSE 473": {
@@ -1804,7 +1817,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/ee.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "E E 271": {
@@ -1907,7 +1921,8 @@
    "gen_ed": [
     "A&H",
     "SSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "LING 400": {
@@ -1924,7 +1939,8 @@
    "gen_ed": [
     "SSc",
     "A&H",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "LING 461": {
@@ -1945,7 +1961,8 @@
    "source": "https://www.washington.edu/students/crscat/ling.html",
    "gen_ed": [
     "SSc",
-    "A&H"
+    "A&H",
+    "AoI"
    ]
   },
   "MATH 124": {
@@ -1962,7 +1979,8 @@
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "MATH 125": {
@@ -1982,7 +2000,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "MATH 126": {
@@ -2003,7 +2022,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "MATH 134": {
@@ -2017,7 +2037,8 @@
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "MATH 135": {
@@ -2034,7 +2055,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "MATH 136": {
@@ -2051,7 +2073,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "MATH 207": {
@@ -2071,7 +2094,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "MATH 208": {
@@ -2088,7 +2112,8 @@
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "MATH 394": {
@@ -2109,7 +2134,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/math.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "PHYS 121": {
@@ -2131,7 +2157,8 @@
    "source": "https://www.washington.edu/students/crscat/phys.html",
    "gen_ed": [
     "NSc",
-    "RSN"
+    "RSN",
+    "AoI"
    ]
   },
   "PHYS 122": {
@@ -2156,7 +2183,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/phys.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "PHYS 141": {
@@ -2174,7 +2202,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/phys.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "PHYS 142": {
@@ -2195,7 +2224,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/phys.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "STAT 390": {
@@ -2215,7 +2245,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/stat.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   },
   "STAT 391": {
@@ -2253,7 +2284,8 @@
    "offered_verified": true,
    "source": "https://www.washington.edu/students/crscat/stat.html",
    "gen_ed": [
-    "NSc"
+    "NSc",
+    "AoI"
    ]
   }
  },
@@ -2290,6 +2322,11 @@
     "code": "NSc",
     "name": "Natural Sciences",
     "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
    },
    {
     "code": "DIV",

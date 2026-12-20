@@ -5,20 +5,20 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 ## Courses
 | Course | Status | Notes | Source |
 |---|---|---|---|
-| AMATH 351 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/amath.html |
-| AMATH 352 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/amath.html |
+| AMATH 351 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/amath.html |
+| AMATH 352 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/amath.html |
 | BIOEN 423 | OK | dropped prereq not in current catalog: MATH 307; dropped prereq not in current catalog: MATH 308; no saved Time Schedule for department: default offered | https://www.washington.edu/students/crscat/bioen.html |
-| BIOL 180 | OK | gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/biol.html |
-| CHEM 142 | OK | prereq group (CHEM 110, placement exam or AP) dropped as optional because CHEM 110 is not a degree requirement course; prereqs []; gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/chem.html |
-| CHEM 143 | OK | prereq group (CHEM 110, placement exam or AP) dropped as optional because CHEM 110 is not a degree requirement course; prereqs []; gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/chem.html |
-| CHEM 145 | FIXED | prereqs [] -> [[MATH 124,MATH 134]]; group kept minus the placement/AP/IB alternatives because MATH 124 is a degree requirement course; MATH 124/MATH 134 may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/chem.html |
+| BIOL 180 | OK | gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/biol.html |
+| CHEM 142 | OK | prereq group (CHEM 110, placement exam or AP) dropped as optional because CHEM 110 is not a degree requirement course; prereqs []; gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/chem.html |
+| CHEM 143 | OK | prereq group (CHEM 110, placement exam or AP) dropped as optional because CHEM 110 is not a degree requirement course; prereqs []; gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/chem.html |
+| CHEM 145 | FIXED | prereqs [] -> [[MATH 124,MATH 134]]; group kept minus the placement/AP/IB alternatives because MATH 124 is a degree requirement course; MATH 124/MATH 134 may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/chem.html |
 | CHEM E 476 | OK | dropped prereq not in current catalog: MATH 307; dropped prereq not in current catalog: MATH 308; no saved Time Schedule for department: default offered | https://www.washington.edu/students/crscat/cheme.html |
-| CSE 121 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
-| CSE 122 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
-| CSE 123 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
-| CSE 142 | OK | not in any saved Time Schedule: default offered; gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
-| CSE 143 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
-| CSE 160 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/cse.html |
+| CSE 121 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
+| CSE 122 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
+| CSE 123 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
+| CSE 142 | OK | not in any saved Time Schedule: default offered; gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
+| CSE 143 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
+| CSE 160 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
 | CSE 163 | OK | gen-ed tags verified against catalog entry: RSN | https://www.washington.edu/students/crscat/cse.html |
 | CSE 311 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: RSN | https://www.washington.edu/students/crscat/cse.html |
 | CSE 312 | OK | gen-ed tags verified against catalog entry: RSN | https://www.washington.edu/students/crscat/cse.html |
@@ -66,7 +66,7 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 | CSE 464 | OK | credits listed as "1-5, max. 10": used 1 | https://www.washington.edu/students/crscat/cse.html |
 | CSE 469 | OK |  | https://www.washington.edu/students/crscat/cse.html |
 | CSE 470 | OK |  | https://www.washington.edu/students/crscat/cse.html |
-| CSE 472 | OK | gen-ed tags verified against catalog entry: A&H, NSc | https://www.washington.edu/students/crscat/cse.html |
+| CSE 472 | OK | gen-ed tags verified against catalog entry: A&H, NSc; AoI tag added | https://www.washington.edu/students/crscat/cse.html |
 | CSE 473 | OK |  | https://www.washington.edu/students/crscat/cse.html |
 | CSE 474 | OK |  | https://www.washington.edu/students/crscat/cse.html |
 | CSE 475 | OK | dropped prereq not in current catalog: E E 472 | https://www.washington.edu/students/crscat/cse.html |
@@ -84,30 +84,30 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 | CSE 496 | OK | credits listed as "1-9, max. 9": used 1 | https://www.washington.edu/students/crscat/cse.html |
 | CSE 498 | OK | credits listed as "1-9, max. 9": used 1 | https://www.washington.edu/students/crscat/cse.html |
 | E E 205 | OK | gen-ed tags verified against catalog entry: RSN | https://www.washington.edu/students/crscat/ee.html |
-| E E 215 | OK | prereq (MATH 136, or MATH 126 and one of MATH 207/MATH 307/AMATH 351) rewritten as equivalent AND of ORs; dropped prereq not in current catalog: MATH 307; may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/ee.html |
+| E E 215 | OK | prereq (MATH 136, or MATH 126 and one of MATH 207/MATH 307/AMATH 351) rewritten as equivalent AND of ORs; dropped prereq not in current catalog: MATH 307; may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/ee.html |
 | E E 271 | OK |  | https://www.washington.edu/students/crscat/ee.html |
 | E E 423 | OK | dropped prereq not in current catalog: MATH 307; dropped prereq not in current catalog: MATH 308 | https://www.washington.edu/students/crscat/ee.html |
 | E E 469 | OK |  | https://www.washington.edu/students/crscat/ee.html |
 | E E 474 | OK |  | https://www.washington.edu/students/crscat/ee.html |
-| LING 200 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: A&H, SSc, RSN | https://www.washington.edu/students/crscat/ling.html |
-| LING 400 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: SSc, A&H, RSN | https://www.washington.edu/students/crscat/ling.html |
-| LING 461 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: SSc, A&H | https://www.washington.edu/students/crscat/ling.html |
-| MATH 124 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/math.html |
-| MATH 125 | FIXED | prereqs [] -> [[MATH 124]]; group kept minus the AP alternatives because MATH 124 is a degree requirement course; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| MATH 126 | FIXED | prereqs [] -> [[MATH 125,MATH 135]]; group kept minus the BC AP alternative because MATH 125 is a degree requirement course; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| MATH 134 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/math.html |
-| MATH 135 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| MATH 136 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| MATH 207 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| MATH 208 | OK | gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/math.html |
-| MATH 394 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/math.html |
-| PHYS 121 | OK | may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc, RSN | https://www.washington.edu/students/crscat/phys.html |
-| PHYS 122 | OK | may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/phys.html |
-| PHYS 141 | FIXED | prereqs [] -> [[MATH 124,MATH 134]]; group kept minus the AP Calculus alternatives because MATH 124 is a degree requirement course; MATH 124/MATH 134 may be taken concurrently: treated as regular prereq; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/phys.html |
-| PHYS 142 | OK | may be taken concurrently: treated as regular prereq; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/phys.html |
-| STAT 390 | OK | gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/stat.html |
+| LING 200 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: A&H, SSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/ling.html |
+| LING 400 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: SSc, A&H, RSN; AoI tag added | https://www.washington.edu/students/crscat/ling.html |
+| LING 461 | OK | no saved Time Schedule for department: default offered; gen-ed tags verified against catalog entry: SSc, A&H; AoI tag added | https://www.washington.edu/students/crscat/ling.html |
+| MATH 124 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 125 | FIXED | prereqs [] -> [[MATH 124]]; group kept minus the AP alternatives because MATH 124 is a degree requirement course; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 126 | FIXED | prereqs [] -> [[MATH 125,MATH 135]]; group kept minus the BC AP alternative because MATH 125 is a degree requirement course; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 134 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 135 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 136 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 207 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 208 | OK | gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| MATH 394 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/math.html |
+| PHYS 121 | OK | may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc, RSN; AoI tag added | https://www.washington.edu/students/crscat/phys.html |
+| PHYS 122 | OK | may be taken concurrently: treated as regular prereq; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/phys.html |
+| PHYS 141 | FIXED | prereqs [] -> [[MATH 124,MATH 134]]; group kept minus the AP Calculus alternatives because MATH 124 is a degree requirement course; MATH 124/MATH 134 may be taken concurrently: treated as regular prereq; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/phys.html |
+| PHYS 142 | OK | may be taken concurrently: treated as regular prereq; minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/phys.html |
+| STAT 390 | OK | gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/stat.html |
 | STAT 391 | OK |  | https://www.washington.edu/students/crscat/stat.html |
-| STAT 394 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc | https://www.washington.edu/students/crscat/stat.html |
+| STAT 394 | OK | minimum-grade conditions dropped; gen-ed tags verified against catalog entry: NSc; AoI tag added | https://www.washington.edu/students/crscat/stat.html |
 
 ## Requirements
 
@@ -125,6 +125,7 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 - Gen-ed A&H (Arts and Humanities): at least 20 credits of courses designated A&H: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 - Gen-ed SSc (Social Sciences): at least 20 credits of courses designated SSc: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 - Gen-ed NSc (Natural Sciences): at least 20 credits of courses designated NSc: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
+- Gen-ed AoI (Areas of Inquiry (any of A&H, SSc, NSc)): at least 15 additional credits from A&H, SSc or NSc courses: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 - Gen-ed DIV (Diversity): at least 5 credits of courses designated DIV: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 - Gen-ed total_credits: 180 credits to graduate (College of Arts and Sciences: electives bring the total to 180); slot_credits 5 is a planner setting: OK, https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 - Gen-ed catalog rules used: College of Arts and Sciences graduation requirements as published in the current General Catalog (fetched 2026-12-19), for students admitted autumn quarter 2023 or later (Diversity is 5 credits; 3 credits for earlier admits); the CS B.S. is granted through the College of Arts and Sciences (https://www.washington.edu/students/gencat/program/S/ComputerScience-210.html). Designation codes per the catalog Course Designators list (A&H, SSc, NSc, RSN, DIV); C (English composition) and W (additional writing) are short codes because the catalog Course Designators list has no symbol for them and no course entry carries one; slash designations such as A&H/SSc are tagged with every listed code
@@ -146,7 +147,8 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 - Requirement text says CSE Core courses carry listed credits (e.g. CSE 493 is 4); the JSON uses the General Catalog lowest value of 1 per the transcription rule
 - Non-majors course exceptions on the non-major options page (CSE 412 may count as a 400-level core course, CSE 413 and CSE 415 as CSE electives, CSE 414 as a 300-level core course in place of CSE 344, CSE 416 and CSE 417 only by petition): conditional and left out of the elective and core lists
 - Alternative CS requirements PDF: the page links only CS__Fall23.pdf (REV. 9/2023) as the current Computer Science PDF; no newer CS PDF is linked
-- Gen-ed: Areas of Inquiry requires 75 credits total, 20 each in A&H, SSc, NSc plus 15 additional credits from any of the three; only the three 20-credit minimums are modeled, the extra 15 are not
+- Gen-ed: the AoI category is approximated by greedy assignment: the planner may label one more A&H/SSc/NSc/AoI slot than strictly needed in place of an ELECTIVE (total credits unchanged)
+- Gen-ed: a student's credits beyond 20 in one area (A&H, SSc or NSc) must be entered as AoI in completed_credits to count toward the extra 15 Areas of Inquiry credits
 - Gen-ed: up to 15 of the 75 Areas of Inquiry credits may come from the major department; the limit is not modeled
 - Gen-ed: foreign language (0-15 credits, through the end of the first-year college sequence or equivalent proficiency) is not modeled
 - Gen-ed: credits used for English composition and foreign language cannot also count toward Areas of Inquiry; not modeled

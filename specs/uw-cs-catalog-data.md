@@ -75,6 +75,12 @@ The planner's v2 format (`specs/planner-engine.md`, "Gen-ed extension") adds an 
   - Order the categories as the official page lists them.
 - **`slot_credits`:** 5. **`total_credits`:** the official minimum credits to graduate (expected 180; take the number from the source).
 - **Course tags:** each course's `gen_ed` = the designations in its General Catalog entry that match a defined category code, in catalog order. A course with none gets `[]`. The verifier checks the tags as part of each course row.
+- **Areas of Inquiry "any" credits (v2.1):** UW requires 75 Areas of Inquiry credits: 20 each in A&H, SSc and NSc, plus 15 more from any of the three. The planner can't express "N credits from any of these designations", so it is modeled as an extra category:
+  - It is placed immediately after the NSc category: `{"code": "AoI", "name": "Areas of Inquiry (any of A&H, SSc, NSc)", "credits": <official additional AoI credits beyond the 20/20/20; expected 15>}`.
+  - Every course whose tags include `A&H`, `SSc` or `NSc` also gets `"AoI"` appended as its **last** tag. No other course gets `AoI`.
+  - The report's `## Requirements` section gets a `- Gen-ed AoI (Areas of Inquiry (any of A&H, SSc, NSc)): ...` line that cites the College of Arts & Sciences page.
+  - The "Not modeled" bullet about the extra 15 Areas of Inquiry credits is replaced by one noting the approximation: the planner assigns each course to one category greedily (largest remaining need), so it may label one more A&H/SSc/NSc/AoI slot than strictly needed, in place of an ELECTIVE slot. The total credits are unchanged.
+  - Credits a student earned elsewhere beyond 20 in one area must be entered as `AoI` in `completed_credits`; the planner does not move them across automatically. Note this under "Not modeled".
 - **Not modeled:** list here any gen-ed rule that can't be expressed that way, such as:
   - foreign-language proficiency;
   - limits on counting major or department courses toward Areas of Inquiry;
@@ -135,6 +141,8 @@ Verified: YYYY-MM-DD
 - AC-18: for every gen-ed category code `X`, the report's `## Requirements` section (from that heading up to the next `## ` heading) contains a line that starts with exactly `- Gen-ed X (`. Example: `- Gen-ed C (English Composition): ...`. A line for one code does not count for another, so "C" is not satisfied by a line about "CSE".
 - AC-19: at least one course has a non-empty `gen_ed` list, and every course tag is a defined category code. The second part is checked on the raw JSON.
 - AC-20: `Catalog.gen_ed_names` from `load_catalog` has exactly the codes of `gen_ed.categories`, in the same order.
+- AC-21: Areas of Inquiry category. `gen_ed.categories` contains exactly one entry with `code == "AoI"`, `credits == 15` and `name == "Areas of Inquiry (any of A&H, SSc, NSc)"`, and it comes immediately after the `NSc` entry. On the raw JSON, for every course, `"AoI"` is in its tags if and only if the tags include at least one of `A&H`, `SSc` or `NSc`. When present, `"AoI"` is the last tag and appears once.
+- AC-22: for the AC-8 plan (`"AU2026"`–`"SP2030"`, `max_credits=18`, no completed courses), recompute Areas of Inquiry coverage independently. Count credits of planned courses tagged `A&H`, `SSc` or `NSc` (each course once), plus 5 × the number of `A&H`, `SSc`, `NSc` and `AoI` slots. The result is at least 75, and at least one slot is `"AoI"`.
 
 ## Manual check (not automated, for the user)
 Spot-check about 10 courses and every requirement against the catalog, especially the `FIXED` and `UNVERIFIABLE` rows and the "Not modeled" section.
