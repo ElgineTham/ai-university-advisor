@@ -28,7 +28,7 @@ plan = make_plan(
     catalog,
     start="AU2026",
     graduate_by="SP2030",
-    completed=["CSE 142"],
+    completed=["CSE 121"],
     max_credits=15,
     completed_credits={"TOTAL": 10},  # credits earned elsewhere
 )
@@ -38,22 +38,42 @@ print(plan.total_credits)
 plan.to_dict()  # JSON-friendly dict
 ```
 
+- **Web API** (`src/advisor/api.py`): FastAPI backend exposing the planner: `GET /health`, `GET /courses`, `GET /courses/{id}` (prereqs, offered quarters, gen-ed tags, what it unlocks), `POST /plan` (returns `{"feasible": true, "plan": ...}` or `{"feasible": false, ...}` listing what didn't fit). No database or login; the catalog is loaded from the JSON at startup (override with `ADVISOR_CATALOG`). CORS allows the React dev server on `localhost:5173`.
+
 Quarter codes are `AU`, `WI`, `SP` or `SU` plus the year (for example `WI2027`). Summer quarters need `include_summer=True`.
+
+## Running the API
+
+```
+python3 -m pip install fastapi uvicorn   # or: pip install -e ".[dev]"
+uvicorn advisor.api:app --app-dir src --reload
+```
+
+Then open http://127.0.0.1:8000/docs. Example:
+
+```
+curl -X POST http://127.0.0.1:8000/plan \
+  -H "Content-Type: application/json" \
+  -d '{"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}'
+```
+
+Bad input returns 422 `{"error": "invalid_input", "message": ...}`; an unknown course returns 404.
 
 ## Running tests
 
 ```
+python3 -m pip install -e ".[dev]"
 python3 -m pytest tests/
 ```
 
-Requires `pytest`. `pyproject.toml` sets `pythonpath = ["src"]`.
+Requires `pytest` and `httpx` (the `dev` extra). `pyproject.toml` sets `pythonpath = ["src"]`.
 
 ## Project layout
 
 - `specs/`: specs for each component
-- `src/advisor/`: planning engine
+- `src/advisor/`: planning engine and API
 - `data/`: catalog data and verification report
-- `tests/planner/`, `tests/uw_cs_data/`: tests
+- `tests/planner/`, `tests/uw_cs_data/`, `tests/api/`: tests
 
 ## Known limitations
 
@@ -67,7 +87,7 @@ Requires `pytest`. `pyproject.toml` sets `pythonpath = ["src"]`.
 
 ## Next steps
 
-FastAPI backend, React frontend, LLM chat.
+React frontend, LLM chat.
 
 ## Disclaimer
 
