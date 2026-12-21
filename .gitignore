@@ -25,3 +25,6 @@ node_modules/
 
 # Claude team tooling (local only)
 .claude/
+
+# Knowledge base build artifact
+data/knowledge/chroma/

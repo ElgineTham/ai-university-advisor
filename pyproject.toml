@@ -2,7 +2,7 @@
 name = "advisor"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["fastapi", "uvicorn"]
+dependencies = ["fastapi", "uvicorn", "chromadb", "tokenizers<1"]
 
 [project.optional-dependencies]
 dev = ["pytest", "httpx"]

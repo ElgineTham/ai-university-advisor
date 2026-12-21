@@ -1,0 +1,136 @@
+"""Full rebuild of the knowledge index, plus the CLI."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from .chunks import chunk_document, load_sources, make_structured_chunks
+from .errors import IngestError, KnowledgeError, SourceError
+from .store import ChunkStore
+
+
+@dataclass(frozen=True)
+class IngestReport:
+    total: int
+    course_cards: int
+    requirements: int
+    gen_ed: int
+    prose: int
+    sources: int
+    embedder_name: str
+
+
+def _load_json(path, what: str, error=SourceError):
+    p = Path(path)
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise error(f"{what} file not found: {p}")
+    except (OSError, UnicodeDecodeError) as e:
+        raise error(f"cannot read {what} file {p}: {e}")
+    except json.JSONDecodeError as e:
+        raise error(f"{what} file {p} is not valid JSON: {e}")
+
+
+def _load_descriptions(path) -> dict:
+    data = _load_json(path, "descriptions")
+    name = Path(path).name
+    if not isinstance(data, dict):
+        raise SourceError(f"{name}: descriptions must be a JSON object")
+    for cid, entry in data.items():
+        if not isinstance(entry, dict):
+            raise SourceError(f"{name}: malformed entry for {cid}")
+        desc = entry.get("description")
+        src = entry.get("source")
+        if not isinstance(desc, str) or not desc.strip():
+            raise SourceError(f"{name}: missing or empty description for {cid}")
+        if not isinstance(src, str) or not src.startswith("https://"):
+            raise SourceError(f"{name}: source for {cid} must start with https://")
+    return data
+
+
+def build_index(
+    catalog_path,
+    descriptions_path,
+    sources_dir,
+    db_path,
+    manifest_path,
+    embed=None,
+    embedder_name=None,
+) -> IngestReport:
+    catalog = _load_json(catalog_path, "catalog")
+    if not isinstance(catalog, dict):
+        raise SourceError(f"{Path(catalog_path).name}: catalog must be a JSON object")
+    descriptions = _load_descriptions(descriptions_path)
+    structured = make_structured_chunks(catalog, descriptions)
+    docs = load_sources(sources_dir)
+    prose = []
+    for doc in docs:
+        prose.extend(chunk_document(doc))
+    chunks = structured + prose
+    seen = set()
+    for c in chunks:
+        if c.id in seen:
+            raise IngestError(f"duplicate chunk id: {c.id}")
+        seen.add(c.id)
+
+    store = ChunkStore(db_path, embed=embed, embedder_name=embedder_name)
+    store.reset()
+    store.add(chunks)
+
+    lines = [json.dumps(c.to_dict(), ensure_ascii=False, sort_keys=True) for c in chunks]
+    manifest = Path(manifest_path)
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = manifest.with_name(manifest.name + ".tmp")
+    tmp.write_bytes(("\n".join(lines) + "\n").encode("utf-8") if lines else b"")
+    os.replace(tmp, manifest)
+
+    def n(t):
+        return sum(1 for c in chunks if c.type == t)
+
+    return IngestReport(
+        total=len(chunks),
+        course_cards=n("course_card"),
+        requirements=n("requirement"),
+        gen_ed=n("gen_ed"),
+        prose=n("prose"),
+        sources=len(docs),
+        embedder_name=store.embedder_name,
+    )
+
+
+def main(argv=None) -> int:
+    root = Path(__file__).resolve().parents[3]
+    ap = argparse.ArgumentParser(prog="python -m advisor.knowledge.ingest")
+    ap.add_argument("--catalog", default="data/uw_cs_bs.json")
+    ap.add_argument("--descriptions", default="data/knowledge/course_descriptions.json")
+    ap.add_argument("--sources", default="data/knowledge/sources")
+    ap.add_argument("--db", default="data/knowledge/chroma")
+    ap.add_argument("--manifest", default="data/knowledge/chunks.jsonl")
+    a = ap.parse_args(argv)
+
+    def res(p):
+        p = Path(p)
+        return p if p.is_absolute() else root / p
+
+    try:
+        r = build_index(
+            res(a.catalog), res(a.descriptions), res(a.sources), res(a.db), res(a.manifest)
+        )
+    except KnowledgeError as e:
+        print(str(e) or e.__class__.__name__, file=sys.stderr)
+        return 1
+    print(
+        f"Indexed {r.total} chunks: {r.course_cards} course_card, {r.requirements} requirement, "
+        f"{r.gen_ed} gen_ed, {r.prose} prose from {r.sources} sources (embedder: {r.embedder_name})"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

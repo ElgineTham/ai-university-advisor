@@ -1,0 +1,65 @@
+import type { CourseDetail, CourseSummary, Infeasible, Plan, PlanRequest } from "./types";
+
+const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
+
+export const API_BASE: string = fromEnv ? fromEnv : "http://127.0.0.1:8000";
+
+export type PlanOutcome =
+  | { kind: "plan"; plan: Plan }
+  | { kind: "infeasible"; data: Infeasible }
+  | { kind: "error"; message: string };
+
+export async function fetchCourses(): Promise<CourseSummary[]> {
+  const res = await fetch(API_BASE + "/courses");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return data.courses;
+}
+
+export async function fetchCourse(id: string): Promise<CourseDetail> {
+  const res = await fetch(API_BASE + "/courses/" + encodeURIComponent(id));
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+export async function requestPlan(body: PlanRequest): Promise<PlanOutcome> {
+  let res: Response;
+  try {
+    res = await fetch(API_BASE + "/plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    return { kind: "error", message: `Can't reach the planner API at ${API_BASE}. Is it running?` };
+  }
+  const generic = `Something went wrong (HTTP ${res.status}).`;
+  if (res.status === 422 || res.status === 404) {
+    try {
+      const data = await res.json();
+      if (data && typeof data.message === "string" && data.message) {
+        return { kind: "error", message: data.message };
+      }
+    } catch {
+      /* fall through */
+    }
+    return { kind: "error", message: generic };
+  }
+  if (!res.ok) return { kind: "error", message: generic };
+  try {
+    const data = await res.json();
+    if (data.feasible === false) {
+      return {
+        kind: "infeasible",
+        data: {
+          message: data.message,
+          unscheduled: data.unscheduled ?? [],
+          unscheduled_slots: data.unscheduled_slots ?? [],
+        },
+      };
+    }
+    return { kind: "plan", plan: data.plan };
+  } catch {
+    return { kind: "error", message: generic };
+  }
+}

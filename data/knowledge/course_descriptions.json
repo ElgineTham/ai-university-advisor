@@ -1,0 +1,414 @@
+{
+  "AMATH 351": {
+    "description": "Introductory survey of ordinary differential equations; linear and nonlinear equations; Taylor series; and. Laplace transforms. Emphasizes on formulation, solution, and interpretation of results. Examples drawn from physical and biological sciences and engineering. Prerequisite: MATH 125 or MATH 135. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "AMATH 352": {
+    "description": "Analysis and application of numerical methods and algorithms to problems in the applied sciences and engineering. Applied linear algebra, including eigenvalue problems. Emphasis on use of conceptual methods in engineering, mathematics, and science. Extensive use of MATLAB and/or Python for programming and solution techniques. Prerequisite: MATH 126 or MATH 136. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "BIOEN 423": {
+    "description": "Studies mathematical modeling of transcription, translation, regulation, and metabolism in cell; computer aided design methods for synthetic biology; implementation of information processing, Boolean logic and feedback control laws with genetic regulatory networks; modularity, impedance matching and isolation in biochemical circuits; and parameter estimation methods. Prerequisite: either MATH 136, MATH 207, MATH 307, AMATH 351, or CSE 311; and either MATH 208, MATH 308, or AMATH 352. Offered: jointly with CHEM E 476/CSE 486/E E 423.",
+    "source": "https://www.washington.edu/students/crscat/bioeng.html"
+  },
+  "BIOL 180": {
+    "description": "Mendelian genetics, evolution, biodiversity of life forms, ecology, and conservation biology. Open to all students interested in biology whether intending to major in the biological sciences, enroll in preprofessional programs, or fulfill a Natural World requirement. First course in a three-quarter series (BIOL 180, BIOL 200, BIOL 220). Maximum 15 credits allowed between BIOL 180; BIOL 200; BIOL 220 (or equivalents); and BIOL 240. Course equivalent to: B BIO 180. Course overlaps with: T BIOL 120. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "CHEM 142": {
+    "description": "For science and engineering majors. Atomic nature of matter, quantum mechanics, ionic and covalent bonding, molecular geometry, stoichiometry, solution stoichiometry, and gas laws. Includes laboratory. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course overlaps with: CHEM 120; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and T CHEM 142. Prerequisite: either a minimum grade of 1.7 in CHEM 110, a passing score in the General Chemistry Placement exam, or a minimum score of 1 on the Chemistry AP exam; recommended: MATH 120 or MATH 124. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 143": {
+    "description": "Covers equivalent of half of year-long general chemistry sequence (CHEM 142, CHEM 152, CHEM 162). For science and engineering majors. Stoichiometry, gas laws, atomic structure, quantum mechanics, general bonding, gas-phase equilibria, acid-base equilibria, applications of aqueous equilibria. Includes laboratory. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course overlaps with: CHEM 120; CHEM 142; CHEM 145; and B CHEM 115. Prerequisite: either a minimum grade of 1.7 in CHEM 110, a passing score in the General Chemistry Placement exam, or a minimum score of 1 on the Chemistry AP exam; recommended: MATH 120 or MATH 124. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 145": {
+    "description": "CHEM 145, CHEM 155, and CHEM 165, together, cover the topics in CHEM 142, CHEM 152, and CHEM 162 at a more advanced level and with greater mathematical rigor. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course overlaps with: CHEM 120; CHEM 142; CHEM 143; and B CHEM 115. Prerequisite: either MATH 124 or MATH 134 (either of which may be taken concurrently), a minimum score of 66 on the Honors General Chemistry placement exam (HCHEMC or HCHEMD), a minimum score of 3 on the AP Chemistry exam, or a minimum score of 5 on the IB high level chemistry exam. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM E 476": {
+    "description": "Studies mathematical modeling of transcription, translation, regulation, and metabolism in cell; computer aided design methods for synthetic biology; implementation of information processing, Boolean logic and feedback control laws with genetic regulatory networks; modularity, impedance matching and isolation in biochemical circuits; and parameter estimation methods. Prerequisite: either MATH 136, MATH 207, MATH 307, AMATH 351, or CSE 311; and either MATH 208, MATH 308, or AMATH 352. Offered: jointly with BIOEN 423/CSE 486/E E 423.",
+    "source": "https://www.washington.edu/students/crscat/cheng.html"
+  },
+  "CSE 121": {
+    "description": "Introduction to computer programming for students without previous programming experience. Students write programs to express algorithmic thinking and solve computational problems motivated by modern societal and scientific needs. Includes procedural programming constructs (methods), control structures (loops, conditionals), and standard data types, including arrays. Course overlaps with: CSE 142; CSS 142; and TCSS 142. Recommended: completion of Paul G. Allen School's Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 122": {
+    "description": "Computer programming for students with some previous programming experience. Emphasizes program design, style, and decomposition. Uses data structures (e.g., lists, dictionaries, sets) to solve computational problems motivated by modern societal and scientific needs. Introduces data abstraction and interface versus implementation. Course overlaps with: CSE 143; CSS 143; and TCSS 143. Recommended: CSE 121 or completion of Paul G. Allen School's Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 123": {
+    "description": "Computer programming for students with significant previous programming experience. Emphasizes implementation and run-time analysis of data structures and algorithms using techniques including linked references, recursion, and object-oriented inheritance to solve computational problems motivated by modern societal and scientific needs. Course overlaps with: CSE 143; CSS 143; and TCSS 143. Recommended: CSE 122 or completion of Paul G. Allen School's Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 142": {
+    "description": "Basic programming-in-the-small abilities and concepts including procedural programming (methods, parameters, return, values), basic control structures (sequence, if/else, for loop, while loop), file processing, arrays, and an introduction to defining objects. Intended for students without prior programming experience. Course overlaps with: CSE 121; CSS 112; CSS 132; CSS 142; and TCSS 142. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 143": {
+    "description": "Continuation of CSE 142. Concepts of data abstraction and encapsulation including stacks, queues, linked lists, binary trees, recursion, instruction to complexity and use of predefined collection classes. Course equivalent to: CSS 143 and TCSS 143. Course overlaps with: CSE 122; CSE 123; CSS 123; CSS 133; and T INFO 473. Prerequisite: CSE 142. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 160": {
+    "description": "Introduction to computer programming. Assignments solve real data manipulation tasks from science, engineering, business, and the humanities. Concepts of computational thinking, problem-solving, data analysis, Python programming, control and data abstraction, file processing, and data visualization. Intended for students without prior programming experience. Cannot be taken for credit if credit has already been earned for CSE 123 or CSE 143 (or equivalent). Course overlaps with: Q SCI 256 and CSS 112.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 163": {
+    "description": "Intermediate data programming. Topics include writing programs that manipulate different types of data; leveraging the growing ecosystem of tools and libraries for data programming; writing programs that are both efficient and elegant; and writing medium-scale programs (100 to 200 lines). Course overlaps with: ATM S 310 and CSSSKL 132. Prerequisite: either CSE 122, CSE 123, CSE 142, CSE 143, or CSE 160.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 311": {
+    "description": "Examines fundamentals of logic, set theory, induction, and algebraic structures with applications to computing; finite state machines; and limits of computability. Course overlaps with: E E 321. Prerequisite: a minimum grade of 2.0 in either CSE 123 or CSE 143; and a minimum grade of 2.0 in MATH 126 or MATH 135.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 312": {
+    "description": "Examines fundamentals of enumeration and discrete probability; applications of randomness to computing; polynomial-time versus NP; and NP-completeness. Prerequisite: CSE 311.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 331": {
+    "description": "Explores concepts and techniques for design and construction of reliable and maintainable software systems in modern high-level languages: specifications; program structure and design; program-correctness approaches, including testing; and event-driven programming (e.g., graphical user interface). Course overlaps with: T INFO 473. Prerequisite: a minimum grade of 2.0 in either CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 332": {
+    "description": "Covers abstract data types and structures including dictionaries, balanced trees, hash tables, priority queues, and graphs; sorting; asymptotic analysis; fundamental graph algorithms including graph search, shortest path, and minimum spanning trees; multithreading and parallel algorithms; P and NP complexity classes. Course overlaps with: CSE 373 and T INFO 473. Prerequisite: CSE 311.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 333": {
+    "description": "Includes substantial programming experience in languages that expose machine characteristics and low-level data representation (e.g., C and C++); explicit memory management; modern libraries and language features; interacting with operating-system services; introduction to concurrent programming. Course overlaps with: TCSS 333. Prerequisite: CSE 351.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 340": {
+    "description": "User interfaces for computing systems, including principles and implementation techniques. Covers key topics and programming paradigms for interactive systems, such as event handling; graphical layout, design, and widgets; undo; accessibility; and context awareness. Provides experience with modern application domains and frameworks (e.g., mobile applications). Prerequisite: CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 341": {
+    "description": "Basic concepts of programming languages, including abstraction mechanisms, static and dynamic typing, scope, syntax vs. semantics, first-class function closures, and algebraic datatypes. Detailed study of functional programming and other paradigms. Course overlaps with: CSE 413 and TCSS 380. Prerequisite: CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 344": {
+    "description": "Introduces database management systems and writing applications that use such systems; data models (e.g., relational, semi-structured), query languages (e.g., SQL, XQuery), language bindings, conceptual modeling, transactions, security, database tuning, data warehousing, parallelism, and web-data management. Course overlaps with: CSE 414. Prerequisite: CSE 311.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 351": {
+    "description": "Examines key computational abstraction levels below modern high-level languages; number representation, assembly language, introduction to C, memory management, the operating-system process model, high-level machine architecture including the memory hierarchy, and how high-level languages are implemented. Course overlaps with: CSE 410. Prerequisite: CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 369": {
+    "description": "Introduces the implementation, specification, and simulation of digital logic. Boolean algebra; combinational circuits including arithmetic circuits and regular structures; sequential circuits including finite-state-machines; and use of field-programmable gate arrays (FPGAs). Emphasizes simulation, high-level specification, and automatic synthesis techniques. Course overlaps with: E E 271. Prerequisite: CSE 311.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 371": {
+    "description": "Provides a theoretical background in, and practical experience with, tools, and techniques for modeling complex digital systems with the Verilog hardware description language, maintaining signal integrity, managing power consumption, and ensuring robust intra- and inter-system communication. Prerequisite: either E E 205 or E E 215; either E E 271 or CSE 369. Offered: jointly with E E 371.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 401": {
+    "description": "Fundamentals of compilers and interpreters; symbol tables; lexical analysis, syntax analysis, semantic analysis, code generation, and optimizations for general purpose programming languages. Course overlaps with: CSE 413. Prerequisite: CSE 332 and CSE 351.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 402": {
+    "description": "Design and implementation of domain-specific languages. Creation of new programming abstractions, formal and informal language specification techniques, implementation strategies to support language analysis and execution on traditional and non-traditional computing platforms. Selection and use of appropriate software tools and development environments to build novel DSLs. Prerequisite: CSE 332 and CSE 351.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 403": {
+    "description": "Fundamentals of software engineering using a group project as the basic vehicle. Topics covered include the software crisis, managing complexity, requirements specification, architectural and detailed design, testing and analysis, software process, and tools and environments. Prerequisite: CSE 331; CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 414": {
+    "description": "Introduces database management systems and writing applications that use such systems; data models, query languages, transactions, database tuning, data warehousing, and parallelism. Intended for non-majors. Course overlaps with: CSE 344. Prerequisite: a minimum grade of 2.5 in either CSE 123, CSE 143, or CSE 163.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 421": {
+    "description": "Techniques for design of efficient algorithms. Methods for showing lower bounds on computational complexity. Particular algorithms for sorting, searching, set manipulation, arithmetic, graph problems, pattern matching. Course overlaps with: CSS 449. Prerequisite: CSE 312; CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 422": {
+    "description": "A rigorous introduction to the principles of modern algorithm design, with a particular focus on the analysis of large, noisy data sets, and the algorithmic principles underlying modern statistics and machine learning. Students reason about and implement contemporary algorithms, and analyze their behavior on real-world data sets. Prerequisite: CSE 312; CSE 332; and MATH 136 or MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 426": {
+    "description": "Rigorous introduction to modern cryptography. Design and application of important cryptographic objects, such as encryption, message authentication, and zero-knowledge proofs. Students learn to formalize security goals, design schemes for achieving these goals, and study security attacks or security proofs that establish the security or insecurity of schemes. Prerequisite: CSE 312.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 427": {
+    "description": "Algorithmic and analytic techniques underlying analysis of large-scale biological data sets such as DNA, RNA, and protein sequences or structures, expression and proteomic profiling. Hands-on experience with databases, analysis tools, and genome markers. Applications such as sequence alignment, BLAST, phylogenetics, and Markov models. Prerequisite: CSE 312; CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 428": {
+    "description": "Designs and implements a software tool or software analysis for an important problem in computational molecular biology. Prerequisite: CSE 312; CSE 331; CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 431": {
+    "description": "Models of computation, computable and noncomputable functions, space and time complexity, tractable and intractable functions. Prerequisite: CSE 312.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 434": {
+    "description": "Basic theory of quantum information and computation, including applications and phenomena. Builds from qubits, measurements, and quantum gates toward applications including key distribution, entanglement, non-locality, and quantum algorithms including Grover search and Shor's factoring. Includes writing quantum programs. Prerequisite: CSE 312; and MATH 136 or MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 438": {
+    "description": "Introduction to computational methods for understanding nervous systems and the principles governing their operation. Topics include representation of information by spiking neurons, information processing in neural circuits, and algorithms for adaptation and learning. Prerequisite: MATH 126 or MATH 136; MATH 208; and CSE 312.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 440": {
+    "description": "Human-Computer Interaction (HCI) theory and techniques. Methods for designing, prototyping, and evaluating user interfaces to computing applications. Human capabilities, interface technology, interface design methods, and interface evaluation tools and techniques. Prerequisite: CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 441": {
+    "description": "Human-Computer Interaction (HCI) theory and techniques. Advanced methods for designing, prototyping, and evaluating user interfaces to computing applications. Novel interface technology, advanced interface design methods, and prototyping tools. Prerequisite: CSE 440.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 442": {
+    "description": "Techniques for creating effective visualizations of data based on principles from graphic design, perceptual psychology, and statistics. Topics include visual encoding models, exploratory data analysis, visualization software, interaction techniques, graphical perception, color, animation, high-dimensional data, cartography, network visualization, and text visualization. Course overlaps with: CSE 412; HCDE 411; INFO 474; and STAT 451. Prerequisite: CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 443": {
+    "description": "Covers designing and implementing computing systems that empower and improve autonomy for all users, including those with disabilities. Presents conceptual approaches to accessibility as both a radical choice and a legal obligation. Covers assessing and removing inaccessibility barriers in documents, applications, websites, and physical-digital interfaces. Applies disability justice and related perspectives in digital and interpersonal contexts. Prerequisite: CSE 340.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 444": {
+    "description": "The relational data model and the SQL query language. Conceptual modeling: entity/relationships, normal forms. XML, XPath, and XQuery. Transactions: recovery and concurrency control. Implementation of a database system. A medium sized project using a rational database backend. Course overlaps with: TCSS 446. Prerequisite: CSE 332; and either CSE 344 or CSE 414.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 446": {
+    "description": "Design of efficient algorithms that learn from data. Representative topics include supervised learning, unsupervised learning, regression and classification, deep learning, kernel methods, and optimization. Emphasis on algorithmic principles and how to use these tools in practice. Prerequisite: CSE 332; MATH 208 or MATH 136; and either STAT 390, STAT 391, or CSE 312.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 447": {
+    "description": "Methods for designing systems that usefully and/or intelligently process natural language text data. Language models, text categorization, syntactic and semantic analysis, machine translation. This course emphasizes algorithms and data-driven methods. Course overlaps with: CSS 488 and TCSS 456. Prerequisite: CSE 312 and CSE 332; recommended: MATH 208; and CSE 446 is recommended before or concurrently.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 450": {
+    "description": "Open to all students who have an interest in digital animation. Reviews and analyzes films, animated feature films, and television commercials. Emphasizes the technical and aesthetic basics of animation production in industry studio environments.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 451": {
+    "description": "Principles of operating systems. Process management, memory management, auxiliary storage management, resource allocation. Course overlaps with: CSE 410; CSS 430; and TCES 420. Prerequisite: CSE 332; CSE 333; and CSE 351.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 452": {
+    "description": "Covers abstractions and implementation techniques in the construction of distributed systems, including cloud computing, distributed storage systems, and distributed caches. Prerequisite: CSE 332 and CSE 333. ; recommended: CSE 451",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 453": {
+    "description": "Datacenter server, network, storage, security, and energy management technologies. Virtualization, I/O architectures, resource isolation and provisioning, disaggregation, quality of service, and tail latency. Prerequisite: CSE 332 and CSE 333; recommended: CSE 451 or CSE 452.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 454": {
+    "description": "Design of Internet search engines, including spider architecture, inverted indices, frequency rankings, latent semantic indexing, hyperlink analysis, and refinement interfaces. Construction of scalable and secure web services. Datamining webserver logs to provide personalized and user-targeted services. Large project. Prerequisite: CSE 332; CSE 351; either CSE 331 or CSE 352.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 455": {
+    "description": "Introduction to image analysis and interpreting the 3D world from image data. Topics may include segmentation, motion estimation, image mosaics, 3D-shape reconstruction, object recognition, and image retrieval. Prerequisite: CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 456": {
+    "description": "Animation principles and production for story development and design. Design, development, and production of several storyreels, which are a tool for the pre-production of animated features and shorts. Student use authoring tools to present finished work.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 457": {
+    "description": "Introduction to computer image synthesis, modeling, and animation. Topics may include visual perception, displays and framebuffers, image processing, affine and projective transformations, hierarchical modeling, hidden surface elimination, shading, ray-tracing, anti-aliasing, texture mapping, curves, surfaces, particle systems, dynamics, character animation, and animation principles. Prerequisite: CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 458": {
+    "description": "Introduction to basic principles of computer generated animation. Focus on the modeling and lighting of animated characters. Students from art, CSE, and music team up on projects to be built on commercially-available modeling and lighting packages. Prerequisite: CSE 457.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 459": {
+    "description": "Pre-production of collaboratively designed animated shorts. In-depth analysis of classical and computer generated works. Character design and pre-planning, model sheets, character rigging, storyreel and animatics, character motion, design for multiple characters, and principles of animation as applied to character motion and effects. Prerequisite: CSE 458.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 460": {
+    "description": "Apply the knowledge gained in previous animation courses to produce a short animated film. Topics include scene planning, digital cinematography, creature and hard surface modeling, animatics and basics of character animation, and rendering techniques. Prerequisite: CSE 458, CSE 459.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 461": {
+    "description": "Computer network architectures, protocol layers, network programming. Transmission media, encoding systems, switching, multiple access arbitration. Network routing, congestion control, flow control. Transport protocols, real-time, multicast, network security. Course overlaps with: CSS 431; T INFO 250; and TCES 425. Prerequisite: either CSE 326 or CSE 332; either CSE 303 or CSE 333.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 462": {
+    "description": "Fundamentals of wireless communication. Reliable communication over noisy, unreliable channels. Signal to noise ratio, frequency domain analysis, bandwidth, capacity of noisy communication channels, modulation, channel coding, error detection, error correction. Connection between machine learning and communication such as decoding as inference and learning as compression. Prerequisite: CSE 333; and MATH 136 or MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 464": {
+    "description": "Students design individual animated works for professional quality demo reels. 2- and 3-D animatics, special effects design, advanced character animation techniques, 3-D paint techniques and integration, short design, sequence planning, non-photorealistic rendering options, interactive animation for pre-planning, and advanced production techniques and strategies.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 469": {
+    "description": "Introduction to computer architecture. Assembly and machine language, microprocessor organization including control and datapath. Computer arithmetic. Memory systems and caching. Performance modeling of microprocessors. Prerequisite: either E E 271 or CSE 369; and either CSE 123 or CSE 143. Offered: jointly with E E 469.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 470": {
+    "description": "Advanced computer architecture. Performance evaluation and energy efficiency. Instruction set architectures. Instruction-level parallelism. Modern microprocessor micro-architecture. Thread-level parallelism. Cache coherency and memory consistency in shared-memory multiprocessors. Memory hierarchy. GPU architecture. Warehouse-scale computing. Trends in computer design. Prerequisite: either CSE 469 or E E 469. Offered: jointly with E E 470.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 472": {
+    "description": "Introduction to computational approaches to modeling language, for linguistic research and practical applications, including analyses at different levels of linguistic structure and symbolic as well as statistical approaches. Prerequisite: either LING 200 or LING 400; either LING 461 or CSE 311. Offered: jointly with LING 472.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 473": {
+    "description": "Principal ideas and developments in artificial intelligence: Problem solving and search, game playing, knowledge representation and reasoning, uncertainty, machine learning, natural language processing. Course overlaps with: CSE 415; CSS 382; and TCSS 435. Prerequisite: CSE 312 and CSE 332.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 474": {
+    "description": "Introduces the specification, design, development, and test of real time embedded system software. Use of a modern embedded microcomputer or microcontroller as a target environment for a series of laboratory projects and a comprehensive final project. Course overlaps with: B ME 460; CSS 427; and TCES 460. Prerequisite: CSE 123 or CSE 143 Offered: jointly with E E 474; AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 475": {
+    "description": "Capstone design experience. Prototype a substantial project mixing hardware, software, and communications. Focuses on embedded processors, programmable logic devices, and emerging platforms for the development of digital systems. Provides a comprehensive experience in specification, design, and management of contemporary embedded systems. Course overlaps with: TME 441. Prerequisite: E E 271 or CSE 369; and E E 472 or CSE 474/E E 474. Offered: jointly with E E 475.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 478": {
+    "description": "Theory and application of algorithms and probabilistic techniques for autonomous robotics. Covers topics related to state estimation (Bayes filtering, probabilistic motion and sensor models), planning/control (search based planners, lattice based planners, trajectory following techniques), and perception and learning (object detection, learning from demonstrations etc.). Prerequisite: CSE 332; recommended: CSE 312; MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 480": {
+    "description": "Reading and discussion seminar on the ethical issues surrounding sociotechnical systems and their impacts on society. Includes historical perspectives and current topics. Relates computer technology to ethical questions of power, politics, equity, privacy, autonomy, and more. Credit/no-credit only.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 481": {
+    "description": "Student teams design and implement a software project involving multiple areas of the CSE curriculum. Course emphasizes the development process, rather than the product. Prerequisite: CSE 312; CSE 332; CSE 351; and either CSE 331, CSE 333, or CSE 369.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 482": {
+    "description": "Students work in teams to design and implement a software project involving multiple areas of the CSE curriculum, for the purpose of empowering marginalized or underserved populations. Prerequisite: CSE 332; CSE 351; either CSE 331 or CSE 352.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 484": {
+    "description": "Foundations of modern computer security, including software security, operating system security, network security, applied cryptography, human factors, authentication, anonymity, and web security. Course overlaps with: E E 468. Prerequisite: CSE 332; CSE 351.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 486": {
+    "description": "Studies mathematical modeling of transcription, translation, regulation, and metabolism in cell; computer aided design methods for synthetic biology; implementation of information processing, Boolean logic and feedback control laws with genetic regulatory networks; modularity, impedance matching and isolation in biochemical circuits; and parameter estimation methods. Prerequisite: either MATH 136, MATH 207, MATH 307, AMATH 351, or CSE 311; and either MATH 208, MATH 308, or AMATH 352. Offered: jointly with BIOEN 423/CHEM E 476/E E 423.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 487": {
+    "description": "Covers advanced concepts in system and synthetic biology. Includes kinetics, modeling, stoichiometry, control theory, metabolic systems, signaling, and motifs. All topics are set against problems in synthetic biology. Prerequisite: E E 423/BIOEN 423/CHEM E 476/CSE 486. Offered: jointly with BIOEN 424/CHEM E 477/E E 424.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 488": {
+    "description": "Designs and builds transgenic bacterial using promoters and genes taken from a variety of organisms. Uses construction techniques including recombination, gene synthesis, and gene extraction. Evaluates designs using sequencing, fluorescence assays, enzyme activity assays, and single cell studies using time-lapse microscopy. Prerequisite: E E 423/BIOEN 423/CHEM E 476/CSE 486; and either CHEM 142, CHEM 143, or CHEM 145. Offered: jointly with BIOEN 425/CHEM E 478/E E 425.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 490": {
+    "description": "Lectures, discussions, and possibly labs on topics of current interest in computer science and engineering not covered by other CSE undergraduate courses.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 493": {
+    "description": "Advanced topics in computer science and engineering.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 495": {
+    "description": "Available in special situations for computer science majors to compete, under instructor guidance, a substantial computing project that deepens one's knowledge and experience in the field. Projects may involve a group of students.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 496": {
+    "description": "Undergraduate research or design project carried out under the supervision of a faculty sponsor.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 498": {
+    "description": "Undergraduate research carried out under the supervision of a faculty sponsor.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "E E 205": {
+    "description": "Introduces analog circuits interfacing sensors to digital systems. /includes connection, attenuation, amplification, sampling, filtering, termination, controls, Kirchhoff's Laws, sources, resistors, op amps, capacitors, inductors, PSice, and MATLAB. Intended for non-EE majors. Prerequisite: either MATH 126 or MATH 136; and either PHYS 122 or PHYS 142. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "E E 215": {
+    "description": "Introduction to electrical engineering. Basic circuit and systems concepts. Mathematical models of components. Kirchhoff's laws. Resistors, sources, capacitors, inductors, and operational amplifiers. Solution of first and second order linear differential equations associated with basic circuit forms. Course overlaps with: TCES 215. Prerequisite: either MATH 136, or MATH 126 and either MATH 207, MATH 307, or AMATH 351, any of which may be taken concurrently; and either PHYS 122 or PHYS 142.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "E E 271": {
+    "description": "Overview of digital computer systems. Covers logic, Boolean algebra, combinational and sequential circuits and logic design; programmable logic devices; and the design and operation of digital computers, including ALU, memory, and I/O. Weekly laboratories. Course overlaps with: CSE 369 and B EE 271. Prerequisite: either CSE 121, CSE 122, CSE 123, CSE 142, or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "E E 423": {
+    "description": "Studies mathematical modeling of transcription, translation, regulation, and metabolism in cell; computer aided design methods for synthetic biology; implementation of information processing, Boolean logic and feedback control laws with genetic regulatory networks; modularity, impedance matching and isolation in biochemical circuits; and parameter estimation methods. Prerequisite: either MATH 136, MATH 207, MATH 307, AMATH 351, or CSE 311; and either MATH 208, MATH 308, or AMATH 352. Offered: jointly with BIOEN 423/CHEM E 476/CSE 486.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "E E 469": {
+    "description": "Introduction to computer architecture. Assembly and machine language, microprocessor organization including control and datapath. Computer arithmetic. Memory systems and caching. Performance modeling of microprocessors. Prerequisite: either E E 271 or CSE 369; and either CSE 123 or CSE 143. Offered: jointly with CSE 469.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "E E 474": {
+    "description": "Introduces the specification, design, development, and test of real time embedded system software. Use of a modern embedded microcomputer or microcontroller as a target environment for a series of laboratory projects and a comprehensive final project. Course overlaps with: B ME 460; CSS 427; and TCES 460. Prerequisite: CSE 123 or CSE 143 Offered: jointly with CSE 474; AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "LING 200": {
+    "description": "Language as the fundamental characteristic of the human species; diversity and complexity of human languages; phonological and grammatical analysis; dimensions of language use; and language acquisition and historical language change. Cannot be taken for credit if credit has already been earned for LING 400. Course overlaps with: LING 201.",
+    "source": "https://www.washington.edu/students/crscat/ling.html"
+  },
+  "LING 400": {
+    "description": "Examines major linguistic theories in phonology, syntax and semantics; linguistic analysis and argumentation.",
+    "source": "https://www.washington.edu/students/crscat/ling.html"
+  },
+  "LING 461": {
+    "description": "Study of the structural properties of language; introduction to generative transformational syntax. Prerequisite: either LING 200 or LING 400.",
+    "source": "https://www.washington.edu/students/crscat/ling.html"
+  },
+  "MATH 124": {
+    "description": "First quarter in calculus of functions of a single variable. Emphasizes differential calculus. Emphasizes applications and problem solving using the tools of calculus. Course equivalent to: STMATH 124 and TMATH 124. Course overlaps with: MATH 112; B MATH 144; STMATH 113; STMATH 114; and TMATH 122. Recommended: completion of Department of Mathematics' Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 125": {
+    "description": "Second quarter in the calculus of functions of a single variable. Emphasizes integral calculus. Emphasizes applications and problem solving using the tools of calculus. Cannot be taken for credit if credit has already been earned for MATH 207. Course equivalent to: STMATH 125 and TMATH 125. Prerequisite: either minimum grade of 2.0 in MATH 124, score of 3 on AB advanced placement test, or score of 3 on BC advanced placement test. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 126": {
+    "description": "Third quarter in calculus sequence. Introduction to vector geometry in three dimensions, vector functions, multivariate differential calculus, and Taylor polynomials and Taylor series. Course equivalent to: STMATH 126 and TMATH 126. Course overlaps with: MATH 136. Prerequisite: either a minimum grade of 2.0 in MATH 125, a minimum grade of 2.0 in MATH 135, or a minimum score of 4 on BC advanced placement test. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 134": {
+    "description": "Covers the material of MATH 124, MATH 125, MATH 126; MATH 207, MATH 208. First year of a two-year accelerated sequence. May receive advanced placement (AP) credit for MATH 124 after taking MATH 134. For students with above average preparation, interest, and ability in mathematics. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 135": {
+    "description": "Covers the material of MATH 124, MATH 125, MATH 126; MATH 207, MATH 208. First year of a two-year accelerated sequence. May receive advanced placement (AP) credit for MATH 125 after taking MATH 135. For students with above average preparation, interest, and ability in mathematics. Prerequisite: a minimum grade of 2.0 in MATH 134. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 136": {
+    "description": "Covers the material of MATH 124, MATH 125, MATH 126; MATH 207, MATH 208. First year of a two-year accelerated sequence. For students with above average preparation, interest, and ability in mathematics. Course overlaps with: MATH 126. Prerequisite: a minimum grade of 2.0 in MATH 135. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 207": {
+    "description": "Introductory course in ordinary differential equations. Includes first- and second-order equations and Laplace transform. Course overlaps with: STMATH 207 and TMATH 207. Prerequisite: a minimum grade of 2.0 in MATH 125. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 208": {
+    "description": "Systems of linear equations, vector spaces, matrices, subspaces, orthogonality, least squares, eigenvalues, eigenvectors, applications. For students in engineering, mathematics, and the sciences. Course overlaps with: BIS 231; STMATH 208; and TMATH 208. Recommended: completion of Department of Mathematics' Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 394": {
+    "description": "Axiomatic definitions of probability; random variables; conditional probability and Bayes' theorem; expectations and variance; named distributions: binomial, geometric, Poisson, uniform (discrete and continuous), normal and exponential; normal and Poisson approximations to binomial. Transformations of a single random variable. Markov and Chebyshev's inequality. Weak law of large numbers for finite variance. Course overlaps with: E E 391; STMATH 392; TMATH 393; and TSTAT 345. Prerequisite: either a minimum grade of 2.0 in MATH 126, or a minimum grade of 2.0 in MATH 136. Offered: jointly with STAT 394; AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "PHYS 121": {
+    "description": "Basic principles of mechanics and experiments in mechanics for physical science and engineering majors. Lecture tutorial and lab components must all be taken to receive credit. Maximum 5 credits allowed between PHYS 114; PHYS 117; PHYS 121; and PHYS 141 (or equivalents). Course equivalent to: B PHYS 121. Course overlaps with: PHYS 114; PHYS 117; PHYS 141; B PHYS 114; and B PHYS 117. Prerequisite: either MATH 124 or MATH 134, which may be taken concurrently. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 122": {
+    "description": "Covers the basic principles of electromagnetism and experiments in these topics for physical science and engineering majors. Lecture tutorial and lab components must all be taken to receive credit. Maximum 5 credits allowed between PHYS 115; PHYS 118; PHYS 122; and PHYS 142 (or equivalents). Course equivalent to: B PHYS 122. Course overlaps with: PHYS 115; PHYS 118; PHYS 142; B PHYS 115; B PHYS 118; and T PHYS 122. Prerequisite: either PHYS 121 or PHYS 141; and either MATH 125 or MATH 134, which may be taken concurrently. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 141": {
+    "description": "Addresses same material as PHYS 121 in more depth and with additional topics such as current research and cross-disciplinary applications. For students with strong calculus preparation. Maximum 5 credits allowed between PHYS 114; PHYS 117; PHYS 121; and PHYS 141 (or equivalents). Course overlaps with: PHYS 114; PHYS 117; PHYS 121; B PHYS 114; B PHYS 117; and B PHYS 121. Prerequisite: either a minimum grade of 2.5 in MATH 124, MATH 134, which may be taken concurrently, a minimum score of 4 on the AP Calculus AB exam, or a minimum score of 3 on the AP Calculus BC exam; recommended: high school-level physics course. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 142": {
+    "description": "Addresses same material as PHYS 122 in more depth and with additional topics such as current research and cross-disciplinary applications. For students with strong calculus preparation. Maximum 5 credits allowed between PHYS 115; PHYS 118; PHYS 122; and PHYS 142 (or equivalents). Course overlaps with: PHYS 115; PHYS 118; PHYS 122; B PHYS 115; B PHYS 118; and B PHYS 122. Prerequisite: a minimum grade of 2.5 in PHYS 141; and MATH 125 or MATH 134, either of which may be taken concurrently; recommended: high-school-level physics course. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "STAT 390": {
+    "description": "Concepts of probability and statistics. Conditional probability, independence, random variables, distribution functions. Descriptive statistics, transformations, sampling errors, confidence intervals, least squares and maximum likelihood. Exploratory data analysis and interactive computing. Course overlaps with: STMATH 341; STMATH 390; and TMATH 390. Prerequisite: either MATH 126 or MATH 136. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 391": {
+    "description": "The basic concepts of statistics, machine learning and data science, as well as their computational aspects. Statistical models, likelihood, maximum likelihood and Bayesian estimation, regression, classification, clustering, principal component analysis, model validation, statistical testing. Practical implementation and visualization in data analysis. Assumes knowledge of basic probability, mathematical maturity, and ability to program. Prerequisite: either CSE 312 or MATH 394/STAT 394. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 394": {
+    "description": "Axiomatic definitions of probability; random variables; conditional probability and Bayes' theorem; expectations and variance; named distributions: binomial, geometric, Poisson, uniform (discrete and continuous), normal and exponential; normal and Poisson approximations to binomial. Transformations of a single random variable. Markov and Chebyshev's inequality. Weak law of large numbers for finite variance. Course overlaps with: E E 391; STMATH 392; TMATH 393; and TSTAT 345. Prerequisite: either a minimum grade of 2.0 in MATH 126, or a minimum grade of 2.0 in MATH 136. Offered: jointly with MATH 394; AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  }
+}

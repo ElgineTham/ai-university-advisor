@@ -1,0 +1,314 @@
+---
+title: Allen School CS B.S. Degree Planning and Requirements
+source: https://www.cs.washington.edu/academics/undergraduate/degree-requirements/
+retrieved: 2026-12-20
+degrees: cs
+---
+## Degree Planning & Requirements
+
+### Degree Overview
+
+- **Majors:** The CS and CE programs each require 180 total credits to graduate. Students will need to fulfill a General Education component, a Mathematics and Science component, and a Computer (Science or Engineering) component that consists of required classes and senior electives. Please refer to our guidelines below.
+- **Pre-Majors:** If you plan to apply to be a CS or CE major, refer to our guidelines below. If you are interested in taking a majors-only course, please [see our Non-major Options page](https://www.cs.washington.edu/academics/undergraduate/non-major-options/) for more information.
+- **Non-Majors:** If you are interested in taking a CSE course [visit our Non-major Options](https://www.cs.washington.edu/academics/undergraduate/non-major-options/) page for more information.
+- **Non-Matriculated Students:** If you are interested in taking CSE coursework, please [see the Non-Matriculated information here](https://www.cs.washington.edu/academics/undergraduate/non-major-options/#non-matriculated).
+
+### General Advice
+
+One of the most important things to know about the CSE registration process is how to get advice and help from Allen School advisers. CSE advisers can help you plan your courses, connect with resources, and provide general advice.
+
+Our most common advice for CSE majors is:
+
+1. Plan a balanced schedule. Prepare yourself for a good academic experience and strong grades by planning a manageable schedule with a good mix of courses. We recommend two math/science/CSE courses per quarter, plus one non-math/science/CSE course, such as a VLPA or I&S requirement. If you hope to take on heavier schedules, such as three CSE courses or four total courses, build up to this heavy workload after a strong quarter in lighter schedule. Remember that it’s easier to ramp up your workload over time than to recover from a quarter in which you’ve taken on too much.
+2. Plan for the amount of work in a course, not the number of credits. Most CSE majors take 12-15 credits per quarter, occasionally more. The number of credits does not always reflect the workload: A 4-credit CSE course or a 3-credit Math course will often require more work than many 5-credit courses.
+3. Plan ahead. Use MyPlan (available on MyUW) to draft a 2-, 3-, or 4-year plan, then send it to a CSE adviser for feedback. We can note any missing requirements, mixed-up prereqs, or other scheduling issues, and we can discuss how to fit in extra-curricular activities — TAing, research, study abroad, etc. Planning ahead will help you form a better picture of your goals an opportunities, and avoid issues.
+4. Study resourcefully. UW and CSE provide lots of academic aids. Get help before you need it. Visit your professors and TAs during Office Hours. Collaborate with classmates in the undergrad labs. Email the CSE advisers about tutoring groups if you want extra study help in 300- and 400-level CSE classes. For introductory courses, the Intro Programming Labs (IPL), the Math Study Center, and CLUE are all great resources.
+
+### Before You Register
+
+### CSE Pre-majors
+
+If you plan to apply to CSE, your first goal is to complete the [prerequisites](https://www.cs.washington.edu/academics/undergraduate/admissions/current-uw/) while working on general requirements and [exploring related majors](https://www.cs.washington.edu/academics/undergraduate/non-major-options/). Review our [full degree requirements](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#requirements) and our [admissions application guidelines](https://www.cs.washington.edu/academics/undergraduate/admissions/).
+
+### New CSE Majors
+
+**Welcome to the Allen School!** You can register for CSE major courses after you are coded as a CS or CE major (instructions on the new majors orientation page). We do not require new students to take a CSE course their first quarter in the major; however, beginning your second quarter, our [CSE Continuation Policy](https://www.cs.washington.edu/academics/undergraduate/policy-procedures/continuation-policy/) requires at least one (1) Math, CSE or Science degree-required course per quarter. Consider the following classes for your first quarters:
+
+- [CSE 311: Foundations I:](https://courses.cs.washington.edu/courses/cse311) This is a discrete math/logic course with little coding. 311 is a prerequisite for 332 (Data Abstractions) and 312 (Foundations of Computing II). All new students should take 311 in their first quarter if possible.
+- [CSE 331: Software Design and Implementation](https://courses.cs.washington.edu/courses/cse331): A coding-oriented class, required for CS and recommended for CE. This is a fine class to take your first, second or third quarter in the class. It’s valuable before internships.
+- [CSE 351: Hardware/Software Interface](https://courses.cs.washington.edu/courses/cse351): A coding-oriented class. CE majors should take it in their first quarter, and many CS majors should consider it for their first quarter. CSE 351 focuses on how computer programs actually run on CPUs. You should take [CSE 391](https://www.cs.washington.edu/education/courses/390a/) (a 1-cr class) concurrently.
+- [CSE 391: System and Software Tools](https://courses.cs.washington.edu/courses/cse391): A 1-credit seminar introducing important tools for future CSE courses.You should take this with or before CSE 351. *Since this is only a 1-credit seminar, most people take this in addition to two “real” CSE courses.*
+- [CSE 340: Interactive Systems](https://jmankoff.github.io/interaction/): An exciting new elective that counts toward the [CSE core courses](https://www.cs.washington.edu/academics/undergraduate/courses/).
+- [CSE 341: Programming Languages](https://courses.cs.washington.edu/courses/cse341): An elective that counts toward the [CSE core courses](https://www.cs.washington.edu/academics/undergraduate/courses/). Most CSE majors take this! Not offered every quarter.
+
+Computer Engineering majors may also consider:
+
+- [EE 205: Introduction to Signal Conditioning](http://www.washington.edu/students/crscat/ee.html#ee205): CE majors can take 215 instead if the timing of 205 does not fit your schedule, but 205 is strongly preferred.
+
+### CSE Majors
+
+**Links for planning your CSE curriculum:**
+
+- [CSE Teaching Schedule](https://www.cs.washington.edu/education/time-sched) for long-term planning
+- [Full CSE Degree Requirements](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#requirements), including links to curriculum and electives lists
+- [Suggested Course Pathways](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/computing-specializations/) to prepare for industry and graduate school
+- [CSE Satisfactory Progress Policy](https://www.cs.washington.edu/undergraduate/policy-procedures/) to understand expectations
+
+**Registering for full CSE courses:**
+
+Please do not contact faculty directly unless instructed by an adviser for special permissions. If you are interested in taking a 300-level or 400-level course that is full, please note that we will no longer be maintaining overload lists for these courses. Here are some actions you can take if desired classes are full:
+
+1. Register on [NotifyUW](https://notify.uw.edu/) to get an alert if space opens in the course and attend the first week to try and keep up in the course in case you do get a spot. We will monitor demand on NotifyUW and try to add more space when needed.
+2. Register for back-up courses in case you can’t get into your first choice.
+3. If you are a senior, **file for graduation to get Graduating Senior Priority** during your registration. After filing, you will get two quarters of priority registration which will allow you to register before anyone else (including other seniors who have not yet filed for graduation).
+4. If you have trouble registering due to prerequisites, [contact an adviser](https://www.cs.washington.edu/academics/undergraduate/advising/) for assistance.
+5. If you think you will not be able to graduate due to scheduling issues, contact an adviser.
+
+### Degree Requirements
+
+The CS and CE programs each require you to take 180 total credits to graduate. You will need to fulfill a General Education component, a Mathematics and Science component, and a Computer (Science or Engineering) component that consists of required classes and senior electives. For those students who are considering a double major, see below for an explanation of exceptions to our standard degree requirements.
+
+- [Computer Science](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf) [PDF]
+- [Computer Science – Data Science Option](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS_DS_degreq_fall23.pdf) [PDF]
+- [Computer Engineering](https://www.cs.washington.edu/wp-content/uploads/2025/02/CompE_degreq_dec24v2.pdf) [PDF]
+
+### Double Majors
+
+Some students choose to pursue a double major or double degree. There are a few known substitutions that we’ll list here:
+
+**Paul G. Allen School of Computer Science & Engineering:** There are no double majors/double degrees between Computer Science and Computer Engineering
+
+**Applied Computational Mathematical Science:** Note: starting in spring 2024, no double majors/degrees with Computer Science or Computer Engineering
+
+**Engineering:** While double majors are not allowed between Computer Engineering and any other Engineering degree, occasionally, on rare exceptions, a student may pursue a Computer Science degree along with another Engineering degree. Please note however, there are no double degrees with any Allen School major and the Electrical and Computer Engineering degree.
+
+**Stat/CSE Double Majors:** STAT 435 can count as a CSE core-course in place of CSE 446 (no credit for both toward the CSE degree) In the Data Science option, STAT 303 can replace SOC 225
+
+### Degree Requirements Petition
+
+**Allen School Petitions Process – Guidelines for Students**
+
+In general students should plan to take the required degree requirements. In some cases, a student may petition to take a different course in place of a stated degree requirement. This usually requires either a conversation with your assigned adviser in the Allen School, or sometimes it requires further approval with an [official petition](https://forms.gle/rmFNCg7ogc5aCWyN9) that would then be reviewed by the Director of Student Services and the Faculty Undergraduate Program Chair.
+
+Below we articulate a few known exceptions or common responses regarding requests to petition. Please review this list in its entirety before requesting an exception.
+
+**CSE 311 Petitions**
+
+Sometimes a student will enter the Allen School with a significant number of MATH and STAT courses completed. If this is the case, you may try petitioning to waive CSE 311 via a substitution from a math course. Generally asking for just MATH 300 or just MATH/STAT 394 is not enough for a substitution. If you have not taken a significant number of MATH or STAT courses that cover this material, then generally you should plan to take CSE 311. A few known exceptions to this outcome follow:
+
+- MATH 134, 135 and 136: honors math track students have two options:
+
+1. You can take MATH 136 and CSE 311 at the same time (typically in the Spring) as the CSE 311 prereq is MATH 126 or MATH 135.
+2. You can take CSE 311 and CSE 332 at the same time AFTER completing MATH 136. Note that you will need help from an adviser when registering for CSE 332 as it generally requires CSE 311 to be completed. Your Allen School adviser can help you get registered for both courses.
+
+- MATH 336: For students who complete MATH 336, they may petition to request to take CSE 431 in place of taking CSE 311. This waiver is contingent on the strength of the grade in MATH 336.
+- If you have MATH 300 completed, you can take CSE 311 and CSE 332 at the same time. Your Allen School adviser can help you register since you won’t have CSE 311 pre-req credit yet.
+
+**CSE 331 Petitions**
+
+Students sometimes decide to delay taking CSE 331 until the end of their time in the Allen School with the intention to waive the course based on prior internship/industry experience. These petition requests are always denied. If you are petitioning a waiver for any course, you typically need to prove how you have acquired the academic knowledge covered in the course. Simply having internship experience has been determined to not be a viable substitute for this course. Ideally students would complete 331 early in their academic career and before embarking on a software internship to get the most benefit from the course.
+
+**CSE 500 Level Course Petitions**
+
+Generally speaking, most students should plan to take the 400 level courses in the Allen School. There are exceptions however for students who have advanced understanding to occasionally take CSE 500 level courses. Typically a PhD Breadth 500 level course where a student has not previously taken the undergraduate version of the course can be allowed to count as a Core course. Note that this is only for PhD breadth courses. If a course is listed on our breadth requirements for PhD students they are often (not always) allowed as a Core Course substitution. Sometimes there are restrictions however on whether or not a student has taken the 400 level version of the course. An example would be that you are allowed to take 421 and 521 because they differ enough to both count. However there are other courses where you are NOT allowed to receive credit for both, i.e. 446 and 546 for example. It’s best to check with an adviser about your long term plans before requesting an exception. We hope to have an explicit list in the future, but for now, you should check with an adviser.
+
+**ECE Course Petitions:** 
+
+- If a student completes EE 215 that can use that to replace EE 205, however EE 205 is strongly encouraged for our CE majors
+- If a student completes EE 271, they can use that to replace CSE 369
+- There are a host of other jointly listed courses between ECE and CSE
+
+### Academic Satisfactory Progress Petition
+
+Some students may need to petition the university for additional credits or quarters to complete their degree due to extenuating circumstances. Students must have a conversation with their academic adviser if they feel their situation warrants an extension of the University’s academic satisfactory progress policy, which requires students to complete their undergraduate degree program within 30 credits beyond the minimum required for their degree.
+
+After speaking with their assigned adviser, students may complete [this form](https://forms.gle/aLEbwt5DVzxGPbcb7) to request approval to extend beyond 210 credits AND 12 quarters at the UW. If a student receives approval from the Allen School, they will also need to petition the University. The Allen School Advising Team will assist students with that process if their Allen School petition is approved. **Departmental approval alone does not guarantee University approval for a graduation extension.**
+
+Please refer to the [Allen School Continuation Policy](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/policy-procedures/continuation-policy/) for information about minimum course load, dropping required courses, and other academic policies and procedures.
+
+### Applying for Undergraduate Graduation
+
+Generally, students should request to graduate two or three quarters before they plan to graduate (for example, submit the request during autumn quarter if graduating at the end of spring quarter). Filing for graduation within this timeline will ensure you have [Graduating Senior Priority](https://www.washington.edu/students/gencat/front/Graduation.html) for your final two quarters, which allows you to register on the first day of Registration Period 1.
+
+Students who are pursuing a double major or double degree will need to submit a graduation application for both majors. For students with a minor, your academic adviser will check to confirm that minor requirements have been met in addition to confirming that all CSE degree requirements have been met.
+
+There are four steps to file a graduation application:
+
+- On your [MyPlan](https://myplan.uw.edu/home/), enter all the courses you plan to take until you graduate and run a Degree Audit to confirm all requirements will be met.
+- Complete the [CSE Request for Graduation Application](https://forms.gle/RyPQ8XFJFBYG2aKK7). You must login with your CSE Gmail Account Credentials.
+- After we file your graduation application, we will send you a summary email, and you will also receive an email from the graduation office sent to your @uw account regarding your graduation application. You must open that email and confirm your graduation application before it will be entered into the system.
+- Update your [MyCSE](https://mycse.cs.washington.edu/) profile with any internship, scholarship, work, and/or research information you’d like to share with us. This information is kept in an internal CSE database and is used to help us understand what co-curricular activities our students are engaged in. Please make sure to email ugrad-adviser@cs if you did paid research with CSE faculty and it’s not showing up in the MyCSE system. Include your student number, faculty research contact, number of hours/week worked and title of your project.**
+
+After you apply to graduate, please visit the [ Allen School Graduation Celebration](https://www.cs.washington.edu/news-events/graduation-celebration/) page for more information about the Allen School graduation ceremony.
+
+Make sure you also review and complete the items reflected on the [ CSE Graduation Checklist](https://docs.google.com/document/d/1YzSdk2PWmuoo1rTnQKDQNLAgH6ZNmDcK4aVfZOArUkw/edit?tab=t.0#heading=h.11bt42cz087y/) to ensure you’ve completed all steps necessary for graduation.
+
+### CSE 300-Level Courses & their Prerequisites
+
+The information below is meant to help you understand the CSE 300-level courses and their prerequisites. Click here for a [visual representation of the information](https://www.cs.washington.edu/wp-content/uploads/2024/11/cse-300-level-courses-flowchart.jpg).
+
+| Course  | **Prerequisite(s)**  |** Co-requisite(s)**
+| 311 Foundations I  | A minimum grade of 2.0 in CSE 123 or 143; a minimum grade of 2.0 in MATH 126 or 135  | None
+| 312 Foundations II  | 311 Foundations I  | None
+| 331 Software Design & Implementation  | A minimum grade of 2.0 in CSE 123 or 143  | None
+| 332 Data Structures & Parallelism  | 311 Foundations I  | None
+| 340 Interaction Programming  | CSE 123 or 143  | None
+| 341 Programming Languages  | CSE 123 or 143  | None
+| 344 Data Management  | 311 Foundations I  | None
+| 333 Systems Programming  | 351 Hardware/Software Interface  | None
+| 351 Hardware/Software Interface  | CSE 123 or 143  | None
+| EE205 / EE215 Signal Conditioning  | Math 126 or Math 136; Phys 122 or 142  | None
+| 369 Digital Design  | 311 Foundations I  | None
+| 371 Digital Circuits  | either E E 205 or E E 215; either E E 271 or CSE 369  | None
+| 391 Tools  | CSE 122, CSE 123, or CSE 143  | CSE 351 Hardware/Software Interface
+
+**[Back To Top](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#top)**
+
+### Data Science Option
+
+Computer Science students who wish to specialize in data-science-focused careers need to take courses that cover the core areas of data science, including algorithms, machine learning, data visualization, data management, and societal implications of data science. To achieve this goal, the Allen School has a new transcriptable option in Data Science to be added to the Computer Science major; students who complete all of the required coursework will have the option listed on their transcript upon graduation**.** This specialization will ensure that computer science students interested in data-science-related careers get the broad and deep education they need and that they obtain a strong foundation in this fast-growing field.
+
+Data Science Option Requirements
+
+These 4 CSE Core Courses:
+
+- CSE 421 Introduction to Algorithms (3)
+- CSE 444 Database Systems Internals (4)
+- CSE 446 Machine Learning (4)
+- CSE 442 Data Visualization (4)
+
+Data Science and Society Seminar:
+
+- SOC 225 Data & Society (either 3cr or 5cr version) (3-5)
+
+One additional course chosen from the following Data Science electives:
+
+- CSE 427 Computational Biology (3)
+- CSE 455 Computer Vision (4)
+- CSE 484 Computer Security (4)
+- CSE 447 Natural Language Processing (4)
+
+The main courses required to complete the Data Science option are already among the listed “CSE Core Courses” that Computer Science majors chose from to fulfill the degree requirements. The overall number of credits required for the Computer Science degree is the same. **Students wanting to explore or declare the Computer Science- Data Science degree should make an appointment with an academic adviser to discuss their options and to complete necessary paperwork.**
+
+### Curriculum
+
+The following links provide all the information required to (1) determine your core and elective options, (2) see yearly capstone course offerings, (3) plan a pathway toward a specific specialization, and (4) help in determining your future course planning:
+
+- [Core & Elective Course Lists](https://www.cs.washington.edu/academics/undergraduate/courses/)
+- [Capstone Courses](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/capstones/)
+- [Preparing for Industry: Suggested Computing Specializations](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/computing-specializations/)
+- [Yearly Time Schedule](https://www.cs.washington.edu/academics/time-schedules/)
+
+**[Back To Top](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#top)**
+
+### CSE Honors
+
+You must be a Computer Science or Computer Engineering major and meet the following requirements to pursue CSE honors:
+
+- A cumulative UW GPA of at least 3.3.
+- A cumulative GPA of at least 3.5 in all CSE courses.
+
+**All students in the [UW Honors Program](http://depts.washington.edu/uwhonors/reqs/) must complete CSE honors in addition to Honors Program requirements to graduate “with College Honors.” Students who complete CSE honors (and are not in the UW Honors Program) graduate “with Distinction.”**
+
+### Declaring CSE Honors
+
+You must meet with a CSE adviser to review the honors requirements and have CSE honors coded into your DARS. As soon as you know you will be pursuing CSE honors, visit an undergrad adviser during [drop-in hours](https://www.cs.washington.edu/academics/undergraduate/advising/advising-calendar/) or [make an appointment](mailto:ugrad-advisor@cs.washington.edu).
+
+#### Requirements to Graduate with CSE Honors
+
+1. Maintain the minimum UW and departmental GPA required for honors (listed above).
+2. Take nine credits of graded research in honors section **496**. If you are uncertain whether your research will lead to an honors project when you start, you may take the first three credits in** CSE 498.** However, the last six credits of honors work must be in 496.
+3. Your faculty advisor must be a CSE faculty member. If you are working on a research project in another department, you must have a CSE faculty member approve your project and sign off on your thesis and presentation.
+4. Give an oral presentation, arranged by you and your faculty advisor, on the honors project. You should also arrange for at least five additional people (e.g., other students, family, etc.) to attend your presentation.
+5. Submit a Senior Thesis that meets the following requirements:
+
+- It should be a well-written, clearly presented document, typically 15-25 pages long.
+- It should reflect work done independently under the supervision of a faculty member.
+- The work should be original and demonstrate creative thinking, as judged by your faculty supervisor.
+- An approved copy of the thesis, with the faculty advisor’s signature on the [cover page](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/thesis/Honors%20Cover%20Page%20Template.doc), must be submitted electronically through CSE’s [Google Form](https://goo.gl/forms/uVGPrchUdnOaiR9r1) for honors thesis submissions.
+- In order to ensure the honors designation will be marked on your diploma, thesis submission is due no later than the last day of finals during the quarter in which you plan to graduate. Earlier submissions are encouraged.
+
+Students typically complete their thesis during their last quarter of research. Once a decision is made to pursue departmental honors, you should notify your faculty advisor and determine a topic for your senior thesis. The honors research and project should be completed with one faculty member, or, in the rare instance where you need to switch advisors, faculty within the same area of research as the original advisor.
+
+Once the thesis is completed, one copy should be submitted to the faculty supervisor and one to the CSE undergraduate advisers. **In order to ensure the honors designation will be marked on your diploma, thesis submission is due no later than the last day of finals during the quarter in which you plan to graduate**.
+
+If you do not meet the honors thesis requirements, you will not graduate with honors even if you have successfully completed nine credits of research. In many cases, the faculty will not issue grades for honors research until the entire project is finished and approved.
+
+**[Back To Top](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#top)**
+
+### Prior Years’ Degree Requirements
+
+- [Computer Science Spring 2013 – Summer 2022](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS_reqs_wi22.pdf) [PDF]
+- [Computer Science – Data Science Option Autumn 2016 – Summer 2022](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS_reqs_DS_wi22.pdf) [PDF]
+- [Computer Engineering Spring 2015 – Summer 2022](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CompE_wi22.pdf) [PDF]
+- [Computer Engineering Spring 2013 – Spring 2015](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CompE_wi14.pdf) [PDF]
+- [Computer Engineering Spring 2011-Spring 2013](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CE_reqs_au11.pdf) [PDF]
+- [Computer Science Spring 2011-Spring 2013](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS_reqs_wi11.pdf) [PDF]
+
+**NOTE**: The Allen School keeps complete archives of prior year degree requirements if needed by alumni or potential employers. See below:
+
+UW CSE Prior Degree Requirements
+
+**Spring 2010-Spring 2011**
+
+This was the last year CSE had separate tracks for Hardware and Software within Computer Engineering.
+
+- [Computer Engineering Hardware Specialization](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CEHW_reqs_wi11.pdf) (opens in new window)
+- [Computer Engineering Software Specialization](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CESW_reqs_wi11.pdf) (opens in new window)
+
+**Autumn 2007-Spring 2009**
+
+- [Computer Engineering](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CE_Aut07_Spr09.pdf)
+- [Computer Science](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS_Aut07_Spr09.pdf)
+- [CSE_Senior_Electives_sp09](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CSE_Senior_Electives_sp09.html)
+- [Approved_Science_Courses_sp09](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/Approved_Science_Courses_sp09.pdf)
+
+**Autumn 2006-Spring 2007**
+
+- [Computer Engineering](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/au06_sp07_CE_reqs.pdf)
+- [Computer Science](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/au06_sp07_CS_reqs.pdf)
+
+**Winter 2004-Spring 2006**
+
+- [Computer Engineering](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/wi04_sp06_CE_reqs.pdf)
+- [Computer Science](https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/wi04_sp06_CS_reqs.pdf)
+Handbooks/Degree Requirements 1977-2001
+
+**Previous Computer Engineering Handbooks**
+
+- Previous Handbook [1996-1997](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CE96_97.pdf)
+- Previous Handbook [1995-1996](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CE95_96.pdf)
+- Previous Handbook [1994-1995](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CE94_95.pdf)
+- Previous Handbook [1993-1994](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CE93_94.pdf)
+- Previous Handbook [1992-1993](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CE92_93.pdf)
+
+**Previous Computer Science Handbooks**
+
+- Previous Handbook [2000-2002](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CSEhandbookold.pdf)
+- Previous Handbook [1998-1999](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS98_99.pdf)
+- Previous Handbook [1996-1997](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS96_97.pdf)
+- Previous Handbook [1995-1996](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS95_96.pdf)
+- Previous Handbook [1994-1995](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS94_95.pdf)
+- Previous Handbook [1993-1994](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS93_94.pdf)
+- Previous Handbook [1992-1993](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS92_93.pdf)
+- Previous Handbook 1991-1992 – *missing*
+- Previous Handbook 1990-1991 – *missing*
+- Previous Handbook [1989-1990](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS89_90.pdf)
+- Previous Handbook [1988-1989](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS88_89.pdf)
+- Previous Handbook [1987-1988](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS87_88.pdf)
+- Previous Handbook [1986-1987](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS86_87.pdf)
+- Previous Handbook [Autumn 1984](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_84.pdf)
+- Previous Handbook [Spring 1984](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Spring_84.pdf)
+- Previous Handbook [Autumn 1983](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_83.pdf)
+- Previous Handbook [Autumn 1982](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_82.pdf)
+- Previous Handbook [Autumn 1981](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_81.pdf)
+- Previous Handbook [Winter 1981](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Winter_81.pdf)
+- Previous Handbook [Autumn 1980](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_80.pdf)
+- Previous Handbook [Autumn 1978](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_78.pdf)
+- Previous Handbook [Autumn 1977](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/CS_Autumn_77.pdf)
+
+**College of Engineering Honors Programs**
+
+- Previous Honors Handbook [1999-2001](https://www.cs.washington.edu//s3-us-west-2.amazonaws.com/www-cse-public/ugrad/handbook/COE_Honors_Programs.pdf)
+
+**[Back To Top](https://www.cs.washington.edu/academics/undergraduate/degree-requirements/#top)**

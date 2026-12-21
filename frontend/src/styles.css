@@ -1,0 +1,775 @@
+/*
+  TOKEN PLAN  (frontend-design skill: plan, review against defaults, revise, build)
+
+  Subject: a UW Computer Science student working out which quarter to take
+  which course. Audience: undergrads, often on a phone between classes.
+  Primary job: fill in a short form, get a plan they trust, read it quickly.
+
+  COLOR (6 named values, all on a cool paper white, not cream)
+    --husky      #4b2e83  UW purple. Actions, links, course buttons, focus ring.
+    --husky-ink  #2c1a52  Deep purple for headings and the credit-load bars.
+    --gold       #b7a57a  UW metallic gold. Decoration only (rules, header edge);
+                          never used for text because it fails AA on white.
+    --paper      #f7f6fa  Page background, a barely violet white.
+    --ink        #1f1b2e  Body text.
+    --mute       #5c5770  Secondary text (6.3:1 on --paper).
+    Status: --alert #8f1d33 on --alert-wash #fbeef0 for "doesn't fit" and errors.
+
+  TYPE (system fonts only, nothing loaded at runtime)
+    Display and quarter names: Georgia / "Iowan Old Style" / serif. UW's own
+    wordmark is a serif, and quarter names read like a transcript.
+    Everything else: system-ui sans. Scale 14 / 16 / 20 / 28, sentence case,
+    no all-caps labels, no monospace, no eyebrows.
+
+  LAYOUT
+    Desktop: a narrow settings column (22rem) beside a wide plan sheet.
+    Mobile: one column, settings first, plan below.
+
+      +------------------------------------------------+
+      | UW CS Course Planner        [Plan] [Chat soon] |  white, gold edge
+      +-----------------+------------------------------+
+      | Start  AU 2026  | Your plan                    |
+      | Grad   SP 2030  | 180 credits over 16 quarters |
+      | Max 15 [] sum.  | +--------+-------+-----+-----+
+      | Courses taken   | | Autumn | CSE.. | A&H | 14  |
+      | Credits else.   | |........|.......|.....|=====|
+      | [Build plan]    | +--------+-------+-----+-----+
+      +-----------------+------------------------------+
+
+    Left aligned throughout. Line length capped well under 80 characters.
+
+  PRINCIPLES
+    1. One memorable element: the plan table, set as a transcript ledger.
+       Serif quarter names, a gold rule where each academic year begins
+       (Autumn), and a slim purple load bar under every credit total so a
+       heavy quarter is visible at a glance. The rule and bar carry
+       information; nothing else on the page is decorated.
+    2. Everything else is quiet: flat form on the page, no cards, no shadows,
+       no gradients, 4px corners on controls and 8px on the dialog only.
+    3. The only automatic motion is a short fade when the course dialog
+       opens, in answer to a click. Reduced motion removes it.
+
+  REVIEW AGAINST THE GENERIC DEFAULTS
+    First draft: lavender rounded cards for form and results, gradient header,
+    uppercase labels above each field, season-colored dots per quarter.
+    That is the SaaS-card kit with a purple skin. Revised: dropped the cards
+    (form sits flat on the page, the plan is the only bordered object), dropped
+    the gradient and the uppercase labels, replaced the season dots with the
+    year-boundary gold rule and load bar, which say something real.
+    Purple and gold are kept because they are this subject's own colors, not a
+    stock accent. No cream, no terracotta, no near-black dark mode, no
+    broadsheet columns, no "->" on buttons.
+*/
+
+:root {
+  --husky: #4b2e83;
+  --husky-ink: #2c1a52;
+  --gold: #b7a57a;
+  --paper: #f7f6fa;
+  --ink: #1f1b2e;
+  --mute: #5c5770;
+  --line: #d9d5e4;
+  --alert: #8f1d33;
+  --alert-wash: #fbeef0;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  color: var(--husky-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--husky);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 0;
+  background: #fff;
+  border-bottom: 3px solid var(--gold);
+}
+
+.top h1 {
+  font-size: 1.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.9375rem;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  padding: 0.5rem 0.125rem 0.75rem;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.tab[aria-current="page"] {
+  color: var(--husky);
+  font-weight: 600;
+  border-bottom-color: var(--husky);
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+
+@media (max-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ---------- form ---------- */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.settings label,
+.settings legend {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0;
+}
+
+.settings .sr-only {
+  position: absolute;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.pair legend {
+  margin-bottom: 0.375rem;
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: 1fr 6.5rem;
+  gap: 0.5rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8a849c;
+  border-radius: 4px;
+  padding: 0.5rem 0.625rem;
+  min-height: 2.5rem;
+}
+
+input:disabled {
+  background: #ece9f2;
+  color: var(--mute);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--alert);
+  box-shadow: inset 0 0 0 1px var(--alert);
+}
+
+.settings label:not(.sr-only) + input,
+.settings label:not(.sr-only) + select {
+  margin-top: 0.375rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+}
+
+.row .field {
+  width: 12rem;
+}
+
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400 !important;
+  min-height: 2.5rem;
+}
+
+.check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--husky);
+}
+
+.field-error {
+  color: var(--alert);
+  font-size: 0.875rem;
+  margin-top: 0.375rem;
+}
+
+.help {
+  color: var(--mute);
+  font-size: 0.875rem;
+  margin-top: 0.375rem;
+  max-width: 34ch;
+}
+
+.link {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--husky);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  margin-top: 0.125rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link::before {
+  content: "+";
+  display: inline-block;
+  width: 1rem;
+  text-decoration: none;
+}
+
+.link[aria-expanded="true"]::before {
+  content: "\2212";
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--gold);
+}
+
+.areas label {
+  font-weight: 400;
+}
+
+/* ---------- picker ---------- */
+
+.picker {
+  position: relative;
+}
+
+.picker label {
+  margin-bottom: 0.375rem;
+}
+
+.options {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  background: #fff;
+  border: 1px solid #8a849c;
+  border-radius: 4px;
+}
+
+.option {
+  padding: 0.5rem 0.625rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.option.active,
+.option:hover {
+  background: var(--husky);
+  color: #fff;
+}
+
+.chips {
+  list-style: none;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem 0.125rem 0.125rem 0.625rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.chip button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--mute);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.chip button:hover {
+  color: var(--alert);
+}
+
+/* ---------- buttons ---------- */
+
+button.primary,
+button.secondary {
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  border: 2px solid var(--husky);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--husky);
+  color: #fff;
+  align-self: flex-start;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--husky-ink);
+  border-color: var(--husky-ink);
+}
+
+button.primary:disabled {
+  background: #8d80b0;
+  border-color: #8d80b0;
+  cursor: progress;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--husky);
+}
+
+button.secondary:hover {
+  background: #efecf6;
+}
+
+/* ---------- results ---------- */
+
+.results {
+  min-width: 0;
+}
+
+.results h2 {
+  font-size: 1.75rem;
+}
+
+.summary {
+  margin: 0.375rem 0 1.25rem;
+  color: var(--mute);
+}
+
+.empty {
+  color: var(--mute);
+  max-width: 44ch;
+  padding-top: 0.25rem;
+}
+
+.note {
+  margin: 1rem 0;
+  color: var(--mute);
+  font-size: 0.9375rem;
+}
+
+.results > h2 + .summary,
+.results .summary {
+  font-size: 1.0625rem;
+}
+
+.results > :last-child:is(button) {
+  margin-top: 1.25rem;
+}
+
+/* The plan ledger */
+
+.table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--husky);
+  border-radius: 0 0 4px 4px;
+}
+
+table.plan {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.plan th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.plan td {
+  padding: 0.75rem 0.875rem;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.plan tbody tr:first-child td {
+  border-top: 0;
+}
+
+.plan tr.year-start td {
+  border-top: 3px solid var(--gold);
+}
+
+.plan td.quarter {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--husky-ink);
+  white-space: nowrap;
+}
+
+.course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+button.course {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--husky);
+  background: #f1eef8;
+  border: 1px solid #c9bfe0;
+  border-radius: 3px;
+  padding: 0.25rem 0.5rem;
+  min-height: 2rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button.course:hover {
+  background: var(--husky);
+  border-color: var(--husky);
+  color: #fff;
+}
+
+.none {
+  color: var(--mute);
+}
+
+.slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.plan td.credits {
+  width: 5.5rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan th:last-child {
+  width: 5.5rem;
+}
+
+.load {
+  display: block;
+  height: 4px;
+  margin-top: 0.375rem;
+  background: #e6e2ef;
+  border-radius: 2px;
+}
+
+.load > span {
+  display: block;
+  height: 100%;
+  background: var(--husky-ink);
+  border-radius: 2px;
+}
+
+.results > button.secondary {
+  margin-top: 1.25rem;
+}
+
+/* alerts */
+
+.alert {
+  background: var(--alert-wash);
+  border: 1px solid #e3b3bc;
+  border-left: 5px solid var(--alert);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  color: #4a1420;
+  display: grid;
+  gap: 0.625rem;
+  max-width: 44rem;
+}
+
+.alert h2 {
+  font-size: 1.25rem;
+  color: var(--alert);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------- dialog ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(31 27 46 / 0.55);
+  animation: fade 140ms ease-out;
+}
+
+.dialog {
+  width: min(100%, 28rem);
+  max-height: 100%;
+  overflow: auto;
+  background: #fff;
+  border-top: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.dialog h2 {
+  font-size: 1.375rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.dialog .secondary {
+  margin-top: 0.5rem;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 30rem) {
+  .top h1 {
+    font-size: 1.5rem;
+  }
+  .plan th,
+  .plan td {
+    padding: 0.625rem 0.5rem;
+  }
+  .plan td.quarter {
+    font-size: 0.9375rem;
+    white-space: normal;
+  }
+  .plan td.credits,
+  .plan th:last-child {
+    width: 3.5rem;
+  }
+  button.course {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.375rem;
+  }
+}
+
+/* Plan as stacked quarter blocks, still a real table in the DOM */
+@media (max-width: 37.5rem) {
+  .table-wrap {
+    overflow-x: visible;
+  }
+  .plan,
+  .plan tbody {
+    display: block;
+  }
+  .plan thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .plan tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .plan tbody tr:first-child {
+    border-top: 0;
+  }
+  .plan tr.year-start {
+    border-top: 3px solid var(--gold);
+  }
+  .plan td,
+  .plan tbody tr:first-child td,
+  .plan tr.year-start td {
+    display: block;
+    padding: 0;
+    border: 0;
+    width: auto;
+    min-width: 0;
+  }
+  .plan td.quarter {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1rem;
+    white-space: normal;
+  }
+  .plan td.credits {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    min-width: 4.5rem;
+    text-align: right;
+  }
+  .plan td.credits > span:first-child::after {
+    content: " cr";
+    color: var(--mute);
+    font-size: 0.8125rem;
+  }
+  .plan td.credits > span:first-child {
+    font-weight: 600;
+  }
+  .plan td:nth-child(2),
+  .plan td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .plan td:nth-child(3):has(.slots:empty) {
+    display: none;
+  }
+  .plan td:nth-child(3) {
+    color: var(--mute);
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
