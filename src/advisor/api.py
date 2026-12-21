@@ -15,13 +15,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
-from advisor.knowledge.answer import Answer, answer_question
+from advisor.agent import Agent, AgentAnswer
 from advisor.knowledge.errors import (
     KnowledgeError,
     LLMError,
     LLMNotConfigured,
-    StoreError,
 )
+from advisor.tools import Toolbox
 from advisor.planner import (
     CatalogError,
     InfeasiblePlanError,
@@ -112,27 +112,14 @@ def _validate_ask_body(data) -> str:
     return q
 
 
-def _build_default_answerer() -> Callable[[str], Answer]:
-    from advisor.knowledge.llm import AnthropicLLM
-    from advisor.knowledge.retriever import HybridRetriever
-    from advisor.knowledge.store import ChunkStore
-
-    env = os.environ.get("ADVISOR_KB_DB")
-    path = Path(env) if env else _PROJECT_ROOT / "data" / "knowledge" / "chroma"
-    if not path.is_dir():
-        raise StoreError(f"knowledge base not found: {path}")
+def _build_default_answerer(catalog_path) -> Callable[[str], AgentAnswer]:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
-    store = ChunkStore(path)
-    if store.count() == 0:
-        raise StoreError(f"knowledge base is empty: {path}")
-    retriever = HybridRetriever(store)
-    llm = AnthropicLLM()
-    return lambda q: answer_question(q, retriever, llm)
+    return Agent(Toolbox(catalog_path=catalog_path)).ask
 
 
 def create_app(catalog_path: str | os.PathLike,
-               answerer: Callable[[str], Answer] | None = None) -> FastAPI:
+               answerer: Callable[[str], AgentAnswer] | None = None) -> FastAPI:
     with open(catalog_path, "r", encoding="utf-8") as f:
         text = f.read()
     try:
@@ -219,10 +206,10 @@ def create_app(catalog_path: str | os.PathLike,
             return answerer
         with build_lock:
             if not default_cache:
-                default_cache.append(_build_default_answerer())
+                default_cache.append(_build_default_answerer(catalog_path))
             return default_cache[0]
 
-    def call_answerer(q: str) -> Answer:
+    def call_answerer(q: str) -> AgentAnswer:
         return get_answerer()(q)
 
     @app.post("/ask")
@@ -247,17 +234,26 @@ def create_app(catalog_path: str | os.PathLike,
         except Exception:
             return _error(503, "internal_error",
                           "Unexpected error while answering.")
+        retrieved, seen = [], set()
+        for src in ans.sources:
+            if src.kind == "chunk" and src.id not in seen:
+                seen.add(src.id)
+                retrieved.append({"id": src.id, "title": src.title,
+                                  "source": src.source})
         return _json(200, {
             "answer": ans.answer,
-            "refused": ans.refused,
+            "status": ans.status,
+            "refused": ans.status == "refused",
+            "refusal_reason": ans.refusal_reason,
             "citations": [
-                {"id": r.chunk.id, "title": r.chunk.title, "source": r.chunk.source}
-                for r in ans.citations
+                {"n": c.n, "kind": c.kind, "id": c.id, "title": c.title,
+                 "source": c.source}
+                for c in ans.citations
             ],
-            "retrieved": [
-                {"id": r.chunk.id, "title": r.chunk.title,
-                 "source": r.chunk.source, "type": r.chunk.type}
-                for r in ans.retrieved
+            "retrieved": retrieved,
+            "tool_calls": [
+                {"name": t.name, "input": t.input, "ok": t.ok}
+                for t in ans.tool_calls
             ],
         })
 

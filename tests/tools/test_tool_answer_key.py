@@ -9,6 +9,7 @@ from tools_helpers import TOOL_KEY, call, load_catalog
 ORIGINAL_IDS = {"fact-01", "fact-02", "fact-03", "fact-04", "fact-09",
                 "fact-19", "fact-23", "fact-24", "fact-25"}
 BASE_KEYS = {"id", "question", "category", "relevant", "must_mention"}
+EXTRA_KEYS = {"expected_call", "answer_must_mention"}  # spec 3a format + spec 3b key
 
 
 def load_items():
@@ -31,7 +32,9 @@ def test_ac14_ids_unique_and_originals_kept():
 
 @pytest.mark.parametrize("item", ITEMS, ids=[i["id"] for i in ITEMS])
 def test_ac14_item_shape(item):
-    assert BASE_KEYS <= set(item)
+    assert set(item) == BASE_KEYS | EXTRA_KEYS
+    assert isinstance(item["answer_must_mention"], list) and item["answer_must_mention"]
+    assert all(isinstance(m, str) and m for m in item["answer_must_mention"])
     assert isinstance(item["question"], str) and item["question"].strip()
     assert isinstance(item["must_mention"], list) and item["must_mention"]
     assert all(isinstance(m, str) and m for m in item["must_mention"])

@@ -1,4 +1,9 @@
-"""POST /ask (spec: specs/rag-backend.md, AC-10, AC-19, AC-20, AC-21, AC-25)."""
+"""POST /ask (spec: specs/advisor-agent.md, AC-8, AC-9, AC-16, AC-19; the 422 rules and CORS
+from specs/rag-backend.md AC-19 and AC-25 are unchanged).
+
+specs/advisor-agent.md replaces the /ask 200 body, the error mapping and the default answerer
+rules (old rag-backend AC-10, AC-20, AC-21). The answerer is now a callable (str) -> AgentAnswer.
+"""
 import json
 import os
 import subprocess
@@ -7,11 +12,12 @@ import sys
 import pytest
 from fastapi.testclient import TestClient
 
+from advisor.agent import AgentAnswer, Source, ToolCall
 from advisor.api import create_app
-from advisor.knowledge.answer import REFUSAL_MESSAGE, Answer
+from advisor.knowledge.answer import REFUSAL_MESSAGE
 from advisor.knowledge.errors import KnowledgeError, LLMError, LLMNotConfigured, StoreError
 
-from answering_helpers import ROOT, mk, mk_retrieved, write_catalog
+from answering_helpers import ROOT, write_catalog
 
 
 class Recorder:
@@ -29,15 +35,26 @@ class Recorder:
         return self.result
 
 
+def mks(n, kind, id, title, source, text="text"):
+    return Source(n=n, kind=kind, id=id, title=title, source=source, text=text)
+
+
 def make_answer(question="hi"):
-    c1 = mk("cse-311-card", text="CSE 311 text", title="CSE 311 Foundations",
-            source="https://example.edu/cse", type="course_card", course_id="CSE 311")
-    c2 = mk("adm-001", text="Admissions text", title="Admissions",
-            source="https://example.edu/adm", type="prose")
-    r1 = mk_retrieved(c1, 0.03, 1, 2)
-    r2 = mk_retrieved(c2, 0.02, 2, None)
-    return Answer(question=question, answer="You need CSE 311 [1].", refused=False,
-                  refusal_reason=None, citations=[r1], retrieved=[r1, r2], raw="You need CSE 311 [1].")
+    s1 = mks(1, "chunk", "cse-311-card", "CSE 311 Foundations", "https://example.edu/cse",
+             "[1] CSE 311 Foundations (https://example.edu/cse)\nCSE 311 text")
+    s2 = mks(2, "chunk", "adm-001", "Admissions", "https://example.edu/adm")
+    s3 = mks(3, "tool", "get_course:CSE 332", "Course catalog: CSE 332", "https://example.edu/332")
+    s4 = mks(4, "chunk", "cse-311-card", "CSE 311 Foundations", "https://example.edu/cse")
+    s5 = mks(5, "tool", "make_plan:AU2026-SP2030", "Degree planner: AU2026 to SP2030", None)
+    calls = [ToolCall(name="search_knowledge", input={"query": "cse 311"}, ok=True,
+                      content={"results": []}),
+             ToolCall(name="get_course", input={"course_id": "cse332"}, ok=True,
+                      content={"id": "CSE 332"}),
+             ToolCall(name="get_course", input={"course_id": "CSE 999"}, ok=False,
+                      content={"error": "unknown_course", "message": "no"})]
+    return AgentAnswer(question=question, answer="You need CSE 311 [1] then CSE 332 [3].",
+                       status="answered", refusal_reason=None, citations=[s1, s3],
+                       sources=[s1, s2, s3, s4, s5], tool_calls=calls, raw="raw text")
 
 
 @pytest.fixture
@@ -58,69 +75,101 @@ def assert_err(r, status, code):
     return body
 
 
-# ------------------------------------------------------------------ AC-10
+BODY_KEYS = {"answer", "status", "refused", "refusal_reason", "citations", "retrieved",
+             "tool_calls"}
 
-def test_ac10_ask_200_shape_and_order(catalog):
+
+# ------------------------------------------------------------------ AC-8 (advisor-agent)
+
+def test_ac8_ask_200_has_exactly_the_contract_keys_and_values(catalog):
     rec = Recorder(make_answer())
     r = client_with(catalog, rec).post("/ask", json={"question": "hi"})
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"answer", "refused", "citations", "retrieved"}
-    assert body["answer"] == "You need CSE 311 [1]."
+    assert set(body) == BODY_KEYS
+    assert body["answer"] == "You need CSE 311 [1] then CSE 332 [3]."
+    assert body["status"] == "answered"
     assert body["refused"] is False
-    assert body["citations"] == [{"id": "cse-311-card", "title": "CSE 311 Foundations",
-                                  "source": "https://example.edu/cse"}]
-    assert body["retrieved"] == [
-        {"id": "cse-311-card", "title": "CSE 311 Foundations",
-         "source": "https://example.edu/cse", "type": "course_card"},
-        {"id": "adm-001", "title": "Admissions", "source": "https://example.edu/adm",
-         "type": "prose"},
+    assert body["refusal_reason"] is None
+    assert body["citations"] == [
+        {"n": 1, "kind": "chunk", "id": "cse-311-card", "title": "CSE 311 Foundations",
+         "source": "https://example.edu/cse"},
+        {"n": 3, "kind": "tool", "id": "get_course:CSE 332", "title": "Course catalog: CSE 332",
+         "source": "https://example.edu/332"},
     ]
     for c in body["citations"]:
-        assert set(c) == {"id", "title", "source"}
+        assert set(c) == {"n", "kind", "id", "title", "source"}
+
+
+def test_ac8_retrieved_is_chunk_sources_only_deduped_by_id_in_first_seen_order(catalog):
+    body = client_with(catalog, Recorder(make_answer())).post(
+        "/ask", json={"question": "hi"}).json()
+    assert body["retrieved"] == [
+        {"id": "cse-311-card", "title": "CSE 311 Foundations", "source": "https://example.edu/cse"},
+        {"id": "adm-001", "title": "Admissions", "source": "https://example.edu/adm"},
+    ]
     for c in body["retrieved"]:
-        assert set(c) == {"id", "title", "source", "type"}
+        assert set(c) == {"id", "title", "source"}
 
 
-def test_ac10_question_is_stripped_before_the_answerer(catalog):
+def test_ac8_tool_calls_carry_name_input_ok_only(catalog):
+    body = client_with(catalog, Recorder(make_answer())).post(
+        "/ask", json={"question": "hi"}).json()
+    assert body["tool_calls"] == [
+        {"name": "search_knowledge", "input": {"query": "cse 311"}, "ok": True},
+        {"name": "get_course", "input": {"course_id": "cse332"}, "ok": True},
+        {"name": "get_course", "input": {"course_id": "CSE 999"}, "ok": False},
+    ]
+    for c in body["tool_calls"]:
+        assert set(c) == {"name", "input", "ok"}
+
+
+def test_ac8_question_is_stripped_before_the_answerer(catalog):
     rec = Recorder(make_answer())
     client_with(catalog, rec).post("/ask", json={"question": "  hi  "})
     assert rec.calls == ["hi"]
 
 
-def test_ac10_citations_and_retrieved_follow_answer_order(catalog):
-    base = make_answer()
-    r1, r2 = base.retrieved
-    ans = Answer(question="q", answer="x [2][1]", refused=False, refusal_reason=None,
-                 citations=[r2, r1], retrieved=[r1, r2], raw="x [2][1]")
-    body = client_with(catalog, Recorder(ans)).post("/ask", json={"question": "q"}).json()
-    assert [c["id"] for c in body["citations"]] == ["adm-001", "cse-311-card"]
-    assert [c["id"] for c in body["retrieved"]] == ["cse-311-card", "adm-001"]
+def test_ac8_refused_answer_is_a_200_with_refused_true_and_reason(catalog):
+    for reason in ("llm", "uncited", "step_limit"):
+        ans = AgentAnswer(question="q", answer=REFUSAL_MESSAGE, status="refused",
+                          refusal_reason=reason, citations=[],
+                          sources=[mks(1, "chunk", "a", "A", "https://x/a")],
+                          tool_calls=[ToolCall(name="get_course", input={"course_id": "x"},
+                                               ok=False, content={"error": "e", "message": "m"})],
+                          raw=None if reason == "step_limit" else "REFUSE")
+        r = client_with(catalog, Recorder(ans)).post("/ask", json={"question": "my gpa?"})
+        assert r.status_code == 200
+        body = r.json()
+        assert set(body) == BODY_KEYS
+        assert body["status"] == "refused"
+        assert body["refused"] is True
+        assert body["refusal_reason"] == reason
+        assert body["answer"] == REFUSAL_MESSAGE
+        assert body["citations"] == []
+        assert body["retrieved"] == [{"id": "a", "title": "A", "source": "https://x/a"}]
+        assert len(body["tool_calls"]) == 1
 
 
-def test_ac10_refused_answer_is_a_200_with_refused_true(catalog):
-    r1, r2 = make_answer().retrieved
-    ans = Answer(question="q", answer=REFUSAL_MESSAGE, refused=True, refusal_reason="llm",
-                 citations=[], retrieved=[r1, r2], raw="REFUSE")
-    r = client_with(catalog, Recorder(ans)).post("/ask", json={"question": "my gpa?"})
-    assert r.status_code == 200
-    body = r.json()
-    assert body["refused"] is True
-    assert body["answer"] == REFUSAL_MESSAGE
-    assert body["citations"] == []
-    assert len(body["retrieved"]) == 2
-    assert set(body) == {"answer", "refused", "citations", "retrieved"}
+def test_ac8_clarify_answer_is_not_refused(catalog):
+    ans = AgentAnswer(question="q", answer="Which quarter do you start?", status="clarify",
+                      refusal_reason=None, citations=[], sources=[], tool_calls=[], raw="ASK: x")
+    body = client_with(catalog, Recorder(ans)).post("/ask", json={"question": "plan"}).json()
+    assert body["status"] == "clarify"
+    assert body["refused"] is False
+    assert body["refusal_reason"] is None
+    assert body["answer"] == "Which quarter do you start?"
+    assert body["citations"] == [] and body["retrieved"] == [] and body["tool_calls"] == []
 
 
-def test_ac10_no_sources_answer_has_empty_lists(catalog):
-    ans = Answer(question="q", answer=REFUSAL_MESSAGE, refused=True, refusal_reason="no_sources",
-                 citations=[], retrieved=[], raw=None)
-    body = client_with(catalog, Recorder(ans)).post("/ask", json={"question": "q"}).json()
-    assert body["citations"] == [] and body["retrieved"] == []
-    assert body["refused"] is True
+def test_ac8_no_raw_sources_or_text_leak(catalog):
+    body = client_with(catalog, Recorder(make_answer())).post(
+        "/ask", json={"question": "hi"}).json()
+    assert "raw" not in body and "sources" not in body
+    assert all("text" not in c and "type" not in c for c in body["retrieved"] + body["citations"])
 
 
-def test_ac10_answerer_called_once_per_request(catalog):
+def test_ac8_answerer_called_once_per_request(catalog):
     rec = Recorder(make_answer())
     c = client_with(catalog, rec)
     c.post("/ask", json={"question": "one"})
@@ -128,7 +177,7 @@ def test_ac10_answerer_called_once_per_request(catalog):
     assert rec.calls == ["one", "two"]
 
 
-def test_ac10_cors_covers_ask(catalog):
+def test_ac8_cors_covers_ask(catalog):
     c = client_with(catalog, Recorder(make_answer()))
     r = c.options("/ask", headers={"Origin": "http://localhost:5173",
                                    "Access-Control-Request-Method": "POST",
@@ -221,7 +270,7 @@ def test_ac19_get_ask_is_not_a_200(catalog):
     assert client_with(catalog, Recorder(make_answer())).get("/ask").status_code in (404, 405)
 
 
-# ------------------------------------------------------------------ AC-20
+# ------------------------------------------------------------------ error mapping (AC-16, AC-19)
 
 @pytest.mark.parametrize("exc,status,code", [
     (LLMNotConfigured("no key set"), 503, "llm_not_configured"),
@@ -229,7 +278,7 @@ def test_ac19_get_ask_is_not_a_200(catalog):
     (LLMError("upstream failed"), 502, "llm_error"),
     (KnowledgeError("generic knowledge problem"), 503, "knowledge_base_unavailable"),
 ])
-def test_ac20_error_mapping(catalog, exc, status, code):
+def test_ac16_ac19_error_mapping(catalog, exc, status, code):
     rec = Recorder(exc=exc)
     r = client_with(catalog, rec).post("/ask", json={"question": "hi"})
     assert r.status_code != 500
@@ -237,19 +286,15 @@ def test_ac20_error_mapping(catalog, exc, status, code):
     assert rec.calls == ["hi"]
 
 
-def test_ac20_unexpected_exception_is_internal_error_without_leak(catalog):
-    rec = Recorder(exc=RuntimeError("secret detail"))
+def test_ac19_unexpected_exception_is_internal_error_without_leak(catalog):
+    rec = Recorder(exc=ValueError("secret"))
     r = client_with(catalog, rec).post("/ask", json={"question": "hi"})
-    assert r.status_code == 503
-    body = r.json()
-    assert set(body) == {"error", "message"}
-    assert body["error"] == "internal_error"
-    assert isinstance(body["message"], str)
-    assert "secret detail" not in body["message"]
-    assert "secret detail" not in r.text
+    body = assert_err(r, 503, "internal_error")
+    assert body["message"] == "Unexpected error while answering."
+    assert "secret" not in r.text
 
 
-def test_ac20_errors_do_not_poison_later_requests(catalog):
+def test_ac19_errors_do_not_poison_later_requests(catalog):
     state = {"n": 0}
 
     def flaky(q):
@@ -263,61 +308,37 @@ def test_ac20_errors_do_not_poison_later_requests(catalog):
     assert c.post("/ask", json={"question": "a"}).status_code == 200
 
 
-# ------------------------------------------------------------------ AC-21
+# ------------------------------------------------------------------ default answerer (AC-9, AC-19)
+# Default-answerer tests with a faked Anthropic client live in tests/agent/test_agent_api.py.
+# Here: the points that replaced the old rag-backend AC-21 tests.
 
-def test_ac21_missing_db_dir_is_503_and_not_created(catalog, tmp_path, monkeypatch):
-    missing = tmp_path / "no" / "such" / "db"
-    monkeypatch.setenv("ADVISOR_KB_DB", str(missing))
-    c = TestClient(create_app(catalog))
-    r = c.post("/ask", json={"question": "hi"})
-    assert_err(r, 503, "knowledge_base_unavailable")
-    assert not missing.exists()
-    assert not missing.parent.exists()
-
-
-def test_ac21_existing_empty_dir_without_key_is_llm_not_configured(catalog, tmp_path, monkeypatch):
-    db = tmp_path / "emptydb"
-    db.mkdir()
-    monkeypatch.setenv("ADVISOR_KB_DB", str(db))
+def test_ac19_default_answerer_without_key_is_llm_not_configured(catalog, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    c = TestClient(create_app(catalog))
-    r = c.post("/ask", json={"question": "hi"})
+    r = TestClient(create_app(catalog)).post("/ask", json={"question": "hi"})
     assert_err(r, 503, "llm_not_configured")
-    assert list(db.iterdir()) == []  # the key check happens before any store is opened
 
 
-def test_ac21_empty_key_counts_as_missing(catalog, tmp_path, monkeypatch):
-    db = tmp_path / "emptydb"
-    db.mkdir()
-    monkeypatch.setenv("ADVISOR_KB_DB", str(db))
+def test_ac19_empty_key_counts_as_missing(catalog, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     r = TestClient(create_app(catalog)).post("/ask", json={"question": "hi"})
     assert_err(r, 503, "llm_not_configured")
 
 
-def test_ac21_failed_build_is_retried_on_next_request(catalog, tmp_path, monkeypatch):
-    missing = tmp_path / "later"
+def test_ac9_missing_kb_no_longer_gives_knowledge_base_unavailable(catalog, tmp_path, monkeypatch):
+    """Old AC-21 (missing db dir -> 503 knowledge_base_unavailable, checked before the key) is
+    replaced: the default answerer no longer checks the knowledge base, so with no key the answer
+    is llm_not_configured, and the db dir is never created."""
+    missing = tmp_path / "no" / "such" / "db"
     monkeypatch.setenv("ADVISOR_KB_DB", str(missing))
-    c = TestClient(create_app(catalog))
-    first = c.post("/ask", json={"question": "hi"})
-    assert_err(first, 503, "knowledge_base_unavailable")
-    # fix the environment: the directory now exists, key still missing
-    missing.mkdir()
-    second = c.post("/ask", json={"question": "hi"})
-    assert_err(second, 503, "llm_not_configured")
-    third = c.post("/ask", json={"question": "hi"})
-    assert_err(third, 503, "llm_not_configured")
-
-
-def test_ac21_db_check_comes_before_key_check(catalog, tmp_path, monkeypatch):
-    monkeypatch.setenv("ADVISOR_KB_DB", str(tmp_path / "absent"))
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     r = TestClient(create_app(catalog)).post("/ask", json={"question": "hi"})
-    assert_err(r, 503, "knowledge_base_unavailable")
+    assert_err(r, 503, "llm_not_configured")
+    assert not missing.exists()
+    assert not missing.parent.exists()
 
 
-def test_ac21_invalid_input_wins_over_unconfigured_backend(catalog, tmp_path, monkeypatch):
-    monkeypatch.setenv("ADVISOR_KB_DB", str(tmp_path / "absent"))
+def test_ac19_invalid_input_wins_over_unconfigured_backend(catalog, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     r = TestClient(create_app(catalog)).post("/ask", json={"question": ""})
     assert_err(r, 422, "invalid_input")
 
