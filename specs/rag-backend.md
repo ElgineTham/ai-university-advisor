@@ -205,7 +205,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
   - It exits 0 when the run completes, whether or not targets are missed, and 1 on `KnowledgeError`, with the message printed to stderr.
 
 ### Answer key (tester writes): `eval/questions.jsonl`
-- **Scope: questions that RAG should answer.** Course-fact lookups about a specific named course (its prerequisites, what it unlocks, its credits, or the quarters it's offered, e.g. "prereqs for cse332" or "what does CSE 312 unlock?") are deferred to the upcoming tools spec (`get_course` / `get_unlocks`). They must **not** appear in `eval/questions.jsonl`. They're kept, in the same JSONL format, in `eval/tool_questions.jsonl` for that spec. That file isn't validated or used by this spec.
+- **Scope: questions that RAG should answer.** Course-fact lookups about a specific named course (its prerequisites, what it unlocks, its credits, or the quarters it's offered, e.g. "prereqs for cse332" or "what does CSE 312 unlock?") are deferred to the upcoming tools spec (`get_course` / `get_unlocks`). They must **not** appear in `eval/questions.jsonl`. They're kept, in the same JSONL format, in `eval/tool_questions.jsonl` for that spec. That file isn't validated or used by this spec; its format is now defined by `specs/advisor-tools.md`.
 - Allowed fact items: degree requirements, gen-ed, and course-card questions that **don't name the course** (e.g. "Which course covers logic, set theory and induction?"), so that finding the course is a search problem.
 - At least 35 items: at least 10 `fact`, at least 15 `prose` and at least 6 `refuse`.
 - Written from `data/knowledge/chunks.jsonl` (the manifest) and `data/knowledge/sources/`, not from the implementation.

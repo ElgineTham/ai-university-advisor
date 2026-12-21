@@ -142,17 +142,6 @@ def test_ac15_no_named_course_card_lookups_via_manifest_course_id(gold, manifest
     assert not bad, bad
 
 
-def test_ac15_tool_questions_file_is_well_formed_if_present():
-    import json
-    from pathlib import Path
-    p = Path(ANSWER_KEY).with_name("tool_questions.jsonl")
-    if not p.exists():
-        pytest.skip("optional file")
-    for line in p.read_text().splitlines():
-        if line.strip():
-            assert set(json.loads(line)) == {"id", "question", "category", "relevant", "must_mention"}
-
-
 def test_ac15_refuse_items_cover_the_required_topics(gold):
     text = " ".join(g.question.lower() for g in gold if g.category == "refuse")
     groups = {
