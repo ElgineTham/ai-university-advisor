@@ -4,13 +4,24 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from pathlib import Path
+from typing import Callable
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
+from starlette.concurrency import run_in_threadpool
 
+from advisor.knowledge.answer import Answer, answer_question
+from advisor.knowledge.errors import (
+    KnowledgeError,
+    LLMError,
+    LLMNotConfigured,
+    StoreError,
+)
 from advisor.planner import (
     CatalogError,
     InfeasiblePlanError,
@@ -20,6 +31,10 @@ from advisor.planner import (
 )
 
 __all__ = ["create_app", "app"]
+
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(_PROJECT_ROOT / ".env", override=False)
+_MAX_QUESTION = 1000
 
 _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -77,7 +92,47 @@ def _validate_plan_body(data) -> dict:
             "include_summer": include_summer, "completed_credits": cc}
 
 
-def create_app(catalog_path: str | os.PathLike) -> FastAPI:
+def _validate_ask_body(data) -> str:
+    """Return the stripped question, or raise ValueError(message)."""
+    if not isinstance(data, dict):
+        raise ValueError("request body must be a JSON object")
+    extra = sorted(set(data) - {"question"})
+    if extra:
+        raise ValueError(f"unknown field(s): {', '.join(extra)}")
+    if "question" not in data:
+        raise ValueError("missing required field: question")
+    q = data["question"]
+    if not isinstance(q, str):
+        raise ValueError("question must be a string")
+    q = q.strip()
+    if not q:
+        raise ValueError("question must not be empty")
+    if len(q) > _MAX_QUESTION:
+        raise ValueError(f"question must be at most {_MAX_QUESTION} characters")
+    return q
+
+
+def _build_default_answerer() -> Callable[[str], Answer]:
+    from advisor.knowledge.llm import AnthropicLLM
+    from advisor.knowledge.retriever import HybridRetriever
+    from advisor.knowledge.store import ChunkStore
+
+    env = os.environ.get("ADVISOR_KB_DB")
+    path = Path(env) if env else _PROJECT_ROOT / "data" / "knowledge" / "chroma"
+    if not path.is_dir():
+        raise StoreError(f"knowledge base not found: {path}")
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
+    store = ChunkStore(path)
+    if store.count() == 0:
+        raise StoreError(f"knowledge base is empty: {path}")
+    retriever = HybridRetriever(store)
+    llm = AnthropicLLM()
+    return lambda q: answer_question(q, retriever, llm)
+
+
+def create_app(catalog_path: str | os.PathLike,
+               answerer: Callable[[str], Answer] | None = None) -> FastAPI:
     with open(catalog_path, "r", encoding="utf-8") as f:
         text = f.read()
     try:
@@ -156,6 +211,56 @@ def create_app(catalog_path: str | os.PathLike) -> FastAPI:
             })
         return _json(200, {"feasible": True, "plan": plan.to_dict()})
 
+    default_cache: list = []
+    build_lock = threading.Lock()
+
+    def get_answerer():
+        if answerer is not None:
+            return answerer
+        with build_lock:
+            if not default_cache:
+                default_cache.append(_build_default_answerer())
+            return default_cache[0]
+
+    def call_answerer(q: str) -> Answer:
+        return get_answerer()(q)
+
+    @app.post("/ask")
+    async def post_ask(request: Request):
+        body = await request.body()
+        try:
+            data = json.loads(body)
+        except (ValueError, RecursionError):
+            return _error(422, "invalid_input", "request body is not valid JSON")
+        try:
+            question = _validate_ask_body(data)
+        except ValueError as e:
+            return _error(422, "invalid_input", str(e))
+        try:
+            ans = await run_in_threadpool(call_answerer, question)
+        except LLMNotConfigured as e:
+            return _error(503, "llm_not_configured", str(e))
+        except LLMError as e:
+            return _error(502, "llm_error", str(e))
+        except KnowledgeError as e:
+            return _error(503, "knowledge_base_unavailable", str(e))
+        except Exception:
+            return _error(503, "internal_error",
+                          "Unexpected error while answering.")
+        return _json(200, {
+            "answer": ans.answer,
+            "refused": ans.refused,
+            "citations": [
+                {"id": r.chunk.id, "title": r.chunk.title, "source": r.chunk.source}
+                for r in ans.citations
+            ],
+            "retrieved": [
+                {"id": r.chunk.id, "title": r.chunk.title,
+                 "source": r.chunk.source, "type": r.chunk.type}
+                for r in ans.retrieved
+            ],
+        })
+
     return app
 
 
@@ -163,7 +268,7 @@ def _default_catalog_path() -> Path:
     env = os.environ.get("ADVISOR_CATALOG")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parents[2] / "data" / "uw_cs_bs.json"
+    return _PROJECT_ROOT / "data" / "uw_cs_bs.json"
 
 
 app = create_app(_default_catalog_path())

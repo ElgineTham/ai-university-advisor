@@ -15,3 +15,15 @@ class StoreError(KnowledgeError):
 
 class IngestError(KnowledgeError):
     """An ingest-level problem, such as a duplicate chunk id."""
+
+
+class LLMNotConfigured(KnowledgeError):
+    """No API key and no injected client."""
+
+
+class LLMError(KnowledgeError):
+    """The LLM call failed."""
+
+
+class EvalError(KnowledgeError):
+    """A bad answer-key file."""

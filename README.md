@@ -9,6 +9,7 @@ An AI advisor for University of Washington students. The AI handles routine ques
 - Counts courses you have already taken and credits earned elsewhere.
 - Adds general-education slots (for example "take one A&H") to reach 180 credits.
 - Looks up a course's prerequisites and what it unlocks.
+- Answers questions about UW CS admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
 
 ## Quick start
 
@@ -25,10 +26,32 @@ curl -X POST http://127.0.0.1:8000/plan \
   -d '{"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}'
 ```
 
+### AI answers
+
+Create a `.env` file in the project root with `ANTHROPIC_API_KEY=your-key` (never commit it; it is gitignored). Build the knowledge base once, then ask a question:
+
+```
+python3 -m advisor.knowledge.ingest
+curl -X POST http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "How do I apply to the Allen School as a transfer student?"}'
+```
+
+The default model is `claude-sonnet-5-5`; set `ADVISOR_LLM_MODEL` to change it.
+
+Check answer quality with `python3 -m advisor.knowledge.evaluate` (add `--retrieval-only` to skip Claude; no key needed).
+
+### Website
+
+```
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+
 Run the tests with `python3 -m pytest tests/`.
 
 ## Status
 
-The planning engine, UW CS data and web API are done. The React website and AI chat are next.
+The planner, UW CS data, web API, website, knowledge base and question answering (`/ask`) are done. Next: tools so the AI can look up courses and build plans, then the chat page.
 
 This is not an official UW tool. Confirm your plan with an advisor.

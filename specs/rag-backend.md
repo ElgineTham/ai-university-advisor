@@ -47,7 +47,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
 ### Fusion (`advisor.knowledge.fusion`)
 - `rrf(rankings: Sequence[Sequence[str]], k: int = 60) -> list[tuple[str, float]]`:
   - Each id scores `Σ 1/(k + rank)` over the lists it appears in, where rank counts from 1 within that list.
-  - If an id repeats within one list, only its first position counts.
+  - Repeats within a list are removed first (keeping the first occurrence), and ranks are then counted on the de-duplicated list. So `["a","a","b"]` gives `a` rank 1 and `b` rank 2.
   - Results are sorted by score descending, then by id ascending.
   - `k` must be an int ≥ 1 (bool rejected), else `ValueError`.
   - Empty input, or only empty lists, returns `[]`.
@@ -57,7 +57,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
 - `HybridRetriever(store, k_each: int = 20, top_n: int = 6, degree: str = "cs")`
   - `store` is duck-typed. It needs `all_chunks(degree)` and `semantic_search(query, k, degree)`, as in `ChunkStore`.
   - On construction, it builds a `BM25Index` from `[(c.id, c.text) for c in store.all_chunks(degree)]`.
-  - `k_each` and `top_n` must be ints ≥ 1, else `ValueError`.
+  - `k_each` and `top_n` must be ints ≥ 1 (bool rejected), else `ValueError`.
 - `retrieve(question: str) -> list[Retrieved]`:
   - The question must be a str that is non-empty after strip, else `ValueError`.
   - Steps:
@@ -138,11 +138,12 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
     - `LLMNotConfigured` → **503** `{"error":"llm_not_configured", ...}`
     - any other `KnowledgeError` except `LLMError` (such as `StoreError`) → **503** `{"error":"knowledge_base_unavailable", ...}`
     - `LLMError` → **502** `{"error":"llm_error", ...}`
-  - The error body is always exactly `{"error", "message"}` with a non-empty message. No input causes a 500.
+    - any exception that is not a `KnowledgeError` → **503** `{"error":"internal_error", ...}`. The message is generic, `"Unexpected error while answering."`, and doesn't reveal exception details.
+  - The error body is always exactly `{"error", "message"}` with a non-empty message. No input causes a 500. This includes pathological JSON such as deeply nested arrays (`"[" * 200000`), which must give 422 `invalid_input`. The same rule applies to the existing `POST /plan`.
 - CORS (already GET/POST for localhost:5173) covers `/ask`.
 
 ### Evaluation (`advisor.knowledge.evaluate`)
-- **Answer-key file:** UTF-8 JSON Lines. Blank lines are ignored. Each line is an object with exactly these keys:
+- **Answer-key file:** UTF-8 JSON Lines. Lines are split on `\n` only, so a raw U+2028 inside a JSON string doesn't split a line. Blank lines are ignored. Each line is an object with exactly these keys:
   - `id`: a non-empty str, unique in the file
   - `question`: a non-empty str
   - `category`: `"fact"`, `"prose"` or `"refuse"`
@@ -153,7 +154,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
   - It raises `EvalError` with `line <N>` on any violation: invalid JSON, a missing or extra key, a wrong type, a bad category, a duplicate id, or breaking a relevant/must_mention emptiness rule.
   - A missing file, or a file with no items, raises `EvalError`.
 - `evaluate(gold: Sequence[GoldItem], retriever, llm=None, judge=None, k: int = 6) -> EvalReport`:
-  - `k` must be an int ≥ 1, else `ValueError`.
+  - `k` must be an int ≥ 1 (bool rejected), else `ValueError`.
   - **Per item:**
     - If `llm` is `None`, `ret = retriever.retrieve(q)`.
     - Otherwise `ans = answer_question(q, retriever, llm)` and `ret = ans.retrieved`.
@@ -169,7 +170,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
     - `false_refusal_rate`: the fraction of fact and prose items with `ans.refused`. `None` if there are none.
     - `n_answered`: the number of fact and prose items not refused.
     - `must_mention_coverage`: averaged over answered items with non-empty `must_mention`. Each item scores the fraction of its phrases found in `ans.answer`, case-insensitively, as substrings.
-    - **Judge metrics** are computed only if `judge` is given and only for answered items, with two calls per item in this order:
+    - **Judge metrics** are computed only if `judge` is given, and only for answered **fact and prose** items (the same items counted by `n_answered`; refuse items are never judged, even if answered), with two calls per item in this order:
       1. **Faithfulness:**
          - Call `judge(FAITHFULNESS_PROMPT, msg)`, where `msg` contains the question, the full user-message source block given to the answerer (same numbering), and the answer.
          - The reply must contain a JSON object `{"supported": int, "total": int}` with 0 ≤ supported ≤ total.
@@ -204,11 +205,13 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
   - It exits 0 when the run completes, whether or not targets are missed, and 1 on `KnowledgeError`, with the message printed to stderr.
 
 ### Answer key (tester writes): `eval/questions.jsonl`
-- At least 40 items: at least 15 `fact`, at least 15 `prose` and at least 6 `refuse`.
+- **Scope: questions that RAG should answer.** Course-fact lookups about a specific named course (its prerequisites, what it unlocks, its credits, or the quarters it's offered, e.g. "prereqs for cse332" or "what does CSE 312 unlock?") are deferred to the upcoming tools spec (`get_course` / `get_unlocks`). They must **not** appear in `eval/questions.jsonl`. They're kept, in the same JSONL format, in `eval/tool_questions.jsonl` for that spec. That file isn't validated or used by this spec.
+- Allowed fact items: degree requirements, gen-ed, and course-card questions that **don't name the course** (e.g. "Which course covers logic, set theory and induction?"), so that finding the course is a search problem.
+- At least 35 items: at least 10 `fact`, at least 15 `prose` and at least 6 `refuse`.
 - Written from `data/knowledge/chunks.jsonl` (the manifest) and `data/knowledge/sources/`, not from the implementation.
 - Every `relevant` id exists in the manifest. Fact items point to `course_card`, `requirement` or `gen_ed` chunks, and prose items point to `prose` chunks.
 - At least 10 fact or prose questions name no course code, using paraphrases like "the first discrete math course" or "intro programming", to exercise semantic search.
-- At least 5 questions use a course code without a space or in lowercase, such as `cse311`.
+- No `fact` or `prose` question asks for the prerequisites, unlocks, credits or offered quarters of a course it names by code.
 - Refuse items cover:
   - personal records (GPA, transcript, holds);
   - adviser actions (add codes, petitions, exceptions);
@@ -289,7 +292,8 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
   - The faithfulness message contains the answer text and every source's text.
 - AC-14: `load_gold` on a valid 3-line file (plus blank lines) returns 3 `GoldItem`s, with tuples for `relevant` and `must_mention`.
 - AC-15: The answer key `eval/questions.jsonl`:
-  - loads with `load_gold` and meets all the count and coverage rules in the contract (≥40; ≥15/≥15/≥6; ≥10 without a course code; ≥5 with a lowercase or spaceless code);
+  - loads with `load_gold` and meets all the count and coverage rules in the contract (≥35; ≥10/≥15/≥6; ≥10 without a course code);
+  - no `fact` or `prose` item whose question contains a course code (matching `(?i)\b[a-z]{2,6}\s*-?\s*\d{3}\b`) and whose `relevant` contains that course's own `course_card`. Such lookups belong to the tools spec;
   - every `relevant` id exists in `data/knowledge/chunks.jsonl`, with the right chunk `type` for its category;
   - every `must_mention` string appears, case-insensitively, in the text of at least one of that item's relevant chunks.
 
@@ -312,7 +316,8 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
 - AC-20: `POST /ask` error mapping with injected answerers that raise:
   - `LLMNotConfigured` → 503 `llm_not_configured`;
   - `StoreError` → 503 `knowledge_base_unavailable`;
-  - `LLMError` → 502 `llm_error`.
+  - `LLMError` → 502 `llm_error`;
+  - `RuntimeError("secret detail")` → 503 `internal_error`, and the message doesn't contain `"secret detail"`.
 
   None of these returns 500.
 - AC-21: Default answerer with `answerer=None`:
@@ -339,6 +344,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
 - AC-26: `evaluate` with `k=1` uses only the first retrieved id for every metric. Gold with only refuse items and `llm=None` gives retrieval `n=0` with `None` metrics, and doesn't crash.
 
 ## Out of scope
+- **Known limitation, deferred to the tools spec:** questions about a specific named course's facts (prerequisites, unlocks, credits, quarters offered). Hybrid search often ranks other cards that merely mention the course above the course's own card (a measured miss on 4 of 4 such questions). The tools spec adds `get_course` / `get_unlocks`, with RAG as one tool among several. `/ask` should not be connected to the chat UI before that spec lands.
 - The chat page in the React site (a later spec).
 - Tool calling (such as calling the planner from the LLM), query routing and cross-encoder re-ranking.
 - Streaming responses, conversation memory and multi-turn chat.

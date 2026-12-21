@@ -1,0 +1,9 @@
+{"id": "fact-01", "question": "What are the prerequisites for CSE 311?", "category": "fact", "relevant": ["cse-311-card"], "must_mention": ["CSE 123 or CSE 143", "MATH 126 or MATH 135"]}
+{"id": "fact-02", "question": "what do i need to take before cse311?", "category": "fact", "relevant": ["cse-311-card"], "must_mention": ["MATH 126"]}
+{"id": "fact-03", "question": "What is the prerequisite for cse332?", "category": "fact", "relevant": ["cse-332-card"], "must_mention": ["CSE 311"]}
+{"id": "fact-04", "question": "how many credits is cse 351", "category": "fact", "relevant": ["cse-351-card"], "must_mention": ["Credits: 4"]}
+{"id": "fact-09", "question": "In which quarters is the introduction to algorithms course CSE 421 offered?", "category": "fact", "relevant": ["cse-421-card"], "must_mention": ["Autumn, Winter, Spring"]}
+{"id": "fact-19", "question": "what are the prereqs for cse 446?", "category": "fact", "relevant": ["cse-446-card"], "must_mention": ["MATH 208 or MATH 136"]}
+{"id": "fact-23", "question": "what does cse312 unlock?", "category": "fact", "relevant": ["cse-312-card"], "must_mention": ["CSE 421"]}
+{"id": "fact-24", "question": "Which gen-ed areas does PHYS 121 satisfy?", "category": "fact", "relevant": ["phys-121-card"], "must_mention": ["Natural Sciences; Reasoning"]}
+{"id": "fact-25", "question": "Is CSE 143 only offered in autumn?", "category": "fact", "relevant": ["cse-143-card"], "must_mention": ["Offered: Autumn"]}
