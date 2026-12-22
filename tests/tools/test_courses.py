@@ -11,8 +11,8 @@ from tools_helpers import (call, expect_err, expected_unlocks, load_catalog,
 COURSES = load_catalog()
 DESCS = load_descriptions()
 GET_COURSE_KEYS = {"id", "title", "credits", "prereqs", "offered", "offered_verified",
-                   "gen_ed", "unlocks", "description", "source"}
-SHARED = ("id", "title", "credits", "prereqs", "offered", "gen_ed", "unlocks")
+                   "gen_ed", "unlocks", "description", "source", "recommended"}
+SHARED = ("id", "title", "credits", "prereqs", "offered", "gen_ed", "unlocks", "recommended")
 
 
 def api_course(client, cid):
@@ -50,6 +50,7 @@ def test_ac4_every_course_matches_api(tb, client, cid):
     assert c["unlocks"] == [u["id"] for u in gu.content["unlocks"]]
     raw = COURSES[cid]
     assert c["offered_verified"] is raw.get("offered_verified", False)
+    assert c["recommended"] == raw.get("recommended", [])
     assert c["gen_ed"] == raw.get("gen_ed", [])
     if cid in DESCS:
         assert c["description"] == DESCS[cid]["description"]
@@ -106,7 +107,7 @@ def test_ac5_ambiguous_compact_form_requires_exact_match(tmp_path):
 def test_ac6_unlocks_every_course(tb, cid):
     res = call(tb, "get_unlocks", {"course_id": cid})
     assert res.ok is True
-    assert set(res.content) == {"id", "unlocks"}
+    assert set(res.content) == {"id", "unlocks", "recommended_for"}
     assert res.content["id"] == cid
     exp = expected_unlocks(COURSES, cid)
     got = res.content["unlocks"]
@@ -114,6 +115,10 @@ def test_ac6_unlocks_every_course(tb, cid):
     for u in got:
         assert set(u) == {"id", "title"}
         assert u["title"] == COURSES[u["id"]]["title"]
+    recommenders = sorted(c for c, v in COURSES.items()
+                          if any(cid in g for g in v.get("recommended", [])) and c not in exp)
+    assert res.content["recommended_for"] == [
+        {"id": c, "title": COURSES[c]["title"]} for c in recommenders]
 
 
 def test_ac6_known_values(tb):
@@ -121,7 +126,8 @@ def test_ac6_known_values(tb):
     assert [u["id"] for u in res.content["unlocks"]] == [
         "CSE 421", "CSE 422", "CSE 426", "CSE 427", "CSE 428", "CSE 431", "CSE 434",
         "CSE 438", "CSE 446", "CSE 447", "CSE 473", "CSE 481", "STAT 391"]
-    assert call(tb, "get_unlocks", {"course_id": "CSE 421"}).content == {"id": "CSE 421", "unlocks": []}
+    assert call(tb, "get_unlocks", {"course_id": "CSE 421"}).content == {"id": "CSE 421", "unlocks": [],
+                                                                       "recommended_for": []}
     # direct only: CSE 421 is two steps from CSE 311 and must not appear
     ids = [u["id"] for u in call(tb, "get_unlocks", {"course_id": "CSE 311"}).content["unlocks"]]
     assert "CSE 332" in ids and "CSE 421" not in ids
@@ -200,7 +206,8 @@ def test_gen_ed_default_when_missing(tmp_path):
     assert c["prereqs"] == [["CSE 142"]]
     assert c["unlocks"] == ["CSE 311"]
     u = call(t, "get_unlocks", {"course_id": "CSE 142"}).content
-    assert u == {"id": "CSE 142", "unlocks": [{"id": "CSE 143", "title": "Intro II"}]}
+    assert u == {"id": "CSE 142", "unlocks": [{"id": "CSE 143", "title": "Intro II"}],
+                 "recommended_for": []}
 
 
 def test_unlocks_include_course_listing_id_in_any_group(tmp_path):

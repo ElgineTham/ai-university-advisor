@@ -52,6 +52,34 @@
  },
  "degree": {
   "name": "Computer Science B.S. (University of Washington, Paul G. Allen School)",
+  "starting_points": [
+   {
+    "id": "programming",
+    "question": "Where are you starting in programming?",
+    "default": "CSE 121",
+    "options": [
+     {
+      "course": "CSE 121",
+      "label": "New to programming",
+      "done_by": [
+       "CSE 142"
+      ]
+     },
+     {
+      "course": "CSE 122",
+      "label": "Some experience",
+      "done_by": []
+     },
+     {
+      "course": "CSE 123",
+      "label": "A lot of experience",
+      "done_by": [
+       "CSE 143"
+      ]
+     }
+    ]
+   }
+  ],
   "requirements": [
    {
     "name": "Mathematics: MATH 124, 125, 126 and MATH 208",
@@ -482,6 +510,11 @@
    "title": "Introduction to Computer Programming II",
    "credits": 4,
    "prereqs": [],
+   "recommended": [
+    [
+     "CSE 121"
+    ]
+   ],
    "offered": [
     "AU",
     "WI",
@@ -500,6 +533,11 @@
    "title": "Introduction to Computer Programming III",
    "credits": 4,
    "prereqs": [],
+   "recommended": [
+    [
+     "CSE 122"
+    ]
+   ],
    "offered": [
     "AU",
     "WI",
@@ -1158,6 +1196,14 @@
      "CSE 332"
     ]
    ],
+   "recommended": [
+    [
+     "MATH 208"
+    ],
+    [
+     "CSE 446"
+    ]
+   ],
    "offered": [
     "AU",
     "WI"
@@ -1231,6 +1277,12 @@
     ],
     [
      "CSE 333"
+    ]
+   ],
+   "recommended": [
+    [
+     "CSE 451",
+     "CSE 452"
     ]
    ],
    "offered": [
@@ -1539,6 +1591,14 @@
    "prereqs": [
     [
      "CSE 332"
+    ]
+   ],
+   "recommended": [
+    [
+     "CSE 312"
+    ],
+    [
+     "MATH 208"
     ]
    ],
    "offered": [

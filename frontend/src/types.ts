@@ -23,9 +23,17 @@ export interface CourseDetail {
   title: string;
   credits: number;
   prereqs: string[][];
+  recommended?: string[][];
   offered: string[];
   gen_ed: string[];
   unlocks: string[];
+}
+
+export interface StartingPoint {
+  id: string;
+  question: string;
+  default: string;
+  options: { course: string; label: string }[];
 }
 
 export interface Infeasible {
@@ -41,4 +49,5 @@ export type PlanRequest = {
   max_credits: number;
   include_summer: boolean;
   completed_credits?: Record<string, number>;
+  starting_points?: Record<string, string>;
 };

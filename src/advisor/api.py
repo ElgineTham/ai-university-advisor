@@ -28,6 +28,7 @@ from advisor.planner import (
     InputError,
     make_plan,
     parse_catalog,
+    resolve_starting_points,
 )
 
 __all__ = ["create_app", "app"]
@@ -39,7 +40,7 @@ _MAX_QUESTION = 1000
 _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _ALLOWED_FIELDS = {"start", "graduate_by", "completed", "max_credits",
-                   "include_summer", "completed_credits"}
+                   "include_summer", "completed_credits", "starting_points"}
 
 
 def _normalize(course_id: str) -> str:
@@ -87,9 +88,16 @@ def _validate_plan_body(data) -> dict:
         if not isinstance(cc, dict) or not all(_is_int(v) for v in cc.values()):
             raise ValueError(
                 "completed_credits must be an object of integers or null")
+    sp = data.get("starting_points")
+    if sp is not None:
+        if (not isinstance(sp, dict)
+                or not all(isinstance(v, str) for v in sp.values())):
+            raise ValueError(
+                "starting_points must be an object of strings or null")
     return {"start": data["start"], "graduate_by": data["graduate_by"],
             "completed": completed, "max_credits": max_credits,
-            "include_summer": include_summer, "completed_credits": cc}
+            "include_summer": include_summer, "completed_credits": cc,
+            "starting_points": sp}
 
 
 def _validate_ask_body(data) -> str:
@@ -136,6 +144,13 @@ def create_app(catalog_path: str | os.PathLike,
     health = {"status": "ok", "degree_name": catalog.degree_name,
               "course_count": len(raw_courses)}
 
+    starting_points = [
+        {"id": p["id"], "question": p["question"], "default": p["default"],
+         "options": [{"course": o["course"], "label": o["label"]}
+                     for o in p["options"]]}
+        for p in catalog.starting_points
+    ]
+
     app = FastAPI()
     app.add_middleware(
         CORSMiddleware,
@@ -151,6 +166,10 @@ def create_app(catalog_path: str | os.PathLike,
     @app.get("/health")
     def get_health():
         return _json(200, health)
+
+    @app.get("/starting-points")
+    def get_starting_points():
+        return _json(200, {"starting_points": starting_points})
 
     @app.get("/courses")
     def get_courses():
@@ -168,6 +187,7 @@ def create_app(catalog_path: str | os.PathLike,
             "title": c["title"],
             "credits": c["credits"],
             "prereqs": [list(g) for g in c["prereqs"]],
+            "recommended": [list(g) for g in c.get("recommended", [])],
             "offered": [t for t in _OFFERED_ORDER if t in offered],
             "gen_ed": list(c.get("gen_ed", [])),
             "unlocks": catalog.unlocks(cid),
@@ -184,19 +204,27 @@ def create_app(catalog_path: str | os.PathLike,
             kwargs = _validate_plan_body(data)
         except ValueError as e:
             return _error(422, "invalid_input", str(e))
+        chosen, completed = kwargs["starting_points"], kwargs["completed"]
+
+        def respond(result: dict) -> Response:
+            if starting_points:
+                result["starting_points"] = resolve_starting_points(
+                    catalog, chosen, completed)
+            return _json(200, result)
+
         try:
             plan = make_plan(catalog, kwargs.pop("start"),
                              kwargs.pop("graduate_by"), **kwargs)
         except InputError as e:
             return _error(422, "invalid_input", str(e))
         except InfeasiblePlanError as e:
-            return _json(200, {
+            return respond({
                 "feasible": False,
                 "message": str(e),
                 "unscheduled": list(e.unscheduled),
                 "unscheduled_slots": list(e.unscheduled_slots),
             })
-        return _json(200, {"feasible": True, "plan": plan.to_dict()})
+        return respond({"feasible": True, "plan": plan.to_dict()})
 
     default_cache: list = []
     build_lock = threading.Lock()

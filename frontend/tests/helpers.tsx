@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import App from "../src/App";
-import { BASE, DETAILS_311, MINI_COURSES, PLAN_A, feasible } from "./fixtures";
+import { BASE, DETAILS_311, MINI_COURSES, PLAN_A, PROGRAMMING, feasible } from "./fixtures";
 import { tracking } from "./tracking";
 
 export type User = ReturnType<typeof userEvent.setup>;
@@ -25,6 +25,7 @@ export interface ApiOpts {
   courses?: unknown[] | "http500" | "reject";
   plan?: (body: any, callIndex: number) => Response | Promise<Response>;
   details?: (id: string) => Response | Promise<Response>;
+  startingPoints?: unknown[] | "http500" | "reject";
 }
 
 export function mockApi(opts: ApiOpts = {}) {
@@ -42,6 +43,12 @@ export function mockApi(opts: ApiOpts = {}) {
       } finally {
         coursesSettled = true;
       }
+    }
+    if (method === "GET" && url === `${BASE}/starting-points`) {
+      const s = opts.startingPoints ?? [PROGRAMMING];
+      if (s === "reject") throw new TypeError("Failed to fetch");
+      if (s === "http500") return jsonResponse(500, { error: "boom", message: "boom" });
+      return okJson({ starting_points: s });
     }
     if (method === "GET" && url.startsWith(`${BASE}/courses/`)) {
       const id = decodeURIComponent(url.slice(`${BASE}/courses/`.length));

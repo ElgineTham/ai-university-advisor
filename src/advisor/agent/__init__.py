@@ -28,6 +28,12 @@ Rules:
 - If the question needs personal records or adviser actions (transcripts, GPA, add codes, petitions, holds), or is unrelated to UW CS advising, reply starting with the word REFUSE, optionally followed by a short reason, and nothing else.
 - If you need information you cannot look up, such as the student's start and graduation quarters for a plan, reply starting with the word ASK followed by one short question.
 - When calling make_plan, write quarters in the AU2026 format (AU, WI, SP or SU followed by the year).
+- When the student says how much programming they have done or where they placed, pass starting_points to make_plan.
+- Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
+- Call recommended courses recommended, never required.
+- When make_plan returns feasible: false, try the alternatives before answering, in the same round if both apply, keeping the other arguments: if the student gave no credit limit, call it with max_credits: 18 and without summer (unless they asked for summer); if the student did not rule out summer, call it with include_summer: true and the original credit limit (theirs, or the default if they gave none).
+- Never exceed or override a credit limit or summer preference the student stated.
+- Offer every alternative that worked (heavier quarters, summers) and name the credit limit each used. Never say something is the only way, or is impossible, unless you tried the alternatives.
 - Be concise."""
 
 
@@ -66,7 +72,7 @@ def _is_int(v) -> bool:
 
 
 class Agent:
-    def __init__(self, toolbox, client=None, model=None, max_tokens=1024,
+    def __init__(self, toolbox, client=None, model=None, max_tokens=2048,
                  max_steps=5):
         for name, v in (("max_tokens", max_tokens), ("max_steps", max_steps)):
             if not _is_int(v) or v < 1:

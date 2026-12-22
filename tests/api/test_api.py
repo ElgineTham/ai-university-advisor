@@ -49,7 +49,8 @@ def test_ac03_course_detail(mini):
     r = mini.get("/courses/CSE%20143")
     assert r.status_code == 200
     assert r.json() == {"id": "CSE 143", "title": "Intro II", "credits": 5, "prereqs": [["CSE 142"]],
-                        "offered": ["AU", "WI", "SP", "SU"], "gen_ed": [], "unlocks": ["CSE 311", "CSE 344"]}
+                        "offered": ["AU", "WI", "SP", "SU"], "gen_ed": [], "unlocks": ["CSE 311", "CSE 344"],
+                        "recommended": []}
 
 
 def test_ac04_course_detail_other(mini):

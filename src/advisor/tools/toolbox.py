@@ -19,6 +19,7 @@ from advisor.planner import (
     InputError,
     make_plan,
     parse_catalog,
+    resolve_starting_points,
 )
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -63,6 +64,8 @@ _SCHEMAS = [
             "Look up one UW course by its id (for example 'CSE 332'). Returns "
             "the title, credits, prerequisites (a list of groups; every group "
             "is required and any one course in a group satisfies it), the "
+            "recommended courses (same grouping; advised by the catalog, not "
+            "required), the "
             "quarters the course is offered (AU, WI, SP, SU), gen-ed "
             "categories, the courses it unlocks, and the catalog description "
             "with its source URL. Use it when the student asks about a "
@@ -79,7 +82,9 @@ _SCHEMAS = [
         "description": (
             "List the courses that a given course directly unlocks, meaning "
             "the courses that name it in a prerequisite group. It lists only "
-            "the direct unlocks, not the whole chain of later courses. Use it "
+            "the direct unlocks, not the whole chain of later courses. It also "
+            "lists recommended_for: courses for which the given course is "
+            "recommended, not required. Use it "
             "when the student asks what taking a course lets them take next."),
         "input_schema": {
             "type": "object",
@@ -193,7 +198,27 @@ class Toolbox:
 
     # ------------------------------------------------------------------
     def schemas(self) -> list[dict]:
-        return copy.deepcopy(_SCHEMAS)
+        schemas = copy.deepcopy(_SCHEMAS)
+        points = self._catalog.starting_points
+        if points:
+            tool = next(s for s in schemas if s["name"] == "make_plan")
+            tool["input_schema"]["properties"]["starting_points"] = {
+                "type": ["object", "null"],
+                "additionalProperties": {"type": "string"},
+            }
+            texts = []
+            for p in points:
+                options = ", ".join(f"{o['course']} ({o['label']})"
+                                    for o in p["options"])
+                texts.append(f"'{p['id']}' ({p['question']}) takes one of "
+                             f"{options}; default {p['default']}")
+            tool["description"] += (
+                " Optionally pass starting_points, an object mapping an id to "
+                "the course the student starts in: " + ". ".join(texts) + ".")
+        return schemas
+
+    def starting_points(self) -> list[dict]:
+        return self._catalog.starting_points
 
     def run(self, name, input) -> ToolResult:
         try:
@@ -255,6 +280,7 @@ class Toolbox:
             "title": c["title"],
             "credits": c["credits"],
             "prereqs": [list(g) for g in c["prereqs"]],
+            "recommended": [list(g) for g in c.get("recommended", [])],
             "offered": [t for t in _OFFERED_ORDER if t in offered],
             "offered_verified": c.get("offered_verified", False) is True,
             "gen_ed": list(c.get("gen_ed", [])),
@@ -265,13 +291,21 @@ class Toolbox:
 
     def _get_unlocks(self, input) -> dict:
         cid = self._course_id(input)
-        return {"id": cid,
-                "unlocks": [{"id": u, "title": self._courses[u]["title"]}
-                            for u in self._unlocks[cid]]}
+        unlocks = self._unlocks[cid]
+        recommended_for = sorted(
+            k for k, c in self._courses.items()
+            if k not in unlocks
+            and any(cid in g for g in c.get("recommended", [])))
+
+        def titled(ids):
+            return [{"id": u, "title": self._courses[u]["title"]} for u in ids]
+
+        return {"id": cid, "unlocks": titled(unlocks),
+                "recommended_for": titled(recommended_for)}
 
     def _make_plan(self, input) -> dict:
         props = ("start", "graduate_by", "completed", "max_credits",
-                 "include_summer", "completed_credits")
+                 "include_summer", "completed_credits", "starting_points")
         self._check_keys(input, props, ("start", "graduate_by"))
         for k in ("start", "graduate_by"):
             if not isinstance(input[k], str):
@@ -295,25 +329,42 @@ class Toolbox:
                 "invalid_input",
                 "completed_credits must be an object of integers or null")
 
-        resolved = []
-        for x in completed:
+        sp = input.get("starting_points")
+        if sp is not None and (not isinstance(sp, dict)
+                               or not all(isinstance(k, str)
+                                          and isinstance(v, str)
+                                          for k, v in sp.items())):
+            raise _ToolError(
+                "invalid_input",
+                "starting_points must be an object of strings or null")
+
+        def lenient(x: str) -> str:
             cid = self._resolve(x) if len(x.strip()) <= _MAX_ID else None
-            resolved.append(cid if cid is not None else x)
+            return cid if cid is not None else x
+
+        resolved = [lenient(x) for x in completed]
+        if sp is not None:
+            sp = {k: lenient(v) for k, v in sp.items()}
 
         try:
             plan = make_plan(self._catalog, input["start"],
                              input["graduate_by"], completed=resolved,
                              max_credits=max_credits,
                              include_summer=include_summer,
-                             completed_credits=copy.deepcopy(cc))
+                             completed_credits=copy.deepcopy(cc),
+                             starting_points=sp)
+            result = {"feasible": True, "plan": plan.to_dict()}
         except InfeasiblePlanError as e:
-            return {
+            result = {
                 "feasible": False,
                 "message": str(e),
                 "unscheduled": list(e.unscheduled),
                 "unscheduled_slots": list(e.unscheduled_slots),
             }
-        return {"feasible": True, "plan": plan.to_dict()}
+        if self._catalog.starting_points:
+            result["starting_points"] = resolve_starting_points(
+                self._catalog, sp, resolved)
+        return result
 
     # ------------------------------------------------------------------
     def _search_knowledge(self, input) -> dict:

@@ -26,7 +26,7 @@ Make `POST /ask` agentic. Claude gets the four advisor tools from spec 3a. It de
   - `status` is `"answered"`, `"refused"` or `"clarify"`;
   - `refusal_reason` is `None` unless `status == "refused"`, in which case it is `"llm"`, `"uncited"` or `"step_limit"`.
 
-### `Agent(toolbox, client=None, model=None, max_tokens=1024, max_steps=5)`
+### `Agent(toolbox, client=None, model=None, max_tokens=2048, max_steps=5)`
 - `toolbox`: an `advisor.tools.Toolbox`, or any object with `.schemas()` and `.run(name, input)` that behaves the same way.
 - `client`: an object with `.messages.create(**kwargs)` returning an Anthropic Messages-API response. If None:
   - an empty or unset `ANTHROPIC_API_KEY` raises `LLMNotConfigured` at construction;

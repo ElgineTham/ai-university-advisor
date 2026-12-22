@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { fetchCourses, requestPlan } from "./api";
+import { fetchCourses, fetchStartingPoints, requestPlan } from "./api";
 import CourseDialog from "./CourseDialog";
 import CoursePicker from "./CoursePicker";
 import { AREA_CODES, QUARTER_CODES, slotName, termName } from "./labels";
 import type { AreaCode } from "./labels";
 import Results from "./Results";
 import type { ResultState } from "./Results";
-import type { CourseSummary, PlanRequest } from "./types";
+import type { CourseSummary, PlanRequest, StartingPoint } from "./types";
 
 interface FormState {
   startQ: string;
@@ -19,6 +19,8 @@ interface FormState {
   total: string;
   areas: Record<AreaCode, string>;
   completed: string[];
+  /** Chosen starting course per starting point id; empty if none are shown. */
+  starting: Record<string, string>;
 }
 
 interface Errors {
@@ -90,6 +92,7 @@ function build(form: FormState): { body: PlanRequest } | { errors: Errors } {
     if (form.areas[code].trim() !== "") credits[code] = Number(form.areas[code]);
   }
   if (Object.keys(credits).length > 0) body.completed_credits = credits;
+  if (Object.keys(form.starting).length > 0) body.starting_points = { ...form.starting };
   return { body };
 }
 
@@ -161,7 +164,9 @@ export default function App() {
     total: "",
     areas: emptyAreas(),
     completed: [],
+    starting: {},
   }));
+  const [startingPoints, setStartingPoints] = useState<StartingPoint[]>([]);
   const [errors, setErrors] = useState<Errors>({ areas: {} });
   const [advanced, setAdvanced] = useState(false);
   const [courses, setCourses] = useState<CourseSummary[] | null>(null);
@@ -180,6 +185,23 @@ export default function App() {
       },
       () => {
         if (!cancelled) setCoursesFailed(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchStartingPoints().then(
+      (list) => {
+        if (cancelled) return;
+        setStartingPoints(list);
+        setForm((f) => ({ ...f, starting: Object.fromEntries(list.map((p) => [p.id, p.default])) }));
+      },
+      () => {
+        /* Without the list the form has no starting question. */
       },
     );
     return () => {
@@ -273,6 +295,27 @@ export default function App() {
             onQuarter={(v) => patch({ gradQ: v })}
             onYear={(v) => patch({ gradY: v })}
           />
+
+          {startingPoints.map((point) => (
+            <div className="field" key={point.id}>
+              <label htmlFor={`${uid}-start-${point.id}`}>{point.question}</label>
+              <select
+                id={`${uid}-start-${point.id}`}
+                value={form.starting[point.id] ?? point.default}
+                aria-describedby={`${uid}-start-${point.id}-help`}
+                onChange={(e) => patch({ starting: { ...form.starting, [point.id]: e.target.value } })}
+              >
+                {point.options.map((o) => (
+                  <option key={o.course} value={o.course}>
+                    {`${o.course}: ${o.label}`}
+                  </option>
+                ))}
+              </select>
+              <p id={`${uid}-start-${point.id}-help`} className="help">
+                Courses you've already taken are skipped.
+              </p>
+            </div>
+          ))}
 
           <div className="row">
             <div className="field">

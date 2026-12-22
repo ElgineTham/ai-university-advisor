@@ -28,6 +28,18 @@ export const INFEASIBLE = {
   unscheduled_slots: ["A&H", "ELECTIVE", "ELECTIVE"],
 };
 
+// GET /starting-points body for the real CS degree.
+export const PROGRAMMING = {
+  id: "programming",
+  question: "Where are you starting in programming?",
+  default: "CSE 121",
+  options: [
+    { course: "CSE 121", label: "New to programming" },
+    { course: "CSE 122", label: "Some experience" },
+    { course: "CSE 123", label: "A lot of experience" },
+  ],
+};
+
 export const DETAILS_311 = {
   id: "CSE 311",
   title: "Foundations of Computing I",
@@ -36,6 +48,7 @@ export const DETAILS_311 = {
   offered: ["AU", "WI", "SP"],
   gen_ed: ["RSN"],
   unlocks: ["CSE 312", "CSE 332"],
+  recommended: [] as string[][],
 };
 
 export const AREA_LABELS = [

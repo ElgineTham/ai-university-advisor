@@ -135,7 +135,8 @@ describe("AC-29 picker edge cases", () => {
     const { api, user } = await setupApp();
     await user.type(ui.combo(), "zzzz");
     expect(optionNames()).toEqual([]);
-    expect(api.fn).toHaveBeenCalledTimes(1);
+    // only the two mount requests: /courses and /starting-points
+    expect(api.fn).toHaveBeenCalledTimes(2);
   });
 
   it.each([8, 9, 10])(

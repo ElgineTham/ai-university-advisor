@@ -73,7 +73,7 @@ def test_ac1_refuse_without_tools_makes_one_exact_api_call():
     assert set(kw) == {"model", "max_tokens", "system", "tools", "messages"}
     assert "temperature" not in kw
     assert kw["model"] == DEFAULT_MODEL
-    assert kw["max_tokens"] == 1024
+    assert kw["max_tokens"] == 2048
     assert kw["system"] == AGENT_SYSTEM_PROMPT
     assert kw["tools"] == tb.schemas()
     assert kw["messages"] == [{"role": "user", "content": "What is my GPA?"}]

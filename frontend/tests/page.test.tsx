@@ -29,13 +29,14 @@ describe("AC-01 header and tabs", () => {
 });
 
 describe("AC-02 mount request", () => {
-  it("AC-02 calls GET /courses exactly once on mount", async () => {
+  it("AC-02 calls GET /courses and GET /starting-points exactly once each on mount", async () => {
     const { api } = await setupApp();
     expect(API_BASE).toBe("http://127.0.0.1:8000");
-    expect(api.fn).toHaveBeenCalledTimes(1);
-    const [url, init] = api.fn.mock.calls[0] as any[];
-    expect(String(url)).toBe(`${BASE}/courses`);
-    expect(String(init?.method ?? "GET").toUpperCase()).toBe("GET");
+    expect(api.fn).toHaveBeenCalledTimes(2);
+    expect(api.urls().sort()).toEqual([`${BASE}/courses`, `${BASE}/starting-points`]);
+    for (const [, init] of api.fn.mock.calls as any[][]) {
+      expect(String(init?.method ?? "GET").toUpperCase()).toBe("GET");
+    }
   });
 });
 
@@ -109,6 +110,7 @@ describe("AC-05 default request", () => {
       completed: [],
       max_credits: 15,
       include_summer: false,
+      starting_points: { programming: "CSE 121" },
     });
     expect(PLAN_A.total_credits).toBe(33);
   });

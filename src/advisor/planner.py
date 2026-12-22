@@ -10,7 +10,7 @@ from types import MappingProxyType
 from typing import Iterable, Mapping
 
 __all__ = [
-    "load_catalog", "parse_catalog", "make_plan",
+    "load_catalog", "parse_catalog", "make_plan", "resolve_starting_points",
     "Catalog", "Plan", "PlannedQuarter",
     "AdvisorError", "CatalogError", "InputError", "InfeasiblePlanError",
 ]
@@ -58,6 +58,22 @@ class _Course:
     prereqs: tuple[tuple[str, ...], ...]
     offered: frozenset[str]
     gen_ed: tuple[str, ...] = ()
+    recommended: tuple[tuple[str, ...], ...] = ()
+
+
+@dataclass(frozen=True)
+class _Option:
+    course: str
+    label: str
+    done_by: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class _StartingPoint:
+    id: str
+    question: str
+    default: str
+    options: tuple[_Option, ...]
 
 
 @dataclass(frozen=True)
@@ -82,6 +98,16 @@ class Catalog:
     _unlocks: dict = field(repr=False, compare=False, default_factory=dict)
     gen_ed_names: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
     _gen_ed: object = field(repr=False, compare=False, default=None)
+    _starting_points: tuple = field(repr=False, compare=False, default=())
+
+    @property
+    def starting_points(self) -> list[dict]:
+        return [
+            {"id": sp.id, "question": sp.question, "default": sp.default,
+             "options": [{"course": o.course, "label": o.label,
+                          "done_by": list(o.done_by)} for o in sp.options]}
+            for sp in self._starting_points
+        ]
 
     def unlocks(self, course_id: str) -> list[str]:
         if not isinstance(course_id, str):
@@ -94,6 +120,99 @@ class Catalog:
 
 def _fail(msg: str):
     raise CatalogError(msg)
+
+
+def _parse_groups(value, cid: str, known: dict, what: str) -> tuple:
+    """Validate a list of course groups (prereqs or recommended)."""
+    if not isinstance(value, list):
+        _fail(f"{cid}: bad {what}")
+    groups = []
+    for g in value:
+        if (not isinstance(g, list) or not g
+                or not all(isinstance(p, str) for p in g)
+                or len(set(g)) != len(g)):
+            _fail(f"{cid}: bad {what} group")
+        for p in g:
+            if p not in known:
+                _fail(f"{cid}: unknown course {p!r} in {what}")
+            if p == cid:
+                _fail(f"{cid}: lists itself in {what}")
+        groups.append(tuple(g))
+    return tuple(groups)
+
+
+def _parse_starting_points(value, courses: dict) -> tuple:
+    if not isinstance(value, list):
+        _fail("'starting_points' must be a list")
+    result: list[_StartingPoint] = []
+    ids: set[str] = set()
+    taken: set[str] = set()  # option courses across all starting points
+    for sp in value:
+        if (not isinstance(sp, dict)
+                or set(sp) != {"id", "question", "default", "options"}):
+            _fail("starting point needs exactly id, question, default, options")
+        sid, question = sp["id"], sp["question"]
+        if not isinstance(sid, str) or not sid or sid in ids:
+            _fail(f"bad starting point id {sid!r}")
+        ids.add(sid)
+        if not isinstance(question, str) or not question:
+            _fail(f"{sid}: bad question")
+        raw = sp["options"]
+        if (not isinstance(raw, list) or len(raw) < 2
+                or not all(isinstance(o, dict)
+                           and set(o) == {"course", "label", "done_by"}
+                           for o in raw)):
+            _fail(f"{sid}: bad options")
+        for o in raw:
+            course, label = o["course"], o["label"]
+            if (not isinstance(course, str) or course not in courses
+                    or course in taken):
+                _fail(f"{sid}: bad option course {course!r}")
+            taken.add(course)
+            if not isinstance(label, str) or not label:
+                _fail(f"{sid}: bad label")
+        own = [o["course"] for o in raw]
+        options = []
+        for o in raw:
+            done_by = o["done_by"]
+            if (not isinstance(done_by, list)
+                    or not all(isinstance(x, str) and x in courses
+                               and x not in own for x in done_by)
+                    or len(set(done_by)) != len(done_by)):
+                _fail(f"{sid}: bad done_by")
+            options.append(_Option(o["course"], o["label"], tuple(done_by)))
+        if sp["default"] not in own:
+            _fail(f"{sid}: default is not an option")
+        for prev, course in zip(own, own[1:]):
+            c = courses[course]
+            if not any(prev in g for g in c.recommended + c.prereqs):
+                _fail(f"{sid}: {course} does not follow {prev}")
+        result.append(_StartingPoint(sid, question, sp["default"],
+                                     tuple(options)))
+    return tuple(result)
+
+
+def _check_acyclic(edges: dict, message: str) -> None:
+    """Iterative DFS over a {node: [nodes it depends on]} graph."""
+    state: dict[str, int] = {}
+    for root in edges:
+        if root in state:
+            continue
+        state[root] = 1
+        stack = [(root, iter(edges[root]))]
+        while stack:
+            node, it = stack[-1]
+            for nxt in it:
+                s = state.get(nxt, 0)
+                if s == 1:
+                    _fail(message)
+                if s == 0:
+                    state[nxt] = 1
+                    stack.append((nxt, iter(edges[nxt])))
+                    break
+            else:
+                state[node] = 2
+                stack.pop()
 
 
 def parse_catalog(data: dict) -> Catalog:
@@ -155,52 +274,20 @@ def parse_catalog(data: dict) -> Catalog:
                 or not all(isinstance(o, str) and o in _TERMS for o in offered)
                 or len(set(offered)) != len(offered)):
             _fail(f"{cid}: bad offered")
-        prereqs = c.get("prereqs")
-        if not isinstance(prereqs, list):
-            _fail(f"{cid}: bad prereqs")
-        groups = []
-        for g in prereqs:
-            if (not isinstance(g, list) or not g
-                    or not all(isinstance(p, str) for p in g)
-                    or len(set(g)) != len(g)):
-                _fail(f"{cid}: bad prereq group")
-            for p in g:
-                if p not in raw_courses:
-                    _fail(f"{cid}: unknown prereq {p!r}")
-                if p == cid:
-                    _fail(f"{cid}: lists itself as prereq")
-            groups.append(tuple(g))
+        groups = _parse_groups(c.get("prereqs"), cid, raw_courses, "prereqs")
+        recommended = _parse_groups(c.get("recommended", []), cid,
+                                    raw_courses, "recommended")
         tags = c.get("gen_ed", [])
         if (not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)
                 or len(set(tags)) != len(tags)
                 or any(t not in valid_codes for t in tags)):
             _fail(f"{cid}: bad gen_ed")
-        courses[cid] = _Course(cid, title, credits, tuple(groups),
-                               frozenset(offered), tuple(tags))
+        courses[cid] = _Course(cid, title, credits, groups,
+                               frozenset(offered), tuple(tags), recommended)
 
-    # Acyclicity (iterative DFS).
-    def deps(n: str):
-        return iter([p for g in courses[n].prereqs for p in g])
-
-    state: dict[str, int] = {}
-    for root in courses:
-        if root in state:
-            continue
-        state[root] = 1
-        stack = [(root, deps(root))]
-        while stack:
-            node, it = stack[-1]
-            for nxt in it:
-                s = state.get(nxt, 0)
-                if s == 1:
-                    _fail("prerequisite cycle")
-                if s == 0:
-                    state[nxt] = 1
-                    stack.append((nxt, deps(nxt)))
-                    break
-            else:
-                state[node] = 2
-                stack.pop()
+    edges = {cid: [p for g in c.prereqs for p in g]
+             for cid, c in courses.items()}
+    _check_acyclic(edges, "prerequisite cycle")
 
     degree = data["degree"]
     if not isinstance(degree, dict):
@@ -237,6 +324,13 @@ def parse_catalog(data: dict) -> Catalog:
         else:
             _fail(f"bad requirement type {t!r}")
 
+    starting = _parse_starting_points(degree.get("starting_points", []),
+                                      courses)
+    for sp in starting:
+        for prev, nxt in zip(sp.options, sp.options[1:]):
+            edges[nxt.course].append(prev.course)
+    _check_acyclic(edges, "cycle between prerequisites and starting points")
+
     unlocks: dict[str, list[str]] = {cid: [] for cid in courses}
     for cid, c in courses.items():
         for p in {p for g in c.prereqs for p in g}:
@@ -245,7 +339,8 @@ def parse_catalog(data: dict) -> Catalog:
 
     names = MappingProxyType({k[0]: k[1] for k in gen_ed.categories}) if gen_ed \
         else MappingProxyType({})
-    return Catalog(name, courses, tuple(reqs), unlocks_t, names, gen_ed)
+    return Catalog(name, courses, tuple(reqs), unlocks_t, names, gen_ed,
+                   starting)
 
 
 def load_catalog(path: str | os.PathLike) -> Catalog:
@@ -298,10 +393,56 @@ def _parse_quarter(value, label: str) -> tuple[int, int, str]:
     return year, _TERM_ORDER[m.group(1)], m.group(1)
 
 
+def _completed_list(completed) -> list[str]:
+    if isinstance(completed, str):
+        raise InputError("completed must not be a str")
+    comp_raw = list(completed)
+    if not all(isinstance(x, str) for x in comp_raw):
+        raise InputError("completed must contain only strings")
+    return comp_raw
+
+
+def resolve_starting_points(
+        catalog: Catalog,
+        starting_points: Mapping[str, str] | None = None,
+        completed: Iterable[str] = ()) -> list[dict]:
+    done = {_normalize(x) for x in _completed_list(completed)}
+    chosen: dict[str, int] = {}
+    if starting_points is not None:
+        if not isinstance(starting_points, Mapping):
+            raise InputError("starting_points must be a mapping")
+        by_id = {sp.id: sp for sp in catalog._starting_points}
+        for k, v in starting_points.items():
+            if k not in by_id:
+                raise InputError(f"unknown starting point: {k!r}")
+            options = [o.course for o in by_id[k].options]
+            if not isinstance(v, str) or _normalize(v) not in options:
+                raise InputError(f"bad starting course for {k!r}: {v!r}")
+            chosen[k] = options.index(_normalize(v))
+
+    result = []
+    for sp in catalog._starting_points:
+        options = [o.course for o in sp.options]
+        # A done option means every earlier one is done too.
+        first_undone = 0
+        for i, o in enumerate(sp.options):
+            if o.course in done or any(x in done for x in o.done_by):
+                first_undone = i + 1
+        index = max(chosen.get(sp.id, options.index(sp.default)), first_undone)
+        result.append({
+            "id": sp.id,
+            "start": (options[index] if first_undone < len(options)
+                      else None),
+            "assumed": sp.id not in chosen and first_undone == 0,
+        })
+    return result
+
+
 def make_plan(catalog: Catalog, start: str, graduate_by: str,
               completed: Iterable[str] = (), max_credits: int = 15,
               include_summer: bool = False,
-              completed_credits: Mapping[str, int] | None = None) -> Plan:
+              completed_credits: Mapping[str, int] | None = None,
+              starting_points: Mapping[str, str] | None = None) -> Plan:
     if not isinstance(include_summer, bool):
         raise InputError("include_summer must be a bool")
     if not _is_int(max_credits) or not 1 <= max_credits <= 20:
@@ -312,11 +453,8 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         raise InputError("start is after graduate_by")
     if not include_summer and (sterm == "SU" or eterm == "SU"):
         raise InputError("summer boundary quarter without include_summer")
-    if isinstance(completed, str):
-        raise InputError("completed must not be a str")
-    comp_raw = list(completed)
-    if not all(isinstance(x, str) for x in comp_raw):
-        raise InputError("completed must contain only strings")
+    comp_raw = _completed_list(completed)
+    starts = resolve_starting_points(catalog, starting_points, comp_raw)
 
     ge = catalog._gen_ed
     cc: dict[str, int] = {}
@@ -391,6 +529,17 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
                 best = (key, c)
         return best[1]
 
+    sequences: list[list[str]] = []
+    for sp, resolved in zip(catalog._starting_points, starts):
+        if resolved["start"] is None:
+            continue
+        options = [o.course for o in sp.options]
+        first = options.index(resolved["start"])
+        for c in options[first:]:
+            add(c)
+        # Include the option before start, in case something else needs it.
+        sequences.append(options[max(first - 1, 0):])
+
     for r in catalog._requirements:
         if r.type == "all_of":
             for c in r.courses:
@@ -421,9 +570,18 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
                   + total_cc + slot_cr * len(slot_queue))
         slot_queue.extend(["ELECTIVE"] * -(-max(0, ge.total_credits - so_far) // slot_cr))
 
+    # after[c]: the option that must be in an earlier quarter than c.
+    after: dict[str, str] = {
+        nxt: prev for seq in sequences for prev, nxt in zip(seq, seq[1:])
+        if prev in S and nxt in S
+    }
+
     dependents: dict[str, list[str]] = {c: [] for c in S}
     for d in S:
-        for p in {p for g in courses[d].prereqs for p in g}:
+        links = {p for g in courses[d].prereqs for p in g}
+        if d in after:
+            links.add(after[d])
+        for p in links:
             if p in dependents:
                 dependents[p].append(d)
     heights: dict[str, int] = {}
@@ -444,6 +602,7 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
             c for c in S
             if c not in scheduled and term in courses[c].offered
             and all(any(p in prior for p in g) for g in courses[c].prereqs)
+            and (c not in after or after[c] in prior)
         ]
         eligible.sort(key=lambda c: (-heights[c], c))
         chosen: list[str] = []

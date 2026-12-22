@@ -114,12 +114,12 @@ def test_ac15_valid_boundaries_accepted(good):
     Agent(real_toolbox(), client=ScriptedClient(), max_steps=good, max_tokens=good)
 
 
-def test_ac15_defaults_are_1024_tokens_and_5_steps():
+def test_ac15_defaults_are_2048_tokens_and_5_steps():
     client = ScriptedClient([resp(tool_use_dummy(i)) for i in range(6)], repeat=True)
     agent = Agent(real_toolbox(), client=client)
     agent.ask("loop forever?")
     assert len(client.calls) == 6  # max_steps=5 -> at most 6 calls
-    assert client.calls[0]["max_tokens"] == 1024
+    assert client.calls[0]["max_tokens"] == 2048
 
 
 def tool_use_dummy(i):

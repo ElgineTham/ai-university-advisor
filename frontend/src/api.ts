@@ -1,4 +1,4 @@
-import type { CourseDetail, CourseSummary, Infeasible, Plan, PlanRequest } from "./types";
+import type { CourseDetail, CourseSummary, Infeasible, Plan, PlanRequest, StartingPoint } from "./types";
 
 const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
 
@@ -14,6 +14,13 @@ export async function fetchCourses(): Promise<CourseSummary[]> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   return data.courses;
+}
+
+export async function fetchStartingPoints(): Promise<StartingPoint[]> {
+  const res = await fetch(API_BASE + "/starting-points");
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  return Array.isArray(data.starting_points) ? data.starting_points : [];
 }
 
 export async function fetchCourse(id: string): Promise<CourseDetail> {

@@ -17,7 +17,7 @@ EXPECTED_PROPS = {
     "get_unlocks": ({"course_id": "string"}, {"course_id"}),
     "make_plan": ({"start": "string", "graduate_by": "string", "completed": "array",
                    "max_credits": "integer", "include_summer": "boolean",
-                   "completed_credits": None}, {"start", "graduate_by"}),
+                   "completed_credits": None, "starting_points": None}, {"start", "graduate_by"}),
     "search_knowledge": ({"query": "string"}, {"query"}),
 }
 

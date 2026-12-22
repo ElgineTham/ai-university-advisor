@@ -25,7 +25,7 @@ def tool_matches_api(tb, client, body, tool_body=None):
 def test_ac7_basic_plan_equals_api(tb, client):
     res = tool_matches_api(tb, client, BASE)
     assert res.content["feasible"] is True
-    assert set(res.content) == {"feasible", "plan"}
+    assert set(res.content) == {"feasible", "plan", "starting_points"}
 
 
 def test_defaults_equal_api_defaults(tb, client):
@@ -107,7 +107,8 @@ def test_ac9_infeasible_equals_api(tb, client):
     res = call(tb, "make_plan", dict(body))
     assert res.ok is True
     assert res.content == api
-    assert set(res.content) == {"feasible", "message", "unscheduled", "unscheduled_slots"}
+    assert set(res.content) == {"feasible", "message", "unscheduled", "unscheduled_slots",
+                                "starting_points"}
     assert res.content["feasible"] is False
     assert "CSE 311" in res.content["unscheduled"]
 

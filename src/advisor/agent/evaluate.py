@@ -129,7 +129,21 @@ def _course_set(v):
     """Normalized set of course ids, or None if v is not a list of str."""
     if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
         return None
-    return {"".join(x.split()).replace("-", "").upper() for x in v}
+    return {_compact_id(x) for x in v}
+
+
+def _compact_id(v: str) -> str:
+    return "".join(v.split()).replace("-", "").upper()
+
+
+def _starting_choices(v, defaults: dict):
+    """Choices with defaults filled in, or None if v is malformed."""
+    if v is None:
+        v = {}
+    if not isinstance(v, dict) or not all(
+            isinstance(k, str) and isinstance(x, str) for k, x in v.items()):
+        return None
+    return {k: _compact_id(x) for k, x in {**defaults, **v}.items()}
 
 
 def _args_match(item, call, toolbox) -> bool:
@@ -149,6 +163,14 @@ def _args_match(item, call, toolbox) -> bool:
             return False
     for k, v in ec["input"].items():
         if k in ("start", "graduate_by"):
+            continue
+        if k == "starting_points":
+            points = getattr(toolbox, "starting_points", None)
+            defaults = ({p["id"]: p["default"] for p in points()}
+                        if callable(points) else {})
+            want = _starting_choices(v, defaults)
+            if want is None or want != _starting_choices(inp.get(k), defaults):
+                return False
             continue
         if k not in inp:
             return False

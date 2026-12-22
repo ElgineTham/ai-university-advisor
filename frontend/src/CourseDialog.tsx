@@ -95,6 +95,9 @@ export default function CourseDialog({ id, opener, onClose }: Props) {
             <p>{`${detail.credits} credits`}</p>
             <p>{`Offered: ${detail.offered.map(termName).join(", ")}`}</p>
             <p>{`Prerequisites: ${prereqText(detail.prereqs)}`}</p>
+            {detail.recommended && detail.recommended.length > 0 && (
+              <p>{`Recommended first: ${prereqText(detail.recommended)}`}</p>
+            )}
             <p>
               {detail.unlocks.length > 0
                 ? `Unlocks: ${detail.unlocks.join(", ")}`
