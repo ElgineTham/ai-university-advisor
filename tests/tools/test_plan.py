@@ -3,7 +3,7 @@ import copy
 
 import pytest
 
-from tools_helpers import call, expect_err
+from tools_helpers import call, expect_err, without_facts
 
 BASE = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}
 
@@ -18,14 +18,14 @@ def tool_matches_api(tb, client, body, tool_body=None):
     assert status == 200, api
     res = call(tb, "make_plan", copy.deepcopy(tool_body if tool_body is not None else body))
     assert res.ok is True, res.content
-    assert res.content == api
+    assert without_facts(res.content) == api
     return res
 
 
 def test_ac7_basic_plan_equals_api(tb, client):
     res = tool_matches_api(tb, client, BASE)
     assert res.content["feasible"] is True
-    assert set(res.content) == {"feasible", "plan", "starting_points"}
+    assert set(res.content) == {"feasible", "plan", "starting_points", "facts"}
 
 
 def test_defaults_equal_api_defaults(tb, client):
@@ -48,7 +48,7 @@ def test_all_options_equal_api(tb, client):
     assert status == 200
     res = call(tb, "make_plan", copy.deepcopy(body))
     assert res.ok is True
-    assert res.content == api
+    assert without_facts(res.content) == api
 
 
 def test_include_summer_changes_result_like_api(tb, client):
@@ -106,9 +106,9 @@ def test_ac9_infeasible_equals_api(tb, client):
     assert status == 200 and api["feasible"] is False
     res = call(tb, "make_plan", dict(body))
     assert res.ok is True
-    assert res.content == api
+    assert without_facts(res.content) == api
     assert set(res.content) == {"feasible", "message", "unscheduled", "unscheduled_slots",
-                                "starting_points"}
+                                "starting_points", "facts"}
     assert res.content["feasible"] is False
     assert "CSE 311" in res.content["unscheduled"]
 
@@ -155,7 +155,7 @@ def test_ac20_same_start_and_end_is_not_an_input_error(tb, client):
     status, api = api_plan(client, body)
     assert status == 200
     res = call(tb, "make_plan", dict(body))
-    assert res.ok is True and res.content == api
+    assert res.ok is True and without_facts(res.content) == api
 
 
 @pytest.mark.parametrize("inp", [
@@ -196,7 +196,7 @@ def _ignored_for(tb, client, entry, canonical=None):
     assert status == 200, api
     res = call(tb, "make_plan", dict(BASE, completed=[entry]))
     assert res.ok is True, res.content
-    assert res.content == api
+    assert without_facts(res.content) == api
     return res.content["plan"]["ignored_completed"]
 
 
@@ -207,7 +207,7 @@ def test_ac8_over_20_stripped_entry_passed_through_unresolved(tb, client):
     assert res.ok is True
     assert res.content["plan"]["ignored_completed"] == ["CSE - 123"]
     _, api = api_plan(client, dict(BASE, completed=[entry]))
-    assert res.content == api
+    assert without_facts(res.content) == api
 
 
 def test_ac8_exactly_21_stripped_compactable_entry_passed_through(tb, client):

@@ -9,7 +9,8 @@ from advisor.api import create_app
 from advisor.planner import load_catalog
 from advisor.tools import Toolbox
 from sc_helpers import (BAD_STARTING_POINTS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS,
-                        START_POINT, course, plain_data, start_data, state, two_point_data, write)
+                        START_POINT, course, plain_data, start_data, state, two_point_data,
+                        without_facts, write)
 
 PLAN = {"start": "AU2026", "graduate_by": "AU2028"}
 REAL_PLAN = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}
@@ -138,7 +139,8 @@ def test_ac13_tool_equals_api(start, start_path):
     for body in (PLAN, dict(PLAN, starting_points={"prog": "P 102"}),
                  {"start": "AU2026", "graduate_by": "SP2027"},
                  dict(PLAN, completed=["P 110"])):
-        assert ok(start, "make_plan", copy.deepcopy(body)) == api.post("/plan", json=body).json()
+        got = ok(start, "make_plan", copy.deepcopy(body))
+        assert without_facts(got) == api.post("/plan", json=body).json()
 
 
 def test_ac10_tool_result_has_the_key(start):
@@ -151,7 +153,7 @@ def test_ac10_tool_result_has_the_key(start):
 
 
 def test_ac8_tool_content_without_points_has_no_key(plain):
-    assert set(ok(plain, "make_plan", dict(PLAN))) == {"feasible", "plan"}
+    assert set(ok(plain, "make_plan", dict(PLAN))) == {"feasible", "plan", "facts"}
 
 
 @pytest.mark.parametrize("bad", BAD_STARTING_POINTS + [5, True, {"prog": ["P 101"]}], ids=repr)
@@ -172,7 +174,7 @@ def test_ac20_null_and_empty_equal_omitted(start, empty):
 def test_ac20_null_and_empty_on_catalog_without_points(plain, empty):
     got = ok(plain, "make_plan", dict(PLAN, starting_points=empty))
     assert got == ok(plain, "make_plan", dict(PLAN))
-    assert set(got) == {"feasible", "plan"}
+    assert set(got) == {"feasible", "plan", "facts"}
 
 
 # ---------------------------------------------------------------- schemas

@@ -160,6 +160,13 @@ def write_json(path, obj):
     return Path(path)
 
 
+def without_facts(content):
+    """A successful make_plan result minus `facts`, which /plan does not have
+    (specs/plan-facts.md)."""
+    assert "facts" in content, content
+    return {k: v for k, v in content.items() if k != "facts"}
+
+
 def api_client(catalog=CATALOG):
     from fastapi.testclient import TestClient
     from advisor.api import create_app

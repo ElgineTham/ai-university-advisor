@@ -1,4 +1,6 @@
-"""AC-14 (system prompt), AC-15 (argument accuracy), AC-25 and AC-27 for specs/starting-course.md."""
+"""AC-14 (system prompt), AC-15 (argument accuracy) and AC-27 for specs/starting-course.md.
+
+AC-25 is replaced by specs/plan-facts.md AC-8, tested in tests/plan_facts/test_pf_prompt.py."""
 import json
 import re
 from types import SimpleNamespace
@@ -172,104 +174,6 @@ def test_answer_key_plan_questions_by_experience(tb, qid, start):
     planned = [c for q in content["plan"]["quarters"] for c in q["courses"]]
     assert set(item["answer_must_mention"]) <= set(planned)
     assert planned[0] == start
-
-
-# ---------------------------------------------------------------- AC-25: plans that don't fit
-
-def units(text):
-    """Sentences and bullets, lower-cased, with hard line wraps joined."""
-    split = r"(?<=[.!?])\s+|\n\s*\n|\n(?=\s*(?:[-*]|\d+\.)\s)"
-    return [" ".join(p.replace("\u2019", "'").split()).lower() for p in re.split(split, text) if p.strip()]
-
-
-def missing_elements(prompt):
-    """The AC-25 elements that `prompt` lacks."""
-    us = units(prompt)
-    whole = " ".join(us)
-    missing = [name for name, pattern in (("max_credits", r"max_credits"), ("18", r"\b18\b"),
-                                          ("include_summer", r"include_summer"))
-               if not re.search(pattern, whole)]
-
-    infeasible = re.compile(
-        r"infeasible|feasible\W{0,6}(?:is |comes back |returns )?\W?false|"
-        r"(?:\bnot|n't)\s+(?:be\s+)?feasible|(?:\bnot|n't|cannot)\s+(?:\w+\s+)?fit")
-    retry = re.compile(r"\b(?:again|retry|re-run|rerun|try)\b|max_credits|include_summer")
-    # the instruction: a plan that doesn't fit, followed closely by something to try
-    if not any(infeasible.search(u) and retry.search(" ".join(us[i:i + 3])) for i, u in enumerate(us)):
-        missing.append("infeasible")
-
-    keep = re.compile(
-        r"\b(?:respect|honou?r|obey|abide by|stick to|stick with|keep to|keep within|stay within)\b|"
-        r"(?:\bnever\b|\bnot\b|n't\b)\s+(?:\w+\s+){0,2}?(?:exceed|override|overrule|go over|go above|"
-        r"go beyond|raise|increase|change|relax|break|ignore)")
-    what = re.compile(r"limit|preference|\bmax(?:imum)?\b|\bcap\b|credit|summer")
-    whose = re.compile(r"student|\bthey\b|\btheir\b|\bstated\b|\bgave\b|\bsaid\b|\basked\b")
-    if not any(keep.search(u) and what.search(u) and whose.search(u) for u in us):
-        missing.append("respect limits")
-
-    claim = re.compile(r"\bonly (?:way|option|path|choice|solution|route|possibility)\b|"
-                       r"[\"'`]only\b|\bimpossible\b")
-    guard = re.compile(r"\b(?:never|not|no|unless|until|before|after|avoid|without|only if|only when)\b|n't\b")
-    if not any(claim.search(u) and guard.search(u) for u in us):
-        missing.append("only")
-    return missing
-
-
-# Two differently worded good prompts, split into the parts that each carry one element.
-SAMPLES = {
-    "spec-like": {
-        "infeasible": "When make_plan returns feasible: false, do the following.",
-        "max_credits+18": "If the student gave no credit limit, call make_plan again with "
-                          "max_credits: 18 and without summer.",
-        "include_summer": "If the student didn't rule out summer, also try include_summer: true "
-                          "with the original credit limit.",
-        "respect limits": "Respect any credit limit or summer preference the student stated. "
-                          "Never exceed or override it.",
-        "only": "Offer every option that worked, and never say something is the only way, or is "
-                "impossible, unless the alternatives were tried.",
-    },
-    "reworded": {
-        "infeasible": "- If a plan is not feasible, retry before answering.",
-        "max_credits+18": "- With no stated cap, set max_credits to\n  18 and try again.",
-        "include_summer": "- Unless they ruled summers out, also try include_summer=true.",
-        "respect limits": "- Do not go above a credit maximum they gave you.",
-        "only": "- Don\u2019t call one choice the \"only\" one before you've tried the others.",
-    },
-}
-
-
-@pytest.mark.parametrize("name", SAMPLES)
-def test_ac25_matcher_accepts_good_samples(name):
-    assert missing_elements("\n".join(SAMPLES[name].values())) == []
-
-
-@pytest.mark.parametrize("name", SAMPLES)
-@pytest.mark.parametrize("removed,old,new", [
-    ("max_credits", r"max_credits", "the limit"),
-    ("18", r"\b18\b", "a higher number"),
-    ("include_summer", r"include_summer", "summer terms"),
-])
-def test_ac25_matcher_rejects_a_missing_token(name, removed, old, new):
-    text = re.sub(old, new, "\n".join(SAMPLES[name].values()))
-    assert missing_elements(text) == [removed]
-
-
-@pytest.mark.parametrize("name", SAMPLES)
-@pytest.mark.parametrize("removed", ["infeasible", "respect limits", "only"])
-def test_ac25_matcher_rejects_a_missing_instruction(name, removed):
-    text = "\n".join(v for k, v in SAMPLES[name].items() if k != removed)
-    assert missing_elements(text) == [removed]
-
-
-def test_ac25_matcher_is_not_fooled_by_unrelated_text():
-    text = ("Do not reply with ASK only because the student hasn't said. Call recommended courses "
-            "recommended, never required. If a plan is infeasible, say so. AU2018, 180 credits.")
-    assert missing_elements(text) == ["max_credits", "18", "include_summer", "infeasible",
-                                      "respect limits", "only"]
-
-
-def test_ac25_system_prompt_handles_plans_that_do_not_fit():
-    assert missing_elements(AGENT_SYSTEM_PROMPT) == []
 
 
 # ---------------------------------------------------------------- AC-27: reply limit

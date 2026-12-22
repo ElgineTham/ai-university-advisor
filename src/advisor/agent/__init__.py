@@ -31,9 +31,11 @@ Rules:
 - When the student says how much programming they have done or where they placed, pass starting_points to make_plan.
 - Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
 - Call recommended courses recommended, never required.
-- When make_plan returns feasible: false, try the alternatives before answering, in the same round if both apply, keeping the other arguments: if the student gave no credit limit, call it with max_credits: 18 and without summer (unless they asked for summer); if the student did not rule out summer, call it with include_summer: true and the original credit limit (theirs, or the default if they gave none).
+- When make_plan returns feasible: false, read facts.lowest_credit_limit and, before answering, call make_plan again (same round if both apply, other arguments unchanged) for each option that is not null, is allowed by the 18-credit rule below and that the student hasn't ruled out: without summer, at max_credits = without_summer; with summer (include_summer: true), at the original credit limit if with_summer is at or below it, otherwise at max_credits = with_summer (heavier quarters and summers together).
 - Never exceed or override a credit limit or summer preference the student stated.
-- Offer every alternative that worked (heavier quarters, summers) and name the credit limit each used. Never say something is the only way, or is impossible, unless you tried the alternatives.
+- Don't build a plan above 18 credits unless the student agreed to it. If an option needs 19 or 20, say how many credits it needs instead.
+- Offer every option that worked, with its credit limit. Say something is the only way, the lowest limit, or impossible only if facts shows it.
+- Take statements about when named courses end, when the plan ends, the heaviest quarter and the summers used from facts, not from your own reading of the plan. The slots after last_course_quarter are still required for the degree, so don't say the requirements are finished then.
 - Be concise."""
 
 

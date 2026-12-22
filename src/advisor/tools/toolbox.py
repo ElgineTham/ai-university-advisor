@@ -102,7 +102,10 @@ _SCHEMAS = [
             "Optionally pass completed courses, a per-quarter credit cap, "
             "whether summer quarters may be used, and credits already earned "
             "per gen-ed category. Returns the plan, or feasible=false with the "
-            "courses that could not be scheduled."),
+            "courses that could not be scheduled. The result also has facts: "
+            "the lowest credit limit that works with and without summer, the "
+            "last quarter with named courses, the last quarter of the plan, "
+            "the heaviest quarter's credits and the summers used."),
         "input_schema": {
             "type": "object",
             "properties": {
@@ -346,13 +349,15 @@ class Toolbox:
         if sp is not None:
             sp = {k: lenient(v) for k, v in sp.items()}
 
-        try:
-            plan = make_plan(self._catalog, input["start"],
+        def build(limit: int, summer: bool):
+            return make_plan(self._catalog, input["start"],
                              input["graduate_by"], completed=resolved,
-                             max_credits=max_credits,
-                             include_summer=include_summer,
+                             max_credits=limit, include_summer=summer,
                              completed_credits=copy.deepcopy(cc),
                              starting_points=sp)
+
+        try:
+            plan = build(max_credits, include_summer)
             result = {"feasible": True, "plan": plan.to_dict()}
         except InfeasiblePlanError as e:
             result = {
@@ -364,7 +369,40 @@ class Toolbox:
         if self._catalog.starting_points:
             result["starting_points"] = resolve_starting_points(
                 self._catalog, sp, resolved)
+        result["facts"] = self._plan_facts(build, max_credits, include_summer,
+                                           result.get("plan"))
         return result
+
+    @staticmethod
+    def _plan_facts(build, max_credits, include_summer, plan) -> dict:
+        def lowest(summer: bool) -> int | None:
+            # Scan upwards: the greedy planner need not be monotonic.
+            for limit in range(1, 21):
+                try:
+                    build(limit, summer)
+                    return limit
+                except InfeasiblePlanError:
+                    continue
+                except InputError:
+                    break
+            return None
+
+        quarters = plan["quarters"] if plan is not None else []
+        with_courses = [q["term"] for q in quarters if q["courses"]]
+        used = [q["term"] for q in quarters if q["courses"] or q["slots"]]
+        heaviest = None
+        if plan is not None:
+            heaviest = max((q["credits"] for q in quarters), default=0)
+        return {
+            "credit_limit": max_credits,
+            "include_summer": include_summer,
+            "lowest_credit_limit": {"without_summer": lowest(False),
+                                    "with_summer": lowest(True)},
+            "last_course_quarter": with_courses[-1] if with_courses else None,
+            "last_quarter": used[-1] if used else None,
+            "heaviest_quarter_credits": heaviest,
+            "summer_quarters": [t for t in used if t.startswith("SU")],
+        }
 
     # ------------------------------------------------------------------
     def _search_knowledge(self, input) -> dict:

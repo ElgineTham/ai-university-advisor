@@ -100,6 +100,13 @@ def write(tmp_path, data, name="cat.json"):
     return p
 
 
+def without_facts(content):
+    """A successful make_plan result minus `facts`, which /plan does not have
+    (specs/plan-facts.md)."""
+    assert "facts" in content, content
+    return {k: v for k, v in content.items() if k != "facts"}
+
+
 def quarters(plan):
     """[(term, [courses])] from a Plan or a to_dict() dict."""
     d = plan if isinstance(plan, dict) else plan.to_dict()
