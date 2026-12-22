@@ -51,3 +51,26 @@ export type PlanRequest = {
   completed_credits?: Record<string, number>;
   starting_points?: Record<string, string>;
 };
+
+export interface Citation {
+  n: number;
+  title: string;
+  source: string | null;
+}
+
+export interface Answer {
+  answer: string;
+  status: "answered" | "clarify" | "refused" | "chat";
+  refusal_reason?: string | null;
+  citations: Citation[];
+}
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export type AskRequest = {
+  question: string;
+  history?: ChatMessage[];
+};

@@ -1,0 +1,260 @@
+import { Fragment, useEffect, useId, useRef, useState } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
+import { requestAnswer } from "./api";
+import { termLabel } from "./labels";
+import Markdown from "./Markdown";
+import type { Answer, AskRequest, ChatMessage, Citation } from "./types";
+
+const EXAMPLES = [
+  "I'm new to programming. Make me a plan from autumn 2026 to spring 2030.",
+  "What do I need to take before CSE 332?",
+  "How do I apply to the CS major?",
+];
+const ADVISING_URL = "https://www.cs.washington.edu/academics/undergraduate/advising/";
+const MAX_QUESTION = 1000;
+const MAX_ANSWER_SENT = 12000;
+const MAX_EXCHANGES_SENT = 10;
+
+/** One student message and what came back for it. */
+interface Exchange {
+  id: number;
+  request: AskRequest;
+  answer?: Answer;
+  error?: string;
+}
+
+// Counted in code points, as the server counts them.
+const length = (s: string) => Array.from(s).length;
+
+function historyOf(exchanges: Exchange[]): ChatMessage[] {
+  return exchanges
+    .flatMap((x) => (x.answer ? [{ question: x.request.question, answer: x.answer.answer }] : []))
+    .slice(-MAX_EXCHANGES_SENT)
+    .flatMap(({ question, answer }): ChatMessage[] => [
+      { role: "user", content: question },
+      { role: "assistant", content: Array.from(answer).slice(0, MAX_ANSWER_SENT).join("") },
+    ]);
+}
+
+function Sources({ citations }: { citations: Citation[] }) {
+  const uid = useId();
+  return (
+    <div className="sources">
+      <p id={uid}>Sources</p>
+      <ul aria-labelledby={uid}>
+        {citations.map((c) => {
+          const label = `[${c.n}] ${c.title.replace(/\b(AU|WI|SP|SU)\d{4}\b/g, termLabel)}`;
+          return (
+            <li key={c.n}>
+              {c.source && /^https?:\/\//i.test(c.source) ? (
+                <a href={c.source} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ) : (
+                label
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Reply({ answer }: { answer: Answer }) {
+  const body = (
+    <>
+      <Markdown text={answer.answer} />
+      {answer.citations.length > 0 && <Sources citations={answer.citations} />}
+    </>
+  );
+  return (
+    <li className="msg advisor" data-scroll>
+      {answer.status === "refused" && answer.refusal_reason !== "off_topic" ? (
+        <div className="handoff">
+          <p className="handoff-title">Best for a human adviser</p>
+          {body}
+          <p className="handoff-link">
+            <a href={ADVISING_URL} target="_blank" rel="noopener noreferrer">
+              Contact Allen School advising
+            </a>
+          </p>
+        </div>
+      ) : (
+        body
+      )}
+    </li>
+  );
+}
+
+export default function Chat({ hidden }: { hidden: boolean }) {
+  const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  const [draft, setDraft] = useState("");
+  const [waiting, setWaiting] = useState(false);
+  const inFlight = useRef(false);
+  /** Bumped by "New chat" so that a late reply is dropped. */
+  const conversation = useRef(0);
+  const nextId = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const uid = useId();
+
+  const size = length(draft.trim());
+  const tooLong = size > MAX_QUESTION;
+  const canSend = !waiting && size > 0 && !tooLong;
+  const last = exchanges[exchanges.length - 1];
+
+  /** Set when something arrived while the section was hidden and couldn't be scrolled to. */
+  const missed = useRef(false);
+
+  function scrollToNewest() {
+    const items = sectionRef.current?.querySelectorAll<HTMLElement>("[data-scroll]");
+    items?.[items.length - 1]?.scrollIntoView?.({ block: "nearest" });
+  }
+
+  useEffect(() => {
+    if (hidden) missed.current = true;
+    else scrollToNewest();
+  }, [exchanges, waiting]);
+
+  // A passive effect, so it runs after App's layout effect has restored the position.
+  useEffect(() => {
+    if (hidden || !missed.current) return;
+    missed.current = false;
+    scrollToNewest();
+  }, [hidden]);
+
+  async function run(exchange: Exchange) {
+    const current = conversation.current;
+    inFlight.current = true;
+    setWaiting(true);
+    const outcome = await requestAnswer(exchange.request);
+    if (conversation.current !== current) return;
+    inFlight.current = false;
+    setWaiting(false);
+    const result: Exchange =
+      outcome.kind === "answer" ? { ...exchange, answer: outcome.answer } : { ...exchange, error: outcome.message };
+    setExchanges((list) => list.map((x) => (x.id === exchange.id ? result : x)));
+  }
+
+  /** Returns whether the message was sent. */
+  function send(text: string): boolean {
+    const question = text.trim();
+    if (inFlight.current || !question || length(question) > MAX_QUESTION) return false;
+    const history = historyOf(exchanges);
+    const exchange: Exchange = {
+      id: nextId.current++,
+      request: history.length > 0 ? { question, history } : { question },
+    };
+    setExchanges((list) => [...list, exchange]);
+    void run(exchange);
+    return true;
+  }
+
+  function retry(failed: Exchange) {
+    if (inFlight.current) return;
+    const exchange: Exchange = { id: failed.id, request: failed.request };
+    setExchanges((list) => list.map((x) => (x.id === exchange.id ? exchange : x)));
+    void run(exchange);
+  }
+
+  function newChat() {
+    conversation.current++;
+    inFlight.current = false;
+    setWaiting(false);
+    setExchanges([]);
+    setDraft("");
+  }
+
+  function submitDraft() {
+    if (send(draft)) setDraft("");
+  }
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    submitDraft();
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key !== "Enter" || e.shiftKey) return;
+    // keyCode 229: Safari ends composition before the keydown that confirms it.
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    submitDraft();
+  }
+
+  return (
+    <section ref={sectionRef} aria-label="Chat" className="chat" hidden={hidden}>
+      {exchanges.length === 0 ? (
+        <div className="welcome">
+          <h2>Ask about your CS degree</h2>
+          <p>Get help with courses, prerequisites, degree plans and applying to the major.</p>
+          <p className="help-line">
+            I can make mistakes. Check important decisions with an adviser. Don't share private details like your student number.
+          </p>
+          <div className="examples">
+            {EXAMPLES.map((text) => (
+              <button key={text} type="button" className="example" onClick={() => send(text)}>
+                {text}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <button type="button" className="secondary new-chat" onClick={newChat}>
+          New chat
+        </button>
+      )}
+
+      <div role="log" aria-label="Conversation">
+        <ol className="messages">
+          {exchanges.map((x) => (
+            <Fragment key={x.id}>
+              <li className="msg student" data-scroll>
+                {x.request.question}
+              </li>
+              {x.answer && <Reply answer={x.answer} />}
+            </Fragment>
+          ))}
+        </ol>
+      </div>
+
+      {waiting && (
+        <p role="status" className="thinking" data-scroll>
+          Thinking…
+        </p>
+      )}
+      {last?.error && (
+        <div className="alert chat-error" data-scroll>
+          <p role="alert">{last.error}</p>
+          <button type="button" className="secondary" onClick={() => retry(last)}>
+            Try again
+          </button>
+        </div>
+      )}
+
+      <form className="composer" onSubmit={onSubmit}>
+        <label className="sr-only" htmlFor={`${uid}-message`}>
+          Message
+        </label>
+        <textarea
+          id={`${uid}-message`}
+          rows={2}
+          placeholder="Ask about courses or your plan"
+          value={draft}
+          aria-invalid={tooLong ? true : undefined}
+          aria-describedby={tooLong ? `${uid}-long` : undefined}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={onKeyDown}
+        />
+        <button type="submit" className="primary" disabled={!canSend}>
+          Send
+        </button>
+        {tooLong && (
+          <p id={`${uid}-long`} className="field-error">
+            Messages can be up to 1000 characters.
+          </p>
+        )}
+      </form>
+    </section>
+  );
+}

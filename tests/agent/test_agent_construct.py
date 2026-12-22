@@ -53,9 +53,11 @@ def test_ac12_refusal_examples_personal_records_and_adviser_actions():
         assert w in low, w
 
 
-def test_ac12_refuse_for_unrelated_questions():
+def test_ac12_offtopic_for_unrelated_questions():
+    # specs/chat-page.md section 4: unrelated questions get OFFTOPIC, not REFUSE
     low = AGENT_SYSTEM_PROMPT.lower()
     assert "unrelated" in low or "not related" in low or "outside" in low or "off-topic" in low
+    assert "OFFTOPIC" in AGENT_SYSTEM_PROMPT
 
 
 def test_ac12_ask_clarify_instruction_mentions_plan_quarters():

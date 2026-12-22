@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
-from advisor.agent import Agent, AgentAnswer
+from advisor.agent import Agent, AgentAnswer, _check_history
 from advisor.knowledge.errors import (
     KnowledgeError,
     LLMError,
@@ -100,11 +100,11 @@ def _validate_plan_body(data) -> dict:
             "starting_points": sp}
 
 
-def _validate_ask_body(data) -> str:
-    """Return the stripped question, or raise ValueError(message)."""
+def _validate_ask_body(data) -> tuple[str, list | None]:
+    """Return (stripped question, history), or raise ValueError(message)."""
     if not isinstance(data, dict):
         raise ValueError("request body must be a JSON object")
-    extra = sorted(set(data) - {"question"})
+    extra = sorted(set(data) - {"question", "history"})
     if extra:
         raise ValueError(f"unknown field(s): {', '.join(extra)}")
     if "question" not in data:
@@ -117,17 +117,19 @@ def _validate_ask_body(data) -> str:
         raise ValueError("question must not be empty")
     if len(q) > _MAX_QUESTION:
         raise ValueError(f"question must be at most {_MAX_QUESTION} characters")
-    return q
+    history = data.get("history")
+    _check_history(history)
+    return q, history
 
 
-def _build_default_answerer(catalog_path) -> Callable[[str], AgentAnswer]:
+def _build_default_answerer(catalog_path) -> Callable[..., AgentAnswer]:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
     return Agent(Toolbox(catalog_path=catalog_path)).ask
 
 
 def create_app(catalog_path: str | os.PathLike,
-               answerer: Callable[[str], AgentAnswer] | None = None) -> FastAPI:
+               answerer: Callable[..., AgentAnswer] | None = None) -> FastAPI:
     with open(catalog_path, "r", encoding="utf-8") as f:
         text = f.read()
     try:
@@ -237,8 +239,10 @@ def create_app(catalog_path: str | os.PathLike,
                 default_cache.append(_build_default_answerer(catalog_path))
             return default_cache[0]
 
-    def call_answerer(q: str) -> AgentAnswer:
-        return get_answerer()(q)
+    def call_answerer(q: str, history: list | None) -> AgentAnswer:
+        if not history:
+            return get_answerer()(q)
+        return get_answerer()(q, history)
 
     @app.post("/ask")
     async def post_ask(request: Request):
@@ -248,11 +252,11 @@ def create_app(catalog_path: str | os.PathLike,
         except (ValueError, RecursionError):
             return _error(422, "invalid_input", "request body is not valid JSON")
         try:
-            question = _validate_ask_body(data)
+            question, history = _validate_ask_body(data)
         except ValueError as e:
             return _error(422, "invalid_input", str(e))
         try:
-            ans = await run_in_threadpool(call_answerer, question)
+            ans = await run_in_threadpool(call_answerer, question, history)
         except LLMNotConfigured as e:
             return _error(503, "llm_not_configured", str(e))
         except LLMError as e:

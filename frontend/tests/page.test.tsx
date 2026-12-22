@@ -11,15 +11,18 @@ const range = (a: number, b: number) =>
   Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
 
 describe("AC-01 header and tabs", () => {
-  it("AC-01 shows h1, current Plan tab and a disabled Chat tab", async () => {
+  it("AC-01 shows h1, current Plan tab and an enabled Chat tab", async () => {
     await setupApp();
     expect(
-      screen.getByRole("heading", { level: 1, name: "UW CS Course Planner" }),
+      screen.getByRole("heading", { level: 1, name: "UW CS Advisor" }),
     ).toBeInTheDocument();
     const plan = screen.getByRole("button", { name: "Plan" });
     expect(plan).toBeEnabled();
     expect(plan).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("button", { name: "Chat (coming soon)" })).toBeDisabled();
+    const chat = screen.getByRole("button", { name: "Chat" });
+    expect(chat).toBeEnabled();
+    expect(chat).not.toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("button", { name: "Chat (coming soon)" })).toBeNull();
   });
 
   it("AC-01 form has accessible name Plan settings", async () => {

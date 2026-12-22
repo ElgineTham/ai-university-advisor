@@ -14,6 +14,8 @@ beforeEach(() => {
   if (!Element.prototype.scrollIntoView) {
     Element.prototype.scrollIntoView = () => {};
   }
+  // jsdom only logs "Not implemented" for scrollTo.
+  window.scrollTo = () => {};
 });
 
 afterEach(() => {

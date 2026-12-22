@@ -1,4 +1,13 @@
-import type { CourseDetail, CourseSummary, Infeasible, Plan, PlanRequest, StartingPoint } from "./types";
+import type {
+  Answer,
+  AskRequest,
+  CourseDetail,
+  CourseSummary,
+  Infeasible,
+  Plan,
+  PlanRequest,
+  StartingPoint,
+} from "./types";
 
 const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
 
@@ -69,4 +78,51 @@ export async function requestPlan(body: PlanRequest): Promise<PlanOutcome> {
   } catch {
     return { kind: "error", message: generic };
   }
+}
+
+export type AskOutcome = { kind: "answer"; answer: Answer } | { kind: "error"; message: string };
+
+const ASK_STATUSES = ["answered", "clarify", "refused", "chat"];
+
+function isAnswer(data: any): data is Answer {
+  return (
+    typeof data?.answer === "string" &&
+    data.answer.trim() !== "" &&
+    ASK_STATUSES.includes(data.status) &&
+    Array.isArray(data.citations) &&
+    data.citations.every(
+      (c: any) =>
+        typeof c?.n === "number" &&
+        typeof c.title === "string" &&
+        (c.source === null || typeof c.source === "string"),
+    )
+  );
+}
+
+export async function requestAnswer(body: AskRequest): Promise<AskOutcome> {
+  let res: Response;
+  try {
+    res = await fetch(API_BASE + "/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    return { kind: "error", message: "Can't reach the advisor. Is the API running?" };
+  }
+  const generic: AskOutcome = { kind: "error", message: "Something went wrong. Please try again." };
+  let data: any;
+  try {
+    data = await res.json();
+  } catch {
+    return generic;
+  }
+  if (res.status === 200) return isAnswer(data) ? { kind: "answer", answer: data } : generic;
+  if (data?.error === "llm_not_configured") {
+    return { kind: "error", message: "The advisor isn't set up yet. Add an API key on the server." };
+  }
+  if (res.status === 422 && typeof data?.message === "string" && data.message) {
+    return { kind: "error", message: data.message };
+  }
+  return generic;
 }

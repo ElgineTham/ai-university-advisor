@@ -26,10 +26,24 @@ export interface ApiOpts {
   plan?: (body: any, callIndex: number) => Response | Promise<Response>;
   details?: (id: string) => Response | Promise<Response>;
   startingPoints?: unknown[] | "http500" | "reject";
+  ask?: (body: any, callIndex: number) => Response | Promise<Response>;
 }
+
+/** A well-formed POST /ask 200 body. */
+export const chatReply = (answer: string, extra: Record<string, unknown> = {}) => ({
+  answer,
+  status: "answered",
+  refused: false,
+  refusal_reason: null,
+  citations: [] as unknown[],
+  retrieved: [] as unknown[],
+  tool_calls: [] as unknown[],
+  ...extra,
+});
 
 export function mockApi(opts: ApiOpts = {}) {
   let planCalls = 0;
+  let askCalls = 0;
   let coursesSettled = false;
   const fn = vi.fn(async (input: any, init?: any) => {
     const url = typeof input === "string" ? input : (input?.url ?? String(input));
@@ -59,6 +73,11 @@ export function mockApi(opts: ApiOpts = {}) {
       const idx = planCalls++;
       return (opts.plan ?? (() => okJson(feasible(PLAN_A))))(body, idx);
     }
+    if (method === "POST" && url === `${BASE}/ask`) {
+      const body = JSON.parse(init.body);
+      const idx = askCalls++;
+      return (opts.ask ?? (() => okJson(chatReply("ok"))))(body, idx);
+    }
     tracking.unexpected.push(`${method} ${url}`);
     throw new TypeError("unexpected request " + method + " " + url);
   });
@@ -87,6 +106,8 @@ export async function setupApp(opts: ApiOpts = {}) {
     if (!api.isCoursesSettled()) throw new Error("courses not requested/settled yet");
   });
   await settle();
+  // The chat is the home page; the plan form lives on its own tab.
+  await user.click(screen.getByRole("button", { name: "Plan" }));
   return { api, user };
 }
 
