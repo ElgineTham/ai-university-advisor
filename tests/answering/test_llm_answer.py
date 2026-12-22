@@ -207,7 +207,7 @@ def test_ac9_create_called_once_with_exact_kwargs():
     llm = AnthropicLLM(model="m-test", max_tokens=50, client=client)
     out = llm("SYS", "USER")
     assert out == "hi"
-    assert client.calls == [dict(model="m-test", max_tokens=50, temperature=0, system="SYS",
+    assert client.calls == [dict(model="m-test", max_tokens=50, system="SYS",
                                  messages=[{"role": "user", "content": "USER"}])]
 
 

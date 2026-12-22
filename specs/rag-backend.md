@@ -73,7 +73,7 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
 - `AnthropicLLM(model: str | None = None, max_tokens: int = 1024, client=None)`:
   - **Model:** `model` if given, else env `ADVISOR_LLM_MODEL`, else the module constant `DEFAULT_MODEL`. The developer picks a current Claude model id from Anthropic's docs and names it in the README.
   - **Client:** if `client` is `None`, `ANTHROPIC_API_KEY` must be set and non-empty, otherwise `LLMNotConfigured` is raised at construction. It then creates `anthropic.Anthropic()`. If `client` is given, no key is needed.
-  - `__call__(system, user)` calls `client.messages.create(model=<model>, max_tokens=<max_tokens>, temperature=0, system=system, messages=[{"role": "user", "content": user}])`. It returns the `.text` of all content blocks with `type == "text"`, concatenated in order.
+  - `__call__(system, user)` calls `client.messages.create(model=<model>, max_tokens=<max_tokens>, system=system, messages=[{"role": "user", "content": user}])`. No other keyword arguments are sent; in particular no `temperature`, which the `anthropic` SDK no longer accepts. It returns the `.text` of all content blocks with `type == "text"`, concatenated in order.
   - Any exception raised by `messages.create` is re-raised as `LLMError`, with the original message in its message.
   - `model` is a read-only attribute.
 
@@ -269,7 +269,8 @@ A student asks a question about the UW CS B.S. and gets an answer written only f
   - a reply with no `[n]`, or only out-of-range `[0]` / `[4]` with 3 sources, gives `refusal_reason="uncited"`;
   - a retriever returning `[]` gives `refusal_reason="no_sources"`, the llm is never called, and `raw` is `None`.
 - AC-9: `AnthropicLLM(model="m-test", max_tokens=50, client=fake)`:
-  - Calling it with `("SYS","USER")` calls `fake.messages.create` once with exactly `model="m-test", max_tokens=50, temperature=0, system="SYS", messages=[{"role":"user","content":"USER"}]`.
+  - Calling it with `("SYS","USER")` calls `fake.messages.create` once with exactly `model="m-test", max_tokens=50, system="SYS", messages=[{"role":"user","content":"USER"}]`.
+  - Every keyword argument it sends is a parameter of the installed SDK's `anthropic.resources.messages.Messages.create` (checked by signature, with no network call). The same holds for the calls made by `advisor.agent.Agent`.
   - It returns the concatenated text of the `type=="text"` blocks, skipping other block types.
   - With `model=None` and env `ADVISOR_LLM_MODEL=m-env`, `.model == "m-env"`. With neither set, `.model == DEFAULT_MODEL`, which is a non-empty str.
 - AC-10: `POST /ask` with an injected answerer returning an `Answer` with 2 retrieved and 1 citation gives 200, with exactly the 4 keys and the shapes and order from the contract. The answerer received the stripped question (`"  hi  "` → `"hi"`).
