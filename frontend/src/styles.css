@@ -703,11 +703,19 @@ button.course:hover {
   padding: 0.625rem 0.875rem;
 }
 
-.msg.advisor {
+.advisor-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.875rem 1rem;
+}
+
+/* Room to stream: empty page below the card, so that the question, or a tall
+   question's answer, can be scrolled to the top of the screen. The 5rem is no
+   more than what follows the item (the gap and the smallest message box). */
+.msg.advisor[data-fill] {
+  min-height: calc(100vh - 5rem);
+  min-height: calc(100dvh - 5rem);
 }
 
 .handoff {

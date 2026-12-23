@@ -10,6 +10,7 @@ An AI advisor for University of Washington students. The AI handles routine ques
 - Adds general-education slots (for example "take one A&H") to reach 180 credits.
 - Looks up a course's prerequisites and what it unlocks.
 - Answers questions about UW CS admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
+- Has a website with a chat (the home page) and a Plan tab. Chat answers stream in as they are written, with progress messages, and you can ask follow-up questions.
 
 ## Quick start
 
@@ -37,9 +38,16 @@ curl -X POST http://127.0.0.1:8000/ask \
   -d '{"question": "How do I apply to the Allen School as a transfer student?"}'
 ```
 
-The default model is `claude-sonnet-5-5`; set `ADVISOR_LLM_MODEL` to change it.
+#### How it works
 
-Check answer quality with `python3 -m advisor.knowledge.evaluate` (add `--retrieval-only` to skip Claude; no key needed).
+An orchestrator replies to greetings, refuses private or off-topic requests, asks for a missing start or graduation quarter, and hands everything else to an advisor agent. The advisor uses the search, course and planner tools, then the orchestrator writes and streams the answer with sources.
+
+- `POST /ask` returns the whole answer.
+- `POST /ask/stream` takes the same body and sends progress and text, one JSON object per line.
+
+Both agents default to `claude-sonnet-5-6`; change them with `ADVISOR_ORCHESTRATOR_MODEL` and `ADVISOR_AGENT_MODEL`. `ADVISOR_LLM_MODEL` (default `claude-sonnet-5-5`) covers only the evaluation judge and the older single-agent and knowledge-answer code.
+
+Check the whole advisor with `python3 -m advisor.agent.evaluate` (needs a key and costs API credit). Check the knowledge answers alone with `python3 -m advisor.knowledge.evaluate` (add `--retrieval-only` to skip Claude; no key needed).
 
 ### Website
 
@@ -48,10 +56,12 @@ npm --prefix frontend install
 npm --prefix frontend run dev
 ```
 
-Run the tests with `python3 -m pytest tests/`.
+Then open http://localhost:5173 with the API running. The site expects the API on port 8000; set `VITE_API_URL` to change that. The API only accepts the site from port 5173.
+
+Run the tests with `python3 -m pytest tests/` and `npm --prefix frontend test`.
 
 ## Status
 
-The planner, UW CS data, web API, website, knowledge base and question answering (`/ask`) are done. Next: tools so the AI can look up courses and build plans, then the chat page.
+The planner, UW CS data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
 
 This is not an official UW tool. Confirm your plan with an advisor.

@@ -6,21 +6,23 @@ import json
 import os
 import threading
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterator
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
-from advisor.agent import Agent, AgentAnswer, _check_history
+from advisor.advisor_agent import AdvisorAgent
+from advisor.agent import AgentAnswer, _check_history
 from advisor.knowledge.errors import (
     KnowledgeError,
     LLMError,
     LLMNotConfigured,
 )
+from advisor.orchestrator import Orchestrator
 from advisor.tools import Toolbox
 from advisor.planner import (
     CatalogError,
@@ -122,14 +124,89 @@ def _validate_ask_body(data) -> tuple[str, list | None]:
     return q, history
 
 
-def _build_default_answerer(catalog_path) -> Callable[..., AgentAnswer]:
+def _build_default_orchestrator(catalog_path) -> Orchestrator:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
-    return Agent(Toolbox(catalog_path=catalog_path)).ask
+    return Orchestrator([AdvisorAgent(Toolbox(catalog_path=catalog_path))])
+
+
+def _failure(e: Exception) -> tuple[int, str, str]:
+    """(HTTP status, error code, message) for a failed question."""
+    if isinstance(e, LLMNotConfigured):
+        return 503, "llm_not_configured", str(e) or "llm_not_configured"
+    if isinstance(e, LLMError):
+        return 502, "llm_error", str(e) or "llm_error"
+    if isinstance(e, KnowledgeError):
+        return 503, "knowledge_base_unavailable", str(e) or "knowledge_base_unavailable"
+    return 503, "internal_error", "Unexpected error while answering."
+
+
+def _answer_body(ans: AgentAnswer) -> dict:
+    retrieved, seen = [], set()
+    for src in ans.sources:
+        if src.kind == "chunk" and src.id not in seen:
+            seen.add(src.id)
+            retrieved.append({"id": src.id, "title": src.title,
+                              "source": src.source})
+    return {
+        "answer": ans.answer,
+        "status": ans.status,
+        "refused": ans.status == "refused",
+        "refusal_reason": ans.refusal_reason,
+        "citations": [
+            {"n": c.n, "kind": c.kind, "id": c.id, "title": c.title,
+             "source": c.source}
+            for c in ans.citations
+        ],
+        "retrieved": retrieved,
+        "tool_calls": [
+            {"name": t.name, "input": t.input, "ok": t.ok}
+            for t in ans.tool_calls
+        ],
+    }
+
+
+def _line(body: dict) -> str:
+    return json.dumps(body) + "\n"
+
+
+async def _ndjson(start: Callable[[], Iterator[dict]]):
+    """One line per event, ending with a done or an error line."""
+    events = None
+    try:
+        # The iterator blocks, so each step runs in a worker thread.
+        events = await run_in_threadpool(lambda: iter(start()))
+        while True:
+            event = await run_in_threadpool(next, events, None)
+            if event is None:
+                raise RuntimeError("the stream ended without an answer")
+            if event["type"] == "done":
+                yield _line({"type": "done",
+                             "result": _answer_body(event["answer"])})
+                return
+            yield _line(event)
+    except Exception as e:
+        _, code, message = _failure(e)
+        yield _line({"type": "error", "error": code, "message": message})
+    finally:
+        # Also reached when the client goes away: no further steps are run.
+        close = getattr(events, "close", None)
+        if close is not None:
+            close()
+
+
+class _LineResponse(StreamingResponse):
+    async def __call__(self, scope, receive, send) -> None:
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            # A failed send leaves the generator open.
+            await self.body_iterator.aclose()
 
 
 def create_app(catalog_path: str | os.PathLike,
-               answerer: Callable[..., AgentAnswer] | None = None) -> FastAPI:
+               answerer: Callable[..., AgentAnswer] | None = None,
+               streamer: Callable[..., Iterator[dict]] | None = None) -> FastAPI:
     with open(catalog_path, "r", encoding="utf-8") as f:
         text = f.read()
     try:
@@ -231,63 +308,52 @@ def create_app(catalog_path: str | os.PathLike,
     default_cache: list = []
     build_lock = threading.Lock()
 
-    def get_answerer():
-        if answerer is not None:
-            return answerer
+    def default_orchestrator() -> Orchestrator:
         with build_lock:
             if not default_cache:
-                default_cache.append(_build_default_answerer(catalog_path))
+                default_cache.append(_build_default_orchestrator(catalog_path))
             return default_cache[0]
 
     def call_answerer(q: str, history: list | None) -> AgentAnswer:
-        if not history:
-            return get_answerer()(q)
-        return get_answerer()(q, history)
+        answer = answerer or default_orchestrator().ask
+        return answer(q, history) if history else answer(q)
 
-    @app.post("/ask")
-    async def post_ask(request: Request):
+    def call_streamer(q: str, history: list | None) -> Iterator[dict]:
+        stream = streamer or default_orchestrator().stream
+        return stream(q, history) if history else stream(q)
+
+    async def read_question(request: Request):
+        """Return ((question, history), None), or (None, the 422 response)."""
         body = await request.body()
         try:
             data = json.loads(body)
         except (ValueError, RecursionError):
-            return _error(422, "invalid_input", "request body is not valid JSON")
+            return None, _error(422, "invalid_input",
+                                "request body is not valid JSON")
         try:
-            question, history = _validate_ask_body(data)
+            return _validate_ask_body(data), None
         except ValueError as e:
-            return _error(422, "invalid_input", str(e))
+            return None, _error(422, "invalid_input", str(e))
+
+    @app.post("/ask")
+    async def post_ask(request: Request):
+        asked, invalid = await read_question(request)
+        if invalid is not None:
+            return invalid
         try:
-            ans = await run_in_threadpool(call_answerer, question, history)
-        except LLMNotConfigured as e:
-            return _error(503, "llm_not_configured", str(e))
-        except LLMError as e:
-            return _error(502, "llm_error", str(e))
-        except KnowledgeError as e:
-            return _error(503, "knowledge_base_unavailable", str(e))
-        except Exception:
-            return _error(503, "internal_error",
-                          "Unexpected error while answering.")
-        retrieved, seen = [], set()
-        for src in ans.sources:
-            if src.kind == "chunk" and src.id not in seen:
-                seen.add(src.id)
-                retrieved.append({"id": src.id, "title": src.title,
-                                  "source": src.source})
-        return _json(200, {
-            "answer": ans.answer,
-            "status": ans.status,
-            "refused": ans.status == "refused",
-            "refusal_reason": ans.refusal_reason,
-            "citations": [
-                {"n": c.n, "kind": c.kind, "id": c.id, "title": c.title,
-                 "source": c.source}
-                for c in ans.citations
-            ],
-            "retrieved": retrieved,
-            "tool_calls": [
-                {"name": t.name, "input": t.input, "ok": t.ok}
-                for t in ans.tool_calls
-            ],
-        })
+            ans = await run_in_threadpool(call_answerer, *asked)
+        except Exception as e:
+            return _error(*_failure(e))
+        return _json(200, _answer_body(ans))
+
+    @app.post("/ask/stream")
+    async def post_ask_stream(request: Request):
+        asked, invalid = await read_question(request)
+        if invalid is not None:
+            return invalid
+        return _LineResponse(_ndjson(lambda: call_streamer(*asked)),
+                             media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache"})
 
     return app
 

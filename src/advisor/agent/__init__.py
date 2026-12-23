@@ -123,6 +123,47 @@ def _without_citations(text: str) -> str:
     return re.sub(r"\s*\[\d+\]", "", text).strip() or "(no text)"
 
 
+def _prepare(question, history) -> tuple[str, list[dict]]:
+    """Return (question, messages to send), or raise ValueError(message)."""
+    if not isinstance(question, str):
+        raise ValueError("question must be a str")
+    q = question.strip()
+    if not q or len(q) > 1000:
+        raise ValueError("question must be 1-1000 characters")
+    messages = _check_history(history)
+    for m in messages:
+        if m["role"] == "assistant":
+            m["content"] = _without_citations(m["content"])
+    messages.append({"role": "user", "content": q})
+    return q, messages
+
+
+def _execute(toolbox, block, sources, tool_calls) -> tuple[str, bool]:
+    """Run one tool call. Records it and its sources; returns (content, is_error)."""
+    name, inp = block.name, block.input
+    res = toolbox.run(name, inp)
+    tool_calls.append(ToolCall(name, inp, res.ok, res.content))
+    if not res.ok:
+        return json.dumps(res.content), True
+    if name == "search_knowledge":
+        items = res.content.get("results", [])
+        if not items:
+            return "No results.", False
+        parts = []
+        for it in items:
+            n = len(sources) + 1
+            text = f"[{n}] {it['title']} ({it['source']})\n{it['text']}"
+            sources.append(Source(n, "chunk", it["id"], it["title"],
+                                  it["source"], text))
+            parts.append(text)
+        return "\n\n".join(parts), False
+    if name in ("get_course", "get_unlocks", "make_plan"):
+        s = Agent._tool_source(len(sources) + 1, name, inp, res.content)
+        sources.append(s)
+        return s.text, False
+    return json.dumps(res.content), False
+
+
 class Agent:
     def __init__(self, toolbox, client=None, model=None, max_tokens=2048,
                  max_steps=5):
@@ -174,42 +215,9 @@ class Agent:
                 + json.dumps(content, ensure_ascii=False))
         return Source(n, "tool", sid, title, src, text)
 
-    def _execute(self, block, sources, tool_calls):
-        name, inp = block.name, block.input
-        res = self._toolbox.run(name, inp)
-        tool_calls.append(ToolCall(name, inp, res.ok, res.content))
-        if not res.ok:
-            return json.dumps(res.content), True
-        if name == "search_knowledge":
-            items = res.content.get("results", [])
-            if not items:
-                return "No results.", False
-            parts = []
-            for it in items:
-                n = len(sources) + 1
-                text = f"[{n}] {it['title']} ({it['source']})\n{it['text']}"
-                sources.append(Source(n, "chunk", it["id"], it["title"],
-                                      it["source"], text))
-                parts.append(text)
-            return "\n\n".join(parts), False
-        if name in ("get_course", "get_unlocks", "make_plan"):
-            s = self._tool_source(len(sources) + 1, name, inp, res.content)
-            sources.append(s)
-            return s.text, False
-        return json.dumps(res.content), False
-
     def ask(self, question: str,
             history: list[dict] | None = None) -> AgentAnswer:
-        if not isinstance(question, str):
-            raise ValueError("question must be a str")
-        q = question.strip()
-        if not q or len(q) > 1000:
-            raise ValueError("question must be 1-1000 characters")
-        messages = _check_history(history)
-        for m in messages:
-            if m["role"] == "assistant":
-                m["content"] = _without_citations(m["content"])
-        messages.append({"role": "user", "content": q})
+        q, messages = _prepare(question, history)
         sources: list[Source] = []
         tool_calls: list[ToolCall] = []
         rounds = 0
@@ -232,7 +240,8 @@ class Agent:
                                    [], sources, tool_calls, None)
             results = []
             for b in uses:
-                content, is_err = self._execute(b, sources, tool_calls)
+                content, is_err = _execute(self._toolbox, b, sources,
+                                           tool_calls)
                 results.append({"type": "tool_result", "tool_use_id": b.id,
                                 "content": content, "is_error": is_err})
             messages.append({"role": "assistant", "content": blocks})

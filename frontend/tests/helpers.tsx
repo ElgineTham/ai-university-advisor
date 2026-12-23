@@ -26,10 +26,72 @@ export interface ApiOpts {
   plan?: (body: any, callIndex: number) => Response | Promise<Response>;
   details?: (id: string) => Response | Promise<Response>;
   startingPoints?: unknown[] | "http500" | "reject";
-  ask?: (body: any, callIndex: number) => Response | Promise<Response>;
+  /** Answers POST /ask/stream (specs/orchestrator.md): see okStream, errorStream, liveStream. */
+  ask?: (body: any, callIndex: number, init: RequestInit) => Response | Promise<Response>;
 }
 
-/** A well-formed POST /ask 200 body. */
+/** A 200 NDJSON response whose whole body is these lines. */
+export function ndjson(...lines: unknown[]): Response {
+  return new Response(lines.map((l) => JSON.stringify(l) + "\n").join(""), {
+    status: 200,
+    headers: { "Content-Type": "application/x-ndjson" },
+  });
+}
+/** A stream holding only the final result: a reply without deltas. */
+export const okStream = (result: unknown) => ndjson({ type: "done", result });
+export const errorStream = (error: string, message: string) =>
+  ndjson({ type: "error", error, message });
+
+/** A response body the test writes to piece by piece, and can break or see aborted. */
+export function liveStream({ honorAbort = true } = {}) {
+  let ctrl!: ReadableStreamDefaultController<Uint8Array>;
+  let open = true;
+  let signal: AbortSignal | undefined;
+  const body = new ReadableStream<Uint8Array>({
+    start(c) {
+      ctrl = c;
+    },
+    cancel() {
+      open = false;
+    },
+  });
+  const enc = new TextEncoder();
+  const bytes = (b: Uint8Array) => {
+    if (open) ctrl.enqueue(b);
+  };
+  return {
+    respond(init?: RequestInit): Response {
+      signal = init?.signal ?? undefined;
+      if (honorAbort) {
+        signal?.addEventListener("abort", () => {
+          if (!open) return;
+          open = false;
+          ctrl.error(new DOMException("The operation was aborted.", "AbortError"));
+        });
+      }
+      return new Response(body, {
+        status: 200,
+        headers: { "Content-Type": "application/x-ndjson" },
+      });
+    },
+    signal: () => signal,
+    bytes,
+    text: (t: string) => bytes(enc.encode(t)),
+    line: (l: unknown) => bytes(enc.encode(JSON.stringify(l) + "\n")),
+    close() {
+      if (!open) return;
+      open = false;
+      ctrl.close();
+    },
+    fail() {
+      if (!open) return;
+      open = false;
+      ctrl.error(new TypeError("network error"));
+    },
+  };
+}
+
+/** A well-formed result: the POST /ask 200 body, and the `result` of a done line. */
 export const chatReply = (answer: string, extra: Record<string, unknown> = {}) => ({
   answer,
   status: "answered",
@@ -73,10 +135,10 @@ export function mockApi(opts: ApiOpts = {}) {
       const idx = planCalls++;
       return (opts.plan ?? (() => okJson(feasible(PLAN_A))))(body, idx);
     }
-    if (method === "POST" && url === `${BASE}/ask`) {
+    if (method === "POST" && url === `${BASE}/ask/stream`) {
       const body = JSON.parse(init.body);
       const idx = askCalls++;
-      return (opts.ask ?? (() => okJson(chatReply("ok"))))(body, idx);
+      return (opts.ask ?? (() => okStream(chatReply("ok"))))(body, idx, init);
     }
     tracking.unexpected.push(`${method} ${url}`);
     throw new TypeError("unexpected request " + method + " " + url);

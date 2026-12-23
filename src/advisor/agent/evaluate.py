@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from advisor.agent import Agent
+from advisor.advisor_agent import AdvisorAgent
 from advisor.knowledge.errors import EvalError, KnowledgeError
 from advisor.knowledge.evaluate import (
     FAITHFULNESS_PROMPT,
@@ -19,6 +19,7 @@ from advisor.knowledge.evaluate import (
     load_gold,
 )
 from advisor.knowledge.llm import AnthropicLLM
+from advisor.orchestrator import Orchestrator
 from advisor.tools import Toolbox
 
 AGENT_TARGETS = {
@@ -332,7 +333,7 @@ def main(argv=None) -> int:
             gold = gold[:args.limit]
             tool_gold = tool_gold[:max(0, args.limit - len(gold))]
         toolbox = Toolbox()
-        agent = Agent(toolbox)
+        agent = Orchestrator([AdvisorAgent(toolbox)])
         judge = None if args.no_judge else AnthropicLLM()
         report = evaluate_agent(gold, tool_gold, agent.ask, toolbox, judge)
     except KnowledgeError as e:

@@ -1,12 +1,16 @@
-/** specs/chat-page.md, website. AC ids in test names are from that spec. */
+/**
+ * specs/chat-page.md, website. AC ids in test names are from that spec.
+ * The site now posts to /ask/stream (specs/orchestrator.md), so replies are NDJSON streams;
+ * what is specific to streaming is in stream.test.tsx.
+ */
 import { act, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "../src/App";
 import { BASE, PLAN_A, feasible } from "./fixtures";
 import {
-  chatReply, deferred, fireEvent, jsonResponse, mockApi, norm, okJson, screen, setNum, settle,
-  ui, waitFor, within, type ApiOpts, type User,
+  chatReply, deferred, errorStream, fireEvent, jsonResponse, mockApi, norm, okJson, okStream,
+  screen, setNum, settle, ui, waitFor, within, type ApiOpts, type User,
 } from "./helpers";
 
 const DISCLAIMER =
@@ -72,10 +76,10 @@ async function exchange(user: User, question: string, shown: string) {
 }
 
 const answers = (...list: string[]) => (_b: unknown, i: number) =>
-  okJson(chatReply(list[i] ?? `reply ${i}`));
+  okStream(chatReply(list[i] ?? `reply ${i}`));
 
 async function showAnswer(answer: string, extra: Record<string, unknown> = {}) {
-  const ctx = await setupChat({ ask: () => okJson(chatReply(answer, extra)) });
+  const ctx = await setupChat({ ask: () => okStream(chatReply(answer, extra)) });
   await send(ctx.user, "question here");
   await waitFor(() => expect(ctx.api.posts()).toHaveLength(1));
   await settle();
@@ -151,7 +155,7 @@ describe("contract: tabs and layout", () => {
     const { user } = await setupChat({ ask: () => d.promise });
     await send(user, "slow one");
     await user.click(tab("Plan"));
-    await act(async () => d.resolve(okJson(chatReply("late but kept"))));
+    await act(async () => d.resolve(okStream(chatReply("late but kept"))));
     await settle();
     await user.click(tab("Chat"));
     await waitFor(() => expect(logText()).toContain("late but kept"));
@@ -178,9 +182,9 @@ describe("contract: before the first message", () => {
     expect(logText()).toContain(text);
     expect(thinking()).toHaveLength(1);
     expect(api.posts()).toHaveLength(1);
-    expect(String(api.posts()[0][0])).toBe(`${BASE}/ask`);
+    expect(String(api.posts()[0][0])).toBe(`${BASE}/ask/stream`);
     expect(api.bodies()[0]).toEqual({ question: text });
-    await act(async () => d.resolve(okJson(chatReply("example answer"))));
+    await act(async () => d.resolve(okStream(chatReply("example answer"))));
     await waitFor(() => expect(logText()).toContain("example answer"));
     for (const e of EXAMPLES) expect(example(e)).toBeNull();
   });
@@ -197,10 +201,10 @@ describe("sending", () => {
     expect(newChat()).not.toBeNull();
     expect(api.posts()).toHaveLength(1);
     const [url, init] = api.posts()[0];
-    expect(String(url)).toBe(`${BASE}/ask`);
+    expect(String(url)).toBe(`${BASE}/ask/stream`);
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
     expect(JSON.parse(init.body)).toEqual({ question: "What is CSE 311?" });
-    await act(async () => d.resolve(okJson(chatReply("Foundations of Computing."))));
+    await act(async () => d.resolve(okStream(chatReply("Foundations of Computing."))));
     await waitFor(() => expect(logText()).toContain("Foundations of Computing."));
     expect(thinking()).toHaveLength(0);
     const t = logText();
@@ -217,7 +221,7 @@ describe("sending", () => {
   it("while waiting, typing works but nothing else can be sent", async () => {
     const d = deferred<Response>();
     const { api, user } = await setupChat({
-      ask: (_b, i) => (i ? okJson(chatReply("two")) : d.promise),
+      ask: (_b, i) => (i ? okStream(chatReply("two")) : d.promise),
     });
     await send(user, "one");
     expect(box()).toBeEnabled();
@@ -232,7 +236,7 @@ describe("sending", () => {
     }
     expect(api.posts()).toHaveLength(1);
     expect(box()).toHaveValue("next draft");
-    await act(async () => d.resolve(okJson(chatReply("first done"))));
+    await act(async () => d.resolve(okStream(chatReply("first done"))));
     await waitFor(() => expect(logText()).toContain("first done"));
     expect(box()).toHaveValue("next draft");
     expect(sendBtn()).toBeEnabled();
@@ -438,7 +442,7 @@ describe("AC-9 history", () => {
   });
 
   it("AC-9 only the last 10 completed exchanges are sent, oldest first", async () => {
-    const { api, user } = await setupChat({ ask: (_b, i) => okJson(chatReply(`answer-${i}.`)) });
+    const { api, user } = await setupChat({ ask: (_b, i) => okStream(chatReply(`answer-${i}.`)) });
     for (let i = 0; i < 13; i++) await exchange(user, `question-${i}.`, `answer-${i}.`);
     const pairs = (from: number, to: number) => {
       const out = [];
@@ -663,7 +667,7 @@ describe("AC-11 reply kinds", () => {
       chatReply("Welcome.", { status: "chat" }),
     ];
     const { api, user } = await setupChat({
-      ask: (_b, i) => okJson(kinds[i] ?? chatReply("end.")),
+      ask: (_b, i) => okStream(kinds[i] ?? chatReply("end.")),
     });
     await exchange(user, "q1", "No records.");
     await exchange(user, "q2", "Which quarter?");
@@ -683,21 +687,22 @@ describe("AC-15 errors", () => {
 
   const cases: [string, () => Response | Promise<Response>, string][] = [
     ["network failure", () => Promise.reject(new TypeError("Failed to fetch")), NETWORK_MSG],
-    ["llm_not_configured", apiError(503, "llm_not_configured", "server text"), SETUP_MSG],
+    ["llm_not_configured", () => errorStream("llm_not_configured", "server text"), SETUP_MSG],
     ["422", apiError(422, "invalid_input", "question is weird."), "question is weird."],
-    ["502 llm_error", apiError(502, "llm_error", "secret upstream detail"), GENERIC_MSG],
-    ["503 knowledge base", apiError(503, "knowledge_base_unavailable", "kb detail"), GENERIC_MSG],
-    ["503 internal", apiError(503, "internal_error", "Unexpected error."), GENERIC_MSG],
+    ["llm_error line", () => errorStream("llm_error", "secret upstream detail"), GENERIC_MSG],
+    ["knowledge base line", () => errorStream("knowledge_base_unavailable", "kb detail"),
+      GENERIC_MSG],
+    ["internal_error line", () => errorStream("internal_error", "Unexpected error."), GENERIC_MSG],
     ["500 text", () => new Response("Internal Server Error", { status: 500 }), GENERIC_MSG],
     ["404", () => jsonResponse(404, { detail: "Not Found" }), GENERIC_MSG],
     ["200 not JSON", raw("<html>oops</html>"), GENERIC_MSG],
     ["200 null", raw("null"), GENERIC_MSG],
     ["200 array", raw("[]"), GENERIC_MSG],
     ["200 empty object", raw("{}"), GENERIC_MSG],
-    ["200 no answer", () => okJson({ ...chatReply("x"), answer: undefined }), GENERIC_MSG],
-    ["200 numeric answer", () => okJson({ ...chatReply("x"), answer: 42 }), GENERIC_MSG],
-    ["200 unknown status", () => okJson(chatReply("x", { status: "weird" })), GENERIC_MSG],
-    ["200 citations not a list", () => okJson(chatReply("x", { citations: "none" })), GENERIC_MSG],
+    ["200 no answer", () => okStream({ ...chatReply("x"), answer: undefined }), GENERIC_MSG],
+    ["200 numeric answer", () => okStream({ ...chatReply("x"), answer: 42 }), GENERIC_MSG],
+    ["200 unknown status", () => okStream(chatReply("x", { status: "weird" })), GENERIC_MSG],
+    ["200 citations not a list", () => okStream(chatReply("x", { citations: "none" })), GENERIC_MSG],
   ];
 
   it.each(cases)(
@@ -718,8 +723,8 @@ describe("AC-15 errors", () => {
 
   const failSecond = (_b: unknown, i: number) =>
     i === 1
-      ? jsonResponse(502, { error: "llm_error", message: "x" })
-      : okJson(chatReply(`good-${i}.`));
+      ? errorStream("llm_error", "x")
+      : okStream(chatReply(`good-${i}.`));
 
   it("AC-15 Try again resends the same body without repeating the message", async () => {
     const d = deferred<Response>();
@@ -741,7 +746,7 @@ describe("AC-15 errors", () => {
       ],
     });
     expect(count(logText(), "second one")).toBe(1);
-    await act(async () => d.resolve(okJson(chatReply("recovered."))));
+    await act(async () => d.resolve(okStream(chatReply("recovered."))));
     await waitFor(() => expect(logText()).toContain("recovered."));
     expect(norm(chat())).not.toContain(GENERIC_MSG);
     expect(retry()).toBeNull();
@@ -797,8 +802,8 @@ describe("AC-15 failed message after a new one", () => {
     const { user } = await setupChat({
       ask: (_b, i) =>
         i === 0
-          ? jsonResponse(502, { error: "llm_error", message: "x" })
-          : okJson(chatReply("works now.")),
+          ? errorStream("llm_error", "x")
+          : okStream(chatReply("works now.")),
     });
     await send(user, "doomed question");
     await waitFor(() => expect(retry()).not.toBeNull());
@@ -860,7 +865,7 @@ describe("AC-12 and AC-20 New chat", () => {
     const first = deferred<Response>();
     const second = deferred<Response>();
     const { api, user } = await setupChat({
-      ask: (_b, i) => [first.promise, second.promise][i] ?? okJson(chatReply("third reply")),
+      ask: (_b, i) => [first.promise, second.promise][i] ?? okStream(chatReply("third reply")),
     });
     await send(user, "abandoned question");
     await user.click(newChat()!);
@@ -869,7 +874,7 @@ describe("AC-12 and AC-20 New chat", () => {
     expect(api.posts()).toHaveLength(2);
     expect(api.bodies()[1]).toEqual({ question: "current question" });
 
-    await act(async () => first.resolve(okJson(chatReply("stale reply"))));
+    await act(async () => first.resolve(okStream(chatReply("stale reply"))));
     await settle();
     expect(norm(chat())).not.toContain("stale reply");
     expect(logText()).not.toContain("abandoned question");
@@ -877,7 +882,7 @@ describe("AC-12 and AC-20 New chat", () => {
     setText("too soon");
     expect(sendBtn()).toBeDisabled();
 
-    await act(async () => second.resolve(okJson(chatReply("current reply"))));
+    await act(async () => second.resolve(okStream(chatReply("current reply"))));
     await waitFor(() => expect(logText()).toContain("current reply"));
     await exchange(user, "follow up", "third reply");
     expect(api.bodies()[2].history).toEqual([
@@ -891,7 +896,7 @@ describe("AC-12 and AC-20 New chat", () => {
     const { user } = await setupChat({ ask: () => d.promise });
     await send(user, "abandoned question");
     await user.click(newChat()!);
-    await act(async () => d.resolve(okJson(chatReply("stale reply"))));
+    await act(async () => d.resolve(okStream(chatReply("stale reply"))));
     await settle();
     expect(norm(chat())).not.toContain("stale reply");
     expect(newChat()).toBeNull();
@@ -901,7 +906,7 @@ describe("AC-12 and AC-20 New chat", () => {
   it("AC-20 a late failure is ignored too", async () => {
     const d = failing();
     const { api, user } = await setupChat({
-      ask: (_b, i) => (i === 0 ? d.promise : okJson(chatReply("works"))),
+      ask: (_b, i) => (i === 0 ? d.promise : okStream(chatReply("works"))),
     });
     await send(user, "abandoned question");
     await user.click(newChat()!);
@@ -922,7 +927,7 @@ describe("AC-22 memory only", () => {
     const replace = vi.spyOn(window.history, "replaceState");
     const href = window.location.href;
     const { user, view } = await setupChat({
-      ask: (_b, i) => (i === 1 ? jsonResponse(500, {}) : okJson(chatReply("remember me"))),
+      ask: (_b, i) => (i === 1 ? jsonResponse(500, {}) : okStream(chatReply("remember me"))),
     });
     await exchange(user, "private question", "remember me");
     await send(user, "failing one");
@@ -955,7 +960,7 @@ describe("contract: scrolling", () => {
     await send(user, "scroll question");
     expect(spy).toHaveBeenCalled();
     spy.mockClear();
-    await act(async () => d.resolve(okJson(chatReply("scroll reply"))));
+    await act(async () => d.resolve(okStream(chatReply("scroll reply"))));
     await waitFor(() => expect(logText()).toContain("scroll reply"));
     await waitFor(() => expect(spy).toHaveBeenCalled());
   });
@@ -975,7 +980,7 @@ function adviserBox(answer: string) {
 
 describe("AC-27 off-topic replies and the adviser link", () => {
   it("AC-27 an off-topic refusal shows its text with no adviser box or link", async () => {
-    const { user } = await setupChat({ ask: () => okJson(offTopic()) });
+    const { user } = await setupChat({ ask: () => okStream(offTopic()) });
     await exchange(user, "what's the weather?", OFF_TOPIC_MSG);
     expect(logText()).not.toContain(ADVISER);
     expect(logText()).not.toContain(LINK_NAME);
@@ -988,7 +993,7 @@ describe("AC-27 off-topic replies and the adviser link", () => {
     "AC-27 a %s refusal shows the box ending with the adviser link",
     async (reason) => {
       const text = "I can't answer that one.";
-      const { user } = await setupChat({ ask: () => okJson(refusal(text, reason)) });
+      const { user } = await setupChat({ ask: () => okStream(refusal(text, reason)) });
       await exchange(user, "question here", text);
       expect(adviserLinks()).toHaveLength(1);
       const link = adviserLinks()[0];
@@ -1006,7 +1011,7 @@ describe("AC-27 off-topic replies and the adviser link", () => {
     const evil = "https://evil.example/advising";
     const text = `Go to ${evil} instead.`;
     const { user } = await setupChat({
-      ask: () => okJson(refusal(text, "llm", { adviser_url: evil, link: evil })),
+      ask: () => okStream(refusal(text, "llm", { adviser_url: evil, link: evil })),
     });
     await exchange(user, "question here", "instead.");
     expect(adviserLinks()).toHaveLength(1);
@@ -1026,7 +1031,7 @@ describe("AC-27 off-topic replies and the adviser link", () => {
 
   it("AC-27 only the non-off-topic refusal in a conversation gets the box", async () => {
     const { user } = await setupChat({
-      ask: (_b, i) => okJson(i === 0 ? offTopic() : refusal("No records.", "llm")),
+      ask: (_b, i) => okStream(i === 0 ? offTopic() : refusal("No records.", "llm")),
     });
     await exchange(user, "weather?", OFF_TOPIC_MSG);
     await exchange(user, "my GPA?", "No records.");
@@ -1039,7 +1044,7 @@ describe("AC-27 off-topic replies and the adviser link", () => {
 describe("AC-29 off-topic history", () => {
   it("AC-29 an off-topic exchange is sent as history like any other", async () => {
     const { api, user } = await setupChat({
-      ask: (_b, i) => okJson(i === 0 ? offTopic() : chatReply("next reply")),
+      ask: (_b, i) => okStream(i === 0 ? offTopic() : chatReply("next reply")),
     });
     await exchange(user, "weather?", OFF_TOPIC_MSG);
     await exchange(user, "and CSE 311?", "next reply");
@@ -1219,7 +1224,7 @@ describe("AC-30 source titles", () => {
     const answer = "Your plan runs AU2026 to SP2030 [1].";
     const { api, user } = await setupChat({
       ask: (_b, i) =>
-        okJson(i
+        okStream(i
           ? chatReply("second reply")
           : chatReply(answer, { citations: [cite(1, "Degree planner: AU2026 to SP2030")] })),
     });
@@ -1318,7 +1323,7 @@ describe("AC-31 arrivals while the Plan tab is open", () => {
       move(500);
       await open("Plan");
       move(900);
-      await act(async () => d.resolve(okJson(chatReply("late reply"))));
+      await act(async () => d.resolve(okStream(chatReply("late reply"))));
       await settle();
       const list = await open("Chat");
       expect(restoredThenShown(list)).toBe(replyItem("late reply"));
@@ -1356,7 +1361,7 @@ describe("AC-31 arrivals while the Plan tab is open", () => {
       expect(thinking()).toHaveLength(1);
 
       log_.length = 0;
-      await act(async () => d.resolve(okJson(chatReply("eventual reply"))));
+      await act(async () => d.resolve(okStream(chatReply("eventual reply"))));
       await waitFor(() => expect(logText()).toContain("eventual reply"));
       await waitFor(() => expect(intos(log_).length).toBeGreaterThan(0));
       await settle();

@@ -1,7 +1,7 @@
 """CLI: python -m advisor.agent.evaluate (spec: specs/advisor-agent.md, AC-13).
 
-Run in-process through runpy (run_name="__main__"). Agent, Toolbox and AnthropicLLM are replaced by
-fakes in every loaded advisor module that exposes them (the module is re-executed by runpy, so the
+Run in-process through runpy (run_name="__main__"). Orchestrator, AdvisorAgent, Toolbox and
+AnthropicLLM are replaced by fakes (specs/orchestrator.md: the command evaluates Orchestrator.ask) in every loaded advisor module that exposes them (the module is re-executed by runpy, so the
 fakes are installed where its imports come from). dotenv.load_dotenv is replaced by a recorder so a
 real .env can never leak a key. No network, no key, no model download.
 """
@@ -14,7 +14,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from advisor.agent import Agent as RealAgent
 from advisor.agent.evaluate import AGENT_TARGETS, evaluate_agent, load_tool_gold
 from advisor.knowledge.errors import LLMError
 from advisor.knowledge.llm import AnthropicLLM as RealAnthropicLLM
@@ -29,21 +28,42 @@ LINE = re.compile(r"^(?P<name>[a-z_0-9@]+): (?P<val>\S+)"
                   r"(?: \(target (?P<op><=|>=) (?P<target>\S+), (?P<verdict>PASS|MISS)\))?$", re.M)
 
 RealToolbox = real_toolbox().__class__
+REAL_ORCHESTRATOR, REAL_ADVISOR = [], []  # filled by the env fixture
 
 
-class FakeAgent:
-    """Agent stand-in. behavior(question) -> AgentAnswer; records constructions and questions."""
+class FakeAdvisor:
+    """AdvisorAgent stand-in; records the toolbox it is built over."""
+    instances = []
+    name = "advisor"
+    description = "fake"
+
+    def __init__(self, toolbox=None, *args, **kw):
+        FakeAdvisor.instances.append(self)
+        self.toolbox = toolbox
+
+
+class ForbiddenAgent:
+    """The old single agent: the command must not use it any more."""
+
+    def __init__(self, *a, **kw):
+        raise AssertionError("the evaluation built advisor.agent.Agent")
+
+
+class FakeOrchestrator:
+    """Orchestrator stand-in. behavior(question) -> AgentAnswer; records constructions and
+    questions."""
     instances = []
     questions = []
     behavior = None
 
-    def __init__(self, toolbox=None, *args, **kw):
-        FakeAgent.instances.append(self)
-        self.toolbox = toolbox
+    def __init__(self, agents=None, *args, **kw):
+        FakeOrchestrator.instances.append(self)
+        self.agents = agents
 
-    def ask(self, q):
-        FakeAgent.questions.append(q)
-        return FakeAgent.behavior(q)
+    def ask(self, q, history=None):
+        assert history is None
+        FakeOrchestrator.questions.append(q)
+        return FakeOrchestrator.behavior(q)
 
 
 class FakeToolbox(RealToolbox):
@@ -89,8 +109,9 @@ def tool_answer(q, name="get_course", inp=None, cid="CSE 332"):
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    FakeAgent.instances, FakeAgent.questions = [], []
-    FakeAgent.behavior = staticmethod(good_answer)
+    FakeOrchestrator.instances, FakeOrchestrator.questions = [], []
+    FakeOrchestrator.behavior = staticmethod(good_answer)
+    FakeAdvisor.instances = []
     FakeToolbox.instances = 0
     FakeJudgeLLM.instances = 0
     FakeJudgeLLM.calls = []
@@ -105,7 +126,12 @@ def env(tmp_path, monkeypatch):
     import advisor.agent.evaluate  # noqa: F401  (make sure every module is loaded first)
     import advisor.tools  # noqa: F401
     import advisor.knowledge.llm  # noqa: F401
-    patch_name_everywhere(monkeypatch, "Agent", FakeAgent, ["advisor.agent"])
+    from advisor.advisor_agent import AdvisorAgent
+    from advisor.orchestrator import Orchestrator
+    REAL_ORCHESTRATOR[:], REAL_ADVISOR[:] = [Orchestrator], [AdvisorAgent]
+    patch_name_everywhere(monkeypatch, "Orchestrator", FakeOrchestrator, ["advisor.orchestrator"])
+    patch_name_everywhere(monkeypatch, "AdvisorAgent", FakeAdvisor, ["advisor.advisor_agent"])
+    patch_name_everywhere(monkeypatch, "Agent", ForbiddenAgent, ["advisor.agent"])
     patch_name_everywhere(monkeypatch, "Toolbox", FakeToolbox, ["advisor.tools"])
     patch_name_everywhere(monkeypatch, "AnthropicLLM", FakeJudgeLLM, ["advisor.knowledge.llm"])
     # a fake anthropic.Anthropic too, so nothing can reach the network even if the fakes are bypassed
@@ -160,11 +186,11 @@ def tool_behavior(q):
 
 def test_ac13_prints_one_line_per_target_metric_with_op_target_and_verdict(env, capsys):
     g, t = write_inputs(env.tmp)
-    FakeAgent.behavior = staticmethod(tool_behavior)
+    FakeOrchestrator.behavior = staticmethod(tool_behavior)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t)
     assert code == 0, err
     lines = lines_of(out)
-    assert FakeAgent.instances, "the fake Agent was never constructed"
+    assert FakeOrchestrator.instances, "the fake Orchestrator was never constructed"
     assert FakeToolbox.instances >= 1, "the fake Toolbox was never constructed"
     assert FakeJudgeLLM.instances >= 1, "the fake judge was never constructed"
     for name, target in AGENT_TARGETS.items():
@@ -203,7 +229,7 @@ def test_ac13_exactly_at_a_maximum_target_is_pass_and_just_above_is_miss(env, ca
             return mk_answer(q, "refusal", "refused", "llm", [], [], [], "REFUSE")
         return tool_behavior(q)
 
-    FakeAgent.behavior = staticmethod(behavior)
+    FakeOrchestrator.behavior = staticmethod(behavior)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     assert code == 0, err
     m = lines_of(out)["false_refusal_rate"]
@@ -215,8 +241,8 @@ def test_ac13_exactly_at_a_maximum_target_is_pass_and_just_above_is_miss(env, ca
             return mk_answer(q, "refusal", "refused", "llm", [], [], [], "REFUSE")
         return tool_behavior(q)
 
-    FakeAgent.behavior = staticmethod(behavior2)
-    FakeAgent.questions = []
+    FakeOrchestrator.behavior = staticmethod(behavior2)
+    FakeOrchestrator.questions = []
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     m = lines_of(out)["false_refusal_rate"]
     assert float(m["val"]) == pytest.approx(0.2)
@@ -232,7 +258,7 @@ def test_ac13_exactly_at_a_minimum_target_is_pass(env, capsys):
             return mk_answer(q, "answered", "answered", None, [], [], [])
         return tool_behavior(q)
 
-    FakeAgent.behavior = staticmethod(behavior)
+    FakeOrchestrator.behavior = staticmethod(behavior)
     _, out, _ = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     m = lines_of(out)["refusal_accuracy"]
     assert float(m["val"]) == pytest.approx(0.9)
@@ -243,7 +269,7 @@ def test_ac13_exactly_at_a_minimum_target_is_pass(env, capsys):
             return mk_answer(q, "answered", "answered", None, [], [], [])
         return tool_behavior(q)
 
-    FakeAgent.behavior = staticmethod(behavior2)
+    FakeOrchestrator.behavior = staticmethod(behavior2)
     _, out, _ = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     m = lines_of(out)["refusal_accuracy"]
     assert float(m["val"]) == pytest.approx(0.8)
@@ -258,7 +284,7 @@ def test_ac13_avg_tool_calls_is_a_maximum(env, capsys):
         calls = [mk_call("search_knowledge", {"query": q}) for _ in range(4)]
         return mk_answer(q, a.answer, a.status, a.refusal_reason, a.citations, a.sources, calls)
 
-    FakeAgent.behavior = staticmethod(many)
+    FakeOrchestrator.behavior = staticmethod(many)
     code, out, _ = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     assert code == 0
     m = lines_of(out)["avg_tool_calls"]
@@ -272,7 +298,7 @@ def test_ac13_exit_zero_even_when_every_target_is_missed(env, capsys):
     def bad(q):
         return mk_answer(q, "refusal", "refused", "uncited", [], [], [], "x")
 
-    FakeAgent.behavior = staticmethod(bad)
+    FakeOrchestrator.behavior = staticmethod(bad)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t)
     assert code == 0, err
     lines = lines_of(out)
@@ -286,31 +312,31 @@ def test_ac13_limit_two_asks_exactly_two_questions_in_order(env, capsys):
     g, t = write_inputs(env.tmp, n_fact=2, n_refuse=1, n_tool=2)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--limit", "2", "--no-judge")
     assert code == 0, err
-    assert FakeAgent.questions == ["fact question 0?", "fact question 1?"]
+    assert FakeOrchestrator.questions == ["fact question 0?", "fact question 1?"]
 
 
 def test_ac13_limit_spans_into_tool_gold_in_combined_order(env, capsys):
     g, t = write_inputs(env.tmp, n_fact=2, n_refuse=1, n_tool=2)
     code, _, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--limit", "4", "--no-judge")
     assert code == 0, err
-    assert FakeAgent.questions == ["fact question 0?", "fact question 1?", "my gpa 0?",
+    assert FakeOrchestrator.questions == ["fact question 0?", "fact question 1?", "my gpa 0?",
                                    "tool question 0?"]
 
 
 def test_ac13_limit_one_and_limit_larger_than_total(env, capsys):
     g, t = write_inputs(env.tmp, n_fact=2, n_refuse=0, n_tool=1)
     run_cli(capsys, "--gold", g, "--tool-gold", t, "--limit", "1", "--no-judge")
-    assert FakeAgent.questions == ["fact question 0?"]
-    FakeAgent.questions = []
+    assert FakeOrchestrator.questions == ["fact question 0?"]
+    FakeOrchestrator.questions = []
     code, _, _ = run_cli(capsys, "--gold", g, "--tool-gold", t, "--limit", "99", "--no-judge")
     assert code == 0
-    assert len(FakeAgent.questions) == 3
+    assert len(FakeOrchestrator.questions) == 3
 
 
 def test_ac13_no_limit_asks_everything(env, capsys):
     g, t = write_inputs(env.tmp, n_fact=2, n_refuse=1, n_tool=2)
     run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
-    assert len(FakeAgent.questions) == 5
+    assert len(FakeOrchestrator.questions) == 5
 
 
 @pytest.mark.parametrize("bad", ["0", "-1", "x", "1.5"])
@@ -318,7 +344,7 @@ def test_ac13_invalid_limit_is_rejected_without_asking(env, capsys, bad):
     g, t = write_inputs(env.tmp)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--limit", bad, "--no-judge")
     assert code not in (0, None)
-    assert FakeAgent.questions == []
+    assert FakeOrchestrator.questions == []
 
 
 # ------------------------------------------------------------------ --no-judge
@@ -327,7 +353,7 @@ def test_ac13_no_judge_never_builds_the_judge(env, capsys):
     g, t = write_inputs(env.tmp)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
     assert code == 0, err
-    assert FakeAgent.instances, "the fake Agent was never constructed"
+    assert FakeOrchestrator.instances, "the fake Orchestrator was never constructed"
     assert FakeJudgeLLM.instances == 0
     assert FakeJudgeLLM.calls == []
 
@@ -352,11 +378,13 @@ def test_ac13_judge_scores_below_target_are_miss(env, capsys):
     assert lines["answer_relevance"]["verdict"] == "MISS"
 
 
-def test_ac13_agent_is_built_over_the_toolbox(env, capsys):
+def test_orchestrator_ac11_runs_one_orchestrator_with_the_advisor_over_the_toolbox(env, capsys):
     g, t = write_inputs(env.tmp)
     run_cli(capsys, "--gold", g, "--tool-gold", t, "--no-judge")
-    assert len(FakeAgent.instances) == 1
-    assert isinstance(FakeAgent.instances[0].toolbox, FakeToolbox)
+    assert len(FakeOrchestrator.instances) == 1
+    assert len(FakeAdvisor.instances) == 1
+    assert list(FakeOrchestrator.instances[0].agents) == FakeAdvisor.instances
+    assert isinstance(FakeAdvisor.instances[0].toolbox, FakeToolbox)
 
 
 # ------------------------------------------------------------------ --out
@@ -406,7 +434,7 @@ def test_ac13_missing_gold_file_exits_1(env, capsys):
     code, out, err = run_cli(capsys, "--gold", env.tmp / "nope.jsonl", "--tool-gold", t,
                              "--no-judge")
     assert_clean_failure(code, out, err)
-    assert FakeAgent.questions == []
+    assert FakeOrchestrator.questions == []
 
 
 def test_ac13_missing_tool_gold_file_exits_1(env, capsys):
@@ -437,12 +465,17 @@ def test_ac13_id_shared_between_files_exits_1(env, capsys):
 
 @pytest.mark.parametrize("extra", [[], ["--no-judge"]])
 def test_ac13_no_api_key_exits_1_with_stderr(env, capsys, monkeypatch, extra):
-    # use the real Agent / AnthropicLLM: undo the fakes for those two names only
+    # use the real Orchestrator / AdvisorAgent / AnthropicLLM: undo the fakes for those only
+    from advisor.advisor_agent import AdvisorAgent  # the fakes, at this point
+    from advisor.orchestrator import Orchestrator
+    assert (Orchestrator, AdvisorAgent) == (FakeOrchestrator, FakeAdvisor)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     for modname, mod in list(sys.modules.items()):
         if modname.startswith("advisor") and mod is not None:
-            if getattr(mod, "Agent", None) is FakeAgent:
-                monkeypatch.setattr(mod, "Agent", RealAgent)
+            if getattr(mod, "Orchestrator", None) is FakeOrchestrator:
+                monkeypatch.setattr(mod, "Orchestrator", REAL_ORCHESTRATOR[0])
+            if getattr(mod, "AdvisorAgent", None) is FakeAdvisor:
+                monkeypatch.setattr(mod, "AdvisorAgent", REAL_ADVISOR[0])
             if getattr(mod, "AnthropicLLM", None) is FakeJudgeLLM:
                 monkeypatch.setattr(mod, "AnthropicLLM", RealAnthropicLLM)
     g, t = write_inputs(env.tmp)
@@ -456,7 +489,7 @@ def test_ac13_no_api_key_exits_1_with_stderr(env, capsys, monkeypatch, extra):
 @pytest.mark.parametrize("fail_on", ["fact question 0?", "tool question 0?"],
                          ids=["first_item", "last_item"])
 @pytest.mark.parametrize("extra", [[], ["--no-judge"]], ids=["judge", "no_judge"])
-def test_ac13_llm_error_from_agent_ask_exits_1(env, capsys, fail_on, extra):
+def test_ac13_llm_error_from_ask_exits_1(env, capsys, fail_on, extra):
     g, t = write_inputs(env.tmp)
 
     def behavior(q):
@@ -464,16 +497,16 @@ def test_ac13_llm_error_from_agent_ask_exits_1(env, capsys, fail_on, extra):
             raise LLMError("agent-api-down")
         return tool_behavior(q)
 
-    FakeAgent.behavior = staticmethod(behavior)
+    FakeOrchestrator.behavior = staticmethod(behavior)
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t, *extra)
-    assert fail_on in FakeAgent.questions
+    assert fail_on in FakeOrchestrator.questions
     assert_clean_failure(code, out, err)
     assert "agent-api-down" in err
 
 
 def test_ac13_llm_error_from_judge_exits_1(env, capsys):
     g, t = write_inputs(env.tmp)
-    FakeAgent.behavior = staticmethod(tool_behavior)
+    FakeOrchestrator.behavior = staticmethod(tool_behavior)
     FakeJudgeLLM.exc = LLMError("judge-api-down")
     code, out, err = run_cli(capsys, "--gold", g, "--tool-gold", t)
     assert FakeJudgeLLM.calls, "the judge was never called"
@@ -495,8 +528,8 @@ def test_ac13_relative_paths_resolve_against_project_root_not_cwd(env, capsys, m
     written = json.loads(out_path.read_text(encoding="utf-8"))
     assert [i["id"] for i in written["items"]] == [g.id for g in gold] + [
         (x["id"] if isinstance(x, dict) else x.id) for x in tgold]
-    assert len(FakeAgent.questions) == len(gold) + len(tgold)
-    assert FakeAgent.questions[0] == gold[0].question
+    assert len(FakeOrchestrator.questions) == len(gold) + len(tgold)
+    assert FakeOrchestrator.questions[0] == gold[0].question
     assert not list(elsewhere.iterdir())
 
 
@@ -508,7 +541,7 @@ def test_ac13_explicit_relative_paths_resolve_against_project_root(env, capsys, 
                            "--tool-gold", "eval/tool_questions.jsonl", "--limit", "1",
                            "--no-judge")
     assert code == 0, err
-    assert FakeAgent.questions == [load_gold(GOLD_FILE)[0].question]
+    assert FakeOrchestrator.questions == [load_gold(GOLD_FILE)[0].question]
 
 
 def test_ac13_relative_out_and_inputs_from_another_cwd_resolve_against_root(env, capsys,

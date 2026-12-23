@@ -10,6 +10,8 @@ dist/
 build/
 .coverage
 htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # OS / editors
 .DS_Store
@@ -19,9 +21,18 @@ htmlcov/
 # Secrets
 .env
 .env.*
+!.env.example
+*.pem
+*.key
 
-# Frontend (future React app)
+# Logs and local overrides
+*.log
+*.local
+
+# Frontend
 node_modules/
+coverage/
+*.tsbuildinfo
 
 # Claude team tooling (local only)
 .claude/

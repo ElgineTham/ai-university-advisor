@@ -99,30 +99,95 @@ function isAnswer(data: any): data is Answer {
   );
 }
 
-export async function requestAnswer(body: AskRequest): Promise<AskOutcome> {
+const GENERIC: AskOutcome = { kind: "error", message: "Something went wrong. Please try again." };
+const NOT_SET_UP: AskOutcome = {
+  kind: "error",
+  message: "The advisor isn't set up yet. Add an API key on the server.",
+};
+
+export interface StreamHandlers {
+  onStatus: (stage: string) => void;
+  onDelta: (text: string) => void;
+}
+
+/** Handles one line of the reply. Returns the outcome if it was the last line. */
+function readLine(line: string, handlers: StreamHandlers): AskOutcome | undefined {
+  if (!line.trim()) return undefined;
+  let event: any;
+  try {
+    event = JSON.parse(line);
+  } catch {
+    return GENERIC;
+  }
+  if (event?.type === "status" && typeof event.stage === "string") {
+    handlers.onStatus(event.stage);
+    return undefined;
+  }
+  if (event?.type === "delta" && typeof event.text === "string") {
+    if (event.text) handlers.onDelta(event.text);
+    return undefined;
+  }
+  if (event?.type === "done" && isAnswer(event.result)) return { kind: "answer", answer: event.result };
+  if (event?.type === "error" && event.error === "llm_not_configured") return NOT_SET_UP;
+  return GENERIC;
+}
+
+/** Reads newline-delimited JSON; a chunk may end anywhere, even inside a character. */
+async function readLines(
+  body: ReadableStream<Uint8Array>,
+  signal: AbortSignal,
+  handlers: StreamHandlers,
+): Promise<AskOutcome> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (signal.aborted) return GENERIC;
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      // The last piece is unfinished, unless nothing more is coming.
+      buffer = done ? "" : lines.pop()!;
+      for (const line of lines) {
+        const outcome = readLine(line, handlers);
+        if (outcome) return outcome;
+      }
+      if (done) return GENERIC;
+    }
+  } catch {
+    return GENERIC;
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+}
+
+export async function streamAnswer(
+  body: AskRequest,
+  signal: AbortSignal,
+  handlers: StreamHandlers,
+): Promise<AskOutcome> {
   let res: Response;
   try {
-    res = await fetch(API_BASE + "/ask", {
+    res = await fetch(API_BASE + "/ask/stream", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal,
     });
   } catch {
     return { kind: "error", message: "Can't reach the advisor. Is the API running?" };
   }
-  const generic: AskOutcome = { kind: "error", message: "Something went wrong. Please try again." };
+  if (res.status === 200) return res.body ? readLines(res.body, signal, handlers) : GENERIC;
   let data: any;
   try {
     data = await res.json();
   } catch {
-    return generic;
+    return GENERIC;
   }
-  if (res.status === 200) return isAnswer(data) ? { kind: "answer", answer: data } : generic;
-  if (data?.error === "llm_not_configured") {
-    return { kind: "error", message: "The advisor isn't set up yet. Add an API key on the server." };
-  }
+  if (data?.error === "llm_not_configured") return NOT_SET_UP;
   if (res.status === 422 && typeof data?.message === "string" && data.message) {
     return { kind: "error", message: data.message };
   }
-  return generic;
+  return GENERIC;
 }

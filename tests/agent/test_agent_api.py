@@ -1,12 +1,16 @@
 """POST /ask default answerer with a faked Anthropic client
-(spec: specs/advisor-agent.md, AC-9, AC-16, AC-19).
+(spec: specs/advisor-agent.md, AC-9, AC-16, AC-19; the default answerer is now the orchestrator
+with the advisor agent, specs/orchestrator.md).
 
 anthropic.Anthropic (and any advisor module attribute named Anthropic) is replaced by a fake that
 serves scripted responses. The tests assert the fake was constructed and used, so nothing passes
 vacuously.
 """
+import copy
 import json
+from types import SimpleNamespace
 
+import anthropic
 import pytest
 from fastapi.testclient import TestClient
 
@@ -24,12 +28,56 @@ def catalog(tmp_path):
     return write_mini_catalog(tmp_path)
 
 
-def course_then_answer(kw, n):
-    """Scripted per question: tool_use get_course CSE 311, then a cited answer."""
-    last = kw["messages"][-1]
-    if isinstance(last["content"], str):
+class WriteStream:
+    """What messages.stream returns: a context manager over SDK events."""
+
+    def __init__(self, reply):
+        self.reply = reply
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def __iter__(self):
+        yield SimpleNamespace(type="content_block_delta", index=0,
+                              delta=SimpleNamespace(type="text_delta", text=self.reply))
+
+    def get_final_message(self):
+        return resp(text(self.reply))
+
+
+def install_orchestrated_claude(monkeypatch, gather, write):
+    """One fake Claude for both agents. The router always hands off; `gather(kw)` answers the
+    advisor's calls; `write` is the written reply. .log holds (kind, kwargs) in order."""
+    holder = SimpleNamespace(instances=[], log=[])
+
+    def create(**kw):
+        route = [t["name"] for t in kw["tools"]] == ["hand_off"]
+        holder.log.append(("route" if route else "gather", copy.deepcopy(kw)))
+        return resp(tool_use("h", "hand_off", {"agent": "advisor"})) if route else gather(kw)
+
+    def stream(**kw):
+        holder.log.append(("write", copy.deepcopy(kw)))
+        return WriteStream(write)
+
+    class FakeAnthropic:
+        def __init__(self, *a, **kw):
+            holder.instances.append(self)
+            self.messages = SimpleNamespace(create=create, stream=stream)
+
+    monkeypatch.setattr(anthropic, "Anthropic", FakeAnthropic)
+    holder.calls = lambda kind: [kw for k, kw in holder.log if k == kind]
+    holder.kinds = lambda: [k for k, _ in holder.log]
+    return holder
+
+
+def course_then_done(kw):
+    """The advisor: tool_use get_course CSE 311, then DONE."""
+    if isinstance(kw["messages"][-1]["content"], str):
         return resp(tool_use("t1", "get_course", {"course_id": "CSE 311"}))
-    return resp(text("CSE 311 is Found I [1]."))
+    return resp(text("DONE"))
 
 
 def err_code(r, status, code):
@@ -45,13 +93,13 @@ def err_code(r, status, code):
 
 def test_ac9_default_answerer_runs_the_agent_with_the_apps_catalog(catalog, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-not-real")
-    holder = install_fake_anthropic(monkeypatch, fn=course_then_answer)
+    holder = install_orchestrated_claude(monkeypatch, course_then_done, "CSE 311 is Found I [1].")
     c = TestClient(create_app(catalog))
     r = c.post("/ask", json={"question": "  What is CSE 311?  "})
     assert r.status_code == 200, r.text
     assert len(holder.instances) >= 1, "the fake Anthropic client was never constructed"
-    calls = holder.calls()
-    assert len(calls) == 2
+    assert holder.kinds() == ["route", "gather", "gather", "write"]
+    calls = holder.calls("gather")
     assert calls[0]["messages"] == [{"role": "user", "content": "What is CSE 311?"}]
     body = r.json()
     assert set(body) == BODY_KEYS
@@ -72,12 +120,14 @@ def test_ac9_default_answerer_runs_the_agent_with_the_apps_catalog(catalog, monk
 
 def test_ac9_default_answerer_is_built_once_and_cached(catalog, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-not-real")
-    holder = install_fake_anthropic(monkeypatch, fn=course_then_answer)
+    holder = install_orchestrated_claude(monkeypatch, course_then_done, "CSE 311 is Found I [1].")
     c = TestClient(create_app(catalog))
     assert c.post("/ask", json={"question": "one?"}).status_code == 200
+    built = len(holder.instances)
+    assert built >= 1
     assert c.post("/ask", json={"question": "two?"}).status_code == 200
-    assert len(holder.instances) == 1
-    assert len(holder.calls()) == 4
+    assert len(holder.instances) == built
+    assert holder.kinds() == ["route", "gather", "gather", "write"] * 2
 
 
 def test_ac9_missing_kb_still_200_and_search_gets_a_tool_error(catalog, tmp_path, monkeypatch):
@@ -85,12 +135,12 @@ def test_ac9_missing_kb_still_200_and_search_gets_a_tool_error(catalog, tmp_path
     missing = tmp_path / "no" / "such" / "db"
     monkeypatch.setenv("ADVISOR_KB_DB", str(missing))
 
-    def fn(kw, n):
+    def gather(kw):
         if isinstance(kw["messages"][-1]["content"], str):
             return resp(tool_use("s1", "search_knowledge", {"query": "admissions"}))
-        return resp(text("ASK: Which quarter do you start?"))
+        return resp(text("DONE"))
 
-    holder = install_fake_anthropic(monkeypatch, fn=fn)
+    holder = install_orchestrated_claude(monkeypatch, gather, "ASK: Which quarter do you start?")
     r = TestClient(create_app(catalog)).post("/ask", json={"question": "admissions?"})
     assert r.status_code == 200, r.text
     assert len(holder.instances) >= 1
@@ -99,7 +149,7 @@ def test_ac9_missing_kb_still_200_and_search_gets_a_tool_error(catalog, tmp_path
     assert body["answer"] == "Which quarter do you start?"
     assert body["tool_calls"] == [
         {"name": "search_knowledge", "input": {"query": "admissions"}, "ok": False}]
-    tr = holder.calls()[1]["messages"][2]["content"][0]
+    tr = holder.calls("gather")[1]["messages"][2]["content"][0]
     assert tr["is_error"] is True
     assert json.loads(tr["content"])["error"] == "knowledge_base_unavailable"
     assert not missing.exists() and not missing.parent.exists()
@@ -127,14 +177,15 @@ def test_ac9_failed_build_is_retried_on_next_request(catalog, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-not-real")
     r2 = c.post("/ask", json={"question": "hi"})
     assert r2.status_code == 200, r2.text
-    assert len(holder.instances) == 1
+    built = len(holder.instances)
+    assert built >= 1
     assert c.post("/ask", json={"question": "hi"}).status_code == 200
-    assert len(holder.instances) == 1  # cached after the successful build
+    assert len(holder.instances) == built  # cached after the successful build
 
 
 def test_ac9_model_env_is_used_by_the_default_answerer(catalog, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "dummy-not-real")
-    monkeypatch.setenv("ADVISOR_LLM_MODEL", "env-model-x")
+    monkeypatch.setenv("ADVISOR_ORCHESTRATOR_MODEL", "env-model-x")
     holder = install_fake_anthropic(monkeypatch, [resp(text("REFUSE x"))])
     r = TestClient(create_app(catalog)).post("/ask", json={"question": "hi"})
     assert r.status_code == 200
