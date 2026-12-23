@@ -180,7 +180,8 @@ def test_get_unlocks_source_fields_and_canonical_id():
 
 def test_make_plan_source_fields_use_raw_input_quarters():
     tb = real_toolbox()
-    inp = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}
+    inp = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18,
+           "total_credits_earned": None}
     a, client = ask([resp(tool_use("p1", "make_plan", inp)),
                      resp(text("Here is the plan [1]."))], toolbox=tb)
     content = tb.run("make_plan", inp).content
@@ -193,7 +194,7 @@ def test_make_plan_source_fields_use_raw_input_quarters():
 
 
 def test_infeasible_make_plan_is_still_a_numbered_tool_source():
-    inp = {"start": "AU2026", "graduate_by": "SP2027"}
+    inp = {"start": "AU2026", "graduate_by": "SP2027", "total_credits_earned": None}
     a, _ = ask([resp(tool_use("p1", "make_plan", inp)), resp(text("Not feasible [1]."))])
     assert a.tool_calls[0].ok is True
     assert a.tool_calls[0].content["feasible"] is False

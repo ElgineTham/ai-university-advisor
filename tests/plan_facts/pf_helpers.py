@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REAL_PATH = ROOT / "data" / "uw_cs_bs.json"
 
 FACT_KEYS = {"credit_limit", "include_summer", "lowest_credit_limit", "last_course_quarter",
-             "last_quarter", "heaviest_quarter_credits", "summer_quarters"}
+             "last_quarter", "heaviest_quarter_credits", "summer_quarters", "earned_credits"}
 
 BASE = {"start": "AU2026", "graduate_by": "SP2030"}
 
@@ -18,12 +18,19 @@ def limits(without, with_):
     return {"without_summer": without, "with_summer": with_}
 
 
+def tool_input(inp):
+    """`inp` as the tool takes it: with total_credits_earned, null unless the test sets it
+    (specs/total-credits.md). Always a new dict; /plan and the planner don't take the key."""
+    return {"total_credits_earned": None, **inp}
+
+
 def run(tb, inp):
     """A successful make_plan call. Checks the invariants of every ok result."""
     before = copy.deepcopy(inp)
-    res = tb.run("make_plan", inp)
+    sent = tool_input(inp)
+    res = tb.run("make_plan", sent)
     assert res.ok is True, res.content
-    assert inp == before, "input was mutated"
+    assert inp == before and sent == tool_input(before), "input was mutated"
     content = res.content
     assert json.loads(json.dumps(content, allow_nan=False)) == content
     check_facts_shape(content["facts"])
@@ -42,6 +49,7 @@ def check_facts_shape(f):
         assert f[k] is None or type(f[k]) is str
     h = f["heaviest_quarter_credits"]
     assert h is None or type(h) is int
+    assert set(f["earned_credits"]) == {"total", "from_listed_courses", "other", "not_used_yet"}
     assert type(f["summer_quarters"]) is list
     assert all(type(t) is str for t in f["summer_quarters"])
 

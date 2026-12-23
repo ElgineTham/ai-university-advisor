@@ -121,7 +121,12 @@ def patch_chunkstore(monkeypatch, redirect=None):
 def call(tb, name, inp):
     """Run a tool, enforcing the ToolResult invariants that hold for every call (AC-13)."""
     from advisor.tools import ToolResult
+    if name == "make_plan" and isinstance(inp, dict) and "total_credits_earned" not in inp:
+        # The tool requires the key (specs/total-credits.md); these tests aren't about it.
+        inp = dict(inp, total_credits_earned=None)
+    before = repr(inp)
     res = tb.run(name, inp)
+    assert repr(inp) == before, "input was mutated"
     assert isinstance(res, ToolResult)
     assert isinstance(res.ok, bool)
     assert isinstance(res.content, dict)

@@ -37,7 +37,14 @@ def plain(tmp_path):
     return Toolbox(catalog_path=write(tmp_path, plain_data(), "plain.json"))
 
 
+def tool_input(inp):
+    """make_plan needs total_credits_earned (specs/total-credits.md); null unless given."""
+    return {"total_credits_earned": None, **inp}
+
+
 def ok(t, name, inp):
+    if name == "make_plan":
+        inp = tool_input(inp)
     before = copy.deepcopy(inp)
     res = t.run(name, inp)
     assert res.ok is True, res.content
@@ -47,7 +54,7 @@ def ok(t, name, inp):
 
 
 def invalid(t, inp):
-    res = t.run("make_plan", inp)
+    res = t.run("make_plan", tool_input(inp))
     assert res.ok is False, res.content
     assert set(res.content) == {"error", "message"}
     assert res.content["error"] == "invalid_input", res.content
@@ -229,7 +236,8 @@ def test_ac13_schema_property_is_object_of_strings_or_null(tb):
 def test_ac8_no_property_or_text_without_starting_points(plain):
     s = schema(plain, "make_plan")
     assert set(s["input_schema"]["properties"]) == {
-        "start", "graduate_by", "completed", "max_credits", "include_summer", "completed_credits"}
+        "start", "graduate_by", "completed", "max_credits", "include_summer", "completed_credits",
+        "total_credits_earned"}
     assert "starting_points" not in json.dumps(s)
 
 

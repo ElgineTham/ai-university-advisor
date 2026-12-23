@@ -168,7 +168,7 @@ def test_answer_key_plan_questions_by_experience(tb, qid, start):
     call = item["expected_call"]
     assert call["name"] == "make_plan"
     assert call["input"]["starting_points"] == {"programming": start}
-    content = tb.run(call["name"], call["input"]).content
+    content = tb.run(call["name"], dict(call["input"], total_credits_earned=None)).content
     assert content["feasible"] is True
     assert content["starting_points"] == [{"id": "programming", "start": start, "assumed": False}]
     planned = [c for q in content["plan"]["quarters"] for c in q["courses"]]

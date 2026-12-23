@@ -119,9 +119,27 @@ _SCHEMAS = [
                 "completed_credits": {
                     "type": ["object", "null"],
                     "additionalProperties": {"type": "integer"},
+                    "description": (
+                        "Credits per gen-ed category (C, RSN, W, A&H, SSc, "
+                        "NSc, AoI, DIV), when the student said which "
+                        "categories their credits are in. If the student gave "
+                        "a number of credits on top of the courses in "
+                        "completed instead of an overall total, pass null in "
+                        "total_credits_earned and that number as TOTAL here; "
+                        "TOTAL includes any category credits. No other keys "
+                        "are allowed."),
+                },
+                "total_credits_earned": {
+                    "type": ["integer", "null"],
+                    "description": (
+                        "Every credit the student says they have earned so "
+                        "far, including the courses in completed. Copy the "
+                        "number they gave, now or earlier in the "
+                        "conversation; don't add or subtract anything. null "
+                        "if they never gave a total."),
                 },
             },
-            "required": ["start", "graduate_by"],
+            "required": ["start", "graduate_by", "total_credits_earned"],
             "additionalProperties": False,
         },
     },
@@ -170,6 +188,8 @@ class Toolbox:
         except Exception as e:
             raise CatalogError(f"invalid catalog: {e}") from e
         self._courses: dict = raw["courses"]
+        self._degree_credits: int = raw.get("gen_ed", {}).get(
+            "total_credits", 0)
 
         desc = _load_json(descriptions_path, "descriptions file")
         if not isinstance(desc, dict):
@@ -310,8 +330,19 @@ class Toolbox:
 
     def _make_plan(self, input) -> dict:
         props = ("start", "graduate_by", "completed", "max_credits",
-                 "include_summer", "completed_credits", "starting_points")
+                 "include_summer", "completed_credits", "starting_points",
+                 "total_credits_earned")
         self._check_keys(input, props, ("start", "graduate_by"))
+        if "total_credits_earned" not in input:
+            raise _ToolError(
+                "invalid_input",
+                "missing required field: total_credits_earned (pass the "
+                "student's total, or null if they never gave one)")
+        total = input["total_credits_earned"]
+        if total is not None and not (_is_int(total) and 0 <= total <= 400):
+            raise _ToolError(
+                "invalid_input",
+                "total_credits_earned must be an integer from 0 to 400 or null")
         for k in ("start", "graduate_by"):
             if not isinstance(input[k], str):
                 raise _ToolError("invalid_input", f"{k} must be a string")
@@ -351,11 +382,18 @@ class Toolbox:
         if sp is not None:
             sp = {k: lenient(v) for k, v in sp.items()}
 
+        # The planner's own id normalization: count what it will count.
+        listed = sum(
+            self._courses[cid]["credits"]
+            for cid in {" ".join(x.split()).upper() for x in resolved}
+            if cid in self._courses)
+        planner_cc = self._planner_credits(total, listed, cc)
+
         def build(limit: int, summer: bool):
             return make_plan(self._catalog, input["start"],
                              input["graduate_by"], completed=resolved,
                              max_credits=limit, include_summer=summer,
-                             completed_credits=copy.deepcopy(cc),
+                             completed_credits=copy.deepcopy(planner_cc),
                              starting_points=sp)
 
         try:
@@ -373,7 +411,50 @@ class Toolbox:
                 self._catalog, sp, resolved)
         result["facts"] = self._plan_facts(build, max_credits, include_summer,
                                            result.get("plan"))
+        result["facts"]["earned_credits"] = self._earned_credits(
+            listed, planner_cc, result.get("plan"))
         return result
+
+    @staticmethod
+    def _planner_credits(total, listed, cc):
+        """completed_credits for the planner: TOTAL is what a stated total
+        leaves over after the listed courses."""
+        if total is None:
+            return cc
+        cc = dict(cc or {})
+        if "TOTAL" in cc:
+            raise _ToolError(
+                "invalid_input",
+                "pass total_credits_earned or TOTAL in completed_credits, "
+                "not both")
+        if total < listed:
+            raise _ToolError(
+                "invalid_input",
+                f"total_credits_earned is {total}, but the courses in "
+                f"completed already add up to {listed} credits")
+        needed = listed + sum(cc.values())
+        if total < needed:
+            raise _ToolError(
+                "invalid_input",
+                f"total_credits_earned is {total}, but the courses in "
+                "completed and the category credits already add up to "
+                f"{needed} credits")
+        cc["TOTAL"] = total - listed
+        return cc
+
+    def _earned_credits(self, listed, planner_cc, plan) -> dict:
+        cc = planner_cc or {}
+        areas = sum(v for k, v in cc.items() if k != "TOTAL")
+        other = cc.get("TOTAL", areas)
+        total = listed + other
+        not_used = None
+        if plan is not None:
+            not_used = 0
+            if not any("ELECTIVE" in q["slots"] for q in plan["quarters"]):
+                surplus = total + plan["total_credits"] - self._degree_credits
+                not_used = max(0, min(other - areas, surplus))
+        return {"total": total, "from_listed_courses": listed,
+                "other": other, "not_used_yet": not_used}
 
     @staticmethod
     def _plan_facts(build, max_credits, include_summer, plan) -> dict:

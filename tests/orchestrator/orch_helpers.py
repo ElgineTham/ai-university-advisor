@@ -51,7 +51,7 @@ def unlocks(id="u1", cid="CSE 311"):
 
 def plan(id="p1"):
     return tool_use(id, "make_plan", {"start": "AU2026", "graduate_by": "SP2030",
-                                      "max_credits": 18})
+                                      "max_credits": 18, "total_credits_earned": None})
 
 
 def search(id="s1", query="admissions"):

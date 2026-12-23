@@ -10,7 +10,7 @@ import pytest
 from advisor.planner import load_catalog
 from advisor.tools import Toolbox
 from pf_helpers import (BASE, REAL_PATH, brute_lowest, derived_facts, gen_ed_data, limits,
-                        real_catalog, run, small_data, summer_only_data, write)
+                        real_catalog, run, small_data, summer_only_data, tool_input, write)
 
 ALL_SMALL = ["A 100", "B 100", "C 100", "D 100"]
 
@@ -39,7 +39,9 @@ def test_ac1_default_request_is_infeasible_with_exact_facts(tb):
         "credit_limit": 15, "include_summer": False,
         "lowest_credit_limit": limits(17, 15),
         "last_course_quarter": None, "last_quarter": None,
-        "heaviest_quarter_credits": None, "summer_quarters": []}
+        "heaviest_quarter_credits": None, "summer_quarters": [],
+        "earned_credits": {"total": 0, "from_listed_courses": 0, "other": 0,
+                           "not_used_yet": None}}
 
 
 def test_ac2_with_summer_exact_facts(tb):
@@ -50,7 +52,9 @@ def test_ac2_with_summer_exact_facts(tb):
         "lowest_credit_limit": limits(17, 15),
         "last_course_quarter": "AU2028", "last_quarter": "AU2029",
         "heaviest_quarter_credits": 15,
-        "summer_quarters": ["SU2027", "SU2028", "SU2029"]}
+        "summer_quarters": ["SU2027", "SU2028", "SU2029"],
+        "earned_credits": {"total": 0, "from_listed_courses": 0, "other": 0,
+                           "not_used_yet": 0}}
 
 
 def test_ac3_starting_at_cse123(tb):
@@ -236,7 +240,9 @@ def test_ac13_everything_completed(tmp_path, summer):
         "credit_limit": 15, "include_summer": summer,
         "lowest_credit_limit": limits(1, 1),
         "last_course_quarter": None, "last_quarter": None,
-        "heaviest_quarter_credits": 0, "summer_quarters": []}
+        "heaviest_quarter_credits": 0, "summer_quarters": [],
+        "earned_credits": {"total": 14, "from_listed_courses": 14, "other": 0,
+                           "not_used_yet": 0}}
 
 
 # ---------------------------------------------------------------- AC-14
@@ -262,8 +268,8 @@ def test_ac14_exactly_24_quarters_with_summer_is_not_too_long(tb):
 
 def test_ac14_too_long_both_ways_on_a_completed_small_catalog(tmp_path):
     tb = Toolbox(catalog_path=write(tmp_path, small_data()))
-    res = tb.run("make_plan", {"start": "AU2026", "graduate_by": "AU2034",
-                               "completed": ALL_SMALL})
+    res = tb.run("make_plan", tool_input({"start": "AU2026", "graduate_by": "AU2034",
+                                          "completed": ALL_SMALL}))
     # Without summer this is over 24 quarters too: unchanged invalid_input, no facts.
     assert res.ok is False and set(res.content) == {"error", "message"}
 
@@ -334,7 +340,7 @@ def test_contract_make_plan_opens_no_files_and_no_sockets(monkeypatch):
         m.setattr(builtins, "open", refuse)
         m.setattr(io, "open", refuse)
         m.setattr(socket, "socket", refuse)
-        res = tb.run("make_plan", dict(BASE, include_summer=True))
+        res = tb.run("make_plan", tool_input(dict(BASE, include_summer=True)))
     assert opened == []
     assert res.ok is True and "facts" in res.content
 

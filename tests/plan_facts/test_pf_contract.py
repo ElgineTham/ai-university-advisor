@@ -9,7 +9,7 @@ from advisor.agent import Agent
 from advisor.api import create_app
 from advisor.tools import Toolbox
 from pf_agent_fakes import ScriptedClient, resp, text, tool_use
-from pf_helpers import BASE, REAL_PATH, run, small_data, write
+from pf_helpers import BASE, REAL_PATH, run, small_data, tool_input, write
 
 
 @pytest.fixture(scope="module")
@@ -55,6 +55,18 @@ def test_ac6_plan_has_no_facts_after_the_tool_ran(api, tb):
 
 # ---------------------------------------------------------------- AC-7
 
+COMPLETED_CREDITS_TEXT = (
+    "Credits per gen-ed category (C, RSN, W, A&H, SSc, NSc, AoI, DIV), when the student said "
+    "which categories their credits are in. If the student gave a number of credits on top of "
+    "the courses in completed instead of an overall total, pass null in total_credits_earned "
+    "and that number as TOTAL here; TOTAL includes any category credits. No other keys are "
+    "allowed.")
+TOTAL_CREDITS_EARNED_TEXT = (
+    "Every credit the student says they have earned so far, including the courses in "
+    "completed. Copy the number they gave, now or earlier in the conversation; don't add or "
+    "subtract anything. null if they never gave a total.")
+
+
 def make_plan_schema(t):
     return next(s for s in t.schemas() if s["name"] == "make_plan")
 
@@ -72,7 +84,7 @@ def test_ac7_description_mentions_them_for_a_catalog_without_starting_points(tmp
 
 def test_ac7_schema_properties_unchanged(tb):
     s = make_plan_schema(tb)["input_schema"]
-    assert s["required"] == ["start", "graduate_by"]
+    assert s["required"] == ["start", "graduate_by", "total_credits_earned"]
     assert s["additionalProperties"] is False
     assert s["properties"] == {
         "start": {"type": "string"},
@@ -81,7 +93,10 @@ def test_ac7_schema_properties_unchanged(tb):
         "max_credits": {"type": "integer"},
         "include_summer": {"type": "boolean"},
         "completed_credits": {"type": ["object", "null"],
-                              "additionalProperties": {"type": "integer"}},
+                              "additionalProperties": {"type": "integer"},
+                              "description": COMPLETED_CREDITS_TEXT},
+        "total_credits_earned": {"type": ["integer", "null"],
+                                 "description": TOTAL_CREDITS_EARNED_TEXT},
         "starting_points": {"type": ["object", "null"],
                             "additionalProperties": {"type": "string"}},
     }
@@ -112,7 +127,9 @@ INVALID = [
 @pytest.mark.parametrize("inp", INVALID, ids=repr)
 def test_ac9_invalid_input_stays_exactly_error_and_message(tb, inp):
     before = copy.deepcopy(inp)
-    res = tb.run("make_plan", inp)
+    sent = tool_input(inp)
+    res = tb.run("make_plan", sent)
+    assert sent == tool_input(before)
     assert res.ok is False, res.content
     assert set(res.content) == {"error", "message"}
     assert res.content["error"] == "invalid_input"
@@ -128,7 +145,7 @@ def test_ac9_invalid_input_stays_exactly_error_and_message(tb, inp):
 def test_ac9_message_is_the_plan_endpoint_message(tb, api, body):
     r = api.post("/plan", json=body)
     assert r.status_code == 422
-    assert tb.run("make_plan", dict(body)).content["message"] == r.json()["message"]
+    assert tb.run("make_plan", tool_input(body)).content["message"] == r.json()["message"]
 
 
 # ---------------------------------------------------------------- AC-17
@@ -137,7 +154,7 @@ def test_ac9_message_is_the_plan_endpoint_message(tb, api, body):
                          ids=["infeasible", "feasible"])
 def test_ac17_agent_passes_facts_to_claude(tb, inp):
     expected = run(tb, dict(inp))
-    client = ScriptedClient([resp(tool_use("p1", "make_plan", dict(inp))),
+    client = ScriptedClient([resp(tool_use("p1", "make_plan", tool_input(inp))),
                              resp(text("Here is the answer [1]."))])
     answer = Agent(tb, client=client).ask("Can I finish by spring 2030?")
     assert len(client.calls) == 2
