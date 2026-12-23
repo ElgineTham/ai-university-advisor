@@ -47,7 +47,21 @@ def test_contract_advisor_prompt():
     assert norm(p) == norm(AGENT_SYSTEM_PROMPT + "\n" + ADVISOR)
 
 
+# specs/direct-from-code.md adds these two rules to the write prompt, without saying where.
+PLAN_RULES = (
+    "When the student asks for a plan, changes one, or you offer an option that has a plan, "
+    "put its marker, such as {{PLAN_1}}, alone on its own line where the table belongs. It is "
+    "replaced with the finished table. If they only ask something about a plan, answer without "
+    "the marker.",
+    "Never write a plan out quarter by quarter yourself, even if earlier replies in the "
+    "conversation contain a table.")
+
+
 def test_contract_write_prompt():
     p = prompt("WRITE_PROMPT")
     assert p.startswith(AGENT_SYSTEM_PROMPT.rstrip())
-    assert norm(p) == norm(AGENT_SYSTEM_PROMPT + "\n" + WRITE + " " + MINIMAL)
+    rest = norm(p)
+    for rule in PLAN_RULES:
+        assert rest.count(norm(rule)) == 1, rule
+        rest = rest.replace(norm(rule), "")
+    assert " ".join(rest.split()) == norm(AGENT_SYSTEM_PROMPT + "\n" + WRITE + " " + MINIMAL)

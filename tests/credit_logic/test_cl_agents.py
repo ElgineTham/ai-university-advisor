@@ -32,11 +32,11 @@ def test_ac12_agent(tb, name):
 
 @pytest.mark.parametrize("name", CASES)
 def test_ac12_advisor_agent_through_the_orchestrator(tb, name):
-    from orch_helpers import Claude, done_gathering, final, run, write_message
+    # specs/direct-from-code.md section 4: the question is sent by code, with no further call.
+    from orch_helpers import Claude, final, run
     inp, question = CASES[name]
-    claude = Claude(gather=[resp(tool_use("p1", "make_plan", dict(inp))), done_gathering()],
-                    write=["ASK ", question])
+    claude = Claude(gather=[resp(tool_use("p1", "make_plan", dict(inp)))])
     a = final(run(claude, "Can I finish by spring 2030?", tb=tb))
-    check_tool_result(claude.calls("gather")[1]["messages"][-1]["content"][0], "p1", question)
-    assert question in write_message(claude)
+    assert claude.kinds() == ["route", "gather"]
     assert (a.status, a.answer) == ("clarify", question)
+    assert [(t.ok, t.content) for t in a.tool_calls] == [(True, {"ask_student": question})]

@@ -32,6 +32,17 @@ class Findings:
     sources: list[Source]
     tool_calls: list[ToolCall]
     step_limit: bool
+    # A question for the student that needs no writing up.
+    ask_student: str | None = None
+
+
+def _question(tool_calls: list[ToolCall]) -> str | None:
+    """The question to send as it is, if asking it is all there is to do."""
+    if any(c.name != "make_plan" for c in tool_calls):
+        return None
+    # A successful result that asks nothing counts as a different answer.
+    asked = {c.content.get("ask_student") for c in tool_calls if c.ok}
+    return asked.pop() if len(asked) == 1 else None
 
 
 class AdvisorAgent:
@@ -98,3 +109,7 @@ class AdvisorAgent:
             messages.append({"role": "assistant", "content": resp.content})
             messages.append({"role": "user", "content": results})
             rounds += 1
+            question = _question(tool_calls)
+            if question is not None:
+                yield Findings(sources, tool_calls, False, question)
+                return

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from dataclasses import replace
 from typing import Iterator
 
 import anthropic
@@ -24,6 +25,7 @@ from advisor.agent import (
 )
 from advisor.knowledge.answer import REFUSAL_MESSAGE
 from advisor.knowledge.errors import LLMError, LLMNotConfigured
+from advisor.plan_table import plan_table
 
 __all__ = ["Orchestrator", "ROUTE_PROMPT", "ADVISOR_PROMPT", "WRITE_PROMPT",
            "MINIMAL_THINKING"]
@@ -56,12 +58,23 @@ WRITE_PROMPT = AGENT_SYSTEM_PROMPT + "\n\n" + (
     "The tools have already been run for you. Their results, with source "
     "numbers, are in the last message. You cannot call tools now. Write the "
     "final reply to the student from those results. If something is missing, "
-    "say what you could not find.") + "\n\n" + MINIMAL_THINKING
+    "say what you could not find.") + "\n\n" + (
+    "When the student asks for a plan, changes one, or you offer an option "
+    "that has a plan, put its marker, such as {{PLAN_1}}, alone on its own "
+    "line where the table belongs. It is replaced with the finished table. If "
+    "they only ask something about a plan, answer without the marker. Never "
+    "write a plan out quarter by quarter yourself, even if earlier replies in "
+    "the conversation contain a table.") + "\n\n" + MINIMAL_THINKING
 
 # A reply that starts with one of these words is not a written answer.
 _KEYWORD = re.compile(r"(?:CHAT|REFUSE|OFFTOPIC|ASK)\b")
 # A citation that may still be arriving.
 _UNFINISHED = re.compile(r"\[\d*\Z")
+# The place for a plan table, such as {{PLAN_1}}.
+_MARKER = re.compile(r"\{\{PLAN_\w*\}\}")
+# What may be the start of a marker, at the end of the text so far.
+_PARTIAL_MARKER = re.compile(
+    r"\{(?:\{(?:P(?:L(?:A(?:N(?:_\w*\}?)?)?)?)?)?)?\Z")
 
 
 def _has_citation(text: str, n_sources: int) -> bool:
@@ -73,6 +86,49 @@ def _has_citation(text: str, n_sources: int) -> bool:
 def _text_of(message) -> str:
     return "".join(b.text for b in message.content
                    if getattr(b, "type", None) == "text")
+
+
+def _replace_markers(text: str, tables: dict, done: bool = False) -> str:
+    """Put the tables where their markers are; drop repeated or unknown ones.
+
+    While the text is still arriving (done is false), an end that may be the
+    start of a marker is left out. So the result for a longer text always
+    starts with the result for a shorter one, and can be streamed.
+    """
+    partial = _PARTIAL_MARKER.search(text)
+    # A finished reply keeps a last "{" or "{{", but not a cut-off marker.
+    if partial and (not done or partial.group().startswith("{{PLAN_")):
+        text = text[:partial.start()]
+    unused = dict(tables)
+
+    def table(match):
+        found = unused.pop(match.group(), None)
+        return f"\n\n{found}\n\n" if found else ""
+
+    return _MARKER.sub(table, text)
+
+
+def _plans(findings) -> tuple[dict, list[str]]:
+    """Return ({marker: table}, one line describing each marker)."""
+    # Each successful make_plan call has one source, in the same order.
+    sources = [s for s in findings.sources if s.id.startswith("make_plan:")]
+    results = [c.content for c in findings.tool_calls
+               if c.ok and c.name == "make_plan"]
+    tables, lines = {}, []
+    for source, result in zip(sources, results):
+        found = []
+        if result.get("plan"):
+            found.append((result["plan"], result["facts"]))
+        found += [(o["plan"], o) for o in result.get("options", [])
+                  if o["plan"]]
+        for plan, limits in found:
+            marker = f"{{{{PLAN_{len(tables) + 1}}}}}"
+            summer = "with" if limits["include_summer"] else "without"
+            tables[marker] = plan_table(plan, source.n)
+            lines.append(
+                f"{marker}: from [{source.n}], up to {limits['credit_limit']} "
+                f"credits per quarter, {summer} summer quarters")
+    return tables, lines
 
 
 class Orchestrator:
@@ -129,6 +185,11 @@ class Orchestrator:
                 q, REFUSAL_MESSAGE, "refused", "step_limit", [],
                 findings.sources, findings.tool_calls, None)}
             return
+        if findings.ask_student is not None:
+            yield {"type": "done", "answer": AgentAnswer(
+                q, findings.ask_student, "clarify", None, [],
+                findings.sources, findings.tool_calls, None)}
+            return
 
         if stage != "write":
             yield {"type": "status", "stage": "write"}
@@ -180,6 +241,9 @@ class Orchestrator:
         results += [f"Tool error: {json.dumps(c.content)}"
                     for c in findings.tool_calls if not c.ok]
         joined = "\n\n".join(results) or "No results."
+        tables, lines = _plans(findings)
+        if lines:
+            joined += "\n\nPlan tables you can insert:\n" + "\n".join(lines)
         messages = history + [{
             "role": "user",
             "content": f"{q}\n\n<tool_results>\n{joined}\n</tool_results>"}]
@@ -198,17 +262,19 @@ class Orchestrator:
                             or event.delta.type != "text_delta"):
                         continue
                     text += event.delta.text
+                    shown = _replace_markers(text, tables)
                     # Hold everything until the reply is known to be cited.
                     if not started:
-                        if (_KEYWORD.match(text.lstrip()) or
-                                not _has_citation(text, len(findings.sources))):
+                        if (_KEYWORD.match(shown.lstrip()) or
+                                not _has_citation(shown,
+                                                  len(findings.sources))):
                             continue
                         started = True
-                        sent = len(text) - len(text.lstrip())
-                    unfinished = _UNFINISHED.search(text, sent)
-                    end = unfinished.start() if unfinished else len(text)
+                        sent = len(shown) - len(shown.lstrip())
+                    unfinished = _UNFINISHED.search(shown, sent)
+                    end = unfinished.start() if unfinished else len(shown)
                     if end > sent:
-                        yield {"type": "delta", "text": text[sent:end]}
+                        yield {"type": "delta", "text": shown[sent:end]}
                         sent = end
                 message = stream.get_final_message()
                 final, stop = _text_of(message), message.stop_reason
@@ -216,7 +282,11 @@ class Orchestrator:
             raise LLMError(f"LLM call failed: {e}") from e
         if stop in (None, "refusal"):
             raise LLMError(f"LLM reply is incomplete (stop_reason: {stop})")
-        if started and len(text) > sent:
-            yield {"type": "delta", "text": text[sent:]}
-        yield {"type": "done", "answer": Agent._finish(
-            q, final, findings.sources, findings.tool_calls)}
+        shown = _replace_markers(text, tables, done=True)
+        if started and len(shown) > sent:
+            yield {"type": "delta", "text": shown[sent:]}
+        reply = _replace_markers(final, tables, done=True)
+        if _KEYWORD.match(reply.lstrip()):
+            reply = _replace_markers(final, {}, done=True)
+        answer = Agent._finish(q, reply, findings.sources, findings.tool_calls)
+        yield {"type": "done", "answer": replace(answer, raw=final)}

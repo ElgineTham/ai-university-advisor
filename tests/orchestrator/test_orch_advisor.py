@@ -37,8 +37,10 @@ def test_contract_findings_is_a_frozen_dataclass():
     Findings = adv_mod().Findings
     assert dataclasses.is_dataclass(Findings)
     assert [f.name for f in dataclasses.fields(Findings)] == ["sources", "tool_calls",
-                                                              "step_limit"]
+                                                              "step_limit",
+                                                              "ask_student"]  # direct-from-code
     f = Findings(sources=[], tool_calls=[], step_limit=False)
+    assert f.ask_student is None
     with pytest.raises(dataclasses.FrozenInstanceError):
         f.step_limit = True
 
