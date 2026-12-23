@@ -126,9 +126,22 @@ def does_not_guess(p):
     return any(forbids(s, r"\bguess\w*\b") for b in low_rule(p) for s in sentences(b))
 
 
+# specs/area-credits.md allows one exception: the retry without the area credits
+AREA_EXCEPTION = r"\barea\b|\bcategor|\bno[- ]room\b"
+OTHER_TOTAL = r"\b(?:other|different|lower|higher|new|another|too low)\b[^.,;]{0,15}\btotal\b|"\
+              r"\btotal\b[^.,;]{0,15}\b(?:too low|lower|higher)\b"
+
+
+def limited_exception(s):
+    """No exception, or one that names the area-credit case and no other total."""
+    parts = re.findall(r"\b(?:except|unless|apart from|other than)\b([^,;.]*)", s, re.I)
+    return all(has(AREA_EXCEPTION, x) and not has(OTHER_TOTAL, x) for x in parts)
+
+
 def does_not_retry(p):
     return any(forbids(s, r"\b(?:call\w*|retry\w*|try\w*|run\w*)\b")
                and has(r"\b(?:again|retry\w*|other numbers?|different numbers?)\b", s)
+               and limited_exception(s)
                for b in low_rule(p) for s in sentences(b))
 
 
