@@ -1,4 +1,4 @@
-"""AC-6, AC-7, AC-9, AC-17 of specs/plan-facts.md."""
+"""AC-6, AC-7, AC-9, AC-17 of specs/plan-facts.md, updated for specs/credit-logic-in-code.md."""
 import copy
 import json
 
@@ -31,7 +31,7 @@ BODIES = [
     {"start": "AU2026", "graduate_by": "AU2028"},
     {"start": "SU2026", "graduate_by": "SP2030", "include_summer": True},
     {"start": "AU2026", "graduate_by": "AU2032"},
-    dict(BASE, max_credits=18, completed=["CSE 121", "bogus 9"], completed_credits=None,
+    dict(BASE, max_credits=18, completed=["CSE 121", "bogus 9"],
          starting_points={"programming": "CSE 122"}),
 ]
 
@@ -42,7 +42,8 @@ def test_ac6_result_without_facts_is_the_plan_body_and_plan_has_no_facts(tb, api
     assert r.status_code == 200
     assert "facts" not in r.json()
     content = run(tb, copy.deepcopy(body))
-    content.pop("facts")
+    for key in ("facts", "notes") + (() if content["feasible"] else ("options",)):
+        content.pop(key)
     assert content == r.json()
 
 
@@ -54,18 +55,6 @@ def test_ac6_plan_has_no_facts_after_the_tool_ran(api, tb):
 
 
 # ---------------------------------------------------------------- AC-7
-
-COMPLETED_CREDITS_TEXT = (
-    "Credits per gen-ed category (C, RSN, W, A&H, SSc, NSc, AoI, DIV), when the student said "
-    "which categories their credits are in. If the student gave a number of credits on top of "
-    "the courses in completed instead of an overall total, pass null in total_credits_earned "
-    "and that number as TOTAL here; TOTAL includes any category credits. No other keys are "
-    "allowed.")
-TOTAL_CREDITS_EARNED_TEXT = (
-    "Every credit the student says they have earned so far, including the courses in "
-    "completed. Copy the number they gave, now or earlier in the conversation; don't add or "
-    "subtract anything. null if they never gave a total.")
-
 
 def make_plan_schema(t):
     return next(s for s in t.schemas() if s["name"] == "make_plan")
@@ -83,20 +72,20 @@ def test_ac7_description_mentions_them_for_a_catalog_without_starting_points(tmp
 
 
 def test_ac7_schema_properties_unchanged(tb):
+    """area_credits, other_credits and the total's description are checked in
+    tests/credit_logic/test_cl_tool.py."""
     s = make_plan_schema(tb)["input_schema"]
     assert s["required"] == ["start", "graduate_by", "total_credits_earned"]
     assert s["additionalProperties"] is False
-    assert s["properties"] == {
+    rest = dict(s["properties"])
+    for key in ("area_credits", "other_credits", "total_credits_earned"):
+        rest.pop(key)
+    assert rest == {
         "start": {"type": "string"},
         "graduate_by": {"type": "string"},
         "completed": {"type": "array", "items": {"type": "string"}},
         "max_credits": {"type": "integer"},
         "include_summer": {"type": "boolean"},
-        "completed_credits": {"type": ["object", "null"],
-                              "additionalProperties": {"type": "integer"},
-                              "description": COMPLETED_CREDITS_TEXT},
-        "total_credits_earned": {"type": ["integer", "null"],
-                                 "description": TOTAL_CREDITS_EARNED_TEXT},
         "starting_points": {"type": ["object", "null"],
                             "additionalProperties": {"type": "string"}},
     }
@@ -114,7 +103,9 @@ INVALID = [
     dict(BASE, max_credits="15"), dict(BASE, max_credits=True), dict(BASE, max_credits=15.0),
     dict(BASE, include_summer="yes"), dict(BASE, include_summer=None),
     dict(BASE, completed="CSE 121"), dict(BASE, completed=["CSE 121", 5]),
-    dict(BASE, completed_credits=[1]), dict(BASE, completed_credits={"NOPE 1": 3}),
+    dict(BASE, area_credits=[1]),
+    dict(BASE, area_credits=[{"area": "NOPE 1", "credits": 3, "source": "extra"}]),
+    dict(BASE, other_credits=-1), dict(BASE, completed_credits=None),
     dict(BASE, starting_points={"x": "CSE 121"}), dict(BASE, starting_points=[]),
     dict(BASE, extra=1),
     # Requests the planner rejects even though the other summer variant would be accepted.

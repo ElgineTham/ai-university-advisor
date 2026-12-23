@@ -4,7 +4,7 @@ import copy
 import pytest
 
 from advisor.tools import Toolbox
-from credits_helpers import (BASE, FOUR, earned, electives, lowest_limits, planner_calls,
+from credits_helpers import (BASE, FOUR, credit_inputs, earned, electives, lowest_limits, planner_calls,
                              reference, reject, request, run)
 from pf_helpers import gen_ed_data, small_data, write
 
@@ -76,7 +76,8 @@ def test_contract_every_planner_call_gets_the_same_credits(tb, total, cc, expect
     """Includes the lowest-limit search behind `facts`."""
     inp = request(total)
     if cc != "absent":
-        inp["completed_credits"] = cc
+        inp.update({"area_credits": None, "other_credits": None} if cc is None
+                   else credit_inputs(cc))
     before = copy.deepcopy(inp)
     _, seen = planner_calls(lambda: run(tb, inp))
     assert len(seen) > 1
@@ -88,7 +89,7 @@ def test_contract_every_planner_call_gets_the_same_credits(tb, total, cc, expect
 def test_contract_null_without_credits_gives_the_planner_none_of_them(tb, cc):
     inp = request(None)
     if cc != "absent":
-        inp["completed_credits"] = cc
+        inp.update(area_credits=cc, other_credits=cc)
     _, seen = planner_calls(lambda: run(tb, inp))
     assert seen and all(s in (None, {}) for s in seen)
 
@@ -113,18 +114,10 @@ def test_ac10_total_equal_to_listed(tb):
     assert c["plan"] == reference(None)
 
 
-def test_ac10_one_below_listed_is_an_error(tb):
-    reject(tb, request(17))
-
-
 def test_ac10_total_equal_to_listed_plus_areas(tb):
     c = run(tb, request(33, areas={"SSc": 15}))
     assert facts_of(c) == earned(33, 18, 15, 0)
     assert c["plan"] == reference({"SSc": 15, "TOTAL": 15})
-
-
-def test_ac10_one_below_listed_plus_areas_is_an_error(tb):
-    reject(tb, request(32, areas={"SSc": 15}))
 
 
 def test_ac11_zero_with_no_courses(tb):
@@ -157,7 +150,7 @@ def test_ac12_duplicates_and_spellings_count_once(tb):
 
 def test_ac12_boundary_uses_the_distinct_credits(tb):
     assert facts_of(run(tb, request(9, completed=DUPES))) == earned(9, 9, 0, 0)
-    reject(tb, request(8, completed=DUPES))
+    assert list(run(tb, request(8, completed=DUPES))) == ["ask_student"]
 
 
 def test_ac12_null_counts_once_too(tb):
@@ -176,7 +169,7 @@ def test_ac12_other_spellings_alone_are_counted(tb, done):
     assert facts_of(c) == earned(20, 9, 11, 0)
     assert c["plan"] == reference({"TOTAL": 11}, ["CSE 121", "MATH 124"])
     assert facts_of(run(tb, request(None, completed=done))) == earned(9, 9, 0, 0)
-    reject(tb, request(8, completed=done))
+    assert list(run(tb, request(8, completed=done))) == ["ask_student"]
 
 
 def test_ac12_four_lowercase_ids(tb):
@@ -184,7 +177,7 @@ def test_ac12_four_lowercase_ids(tb):
     c = run(tb, request(60, completed=done))
     assert facts_of(c) == earned(60, 18, 42, 17)
     assert c["plan"] == reference({"TOTAL": 42})
-    reject(tb, request(17, completed=done))
+    assert list(run(tb, request(17, completed=done))) == ["ask_student"]
 
 
 # ---------------------------------------------------------------- AC-13

@@ -111,7 +111,7 @@ def test_ac12_mutating_result_does_not_affect_later_results(tbx):
     ("get_course", {"course_id": "cse 332 "}),
     ("get_unlocks", {"course_id": "  e e 271"}),
     ("make_plan", {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18,
-                   "completed": ["cse121", "nope"], "completed_credits": None}),
+                   "completed": ["cse121", "nope"], "area_credits": None}),
     ("make_plan", {"start": "AU2026", "graduate_by": "SP2027", "completed": []}),
     ("search_knowledge", {"query": "  hi  "}),
     ("get_course", {"course_id": "CSE 999"}),
@@ -148,7 +148,9 @@ def test_run_never_raises_on_weird_inputs(tbx):
              object(), {"course_id": object()}, {"query": object()}, [[]], {"completed": [[]]},
              {"start": "AU2026", "graduate_by": "SP2030", "completed": [object()]},
              {"start": "AU2026", "graduate_by": "SP2030", "completed": ["\ud800"]},
-             {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": {1: 2}}]
+             {"start": "AU2026", "graduate_by": "SP2030", "area_credits": {1: 2}},
+             {"start": "AU2026", "graduate_by": "SP2030", "total_credits_earned": None,
+              "area_credits": [{1: 2}]}]
     for name in list(TOOL_NAMES) + [None, 3, "zzz"]:
         for w in weird:
             res = tbx.run(name, w)

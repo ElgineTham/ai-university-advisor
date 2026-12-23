@@ -1,7 +1,9 @@
 """AC-8 of specs/plan-facts.md: the agent prompt's rules for plans that don't fit.
 
-Replaces AC-25 of specs/starting-course.md. The matcher checks for the named tokens and three
-instructions, not for particular wording.
+Replaces AC-25 of specs/starting-course.md. The "call make_plan again at the lowest limits" rule
+was replaced by the result's options (specs/credit-logic-in-code.md; see
+tests/credit_logic/). The matcher checks for the named tokens and two instructions, not for
+particular wording.
 """
 import re
 
@@ -16,9 +18,7 @@ def units(text):
     return [" ".join(p.replace("\u2019", "'").split()).lower() for p in re.split(split, text) if p.strip()]
 
 
-TOKENS = [("lowest_credit_limit", r"lowest_credit_limit"),
-          ("without_summer", r"without_summer"),
-          ("with_summer", r"\bwith_summer\b"),
+TOKENS = [("options", r"\boptions\b"),
           ("last_course_quarter", r"last_course_quarter"),
           ("18", r"\b18\b"),
           ("facts", r"\bfacts\b")]
@@ -29,13 +29,6 @@ def missing_elements(prompt):
     us = units(prompt)
     whole = " ".join(us)
     missing = [name for name, pattern in TOKENS if not re.search(pattern, whole)]
-
-    infeasible = re.compile(
-        r"infeasible|feasible\W{0,6}(?:is |comes back |returns )?\W?false|"
-        r"(?:\bnot|n't)\s+(?:be\s+)?feasible|(?:\bnot|n't|cannot)\s+(?:\w+\s+)?fit")
-    act = re.compile(r"\b(?:again|retry|re-run|rerun|try|call|read|check)\b")
-    if not any(infeasible.search(u) and act.search(" ".join(us[i:i + 3])) for i, u in enumerate(us)):
-        missing.append("infeasible")
 
     keep = re.compile(
         r"\b(?:respect|honou?r|obey|abide by|stick to|stick with|keep to|keep within|stay within)\b|"
@@ -57,10 +50,7 @@ def missing_elements(prompt):
 # Two differently worded good prompts, split into parts that each carry one element.
 SAMPLES = {
     "spec-like": {
-        "infeasible": "When make_plan returns feasible: false, call it again before answering.",
-        "lowest_credit_limit": "Start from lowest_credit_limit.",
-        "without_summer": "Try no summer at the without_summer limit.",
-        "with_summer": "Try summer at the with_summer limit.",
+        "options": "If a result has options, offer each one.",
         "18": "Do not build a plan above 18 credits unless the student agreed.",
         "respect limits": "Never exceed or override a credit limit or summer preference the "
                           "student stated.",
@@ -69,10 +59,7 @@ SAMPLES = {
         "facts": "Take these statements from facts.",
     },
     "reworded": {
-        "infeasible": "- If a plan is not feasible, retry before answering.",
-        "lowest_credit_limit": "- The lowest_credit_limit object says what works.",
-        "without_summer": "- Its without_summer number is for no summers.",
-        "with_summer": "- Its with_summer number is for\n  summers.",
+        "options": "- Offer all of the options in a result.",
         "18": "- Above 18 needs their agreement first.",
         "respect limits": "- Do not go above a credit maximum they gave you.",
         "only": "- Don\u2019t call one choice the \"only\" one unless the data shows that.",
@@ -82,9 +69,7 @@ SAMPLES = {
 }
 
 REPLACEMENTS = {
-    "lowest_credit_limit": "the smallest limit",
-    "without_summer": "first",
-    "with_summer": "second",
+    "options": "choices",
     "last_course_quarter": "final",
     "18": "a high number of",
     "facts": "tool's",
@@ -108,7 +93,7 @@ def test_ac8_matcher_rejects_a_missing_token(name, removed):
 
 
 @pytest.mark.parametrize("name", SAMPLES)
-@pytest.mark.parametrize("removed", ["infeasible", "respect limits", "only"])
+@pytest.mark.parametrize("removed", ["respect limits", "only"])
 def test_ac8_matcher_rejects_a_missing_instruction(name, removed):
     text = "\n".join(v for k, v in SAMPLES[name].items() if k != removed)
     assert missing_elements(text) == [removed]
@@ -117,7 +102,7 @@ def test_ac8_matcher_rejects_a_missing_instruction(name, removed):
 def test_ac8_matcher_is_not_fooled_by_unrelated_text():
     text = ("Do not reply with ASK only because the student hasn't said. Call recommended courses "
             "recommended, never required. If a plan is infeasible, say so. AU2018, 180 credits.")
-    assert missing_elements(text) == [t for t, _ in TOKENS] + ["infeasible", "respect limits", "only"]
+    assert missing_elements(text) == [t for t, _ in TOKENS] + ["respect limits", "only"]
 
 
 def test_ac8_system_prompt_has_the_plan_rules():

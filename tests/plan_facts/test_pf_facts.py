@@ -93,7 +93,8 @@ REAL_CASES = {
     "completed-more": {"graduate_by": "SP2029",
                        "completed": ["CSE 121", "CSE 122", "CSE 123", "MATH 124", "MATH 125",
                                      "MATH 126", "CSE 311"]},
-    "gen-ed-credit": {"completed_credits": {"SSc": 15, "A&H": 10}},
+    "gen-ed-credit": {"area_credits": [{"area": "SSc", "credits": 15, "source": "extra"},
+                                       {"area": "A&H", "credits": 10, "source": "extra"}]},
 }
 
 
@@ -101,6 +102,8 @@ REAL_CASES = {
 def test_ac4_real_catalog_agrees_with_brute_force(tb, catalog, name):
     inp = dict(BASE, **copy.deepcopy(REAL_CASES[name]))
     kwargs = {k: v for k, v in inp.items() if k not in ("start", "graduate_by")}
+    if "area_credits" in kwargs:  # what the planner gets for these extra credits
+        kwargs["completed_credits"] = {i["area"]: i["credits"] for i in kwargs.pop("area_credits")}
     expected = brute_lowest(catalog, inp["start"], inp["graduate_by"], **kwargs)
     if name == "summer-start":  # the request itself is only valid with summer
         inp["include_summer"] = True
@@ -290,7 +293,8 @@ def test_ac15_credit_limit_extremes(tb, mc, summer):
 # ---------------------------------------------------------------- AC-16 and guarantees
 
 FULL = {"start": "AU2026", "graduate_by": "SP2030", "include_summer": True, "max_credits": 16,
-        "completed": ["cse121", "MATH-124", "nope 1"], "completed_credits": {"SSc": 5},
+        "completed": ["cse121", "MATH-124", "nope 1"],
+        "area_credits": [{"area": "SSc", "credits": 5, "source": "extra"}],
         "starting_points": {"programming": "cse 122"}}
 
 

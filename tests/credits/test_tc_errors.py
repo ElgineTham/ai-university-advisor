@@ -1,4 +1,5 @@
-"""AC-8 and AC-9 of specs/total-credits.md: invalid input."""
+"""AC-8 and AC-9 of specs/total-credits.md: invalid input. A total below the courses is a
+question now, not an error (specs/credit-logic-in-code.md, tests/credit_logic/)."""
 import json
 import re
 
@@ -15,17 +16,13 @@ def rejected_without_planning(tb, inp):
     return message
 
 
-def number(n, message):
-    return re.search(rf"(?<![\w.-]){n}(?!\w|\.\d)", message) is not None
-
-
 def test_ac8_guard_the_planner_spy_sees_a_valid_call(tb):
     _, seen = planner_calls(lambda: run(tb, request(60)))
     assert seen
 
 
 @pytest.mark.parametrize("extra", [{}, {"completed": FOUR},
-                                   {"completed_credits": {"TOTAL": 40}}], ids=repr)
+                                   {"other_credits": 40}], ids=repr)
 def test_ac8_key_missing(tb, extra):
     message = rejected_without_planning(tb, dict(BASE, **extra))
     assert "total_credits_earned" in message
@@ -50,31 +47,18 @@ def test_ac8_total_together_with_planner_total(tb, cc):
     rejected_without_planning(tb, request(60, areas=cc))
 
 
-@pytest.mark.parametrize("total,listed", [(10, 18), (17, 18), (0, 18)])
-def test_ac8_total_below_listed_names_both_numbers(tb, total, listed):
-    message = rejected_without_planning(tb, request(total))
-    assert number(total, message) and number(listed, message), message
-
-
-@pytest.mark.parametrize("total,areas,needed", [
-    (30, {"SSc": 15}, 33),
-    (32, {"SSc": 15}, 33),
-    (40, {"SSc": 15, "A&H": 10}, 43),
-])
-def test_ac8_total_below_listed_plus_areas_names_total_and_sum(tb, total, areas, needed):
-    message = rejected_without_planning(tb, request(total, areas=areas))
-    assert number(total, message) and number(needed, message), message
-
-
-@pytest.mark.parametrize("cc", [{"SSc": "15"}, {"SSc": True}, [15], "SSc", {"NOPE": 5}], ids=repr)
-def test_contract_bad_areas_with_a_total_are_still_invalid_input(tb, cc):
-    reject(tb, dict(request(60), completed_credits=cc))
+@pytest.mark.parametrize("bad", [[{"area": "SSc", "credits": "15", "source": "extra"}],
+                                 [{"area": "SSc", "credits": True, "source": "extra"}],
+                                 [15], "SSc",
+                                 [{"area": "NOPE", "credits": 5, "source": "extra"}]], ids=repr)
+def test_contract_bad_areas_with_a_total_are_still_invalid_input(tb, bad):
+    reject(tb, dict(request(60), area_credits=bad))
 
 
 # ---------------------------------------------------------------- AC-9
 
-BAD = [request(10), dict(BASE, completed=FOUR), request(401), request(60, areas={"TOTAL": 40})]
-IDS = ["below-listed", "missing", "range", "both-totals"]
+BAD = [dict(BASE, completed=FOUR), request(401), request(60, areas={"TOTAL": 40})]
+IDS = ["missing", "range", "both-totals"]
 
 
 def check_tool_error(result, id, expected):

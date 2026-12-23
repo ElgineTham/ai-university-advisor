@@ -166,10 +166,11 @@ def write_json(path, obj):
 
 
 def without_facts(content):
-    """A successful make_plan result minus `facts`, which /plan does not have
-    (specs/plan-facts.md)."""
-    assert "facts" in content, content
-    return {k: v for k, v in content.items() if k != "facts"}
+    """A successful make_plan result minus `facts`, `notes` and `options`, which /plan does not
+    have (specs/plan-facts.md, specs/credit-logic-in-code.md)."""
+    assert "facts" in content and "notes" in content, content
+    assert ("options" in content) is (content["feasible"] is False), content
+    return {k: v for k, v in content.items() if k not in ("facts", "notes", "options")}
 
 
 def api_client(catalog=CATALOG):

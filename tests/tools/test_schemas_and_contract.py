@@ -17,7 +17,7 @@ EXPECTED_PROPS = {
     "get_unlocks": ({"course_id": "string"}, {"course_id"}),
     "make_plan": ({"start": "string", "graduate_by": "string", "completed": "array",
                    "max_credits": "integer", "include_summer": "boolean",
-                   "completed_credits": None, "starting_points": None,
+                   "area_credits": None, "other_credits": None, "starting_points": None,
                    "total_credits_earned": None},
                   {"start", "graduate_by", "total_credits_earned"}),
     "search_knowledge": ({"query": "string"}, {"query"}),
@@ -236,15 +236,11 @@ def test_ac1_make_plan_scalar_types(tb):
     assert p["include_summer"]["type"] == "boolean"
 
 
-def test_ac1_make_plan_completed_credits_is_object_of_integers_or_null(tb):
-    cc = _plan_props(tb)["completed_credits"]
-    if "type" in cc:
-        assert sorted(cc["type"]) == ["null", "object"]
-        assert cc["additionalProperties"] == {"type": "integer"}
-    else:  # equivalent anyOf form
-        branches = cc["anyOf"]
-        assert len(branches) == 2
-        obj = [b for b in branches if b.get("type") == "object"]
-        nul = [b for b in branches if b.get("type") == "null"]
-        assert len(obj) == 1 and len(nul) == 1
-        assert obj[0]["additionalProperties"] == {"type": "integer"}
+def test_ac1_make_plan_area_and_other_credits_are_nullable(tb):
+    props = _plan_props(tb)
+    for name, kind in (("area_credits", "array"), ("other_credits", "integer")):
+        p = props[name]
+        if "type" in p:
+            assert sorted(p["type"]) == sorted(["null", kind]), name
+        else:  # equivalent anyOf form
+            assert sorted(b["type"] for b in p["anyOf"]) == sorted(["null", kind]), name

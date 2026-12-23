@@ -112,8 +112,8 @@ def test_ac5_system_prompt_covers_the_chat_rules():
 
 
 @pytest.mark.parametrize("needle", [
-    "REFUSE", "ASK", "AU2026", "make_plan", "starting_points", "lowest_credit_limit",
-    "without_summer", "with_summer", "last_course_quarter", "18", "transcript", "GPA", "Allen"])
+    "REFUSE", "ASK", "AU2026", "make_plan", "starting_points", "options", "last_course_quarter",
+    "18", "transcript", "GPA", "Allen"])
 def test_ac5_older_rules_stay(needle):
     assert needle.lower() in AGENT_SYSTEM_PROMPT.lower()
 

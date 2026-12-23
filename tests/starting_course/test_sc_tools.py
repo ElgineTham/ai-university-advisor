@@ -160,7 +160,7 @@ def test_ac10_tool_result_has_the_key(start):
 
 
 def test_ac8_tool_content_without_points_has_no_key(plain):
-    assert set(ok(plain, "make_plan", dict(PLAN))) == {"feasible", "plan", "facts"}
+    assert set(ok(plain, "make_plan", dict(PLAN))) == {"feasible", "plan", "facts", "notes"}
 
 
 @pytest.mark.parametrize("bad", BAD_STARTING_POINTS + [5, True, {"prog": ["P 101"]}], ids=repr)
@@ -181,7 +181,7 @@ def test_ac20_null_and_empty_equal_omitted(start, empty):
 def test_ac20_null_and_empty_on_catalog_without_points(plain, empty):
     got = ok(plain, "make_plan", dict(PLAN, starting_points=empty))
     assert got == ok(plain, "make_plan", dict(PLAN))
-    assert set(got) == {"feasible", "plan", "facts"}
+    assert set(got) == {"feasible", "plan", "facts", "notes"}
 
 
 # ---------------------------------------------------------------- schemas
@@ -236,8 +236,8 @@ def test_ac13_schema_property_is_object_of_strings_or_null(tb):
 def test_ac8_no_property_or_text_without_starting_points(plain):
     s = schema(plain, "make_plan")
     assert set(s["input_schema"]["properties"]) == {
-        "start", "graduate_by", "completed", "max_credits", "include_summer", "completed_credits",
-        "total_credits_earned"}
+        "start", "graduate_by", "completed", "max_credits", "include_summer", "area_credits",
+        "other_credits", "total_credits_earned"}
     assert "starting_points" not in json.dumps(s)
 
 

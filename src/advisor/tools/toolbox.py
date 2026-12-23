@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import functools
 import json
 import os
 import re
@@ -27,6 +28,10 @@ _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _MAX_ID = 20
 _MAX_QUERY = 1000
 _INTERNAL = "Unexpected error in tool."
+_MAX_CREDITS = 400
+# Above this, a plan needs the student's agreement.
+_MAX_UNASKED_LIMIT = 18
+_SOURCES = ("included", "extra", "unclear")
 
 TOOL_NAMES: tuple[str, ...] = (
     "get_course", "get_unlocks", "make_plan", "search_knowledge")
@@ -55,6 +60,97 @@ def _is_int(v) -> bool:
 
 def _compact(s: str) -> str:
     return re.sub(r"[\s\-]+", "", s.upper())
+
+
+def _is_credits(v) -> bool:
+    return _is_int(v) and 0 <= v <= _MAX_CREDITS
+
+
+def _check_area_credits(items, areas) -> dict:
+    """Return {(area, source): credits} for the area_credits input."""
+    if items is None:
+        return {}
+    if not isinstance(items, list):
+        raise _ToolError("invalid_input",
+                         "area_credits must be an array or null")
+    reported: dict = {}
+    for item in items:
+        if (not isinstance(item, dict)
+                or set(item) != {"area", "credits", "source"}):
+            raise _ToolError(
+                "invalid_input",
+                "each area_credits item needs exactly area, credits, source")
+        area, credits, source = item["area"], item["credits"], item["source"]
+        if not isinstance(area, str) or area not in areas:
+            raise _ToolError("invalid_input", f"unknown area: {area!r}")
+        if not isinstance(source, str) or source not in _SOURCES:
+            raise _ToolError("invalid_input", f"unknown source: {source!r}")
+        if not _is_credits(credits):
+            raise _ToolError(
+                "invalid_input",
+                f"area credits must be an integer from 0 to {_MAX_CREDITS}")
+        reported[area, source] = reported.get((area, source), 0) + credits
+    for area in areas:
+        if sum(reported.get((area, s), 0) for s in _SOURCES) > _MAX_CREDITS:
+            raise _ToolError(
+                "invalid_input",
+                f"area_credits for {area} add up to more than {_MAX_CREDITS}")
+    return reported
+
+
+def _split_area_credits(reported, areas, in_area, add_unexplained):
+    """Split the reported area credits into three {area: credits} dicts:
+    surely extra, undecided, and not added if the undecided ones aren't.
+
+    in_area is what the listed courses can explain. add_unexplained says
+    whether "included" credits beyond that are extra or left out.
+    """
+    extra, undecided, not_added = {}, {}, {}
+    for area in areas:
+        included = reported.get((area, "included"), 0)
+        unclear = reported.get((area, "unclear"), 0)
+        included_inside = min(included, in_area[area])
+        unclear_inside = min(unclear, in_area[area] - included_inside)
+        included_extra = included - included_inside if add_unexplained else 0
+        extra[area] = (reported.get((area, "extra"), 0) + included_extra
+                       + unclear - unclear_inside)
+        undecided[area] = unclear_inside
+        not_added[area] = included - included_extra + unclear_inside
+    return extra, undecided, not_added
+
+
+def _planner_credits(areas: dict, room) -> dict | None:
+    """completed_credits for the planner; room is None when unlimited."""
+    credits = {area: n for area, n in areas.items() if n}
+    if room is not None:
+        credits["TOTAL"] = room
+    return credits or None
+
+
+def _same_outcome(build, first_credits, second_credits) -> bool:
+    def outcome(credits):
+        try:
+            return build(credits)
+        except InfeasiblePlanError as e:
+            return e.unscheduled, e.unscheduled_slots
+
+    return outcome(first_credits) == outcome(second_credits)
+
+
+def _quarter_facts(plan) -> dict:
+    """What a plan dict (or None) says about its quarters."""
+    quarters = plan["quarters"] if plan is not None else []
+    with_courses = [q["term"] for q in quarters if q["courses"]]
+    used = [q["term"] for q in quarters if q["courses"] or q["slots"]]
+    heaviest = None
+    if plan is not None:
+        heaviest = max((q["credits"] for q in quarters), default=0)
+    return {
+        "last_course_quarter": with_courses[-1] if with_courses else None,
+        "last_quarter": used[-1] if used else None,
+        "heaviest_quarter_credits": heaviest,
+        "summer_quarters": [t for t in used if t.startswith("SU")],
+    }
 
 
 _SCHEMAS = [
@@ -100,14 +196,15 @@ _SCHEMAS = [
             "needs a start quarter and a graduation quarter in the AU2026 "
             "format (AU, WI, SP or SU followed by a four-digit year). "
             "Optionally pass completed courses, a per-quarter credit cap, "
-            "whether summer quarters may be used, and credits already earned "
-            "per gen-ed category. Don't include credits from courses already "
-            "listed in completed: the planner counts those automatically. "
+            "whether summer quarters may be used, and reported credits "
+            "(area_credits, other_credits); the planner decides what counts. "
             "Returns the plan, or feasible=false with the "
             "courses that could not be scheduled. The result also has facts: "
             "the lowest credit limit that works with and without summer, the "
             "last quarter with named courses, the last quarter of the plan, "
-            "the heaviest quarter's credits and the summers used."),
+            "the heaviest quarter's credits and the summers used. It has "
+            "notes to follow and, if it doesn't fit, options; or it is only "
+            "ask_student, a question to ask."),
         "input_schema": {
             "type": "object",
             "properties": {
@@ -116,18 +213,36 @@ _SCHEMAS = [
                 "completed": {"type": "array", "items": {"type": "string"}},
                 "max_credits": {"type": "integer"},
                 "include_summer": {"type": "boolean"},
-                "completed_credits": {
-                    "type": ["object", "null"],
-                    "additionalProperties": {"type": "integer"},
+                "area_credits": {
+                    "type": ["array", "null"],
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "area": {"type": "string"},
+                            "credits": {"type": "integer"},
+                            "source": {"type": "string",
+                                       "enum": list(_SOURCES)},
+                        },
+                        "required": ["area", "credits", "source"],
+                        "additionalProperties": False,
+                    },
                     "description": (
-                        "Credits per gen-ed category (C, RSN, W, A&H, SSc, "
-                        "NSc, AoI, DIV), when the student said which "
-                        "categories their credits are in. If the student gave "
-                        "a number of credits on top of the courses in "
-                        "completed instead of an overall total, pass null in "
-                        "total_credits_earned and that number as TOTAL here; "
-                        "TOTAL includes any category credits. No other keys "
-                        "are allowed."),
+                        "Credits the student said are in a gen-ed area; report "
+                        "only what they said. included: they said they are from "
+                        "the listed courses, or \"of the credits\" or \"of "
+                        "those credits\", as in \"10 of the credits are in "
+                        "natural sciences\". extra: they said another, "
+                        "additional, more, on top of or besides, or are "
+                        "answering about unused credits. unclear: only without "
+                        "any such words, as in \"I have 10 credits in natural "
+                        "sciences\"."),
+                },
+                "other_credits": {
+                    "type": ["integer", "null"],
+                    "description": (
+                        "Credits the student said they have on top of the "
+                        "listed courses, when they gave no overall total; "
+                        "includes any extra area credits."),
                 },
                 "total_credits_earned": {
                     "type": ["integer", "null"],
@@ -136,7 +251,8 @@ _SCHEMAS = [
                         "far, including the courses in completed. Copy the "
                         "number they gave, now or earlier in the "
                         "conversation; don't add or subtract anything. null "
-                        "if they never gave a total."),
+                        "if they never gave a total. Not the per-quarter limit. "
+                        "Keep passing it in follow-ups."),
                 },
             },
             "required": ["start", "graduate_by", "total_credits_earned"],
@@ -224,9 +340,13 @@ class Toolbox:
     # ------------------------------------------------------------------
     def schemas(self) -> list[dict]:
         schemas = copy.deepcopy(_SCHEMAS)
+        tool = next(s for s in schemas if s["name"] == "make_plan")
+        areas = list(self._catalog.gen_ed_names)
+        if areas:
+            item = tool["input_schema"]["properties"]["area_credits"]["items"]
+            item["properties"]["area"]["enum"] = areas
         points = self._catalog.starting_points
         if points:
-            tool = next(s for s in schemas if s["name"] == "make_plan")
             tool["input_schema"]["properties"]["starting_points"] = {
                 "type": ["object", "null"],
                 "additionalProperties": {"type": "string"},
@@ -330,8 +450,8 @@ class Toolbox:
 
     def _make_plan(self, input) -> dict:
         props = ("start", "graduate_by", "completed", "max_credits",
-                 "include_summer", "completed_credits", "starting_points",
-                 "total_credits_earned")
+                 "include_summer", "area_credits", "other_credits",
+                 "starting_points", "total_credits_earned")
         self._check_keys(input, props, ("start", "graduate_by"))
         if "total_credits_earned" not in input:
             raise _ToolError(
@@ -339,7 +459,7 @@ class Toolbox:
                 "missing required field: total_credits_earned (pass the "
                 "student's total, or null if they never gave one)")
         total = input["total_credits_earned"]
-        if total is not None and not (_is_int(total) and 0 <= total <= 400):
+        if total is not None and not _is_credits(total):
             raise _ToolError(
                 "invalid_input",
                 "total_credits_earned must be an integer from 0 to 400 or null")
@@ -358,12 +478,17 @@ class Toolbox:
         if not isinstance(include_summer, bool):
             raise _ToolError("invalid_input",
                              "include_summer must be a boolean")
-        cc = input.get("completed_credits")
-        if cc is not None and (not isinstance(cc, dict)
-                               or not all(_is_int(v) for v in cc.values())):
+        areas = self._catalog.gen_ed_names
+        reported = _check_area_credits(input.get("area_credits"), areas)
+        other = input.get("other_credits")
+        if other is not None and not _is_credits(other):
             raise _ToolError(
                 "invalid_input",
-                "completed_credits must be an object of integers or null")
+                "other_credits must be an integer from 0 to 400 or null")
+        if other is not None and total is not None:
+            raise _ToolError(
+                "invalid_input",
+                "pass total_credits_earned or other_credits, not both")
 
         sp = input.get("starting_points")
         if sp is not None and (not isinstance(sp, dict)
@@ -383,21 +508,55 @@ class Toolbox:
             sp = {k: lenient(v) for k, v in sp.items()}
 
         # The planner's own id normalization: count what it will count.
-        listed = sum(
-            self._courses[cid]["credits"]
-            for cid in {" ".join(x.split()).upper() for x in resolved}
-            if cid in self._courses)
-        planner_cc = self._planner_credits(total, listed, cc)
+        done = {" ".join(x.split()).upper() for x in resolved}
+        known = [self._courses[cid] for cid in done if cid in self._courses]
+        listed = sum(c["credits"] for c in known)
 
-        def build(limit: int, summer: bool):
+        def build(credits, limit: int = max_credits,
+                  summer: bool = include_summer):
             return make_plan(self._catalog, input["start"],
                              input["graduate_by"], completed=resolved,
                              max_credits=limit, include_summer=summer,
-                             completed_credits=copy.deepcopy(planner_cc),
+                             completed_credits=copy.deepcopy(credits),
                              starting_points=sp)
 
+        # Decide which of the reported credits are on top of the courses.
+        if total is not None and total < listed:
+            return {"ask_student": (
+                f"You said you have {total} credits in total, but the courses "
+                f"you listed already add up to {listed}. Which is right?")}
+        room = other if total is None else total - listed
+        in_area = {
+            a: sum(c["credits"] for c in known if a in c.get("gen_ed", []))
+            for a in areas}
+        extra, undecided, not_added = _split_area_credits(
+            reported, areas, in_area,
+            add_unexplained=room is not None or len(known) < len(done))
+        sure = sum(extra.values())
+        if room is not None and sure > room:
+            if total is None:
+                return {"ask_student": (
+                    f"You said you have {other} credits on top of your "
+                    f"courses, but the areas you named add up to {sure}. "
+                    "Which is right?")}
+            return {"ask_student": (
+                f"You said you have {total} credits in total, but the courses "
+                "you listed and your other credits add up to "
+                f"{listed + sure}. Which is right?")}
+        planner_cc = _planner_credits(extra, room)
+        maybe = sum(undecided.values())
+        if maybe and (room is None or sure + maybe <= room):
+            all_added = {a: extra[a] + undecided[a] for a in areas}
+            if not _same_outcome(build, planner_cc,
+                                 _planner_credits(all_added, room)):
+                asked = {a: reported[a, "unclear"]
+                         for a in areas if undecided[a]}
+                return {"ask_student": (
+                    f"Are your {self._area_list(asked)} credits from the "
+                    "courses you listed, or extra credits on top of them?")}
+
         try:
-            plan = build(max_credits, include_summer)
+            plan = build(planner_cc)
             result = {"feasible": True, "plan": plan.to_dict()}
         except InfeasiblePlanError as e:
             result = {
@@ -409,38 +568,76 @@ class Toolbox:
         if self._catalog.starting_points:
             result["starting_points"] = resolve_starting_points(
                 self._catalog, sp, resolved)
-        result["facts"] = self._plan_facts(build, max_credits, include_summer,
-                                           result.get("plan"))
-        result["facts"]["earned_credits"] = self._earned_credits(
-            listed, planner_cc, result.get("plan"))
+        build_with = functools.partial(build, planner_cc)
+        facts = self._plan_facts(build_with, max_credits, include_summer,
+                                 result.get("plan"))
+        earned = self._earned_credits(listed, planner_cc, result.get("plan"))
+        facts["earned_credits"] = earned
+        result["facts"] = facts
+        result["notes"] = self._notes(
+            bool(known), earned, {a: n for a, n in not_added.items() if n})
+        if not result["feasible"]:
+            result["options"] = self._options(
+                build_with, max_credits, include_summer,
+                facts["lowest_credit_limit"])
         return result
 
+    def _area_list(self, credits: dict) -> str:
+        """{area: credits} as '10 Natural Sciences and 5 Social Sciences'."""
+        names = self._catalog.gen_ed_names
+        parts = [f"{n} {names[a]}" for a, n in credits.items()]
+        if len(parts) == 1:
+            return parts[0]
+        return f"{', '.join(parts[:-1])} and {parts[-1]}"
+
+    def _notes(self, has_courses: bool, earned: dict,
+               not_added: dict) -> list[str]:
+        """Instructions to Claude about the credits in this result."""
+        notes = []
+        if has_courses or earned["total"]:
+            notes.append(
+                "Say that the plan's total counts only what is left to take, "
+                "and never suggest that the student ends up short of "
+                f"{self._degree_credits or 180} credits because of it.")
+        if earned["other"] > 0:
+            notes.append(f"Say that the plan counts {earned['total']} earned "
+                         "credits.")
+        if (earned["not_used_yet"] or 0) > 0:
+            notes.append(
+                f"Say that {earned['not_used_yet']} of the student's credits "
+                "aren't used yet, because you don't know which requirements "
+                "they cover, and ask whether any were in a gen-ed area, so "
+                "that the plan can be shortened.")
+        if not_added:
+            notes.append(
+                "Say in one short sentence that the "
+                f"{self._area_list(not_added)} credits were treated as part of "
+                "the listed courses, so that the student can correct it.")
+        return notes
+
     @staticmethod
-    def _planner_credits(total, listed, cc):
-        """completed_credits for the planner: TOTAL is what a stated total
-        leaves over after the listed courses."""
-        if total is None:
-            return cc
-        cc = dict(cc or {})
-        if "TOTAL" in cc:
-            raise _ToolError(
-                "invalid_input",
-                "pass total_credits_earned or TOTAL in completed_credits, "
-                "not both")
-        if total < listed:
-            raise _ToolError(
-                "invalid_input",
-                f"total_credits_earned is {total}, but the courses in "
-                f"completed already add up to {listed} credits")
-        needed = listed + sum(cc.values())
-        if total < needed:
-            raise _ToolError(
-                "invalid_input",
-                f"total_credits_earned is {total}, but the courses in "
-                "completed and the category credits already add up to "
-                f"{needed} credits")
-        cc["TOTAL"] = total - listed
-        return cc
+    def _options(build, max_credits, include_summer, lowest) -> list[dict]:
+        """Ways to fit a plan that doesn't, without summer first."""
+        candidates = []
+        if lowest["without_summer"] is not None:
+            candidates.append((lowest["without_summer"], False))
+        if lowest["with_summer"] is not None:
+            candidates.append((max(max_credits, lowest["with_summer"]), True))
+
+        options = []
+        for limit, summer in candidates:
+            if (limit, summer) == (max_credits, include_summer):
+                continue
+            plan = facts = None
+            if limit <= max(_MAX_UNASKED_LIMIT, max_credits):
+                try:
+                    plan = build(limit, summer).to_dict()
+                except (InfeasiblePlanError, InputError):
+                    continue
+                facts = _quarter_facts(plan)
+            options.append({"credit_limit": limit, "include_summer": summer,
+                            "plan": plan, "facts": facts})
+        return options
 
     def _earned_credits(self, listed, planner_cc, plan) -> dict:
         cc = planner_cc or {}
@@ -470,21 +667,12 @@ class Toolbox:
                     break
             return None
 
-        quarters = plan["quarters"] if plan is not None else []
-        with_courses = [q["term"] for q in quarters if q["courses"]]
-        used = [q["term"] for q in quarters if q["courses"] or q["slots"]]
-        heaviest = None
-        if plan is not None:
-            heaviest = max((q["credits"] for q in quarters), default=0)
         return {
             "credit_limit": max_credits,
             "include_summer": include_summer,
             "lowest_credit_limit": {"without_summer": lowest(False),
                                     "with_summer": lowest(True)},
-            "last_course_quarter": with_courses[-1] if with_courses else None,
-            "last_quarter": used[-1] if used else None,
-            "heaviest_quarter_credits": heaviest,
-            "summer_quarters": [t for t in used if t.startswith("SU")],
+            **_quarter_facts(plan),
         }
 
     # ------------------------------------------------------------------

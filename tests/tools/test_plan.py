@@ -25,7 +25,7 @@ def tool_matches_api(tb, client, body, tool_body=None):
 def test_ac7_basic_plan_equals_api(tb, client):
     res = tool_matches_api(tb, client, BASE)
     assert res.content["feasible"] is True
-    assert set(res.content) == {"feasible", "plan", "starting_points", "facts"}
+    assert set(res.content) == {"feasible", "plan", "starting_points", "facts", "notes"}
 
 
 def test_defaults_equal_api_defaults(tb, client):
@@ -36,14 +36,13 @@ def test_explicit_defaults_equal_omitted(tb):
     a = call(tb, "make_plan", {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18})
     b = call(tb, "make_plan", {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18,
                                "completed": [], "include_summer": False,
-                               "completed_credits": None})
+                               "area_credits": None, "other_credits": None})
     assert a.content == b.content
 
 
 def test_all_options_equal_api(tb, client):
     body = {"start": "WI2027", "graduate_by": "SP2030", "max_credits": 16,
-            "include_summer": True, "completed": ["CSE 121", "MATH 124"],
-            "completed_credits": None}
+            "include_summer": True, "completed": ["CSE 121", "MATH 124"]}
     status, api = api_plan(client, body)
     assert status == 200
     res = call(tb, "make_plan", copy.deepcopy(body))
@@ -108,7 +107,7 @@ def test_ac9_infeasible_equals_api(tb, client):
     assert res.ok is True
     assert without_facts(res.content) == api
     assert set(res.content) == {"feasible", "message", "unscheduled", "unscheduled_slots",
-                                "starting_points", "facts"}
+                                "starting_points", "facts", "notes", "options"}
     assert res.content["feasible"] is False
     assert "CSE 311" in res.content["unscheduled"]
 
@@ -140,7 +139,6 @@ def test_ac20_max_credits_out_of_range(tb, client, mc):
     {"start": "AU2026", "graduate_by": "SP2026"},
     {"start": "SP2030", "graduate_by": "AU2026"},
     {"start": "", "graduate_by": "SP2030"},
-    {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": {"NOPE 1": 3}},
 ])
 def test_ac20_planner_rejections_have_planner_message(tb, client, body):
     r = client.post("/plan", json=body)
@@ -173,9 +171,14 @@ def test_ac20_same_start_and_end_is_not_an_input_error(tb, client):
     {"start": "AU2026", "graduate_by": "SP2030", "completed": "CSE 121"},
     {"start": "AU2026", "graduate_by": "SP2030", "completed": ["CSE 121", 5]},
     {"start": "AU2026", "graduate_by": "SP2030", "completed": None},
-    {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": [1]},
-    {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": {"MATH 124": "5"}},
-    {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": {"MATH 124": True}},
+    {"start": "AU2026", "graduate_by": "SP2030", "area_credits": [1]},
+    {"start": "AU2026", "graduate_by": "SP2030",
+     "area_credits": [{"area": "MATH 124", "credits": 5, "source": "extra"}]},
+    {"start": "AU2026", "graduate_by": "SP2030",
+     "area_credits": [{"area": "SSc", "credits": "5", "source": "extra"}]},
+    {"start": "AU2026", "graduate_by": "SP2030",
+     "area_credits": [{"area": "SSc", "credits": True, "source": "extra"}]},
+    {"start": "AU2026", "graduate_by": "SP2030", "completed_credits": None},
     {"start": "AU2026", "graduate_by": "SP2030", "extra": 1},
 ])
 def test_ac17_make_plan_bad_shapes(tb, inp):
@@ -184,9 +187,9 @@ def test_ac17_make_plan_bad_shapes(tb, inp):
     assert inp == before
 
 
-def test_make_plan_unknown_course_in_completed_credits_not_a_crash(tb):
+def test_make_plan_null_area_and_other_credits(tb):
     res = call(tb, "make_plan", {"start": "AU2026", "graduate_by": "SP2030",
-                                 "completed_credits": None})
+                                 "area_credits": None, "other_credits": None})
     assert res.ok is True
 
 

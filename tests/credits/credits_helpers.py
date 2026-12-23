@@ -1,4 +1,5 @@
-"""Shared helpers for tests/credits (spec: specs/total-credits.md). No network, no real model."""
+"""Shared helpers for tests/credits (spec: specs/total-credits.md, with the tool input of
+specs/credit-logic-in-code.md). No network, no real model."""
 import copy
 import json
 import sys
@@ -17,9 +18,18 @@ BASE = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}
 def request(total=None, completed=FOUR, areas=None, **over):
     inp = dict(BASE, completed=list(completed), total_credits_earned=total)
     if areas is not None:
-        inp["completed_credits"] = dict(areas)
+        inp.update(credit_inputs(areas))
     inp.update(over)
     return inp
+
+
+def credit_inputs(areas):
+    """{code: n} as extra area_credits, and "TOTAL" as other_credits."""
+    out = {"area_credits": [{"area": a, "credits": n, "source": "extra"}
+                            for a, n in areas.items() if a != "TOTAL"]}
+    if "TOTAL" in areas:
+        out["other_credits"] = areas["TOTAL"]
+    return out
 
 
 def run(tb, inp):
