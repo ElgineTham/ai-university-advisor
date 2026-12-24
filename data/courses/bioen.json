@@ -1,4 +1,17 @@
 {
+ "BIOEN 215": {
+  "title": "Introduction to Bioengineering Problem Solving",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/bioeng.html",
+  "gen_ed": []
+ },
  "BIOEN 423": {
   "title": "Introduction to Synthetic Biology",
   "credits": 3,
@@ -21,6 +34,11 @@
   ],
   "offered_verified": false,
   "source": "https://www.washington.edu/students/crscat/bioen.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CHEM E 476",
+   "CSE 486",
+   "E E 423"
+  ]
  }
 }

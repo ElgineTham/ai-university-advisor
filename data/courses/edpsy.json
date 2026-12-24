@@ -1,0 +1,19 @@
+{
+ "EDPSY 490": {
+  "title": "Introduction to Educational Measurement and Analytics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/edpsy.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ }
+}

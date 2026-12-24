@@ -1,4 +1,126 @@
 {
+ "STAT 180": {
+  "title": "Introduction to Data Science",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "RSN"
+  ],
+  "overlaps": [
+   "CSE 180",
+   "INFO 180"
+  ]
+ },
+ "STAT 220": {
+  "title": "Statistical Reasoning",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CSSS 221",
+   "SOC 221",
+   "STAT 221"
+  ]
+ },
+ "STAT 221": {
+  "title": "Statistical Concepts and Methods for the Social Sciences",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CSSS 221",
+   "SOC 221",
+   "STAT 220"
+  ]
+ },
+ "STAT 311": {
+  "title": "Elements of Statistical Methods",
+  "credits": 5,
+  "prereqs": [
+   [
+    "STAT 220",
+    "STAT 221",
+    "CSSS 221",
+    "SOC 221",
+    "MATH 120",
+    "MATH 124",
+    "MATH 125",
+    "MATH 126",
+    "MATH 134",
+    "MATH 135",
+    "MATH 136",
+    "QMETH 201",
+    "Q SCI 190",
+    "Q SCI 291",
+    "Q SCI 292"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "STAT 340": {
+  "title": "Introduction to Probability and Mathematical Statistics I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "STAT 311",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
  "STAT 390": {
   "title": "Statistical Methods in Engineering and Science",
   "credits": 4,
@@ -57,6 +179,34 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 394"
+  ]
+ },
+ "STAT 395": {
+  "title": "Probability II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 394",
+    "STAT 394",
+    "STAT 340"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 395"
   ]
  }
 }

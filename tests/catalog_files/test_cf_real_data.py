@@ -6,7 +6,8 @@ import re
 import pytest
 
 from advisor.catalog_files import read_catalog
-from real_catalog import (COURSES_DIR, REAL_PATH, REPORT_PATH, ROOT, real_data, real_files)
+from real_catalog import (COURSES_DIR, REAL_PATH, REPORT_PATH, ROOT, cs_course_ids, cs_data,
+                          real_data, real_files)
 
 # Both values come from specs/split-course-data.md and describe the OLD data file:
 # the SHA-256 from AC-1, the indent (spaces per level) from section 1.
@@ -29,7 +30,12 @@ def course_files():
 # ---------------------------------------------------------------- AC-1
 
 def test_ac1_read_catalog_equals_old_file_exactly():
-    text = json.dumps(real_data(), ensure_ascii=False)
+    # specs/hcde-data.md adds courses; the 103 that CS had are what must equal the old file.
+    data = cs_data()
+    # specs/planner-major-rules.md AC-21 added `overlaps`; everything else is the old data.
+    for course in data["courses"].values():
+        course.pop("overlaps", None)
+    text = json.dumps(data, ensure_ascii=False)
     assert hashlib.sha256(text.encode("utf-8")).hexdigest() == OLD_SHA256
 
 
@@ -54,10 +60,12 @@ def test_ac2_degree_file_has_no_courses():
 
 
 def test_ac2_eleven_department_files_and_103_courses():
-    files = course_files()
+    old = set(cs_course_ids())
+    assert len(old) == 103
+    files = [f for f in course_files() if old & set(load(f))]
     assert len(files) == 11, [f.name for f in files]
-    assert sum(len(load(f)) for f in files) == 103
-    assert len(real_data()["courses"]) == 103
+    assert sum(len(old & set(load(f))) for f in files) == 103
+    assert len(real_data()["courses"]) == sum(len(load(f)) for f in course_files())
 
 
 def test_ac2_each_course_in_exactly_one_file_and_the_right_one():
@@ -86,7 +94,10 @@ def test_ac2_courses_folder_holds_only_the_department_files():
 
 
 def test_section1_files_are_utf8_and_end_with_a_newline():
-    assert len(real_files()) == 12
+    old = set(cs_course_ids())
+    # The degree file and the 11 files of the old courses; HCDE's new files are checked too.
+    assert len([f for f in real_files()[1:] if old & set(load(f))]) == 11
+    assert real_files() == [REAL_PATH, *course_files()]
     for f in real_files():
         raw = f.read_bytes()
         raw.decode("utf-8")

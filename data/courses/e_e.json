@@ -72,7 +72,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/ee.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 369"
+  ]
  },
  "E E 423": {
   "title": "Introduction to Synthetic Biology",
@@ -94,7 +97,12 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/ee.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "BIOEN 423",
+   "CHEM E 476",
+   "CSE 486"
+  ]
  },
  "E E 469": {
   "title": "Computer Architecture I",
@@ -117,7 +125,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/ee.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 469"
+  ]
  },
  "E E 474": {
   "title": "Introduction to Embedded Systems",
@@ -136,6 +147,9 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/ee.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 474"
+  ]
  }
 }

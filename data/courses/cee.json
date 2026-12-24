@@ -1,0 +1,22 @@
+{
+ "CEE 220": {
+  "title": "Introduction to Mechanics of Materials",
+  "credits": 4,
+  "prereqs": [
+   [
+    "A A 210"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cee.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

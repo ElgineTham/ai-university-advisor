@@ -15,6 +15,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CSE 142"
   ]
  },
  "CSE 122": {
@@ -38,6 +41,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CSE 143"
   ]
  },
  "CSE 123": {
@@ -61,6 +67,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CSE 143"
   ]
  },
  "CSE 142": {
@@ -78,6 +87,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CSE 121"
   ]
  },
  "CSE 143": {
@@ -97,6 +109,10 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CSE 122",
+   "CSE 123"
   ]
  },
  "CSE 160": {
@@ -139,6 +155,23 @@
   "source": "https://www.washington.edu/students/crscat/cse.html",
   "gen_ed": [
    "RSN"
+  ]
+ },
+ "CSE 180": {
+  "title": "Introduction to Data Science",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "RSN"
+  ],
+  "overlaps": [
+   "INFO 180",
+   "STAT 180"
   ]
  },
  "CSE 311": {
@@ -221,7 +254,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 373"
+  ]
  },
  "CSE 333": {
   "title": "Systems Programming",
@@ -293,7 +329,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 414"
+  ]
  },
  "CSE 351": {
   "title": "The Hardware/Software Interface",
@@ -329,7 +368,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "E E 271"
+  ]
  },
  "CSE 371": {
   "title": "Design of Digital Circuits and Systems",
@@ -348,6 +390,45 @@
    "AU",
    "WI",
    "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 373": {
+  "title": "Data Structures and Algorithms",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 332"
+  ]
+ },
+ "CSE 374": {
+  "title": "Intermediate Programming Concepts and Tools",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "SP",
+   "SU"
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
@@ -427,7 +508,44 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "CSE 344"
+  ]
+ },
+ "CSE 416": {
+  "title": "Introduction to Machine Learning",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143",
+    "CSE 160",
+    "CSE 163"
+   ],
+   [
+    "STAT 311",
+    "STAT 390",
+    "STAT 391",
+    "IND E 315",
+    "MATH 394",
+    "STAT 394",
+    "STAT 395",
+    "MATH 395",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
  },
  "CSE 421": {
   "title": "Introduction to Algorithms",
@@ -629,7 +747,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "HCDE 411"
+  ]
  },
  "CSE 443": {
   "title": "Digital Accessibility",
@@ -992,7 +1113,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "E E 469"
+  ]
  },
  "CSE 470": {
   "title": "Computer Architecture II",
@@ -1072,7 +1196,10 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "E E 474"
+  ]
  },
  "CSE 475": {
   "title": "Embedded Systems Capstone",
@@ -1225,7 +1352,12 @@
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/cse.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "BIOEN 423",
+   "CHEM E 476",
+   "E E 423"
+  ]
  },
  "CSE 487": {
   "title": "Advanced Systems and Synthetic Biology",

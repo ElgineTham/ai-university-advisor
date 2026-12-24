@@ -15,7 +15,7 @@ from advisor.planner import CatalogError, load_catalog, make_plan
 from advisor.tools import Toolbox
 from cf_helpers import (COURSES, DEGREE_PARTS, dump, empty_inputs, four_callers, ingest,
                         make_split, single_data)
-from real_catalog import REAL_PATH, ROOT, real_data
+from real_catalog import REAL_PATH, ROOT, cs_course_ids, real_data
 from test_cf_read_catalog import ERRORS, broken_tree
 
 MANIFEST = ROOT / "data" / "knowledge" / "chunks.jsonl"
@@ -55,7 +55,8 @@ def test_ac4_single_file_and_split_files_give_the_same_in_all_four_callers(tmp_p
     planned = [c for q in plan["quarters"] for c in q["courses"]]
     assert sorted(planned) == ["CHEM E 476", "CSE 142", "CSE 143", "E E 215", "MATH 124"]
     assert a["api"][0]["course_count"] == len(COURSES)
-    assert a["ingest"][0] == len(COURSES)
+    # The index leaves out PHIL 120, which the degree doesn't use (specs/hcde-data.md section 5).
+    assert a["ingest"][0] == len(COURSES) - 1
 
 
 def test_ac4_env_catalog_accepts_single_and_degree_files(tmp_path, monkeypatch):
@@ -89,7 +90,10 @@ def test_ac8_unmentioned_course_can_be_looked_up(tmp_path):
     assert "Logic" in got.text
     _, manifest, _ = ingest(split, tmp_path)
     ids = [json.loads(line)["id"] for line in manifest.read_text(encoding="utf-8").splitlines()]
-    assert "phil-120-card" in ids
+    # It can be looked up, but the search index has only what the degree uses
+    # (specs/hcde-data.md section 5).
+    assert "phil-120-card" not in ids
+    assert "cse-142-card" in ids
 
 
 # ---------------------------------------------------------------- AC-3: default paths
@@ -131,7 +135,8 @@ def test_ac3_app_default_from_another_directory(elsewhere, monkeypatch):
     try:
         api = importlib.reload(api)
         client = TestClient(api.app)
-        assert client.get("/health").json()["course_count"] == 103
+        assert len(cs_course_ids(data)) == 103  # HCDE's courses come on top
+        assert client.get("/health").json()["course_count"] == len(data["courses"])
         for cid, course in data["courses"].items():
             got = client.get(f"/courses/{cid}")
             assert got.status_code == 200, cid

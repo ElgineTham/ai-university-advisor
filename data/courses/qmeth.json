@@ -1,0 +1,26 @@
+{
+ "QMETH 201": {
+  "title": "Introduction to Statistical Methods",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 112",
+    "MATH 124",
+    "MATH 125",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/qmeth.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ }
+}

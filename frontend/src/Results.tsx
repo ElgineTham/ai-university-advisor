@@ -49,11 +49,22 @@ function download(plan: Plan) {
 
 function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onOpenCourse"] }) {
   const n = plan.quarters.length;
+  const planned = new Set(plan.quarters.flatMap((q) => q.courses));
+  const overlapNotes = plan.overlaps?.map((o) => (
+    <p className="note" key={`${o.course}|${o.with}`}>
+      {planned.has(o.course)
+        ? `${o.course} overlaps with ${o.with}. UW doesn't give full credit for both, so check with an adviser whether you need both.`
+        : `${o.course} and ${o.with} overlap. UW doesn't give full credit for both, so we counted only one.`}
+    </p>
+  ));
   return (
     <>
       <h2>Your plan</h2>
       {n === 0 ? (
-        <p className="summary">You've already met every requirement. Nothing left to plan.</p>
+        <>
+          <p className="summary">You've already met every requirement. Nothing left to plan.</p>
+          {overlapNotes}
+        </>
       ) : (
         <>
           <p className="summary">{`${plan.total_credits} credits planned over ${n} ${n === 1 ? "quarter" : "quarters"}`}</p>
@@ -110,6 +121,7 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
           {plan.ignored_completed.length > 0 && (
             <p className="note">{`Not in the CS course list, ignored: ${plan.ignored_completed.join(", ")}`}</p>
           )}
+          {overlapNotes}
           <button type="button" className="secondary" onClick={() => download(plan)}>
             Download CSV
           </button>

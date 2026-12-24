@@ -1,0 +1,39 @@
+{
+ "INFO 180": {
+  "title": "Introduction to Data Science",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/info.html",
+  "gen_ed": [
+   "RSN"
+  ],
+  "overlaps": [
+   "CSE 180",
+   "STAT 180"
+  ]
+ },
+ "INFO 360": {
+  "title": "Design Methods",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/info.html",
+  "gen_ed": [
+   "A&H",
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ }
+}

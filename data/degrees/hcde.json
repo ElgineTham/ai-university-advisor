@@ -1,0 +1,845 @@
+{
+ "source": {
+  "urls": [
+   "https://www.hcde.washington.edu/bs/requirements/2024",
+   "https://www.hcde.washington.edu/bs/requirements/2024/natural-sciences",
+   "https://www.hcde.washington.edu/bs/requirements/2024/engineering-fundamentals",
+   "https://www.hcde.washington.edu/bs/admissions",
+   "https://www.hcde.washington.edu/bs/policies",
+   "https://www.hcde.washington.edu/bs/schedule",
+   "https://www.engr.washington.edu/current/engineering-undeclared/placement-requirements",
+   "https://www.engr.washington.edu/current/engineering-undeclared/placement-faqs",
+   "https://www.engr.washington.edu/current/academics/4-year-plans/hcde-degree-requirements",
+   "https://www.washington.edu/students/crscat/aa.html",
+   "https://www.washington.edu/students/crscat/amath.html",
+   "https://www.washington.edu/students/crscat/appmath.html",
+   "https://www.washington.edu/students/crscat/astro.html",
+   "https://www.washington.edu/students/crscat/atmoscs.html",
+   "https://www.washington.edu/students/crscat/bioeng.html",
+   "https://www.washington.edu/students/crscat/biol.html",
+   "https://www.washington.edu/students/crscat/biology.html",
+   "https://www.washington.edu/students/crscat/biostruct.html",
+   "https://www.washington.edu/students/crscat/cee.html",
+   "https://www.washington.edu/students/crscat/chem.html",
+   "https://www.washington.edu/students/crscat/cse.html",
+   "https://www.washington.edu/students/crscat/csss.html",
+   "https://www.washington.edu/students/crscat/edpsy.html",
+   "https://www.washington.edu/students/crscat/ee.html",
+   "https://www.washington.edu/students/crscat/engr.html",
+   "https://www.washington.edu/students/crscat/envst.html",
+   "https://www.washington.edu/students/crscat/ess.html",
+   "https://www.washington.edu/students/crscat/hcde.html",
+   "https://www.washington.edu/students/crscat/inde.html",
+   "https://www.washington.edu/students/crscat/info.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/meche.html",
+   "https://www.washington.edu/students/crscat/mse.html",
+   "https://www.washington.edu/students/crscat/nme.html",
+   "https://www.washington.edu/students/crscat/nursing.html",
+   "https://www.washington.edu/students/crscat/ocean.html",
+   "https://www.washington.edu/students/crscat/phil.html",
+   "https://www.washington.edu/students/crscat/phys.html",
+   "https://www.washington.edu/students/crscat/qmeth.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/soc.html",
+   "https://www.washington.edu/students/crscat/stat.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/biology.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/chem.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/cse.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/ee.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/math.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/phys.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/stat.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/biology.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/chem.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/cse.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/ee.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/math.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/stat.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/biology.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/chem.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/cse.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/ee.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/math.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/stat.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/biology.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/chem.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/cse.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/ee.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/math.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/phys.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/stat.html"
+  ],
+  "fetched": "2026-12-23"
+ },
+ "degree": {
+  "id": "hcde",
+  "name": "Human Centered Design & Engineering B.S. (University of Washington)",
+  "requirements": [
+   {
+    "name": "Mathematics: 5 credits",
+    "type": "credits",
+    "min": 5,
+    "courses": [
+     "AMATH 351",
+     "AMATH 352",
+     "AMATH 353",
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "MATH 134",
+     "MATH 135",
+     "MATH 136",
+     "MATH 207",
+     "MATH 208",
+     "MATH 209",
+     "MATH 224",
+     "MATH 300",
+     "MATH 301",
+     "MATH 327",
+     "MATH 334",
+     "MATH 335",
+     "MATH 336",
+     "MATH 340",
+     "Q SCI 291",
+     "Q SCI 292"
+    ],
+    "suggested": [
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "Q SCI 291",
+     "Q SCI 292"
+    ]
+   },
+   {
+    "name": "Statistics: 5 credits",
+    "type": "credits",
+    "min": 5,
+    "courses": [
+     "EDPSY 490",
+     "IND E 315",
+     "MATH 394",
+     "STAT 394",
+     "QMETH 201",
+     "Q SCI 381",
+     "STAT 220",
+     "STAT 221",
+     "CSSS 221",
+     "SOC 221",
+     "STAT 311",
+     "STAT 390",
+     "STAT 395",
+     "MATH 395"
+    ],
+    "suggested": [
+     "STAT 220",
+     "STAT 311",
+     "Q SCI 381",
+     "STAT 221",
+     "STAT 390",
+     "QMETH 201",
+     "EDPSY 490",
+     "IND E 315"
+    ]
+   },
+   {
+    "name": "Math and statistics together: 15 credits",
+    "type": "credits",
+    "min": 15,
+    "courses": [
+     "AMATH 351",
+     "AMATH 352",
+     "AMATH 353",
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "MATH 134",
+     "MATH 135",
+     "MATH 136",
+     "MATH 207",
+     "MATH 208",
+     "MATH 209",
+     "MATH 224",
+     "MATH 300",
+     "MATH 301",
+     "MATH 327",
+     "MATH 334",
+     "MATH 335",
+     "MATH 336",
+     "MATH 340",
+     "Q SCI 291",
+     "Q SCI 292",
+     "EDPSY 490",
+     "IND E 315",
+     "MATH 394",
+     "STAT 394",
+     "QMETH 201",
+     "Q SCI 381",
+     "STAT 220",
+     "STAT 221",
+     "CSSS 221",
+     "SOC 221",
+     "STAT 311",
+     "STAT 390",
+     "STAT 395",
+     "MATH 395"
+    ],
+    "suggested": [
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "STAT 220",
+     "STAT 311",
+     "Q SCI 381",
+     "Q SCI 291",
+     "Q SCI 292",
+     "STAT 221",
+     "STAT 390",
+     "QMETH 201",
+     "EDPSY 490",
+     "IND E 315"
+    ]
+   },
+   {
+    "name": "Sciences: 15 credits",
+    "type": "credits",
+    "min": 15,
+    "courses": [
+     "A A 260",
+     "ASTR 301",
+     "ATMOS 211",
+     "ATMOS 301",
+     "BIOL 118",
+     "BIOL 119",
+     "BIOL 130",
+     "BIOL 180",
+     "BIOL 200",
+     "BIOL 220",
+     "BIOL 413",
+     "CHEM 142",
+     "CHEM 143",
+     "CHEM 145",
+     "CHEM 152",
+     "CHEM 153",
+     "CHEM 155",
+     "CHEM 162",
+     "CHEM 165",
+     "CHEM 223",
+     "CHEM 224",
+     "CHEM 237",
+     "CHEM 238",
+     "CHEM 239",
+     "CHEM 241",
+     "CHEM 242",
+     "ENVIR 310",
+     "ESS 212",
+     "ESS 333",
+     "ENVIR 333",
+     "NURS 301",
+     "PHIL 120",
+     "PHYS 121",
+     "PHYS 122",
+     "PHYS 123",
+     "PHYS 141",
+     "PHYS 142",
+     "PHYS 143",
+     "PHYS 224",
+     "PHYS 225",
+     "PHYS 226",
+     "PHYS 227",
+     "PHYS 228",
+     "PHYS 231",
+     "PHYS 321",
+     "PHYS 328",
+     "PHYS 329"
+    ],
+    "suggested": [
+     "CHEM 142",
+     "PHYS 121",
+     "CHEM 152",
+     "CHEM 162",
+     "PHYS 122",
+     "PHYS 123",
+     "NURS 301",
+     "BIOL 118",
+     "BIOL 180",
+     "BIOL 200",
+     "BIOL 220"
+    ]
+   },
+   {
+    "name": "Math, statistics and sciences together: 50 credits",
+    "type": "credits",
+    "min": 50,
+    "courses": [
+     "AMATH 351",
+     "AMATH 352",
+     "AMATH 353",
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "MATH 134",
+     "MATH 135",
+     "MATH 136",
+     "MATH 207",
+     "MATH 208",
+     "MATH 209",
+     "MATH 224",
+     "MATH 300",
+     "MATH 301",
+     "MATH 327",
+     "MATH 334",
+     "MATH 335",
+     "MATH 336",
+     "MATH 340",
+     "Q SCI 291",
+     "Q SCI 292",
+     "EDPSY 490",
+     "IND E 315",
+     "MATH 394",
+     "STAT 394",
+     "QMETH 201",
+     "Q SCI 381",
+     "STAT 220",
+     "STAT 221",
+     "CSSS 221",
+     "SOC 221",
+     "STAT 311",
+     "STAT 390",
+     "STAT 395",
+     "MATH 395",
+     "A A 260",
+     "ASTR 301",
+     "ATMOS 211",
+     "ATMOS 301",
+     "BIOL 118",
+     "BIOL 119",
+     "BIOL 130",
+     "BIOL 180",
+     "BIOL 200",
+     "BIOL 220",
+     "BIOL 413",
+     "CHEM 142",
+     "CHEM 143",
+     "CHEM 145",
+     "CHEM 152",
+     "CHEM 153",
+     "CHEM 155",
+     "CHEM 162",
+     "CHEM 165",
+     "CHEM 223",
+     "CHEM 224",
+     "CHEM 237",
+     "CHEM 238",
+     "CHEM 239",
+     "CHEM 241",
+     "CHEM 242",
+     "ENVIR 310",
+     "ESS 212",
+     "ESS 333",
+     "ENVIR 333",
+     "NURS 301",
+     "PHIL 120",
+     "PHYS 121",
+     "PHYS 122",
+     "PHYS 123",
+     "PHYS 141",
+     "PHYS 142",
+     "PHYS 143",
+     "PHYS 224",
+     "PHYS 225",
+     "PHYS 226",
+     "PHYS 227",
+     "PHYS 228",
+     "PHYS 231",
+     "PHYS 321",
+     "PHYS 328",
+     "PHYS 329"
+    ],
+    "suggested": [
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "STAT 220",
+     "CHEM 142",
+     "PHYS 121",
+     "CHEM 152",
+     "CHEM 162",
+     "PHYS 122",
+     "PHYS 123",
+     "STAT 311",
+     "Q SCI 381",
+     "Q SCI 291",
+     "Q SCI 292",
+     "STAT 221",
+     "STAT 390",
+     "QMETH 201",
+     "EDPSY 490",
+     "IND E 315",
+     "NURS 301",
+     "BIOL 118",
+     "BIOL 180",
+     "BIOL 200",
+     "BIOL 220"
+    ]
+   },
+   {
+    "name": "Programming: one introductory course",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "CSE 121",
+     "CSE 122",
+     "CSE 123",
+     "CSE 142",
+     "CSE 160"
+    ],
+    "suggested": [
+     "CSE 121",
+     "CSE 122",
+     "CSE 123",
+     "CSE 160",
+     "CSE 142"
+    ]
+   },
+   {
+    "name": "Engineering fundamentals: 12 credits",
+    "type": "credits",
+    "min": 12,
+    "courses": [
+     "A A 210",
+     "AMATH 301",
+     "BIOEN 215",
+     "CEE 220",
+     "CSE 121",
+     "CSE 122",
+     "CSE 123",
+     "CSE 142",
+     "CSE 143",
+     "CSE 160",
+     "CSE 163",
+     "CSE 180",
+     "STAT 180",
+     "INFO 180",
+     "CSE 373",
+     "CSE 374",
+     "E E 215",
+     "ENGR 115",
+     "M E 123",
+     "M E 230",
+     "MSE 170",
+     "NME 220",
+     "PHYS 334",
+     "PHYS 335"
+    ],
+    "suggested": [
+     "A A 210",
+     "AMATH 301",
+     "BIOEN 215",
+     "CEE 220",
+     "CSE 163",
+     "CSE 180",
+     "E E 215",
+     "ENGR 115",
+     "M E 123",
+     "M E 230",
+     "MSE 170",
+     "NME 220"
+    ]
+   },
+   {
+    "name": "HCDE core courses",
+    "type": "all_of",
+    "courses": [
+     "HCDE 302",
+     "HCDE 303",
+     "HCDE 308",
+     "HCDE 310",
+     "HCDE 313",
+     "HCDE 321",
+     "HCDE 322",
+     "HCDE 351",
+     "HCDE 492",
+     "HCDE 493"
+    ]
+   },
+   {
+    "name": "Core choice: HCDE 315 or HCDE 316",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "HCDE 315",
+     "HCDE 316"
+    ],
+    "suggested": [
+     "HCDE 315",
+     "HCDE 316"
+    ]
+   },
+   {
+    "name": "Engineering electives: 15 credits besides the core choice",
+    "type": "credits",
+    "min": 20,
+    "courses": [
+     "HCDE 315",
+     "HCDE 316",
+     "HCDE 410",
+     "HCDE 411",
+     "HCDE 417",
+     "HCDE 438",
+     "HCDE 439"
+    ]
+   },
+   {
+    "name": "All HCDE electives: 23 credits besides the core choice",
+    "type": "credits",
+    "min": 28,
+    "courses": [
+     "HCDE 315",
+     "HCDE 316",
+     "HCDE 410",
+     "HCDE 411",
+     "HCDE 417",
+     "HCDE 438",
+     "HCDE 439",
+     "HCDE 412",
+     "HCDE 418",
+     "HCDE 419",
+     "HCDE 450",
+     "HCDE 485",
+     "CSE 414",
+     "CSE 416"
+    ]
+   },
+   {
+    "name": "Experiential learning: 2 credits",
+    "type": "credits",
+    "min": 2,
+    "courses": [
+     "ENGR 490",
+     "HCDE 496"
+    ],
+    "suggested": [
+     "HCDE 496",
+     "ENGR 490"
+    ]
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to HCDE?",
+   "default": "other",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "engineering",
+     "label": "Not yet, I'm Engineering Undeclared",
+     "requirements": [
+      {
+       "name": "Engineering Exploration (ENGR 101)",
+       "type": "all_of",
+       "courses": [
+        "ENGR 101"
+       ]
+      },
+      {
+       "name": "Calculus I",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 124",
+        "MATH 134"
+       ],
+       "suggested": [
+        "MATH 124"
+       ]
+      },
+      {
+       "name": "Calculus II",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 125",
+        "MATH 135"
+       ],
+       "suggested": [
+        "MATH 125"
+       ]
+      },
+      {
+       "name": "Calculus III",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 126",
+        "MATH 136"
+       ],
+       "suggested": [
+        "MATH 126"
+       ]
+      },
+      {
+       "name": "General chemistry",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "CHEM 142",
+        "CHEM 143",
+        "CHEM 145"
+       ],
+       "suggested": [
+        "CHEM 142"
+       ]
+      },
+      {
+       "name": "Mechanics",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 121",
+        "PHYS 141"
+       ],
+       "suggested": [
+        "PHYS 121"
+       ]
+      },
+      {
+       "name": "One more course from the placement list",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "AMATH 301",
+        "BIOEN 215",
+        "CHEM 152",
+        "CHEM 153",
+        "CHEM 155",
+        "CHEM 162",
+        "CHEM 165",
+        "CSE 121",
+        "CSE 122",
+        "CSE 123",
+        "CSE 142",
+        "CSE 143",
+        "CSE 160",
+        "ENGR 115",
+        "M E 123",
+        "MSE 170",
+        "PHYS 122",
+        "PHYS 123",
+        "PHYS 142",
+        "PHYS 143"
+       ],
+       "suggested": [
+        "CSE 121",
+        "CSE 122",
+        "CSE 123",
+        "AMATH 301",
+        "BIOEN 215",
+        "CHEM 152",
+        "CHEM 162",
+        "CSE 160",
+        "ENGR 115",
+        "M E 123",
+        "MSE 170",
+        "PHYS 122",
+        "PHYS 123"
+       ]
+      }
+     ],
+     "gen_ed": [
+      "C"
+     ],
+     "starts": [
+      {
+       "starts": "AU",
+       "done_by": "SP"
+      }
+     ]
+    },
+    {
+     "id": "other",
+     "label": "Not yet, I'm in another major or undecided",
+     "requirements": [
+      {
+       "name": "Calculus: 10 credits",
+       "type": "credits",
+       "min": 10,
+       "courses": [
+        "MATH 124",
+        "MATH 125",
+        "MATH 126",
+        "Q SCI 291",
+        "Q SCI 292",
+        "MATH 134",
+        "MATH 135",
+        "MATH 136"
+       ],
+       "suggested": [
+        "MATH 124",
+        "MATH 125",
+        "MATH 126",
+        "Q SCI 291",
+        "Q SCI 292"
+       ]
+      },
+      {
+       "name": "Programming: one course",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "CSE 121",
+        "CSE 122",
+        "CSE 123",
+        "CSE 142",
+        "CSE 160"
+       ],
+       "suggested": [
+        "CSE 121",
+        "CSE 122",
+        "CSE 123",
+        "CSE 160",
+        "CSE 142"
+       ]
+      },
+      {
+       "name": "Statistics: one course",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "STAT 220",
+        "STAT 221",
+        "CSSS 221",
+        "SOC 221",
+        "STAT 311",
+        "STAT 390",
+        "QMETH 201",
+        "Q SCI 381",
+        "EDPSY 490",
+        "IND E 315"
+       ],
+       "suggested": [
+        "STAT 220",
+        "STAT 311",
+        "Q SCI 381",
+        "STAT 221",
+        "STAT 390",
+        "QMETH 201",
+        "EDPSY 490",
+        "IND E 315"
+       ]
+      },
+      {
+       "name": "Science: three courses",
+       "type": "n_of",
+       "n": 3,
+       "courses": [
+        "CHEM 142",
+        "CHEM 152",
+        "CHEM 162",
+        "PHYS 121",
+        "PHYS 122",
+        "PHYS 123",
+        "NURS 301",
+        "B STR 301",
+        "BIOL 118",
+        "BIOL 180",
+        "BIOL 200",
+        "BIOL 220",
+        "CHEM 143",
+        "CHEM 145",
+        "CHEM 153",
+        "CHEM 155",
+        "CHEM 165",
+        "PHYS 141",
+        "PHYS 142",
+        "PHYS 143"
+       ],
+       "suggested": [
+        "CHEM 142",
+        "PHYS 121",
+        "CHEM 152",
+        "CHEM 162",
+        "PHYS 122",
+        "PHYS 123",
+        "NURS 301",
+        "B STR 301",
+        "BIOL 118",
+        "BIOL 180",
+        "BIOL 200",
+        "BIOL 220"
+       ]
+      }
+     ],
+     "gen_ed": [
+      "C"
+     ],
+     "starts": [
+      {
+       "starts": "AU",
+       "done_by": "WI"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "can_count_twice": [
+   "W",
+   "DIV"
+  ],
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Writing",
+    "credits": 7
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 10
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 10
+   },
+   {
+    "code": "AoI",
+    "name": "Additional Arts and Humanities or Social Sciences",
+    "credits": 10,
+    "accepts": [
+     "A&H",
+     "SSc"
+    ]
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 0
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 0
+   }
+  ]
+ }
+}

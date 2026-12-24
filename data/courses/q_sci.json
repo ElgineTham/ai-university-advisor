@@ -1,0 +1,98 @@
+{
+ "Q SCI 190": {
+  "title": "Quantitative Analysis for Environmental Science",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "Q SCI 291": {
+  "title": "Calculus for Natural Systems I: Derivatives",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 112",
+   "MATH 124"
+  ]
+ },
+ "Q SCI 292": {
+  "title": "Calculus for Natural Systems II: Integrals",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124",
+    "Q SCI 291"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 125"
+  ]
+ },
+ "Q SCI 381": {
+  "title": "Introduction to Probability and Statistics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 120",
+    "MATH 124",
+    "MATH 125",
+    "MATH 126",
+    "MATH 134",
+    "MATH 135",
+    "MATH 136",
+    "QMETH 201",
+    "Q SCI 190",
+    "Q SCI 291",
+    "Q SCI 292",
+    "STAT 220",
+    "STAT 221",
+    "CSSS 221",
+    "SOC 221"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ }
+}

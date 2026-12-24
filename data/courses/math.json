@@ -1,4 +1,43 @@
 {
+ "MATH 112": {
+  "title": "Application of Calculus to Business and Economics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 124",
+   "Q SCI 291"
+  ]
+ },
+ "MATH 120": {
+  "title": "Precalculus",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
  "MATH 124": {
   "title": "Calculus with Analytic Geometry I",
   "credits": 5,
@@ -15,6 +54,11 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 112",
+   "MATH 134",
+   "Q SCI 291"
   ]
  },
  "MATH 125": {
@@ -36,6 +80,10 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 135",
+   "Q SCI 292"
   ]
  },
  "MATH 126": {
@@ -58,6 +106,9 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 136"
   ]
  },
  "MATH 134": {
@@ -73,6 +124,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 124"
   ]
  },
  "MATH 135": {
@@ -91,6 +145,9 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 125"
   ]
  },
  "MATH 136": {
@@ -109,6 +166,9 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "MATH 126"
   ]
  },
  "MATH 207": {
@@ -150,6 +210,208 @@
    "AoI"
   ]
  },
+ "MATH 209": {
+  "title": "Linear Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 207",
+    "MATH 136"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 224": {
+  "title": "Advanced Multivariable Calculus",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 300": {
+  "title": "Introduction to Mathematical Reasoning",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 301": {
+  "title": "Elementary Number Theory",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136",
+    "MATH 334"
+   ],
+   [
+    "MATH 300",
+    "MATH 136",
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 327": {
+  "title": "Introductory Real Analysis I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 300",
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 334": {
+  "title": "Accelerated [Honors] Advanced Calculus",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 136",
+    "MATH 126"
+   ],
+   [
+    "MATH 136",
+    "MATH 207"
+   ],
+   [
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 335": {
+  "title": "Accelerated [Honors] Advanced Calculus",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 336": {
+  "title": "Accelerated [Honors] Advanced Calculus",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 335"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 340": {
+  "title": "Advanced Linear Algebra: Theory",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 208",
+    "MATH 334"
+   ],
+   [
+    "MATH 300",
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "MATH 394": {
   "title": "Probability I",
   "credits": 4,
@@ -170,6 +432,34 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "STAT 394"
+  ]
+ },
+ "MATH 395": {
+  "title": "Probability II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 394",
+    "STAT 394",
+    "STAT 340"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "STAT 395"
   ]
  }
 }

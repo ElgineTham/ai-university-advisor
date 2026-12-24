@@ -8,8 +8,16 @@ import pytest
 from advisor.planner import InfeasiblePlanError, InputError, load_catalog, make_plan
 
 from conftest import C3, MINI_DATA, PRE4, REAL_PATH, make_client, write_catalog
+from real_catalog import cs_course_ids, real_data
 
 BASE = {"start": "AU2026", "graduate_by": "AU2028"}
+
+
+def real_course_count():
+    """Every course in the data folder: CS's 103 (still all there) and HCDE's."""
+    data = real_data()
+    assert len(cs_course_ids(data)) == 103
+    return len(data["courses"])
 
 
 def body_with(**kw):
@@ -172,7 +180,7 @@ def test_ac14_infeasible_slots(mini_ge):
 
 def test_ac15_real_data():
     c = make_client(REAL_PATH)
-    assert c.get("/health").json()["course_count"] == 103
+    assert c.get("/health").json()["course_count"] == real_course_count()
     r = c.get("/courses/CSE%20332")
     assert r.status_code == 200 and r.json()["id"] == "CSE 332"
     r = c.post("/plan", json={"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18})
@@ -197,7 +205,7 @@ def test_ac16_module_app_real_catalog(monkeypatch, tmp_path, restore_api):
     api = importlib.reload(api)
     r = TestClient(api.app).get("/health")
     assert r.status_code == 200
-    assert r.json()["course_count"] == 103
+    assert r.json()["course_count"] == real_course_count()
 
 
 def test_ac16_empty_env_falls_back(monkeypatch, tmp_path, restore_api):
@@ -206,7 +214,7 @@ def test_ac16_empty_env_falls_back(monkeypatch, tmp_path, restore_api):
     monkeypatch.chdir(tmp_path)
     import advisor.api as api
     api = importlib.reload(api)
-    assert TestClient(api.app).get("/health").json()["course_count"] == 103
+    assert TestClient(api.app).get("/health").json()["course_count"] == real_course_count()
 
 
 def test_ac17_env_catalog(monkeypatch, mini_path, restore_api):

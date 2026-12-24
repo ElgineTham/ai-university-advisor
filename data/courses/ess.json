@@ -1,0 +1,75 @@
+{
+ "ESS 101": {
+  "title": "Introduction to Geology and Societal Impacts",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ess.html",
+  "gen_ed": [
+   "SSc",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESS 105": {
+  "title": "Natural Hazards and Disasters",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ess.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESS 212": {
+  "title": "Plate Tectonics and Materials of the Earth",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ess.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESS 333": {
+  "title": "Environmental Earth Science",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ESS 101",
+    "ESS 105",
+    "ESS 212"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ess.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "ENVIR 333"
+  ]
+ }
+}

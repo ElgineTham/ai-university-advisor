@@ -228,6 +228,9 @@ def test_ingest_duplicate_chunk_id_leaves_everything_untouched(tmp_path):
     cat = mini_cat()
     cat["courses"]["A-B"] = dict(cat["courses"]["CSE 121"])
     cat["courses"]["A B"] = dict(cat["courses"]["CSE 121"])
+    # Only courses the degree uses are indexed (specs/hcde-data.md section 5).
+    cat["degree"]["requirements"].append(
+        {"name": "Both", "type": "all_of", "courses": ["A-B", "A B"]})
     paths["catalog_path"].write_text(json.dumps(cat), encoding="utf-8")
     with pytest.raises(IngestError) as ei:
         run(paths)

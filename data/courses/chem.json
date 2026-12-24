@@ -1,4 +1,24 @@
 {
+ "CHEM 120": {
+  "title": "Principles of Chemistry I",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 142",
+   "CHEM 143",
+   "CHEM 145"
+  ]
+ },
  "CHEM 142": {
   "title": "General Chemistry I",
   "credits": 5,
@@ -15,6 +35,11 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CHEM 120",
+   "CHEM 143",
+   "CHEM 145"
   ]
  },
  "CHEM 143": {
@@ -30,6 +55,11 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CHEM 120",
+   "CHEM 142",
+   "CHEM 145"
   ]
  },
  "CHEM 145": {
@@ -50,6 +80,439 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "CHEM 120",
+   "CHEM 142",
+   "CHEM 143"
+  ]
+ },
+ "CHEM 152": {
+  "title": "General Chemistry II",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 142",
+    "CHEM 143",
+    "CHEM 145"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 153",
+   "CHEM 155"
+  ]
+ },
+ "CHEM 153": {
+  "title": "Accelerated General Chemistry II",
+  "credits": 6,
+  "prereqs": [
+   [
+    "CHEM 143"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 152",
+   "CHEM 155"
+  ]
+ },
+ "CHEM 155": {
+  "title": "Honors General Chemistry",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 145"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 152",
+   "CHEM 153"
+  ]
+ },
+ "CHEM 162": {
+  "title": "General Chemistry III",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 152"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 165"
+  ]
+ },
+ "CHEM 165": {
+  "title": "Honors General Chemistry",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 155"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 162"
+  ]
+ },
+ "CHEM 220": {
+  "title": "Principles of Chemistry II",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 120",
+    "CHEM 142",
+    "CHEM 143"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 223",
+   "CHEM 237",
+   "CHEM 257"
+  ]
+ },
+ "CHEM 223": {
+  "title": "Organic Chemistry - Short Program",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 152",
+    "CHEM 153",
+    "CHEM 155"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 220",
+   "CHEM 237",
+   "CHEM 257"
+  ]
+ },
+ "CHEM 224": {
+  "title": "Organic Chemistry - Short Program",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 223"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 239",
+   "CHEM 259"
+  ]
+ },
+ "CHEM 237": {
+  "title": "Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 220",
+   "CHEM 223",
+   "CHEM 257"
+  ]
+ },
+ "CHEM 238": {
+  "title": "Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 237",
+    "CHEM 257"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 258"
+  ]
+ },
+ "CHEM 239": {
+  "title": "Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 238",
+    "CHEM 258"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 224",
+   "CHEM 259"
+  ]
+ },
+ "CHEM 241": {
+  "title": "Organic Chemistry Laboratory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 223",
+    "CHEM 237",
+    "CHEM 257"
+   ],
+   [
+    "CHEM 224",
+    "CHEM 238",
+    "CHEM 258"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 261"
+  ]
+ },
+ "CHEM 242": {
+  "title": "Organic Chemistry Laboratory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 241",
+    "CHEM 261"
+   ],
+   [
+    "CHEM 223",
+    "CHEM 238",
+    "CHEM 258"
+   ],
+   [
+    "CHEM 224",
+    "CHEM 239",
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 257": {
+  "title": "Honors Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 220",
+   "CHEM 223",
+   "CHEM 237"
+  ]
+ },
+ "CHEM 258": {
+  "title": "Honors Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 257"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 238"
+  ]
+ },
+ "CHEM 259": {
+  "title": "Honors Organic Chemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 258"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 224",
+   "CHEM 239"
+  ]
+ },
+ "CHEM 261": {
+  "title": "Honors Organic Chemistry Laboratory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 257"
+   ],
+   [
+    "CHEM 258"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 241"
   ]
  }
 }

@@ -1,0 +1,43 @@
+{
+ "ENVIR 310": {
+  "title": "Data Analysis in Environmental Studies",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/envst.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "ENVIR 333": {
+  "title": "Environmental Earth Science",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ESS 101",
+    "ESS 105",
+    "ESS 212"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/envst.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "ESS 333"
+  ]
+ }
+}

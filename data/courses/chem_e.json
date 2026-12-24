@@ -21,6 +21,11 @@
   ],
   "offered_verified": false,
   "source": "https://www.washington.edu/students/crscat/cheme.html",
-  "gen_ed": []
+  "gen_ed": [],
+  "overlaps": [
+   "BIOEN 423",
+   "CSE 486",
+   "E E 423"
+  ]
  }
 }

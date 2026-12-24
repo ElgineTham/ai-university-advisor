@@ -1,0 +1,30 @@
+{
+ "NME 220": {
+  "title": "Introduction to Molecular and Nanoscale Principles",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 142",
+    "CHEM 145"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 121"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/nme.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

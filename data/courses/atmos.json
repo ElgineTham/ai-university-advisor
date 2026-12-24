@@ -1,0 +1,52 @@
+{
+ "ATMOS 211": {
+  "title": "Climate and Climate Change",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/atmoscs.html",
+  "gen_ed": [
+   "NSc",
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ATMOS 301": {
+  "title": "Introduction to Atmospheric Sciences",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124"
+   ],
+   [
+    "MATH 125"
+   ],
+   [
+    "MATH 126"
+   ],
+   [
+    "PHYS 121"
+   ],
+   [
+    "PHYS 122"
+   ],
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/atmoscs.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

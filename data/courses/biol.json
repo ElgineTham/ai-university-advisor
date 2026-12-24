@@ -1,4 +1,56 @@
 {
+ "BIOL 118": {
+  "title": "Survey of Physiology",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 119": {
+  "title": "Elementary Physiology Laboratory",
+  "credits": 2,
+  "prereqs": [
+   [
+    "BIOL 118"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 130": {
+  "title": "Introduction to Neuroscience",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "BIOL 180": {
   "title": "Introductory Biology",
   "credits": 5,
@@ -14,6 +66,84 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ]
+ },
+ "BIOL 200": {
+  "title": "Introductory Biology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ],
+   [
+    "CHEM 143",
+    "CHEM 145",
+    "CHEM 223",
+    "CHEM 237",
+    "OCEAN 295",
+    "CHEM 152",
+    "CHEM 153",
+    "CHEM 155",
+    "CHEM 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 220": {
+  "title": "Introductory Biology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 413": {
+  "title": "Survey of Human Anatomy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 118",
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "B STR 301",
+   "NURS 301"
   ]
  }
 }

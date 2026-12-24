@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 import pytest
 
 from advisor.planner import load_catalog, make_plan
-from real_catalog import REAL_PATH, REPORT_PATH, real_data, real_files
+from real_catalog import (REAL_PATH, REPORT_PATH, closure, cs_course_ids, real_data,
+                          real_files)
 
 JSON_PATH = REAL_PATH
 
@@ -151,17 +152,15 @@ def test_ac06_degree_name_and_all_of(raw):
 
 # ---------------- AC-7 ----------------
 def test_ac07_no_orphans(raw, courses):
-    needed = set()
-    for r in raw["degree"]["requirements"]:
-        needed.update(r["courses"])
-    stack = list(needed)
-    while stack:
-        cid = stack.pop()
-        for grp in courses[cid]["prereqs"]:
-            for p in grp:
-                if p not in needed:
-                    needed.add(p)
-                    stack.append(p)
+    """The folder now holds HCDE's courses too (specs/hcde-data.md): every course must be needed
+    by CS or by HCDE, and CS still needs the same 103."""
+    needed = set(cs_course_ids(raw))
+    assert len(needed) == 103
+    hcde = json.loads((REAL_PATH.parent / "hcde.json").read_text(encoding="utf-8"))["degree"]
+    named = [c for r in hcde["requirements"] for c in r["courses"]]
+    named += [c for p in hcde["admission"]["paths"] for r in p.get("requirements", [])
+              for c in r["courses"]]
+    needed |= closure(courses, named)
     orphans = sorted(set(courses) - needed)
     assert not orphans, f"orphan courses: {orphans}"
 
@@ -184,13 +183,14 @@ def test_ac09_report_headings(report):
 # ---------------- AC-10 ----------------
 def test_ac10_one_row_per_course(courses, report):
     ids = [r[0] for r in _rows(report)]
+    old = cs_course_ids()  # cs.verification.md covers the CS courses, not HCDE's
     dups = sorted({i for i in ids if ids.count(i) > 1})
-    missing = sorted(set(courses) - set(ids))
-    extra = sorted(set(ids) - set(courses))
+    missing = sorted(set(old) - set(ids))
+    extra = sorted(set(ids) - set(old))
     assert not dups, f"duplicate rows: {dups}"
     assert not missing, f"courses missing from report: {missing}"
     assert not extra, f"extra rows in report: {extra}"
-    assert len(ids) == len(courses)
+    assert len(ids) == len(old) == 103
 
 
 # ---------------- AC-11 ----------------

@@ -1,0 +1,22 @@
+{
+ "NURS 301": {
+  "title": "General Anatomy",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/nursing.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "B STR 301",
+   "BIOL 413"
+  ]
+ }
+}

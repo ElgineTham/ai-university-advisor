@@ -1,0 +1,57 @@
+{
+ "A A 210": {
+  "title": "Engineering Statics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 121",
+    "PHYS 141"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/aa.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "A A 260": {
+  "title": "Thermodynamics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 142",
+    "CHEM 143",
+    "CHEM 145"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 121",
+    "PHYS 141"
+   ]
+  ],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/aa.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

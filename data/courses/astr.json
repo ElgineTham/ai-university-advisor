@@ -1,0 +1,22 @@
+{
+ "ASTR 301": {
+  "title": "Astronomy for Scientists and Engineers",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

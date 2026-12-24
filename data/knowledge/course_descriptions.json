@@ -1,4 +1,16 @@
 {
+  "A A 210": {
+    "description": "Applies vector analysis to equilibrium of rigid body systems and subsystems. Includes force and moment resultants, free body diagrams, internal forces, and friction. Analyzes basic structural and machine systems and components. Course overlaps with: B ME 221 and TME 221. Prerequisite: a minimum grade of 2.0 in either MATH 126 or MATH 136; and a minimum grade of 2.0 in either PHYS 121 or PHYS 141. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/aa.html"
+  },
+  "A A 260": {
+    "description": "Introduction to the basic principles of thermodynamics from a macroscopic point of view. Emphasis on the First and Second Laws and the State Principle, problem solving methodology. Prerequisite: a minimum grade of 2.0 in either CHEM 142, CHEM 143, or CHEM 145; a minimum grade of 2.0 in either MATH 126 or MATH 136; and a minimum grade of 2.0 in either PHYS 121 or PHYS 141. Offered: SpS.",
+    "source": "https://www.washington.edu/students/crscat/aa.html"
+  },
+  "AMATH 301": {
+    "description": "Introduction to computing to solve problems arising in data science, engineering, and the physical and biological sciences using Python or Matlab. Emphasis on programming fundamentals for numerical modeling, analysis, and visualization. Prerequisite: either MATH 125, MATH 135, or Q SCI 292. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
   "AMATH 351": {
     "description": "Introductory survey of ordinary differential equations; linear and nonlinear equations; Taylor series; and. Laplace transforms. Emphasizes on formulation, solution, and interpretation of results. Examples drawn from physical and biological sciences and engineering. Prerequisite: MATH 125 or MATH 135. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/appmath.html"
@@ -7,13 +19,73 @@
     "description": "Analysis and application of numerical methods and algorithms to problems in the applied sciences and engineering. Applied linear algebra, including eigenvalue problems. Emphasis on use of conceptual methods in engineering, mathematics, and science. Extensive use of MATLAB and/or Python for programming and solution techniques. Prerequisite: MATH 126 or MATH 136. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/appmath.html"
   },
+  "AMATH 353": {
+    "description": "Covers traveling waves of linear equations, dispersion relation, stability, superposition and Fourier analysis, d'Alembert solution, standing waves, vibrations and separation of variables, traveling waves of nonlinear equations, conservation laws, characteristics, breaking, shocks, and rarefaction. Prerequisite: either AMATH 351, MATH 136, or MATH 207. Offered: SpS.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "AMATH 401": {
+    "description": "Emphasizes acquisition of solution techniques; illustrates ideas with specific example problems arising in science and engineering. Includes applications of vector differential calculus, complex variables; line-surface integrals; integral theorems; and Taylor and Laurent series, and contour integration. Prerequisite: either MATH 126 or MATH 136. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "ASTR 301": {
+    "description": "Introduction to astronomy for students in the physical sciences or engineering. Topics similar to ASTR 101, but the approach uses more mathematics and physics. Course overlaps with: ASTR 102. Prerequisite: PHYS 123.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ATMOS 211": {
+    "description": "Explores the nature, stability, and sensitivity of the global climate system. Examines factors influencing climate, including interactions among the atmosphere, oceans, solid earth, and biosphere. Investigates global warming, ozone depletion, and other human influences. Intended for non-majors. Course overlaps with: ESS 201. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/atmoscs.html"
+  },
+  "ATMOS 301": {
+    "description": "Composition and structure of the atmosphere. Clouds and weather phenomena. Thermodynamic processes. Solar and terrestrial radiation. Air motions. Daily weather discussions and forecasts. For majors and nonmajors. Prerequisite: a minimum grade of 2.0 in MATH 124; a minimum grade of 2.0 in MATH 125; a minimum grade of 2.0 in MATH 126; a minimum grade of 2.0 in PHYS 121; a minimum grade of 2.0 in PHYS 122; and a minimum grade of 2.0 in PHYS 123. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/atmoscs.html"
+  },
+  "B STR 301": {
+    "description": "Introduces the student to general human anatomy, examining both cellular and gross anatomy. The relationship between structure and function is a central focus of course content. Course overlaps with: BIOL 413. Offered: jointly with NURS 301.",
+    "source": "https://www.washington.edu/students/crscat/biostruct.html"
+  },
+  "BIOEN 215": {
+    "description": "Introduces bioengineering through a problem solving approach. Topics include: creative problem solving techniques, self-directed inquiry, engineering ethics, social constraints, and engineering design process. Course overlaps with: TEE 225.",
+    "source": "https://www.washington.edu/students/crscat/bioeng.html"
+  },
   "BIOEN 423": {
     "description": "Studies mathematical modeling of transcription, translation, regulation, and metabolism in cell; computer aided design methods for synthetic biology; implementation of information processing, Boolean logic and feedback control laws with genetic regulatory networks; modularity, impedance matching and isolation in biochemical circuits; and parameter estimation methods. Prerequisite: either MATH 136, MATH 207, MATH 307, AMATH 351, or CSE 311; and either MATH 208, MATH 308, or AMATH 352. Offered: jointly with CHEM E 476/CSE 486/E E 423.",
     "source": "https://www.washington.edu/students/crscat/bioeng.html"
   },
+  "BIOL 118": {
+    "description": "Human physiology, for non-majors and health sciences students. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "BIOL 119": {
+    "description": "Introductory physiology topics in human physiology and anatomy. Prerequisite: BIOL 118, which may be taken concurrently. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "BIOL 130": {
+    "description": "Provides a broad introduction to the study of brain function in humans and other animals. Emphasizes how circuits within the brain process sensory information and generate complex movements. Cannot be taken if credit received for either NEUSCI 301, NEUSCI 301, or BIOL 461. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
   "BIOL 180": {
     "description": "Mendelian genetics, evolution, biodiversity of life forms, ecology, and conservation biology. Open to all students interested in biology whether intending to major in the biological sciences, enroll in preprofessional programs, or fulfill a Natural World requirement. First course in a three-quarter series (BIOL 180, BIOL 200, BIOL 220). Maximum 15 credits allowed between BIOL 180; BIOL 200; BIOL 220 (or equivalents); and BIOL 240. Course equivalent to: B BIO 180. Course overlaps with: T BIOL 120. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "BIOL 200": {
+    "description": "For students intending to take advanced courses in the biological sciences or enroll in preprofessional programs. Metabolism and energetics, structure and function of biomolecules, cell structure and function, developmental patterning. Second course in a three-quarter series (BIOL 180, BIOL 200, BIOL 220). Maximum 15 credits allowed between BIOL 180; BIOL 200; BIOL 220 (or equivalents); and BIOL 240. Course equivalent to: B BIO 200. Course overlaps with: T BIOL 130. Prerequisite: a minimum grade of 1.7 in either BIOL 180, B BIO 180, or T BIOL 120; and either CHEM 143, CHEM 145, CHEM 223, CHEM 237, or OCEAN 295, or concurrently taking either CHEM 152, CHEM 153, CHEM 155, or CHEM 220. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "BIOL 220": {
+    "description": "For students intending to take advanced courses in the biological sciences or enroll in preprofessional programs. Animal physiology, plant development and physiology. Final course in a three-quarter series (BIOL 180, BIOL 200, BIOL 220). Maximum 15 credits allowed between BIOL 180; BIOL 200; BIOL 220 (or equivalents); and BIOL 240. Course equivalent to: B BIO 220. Course overlaps with: T BIOL 140. Prerequisite: minimum grade of 2.0 in either BIOL 200, B BIO 200, or T BIOL 130. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "BIOL 413": {
+    "description": "Covers the major systems of the human body (integumentary, skeletomuscular, lymphatic, respiratory, digestive, nervous, endocrine, cardiovascular and reproductive) and the interactions of cells and tissues that help humans live, grow and change. Focus on anatomy (not physiology) to offer students a greater understanding of the structures, development, and evolution of the of human body. Course overlaps with: BIO A 270 and NURS 301/B STR 301. Prerequisite: BIOL 118 or BIOL 220.",
+    "source": "https://www.washington.edu/students/crscat/biology.html"
+  },
+  "CEE 220": {
+    "description": "Introduction to the concepts of stress, deformation, and strain in solid materials. Development of basic relationships among loads, stresses, and deflections of structural and machine elements such as rods, shafts, and beams. Load-carrying capacity of these elements under tension, compression, torsion, bending, and shear forces. Course overlaps with: B ME 222 and TME 222. Prerequisite: minimum grade of 2.0 in A A 210. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/cee.html"
+  },
+  "CHEM 120": {
+    "description": "First course in a three-quarter overview of general chemistry, organic chemistry, and biochemistry. Not for students majoring in biochemistry, chemistry, or engineering. Includes matter and energy, chemical nomenclature, chemical reactions, stoichiometry, modern atomic theory, chemical bonding. Laboratory. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course equivalent to: B CHEM 115. Course overlaps with: CHEM 142; CHEM 143; and CHEM 145. Prerequisite: assessment of skills by taking General Chemistry Placement Exam. Offered: AS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
   },
   "CHEM 142": {
     "description": "For science and engineering majors. Atomic nature of matter, quantum mechanics, ionic and covalent bonding, molecular geometry, stoichiometry, solution stoichiometry, and gas laws. Includes laboratory. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course overlaps with: CHEM 120; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and T CHEM 142. Prerequisite: either a minimum grade of 1.7 in CHEM 110, a passing score in the General Chemistry Placement exam, or a minimum score of 1 on the Chemistry AP exam; recommended: MATH 120 or MATH 124. Offered: AWSpS.",
@@ -25,6 +97,74 @@
   },
   "CHEM 145": {
     "description": "CHEM 145, CHEM 155, and CHEM 165, together, cover the topics in CHEM 142, CHEM 152, and CHEM 162 at a more advanced level and with greater mathematical rigor. Maximum 6 credits allowed between CHEM 120; CHEM 142; CHEM 143; CHEM 145; B CHEM 115; B CHEM 143; and B CHEM 144. Course overlaps with: CHEM 120; CHEM 142; CHEM 143; and B CHEM 115. Prerequisite: either MATH 124 or MATH 134 (either of which may be taken concurrently), a minimum score of 66 on the Honors General Chemistry placement exam (HCHEMC or HCHEMD), a minimum score of 3 on the AP Chemistry exam, or a minimum score of 5 on the IB high level chemistry exam. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 152": {
+    "description": "Gas phase and aqueous equilibria (with emphasis on acid-base equilibrium), thermochemistry, thermodynamics, and electrochemistry. Includes laboratory. Maximum 6 credits allowed between CHEM 152; CHEM 153; CHEM 155; B CHEM 153; and B CHEM 154. Course overlaps with: CHEM 153; CHEM 155; B CHEM 153; and T CHEM 152. Prerequisite: a minimum grade of 1.7 in either CHEM 142, CHEM 143, or CHEM 145. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 153": {
+    "description": "Continuation of CHEM 143. Covers equivalent of half of year-long general chemistry sequence (CHEM 142, CHEM 152, CHEM 162). For science and engineering majors. Thermodynamics, electrochemistry, bonding, kinetics, liquids, solids, solutions, transition metals. Includes laboratory. Maximum 6 credits allowed between CHEM 152; CHEM 153; CHEM 155; B CHEM 153; and B CHEM 154. Course overlaps with: CHEM 152 and CHEM 155. Prerequisite: a minimum grade of 2.0 in CHEM 143. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 155": {
+    "description": "CHEM 145, CHEM 155, and CHEM 165, together, cover the topics in CHEM 142, CHEM 152, and CHEM 162 at a more advanced level and with greater mathematical rigor. Maximum 6 credits allowed between CHEM 152; CHEM 153; CHEM 155; B CHEM 153; and B CHEM 154. Course overlaps with: CHEM 152 and CHEM 153. Prerequisite: a minimum grade of 2.2 in CHEM 145. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 162": {
+    "description": "Molecular bonding theories, kinetics, liquids, solids, solutions, and introduction to organic and transition metal chemistry. Includes laboratory. Maximum 6 credits allowed between CHEM 162; CHEM 165; B CHEM 163; and B CHEM 164. Course overlaps with: CHEM 165; B CHEM 163; B CHEM 164; and T CHEM 162. Prerequisite: a minimum grade of 1.7 in CHEM 152. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 165": {
+    "description": "CHEM 145, CHEM 155, and CHEM 165, together, cover the topics in CHEM 142, CHEM 152, and CHEM 162 at a more advanced level and with greater mathematical rigor. Maximum 6 credits allowed between CHEM 162; CHEM 165; B CHEM 163; and B CHEM 164. Course overlaps with: CHEM 162. Prerequisite: minimum grade of 2.2 in CHEM 155. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 220": {
+    "description": "Second course in a three-quarter overview of general chemistry, organic chemistry, and biochemistry. Not for students majoring in biochemistry, chemistry, or engineering. Introduction to organic chemistry including organic compounds, functional groups, stereochemistry, and basic organic reactions. Course overlaps with: CHEM 223; CHEM 237; CHEM 257; and B CHEM 237. Prerequisite: a minimum grade of 1.7 in either CHEM 120, CHEM 142, or CHEM 143. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 223": {
+    "description": "First of a two-quarter series. Not for biochemistry or chemistry majors and may not be accepted by professional schools that require organic chemistry. Introduction to structure, nomenclature, properties, and reactions of organic compounds with a focus on alkenes, alkynes, and alkyl halides. Stereochemistry and spectroscopy. Course overlaps with: CHEM 220; CHEM 237; CHEM 257; and B CHEM 237. Prerequisite: a minimum grade of 1.7 in either CHEM 152, CHEM 153, or CHEM 155. Offered: AS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 224": {
+    "description": "Continuation of CHEM 223. Structure, nomenclature, properties, and reactions of aldehydes, ketones, carboxylic acid derivatives, amines, carbohydrates, lipids, amino acids, peptides, proteins, and nucleic acids. No laboratory accompanies this course, but CHEM 241 laboratory may be taken concurrently. Course overlaps with: CHEM 221; CHEM 239; CHEM 259; and B CHEM 239. Prerequisite: a minimum grade of 1.7 in CHEM 223. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 237": {
+    "description": "First course for students planning to take three quarters of organic chemistry. Introduction to physical properties, structure, nomenclature, and stereochemistry of organic compounds. Reactions of alkenes and alkynes. No organic laboratory accompanies this course. CHEM 237; CHEM 238; and CHEM 239 (or equivalents) must be completed in sequence. Course equivalent to: B CHEM 237. Course overlaps with: CHEM 220; CHEM 223; CHEM 257; and T CHEM 251. Prerequisite: a minimum grade of 1.7 in either CHEM 153, CHEM 162, or CHEM 165. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 238": {
+    "description": "Second course for students planning to take three quarters of organic chemistry. Further discussion of physical properties and transformations of organic molecules, especially aromatic compounds, and spectroscopy of organic molecules. CHEM 237; CHEM 238; and CHEM 239 (or equivalents) must be completed in sequence. Course equivalent to: B CHEM 238. Course overlaps with: CHEM 258. Prerequisite: a minimum grade of 1.7 in either CHEM 237 or CHEM 257. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 239": {
+    "description": "Third course for students who take three quarters of organic chemistry. Further discussion of physical properties and transformations of organic molecules, especially carbonyl compounds and amines. Polyfunctional compounds and biological polymers including carbohydrates, amino acids, proteins, and nucleic acids. CHEM 237; CHEM 238; and CHEM 239 (or equivalents) must be completed in sequence. Course equivalent to: B CHEM 239. Course overlaps with: CHEM 221; CHEM 224; CHEM 259; and T CHEM 271. Prerequisite: a minimum grade of 1.7 in either CHEM 238 or CHEM 258. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 241": {
+    "description": "Introduction to organic laboratory techniques. Synthesis, purification, and spectroscopic analysis of representative compounds. Designed to be taken with CHEM 224 or CHEM 238. Course equivalent to: B CHEM 241. Course overlaps with: CHEM 261. Prerequisite: a minimum grade of 1.7 in either CHEM 223, CHEM 237, or CHEM 257; and a minimum grade of 1.7 in either CHEM 224, CHEM 238, or CHEM 258, any of which may be taken concurrently. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 242": {
+    "description": "Preparations and qualitative organic analysis. Designed to be taken with CHEM 239. Course equivalent to: B CHEM 242. Course overlaps with: CHEM 262. Prerequisite: a minimum 1.7 grade in either CHEM 241 or CHEM 261; a minimum grade of 1.7 in either CHEM 223, CHEM 238, or CHEM 258; and a minimum grade of 1.7 in either CHEM 224, CHEM 239 (which may be taken concurrently), or CHEM 259 (which may be taken concurrently). Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 257": {
+    "description": "For chemistry majors and otherwise qualified students planning three or more quarters of organic chemistry. Structure, nomenclature, reactions, and synthesis of organic compounds. Theory and mechanism of organic reactions. Studies of biomolecules. No organic laboratory accompanies this course. Course overlaps with: CHEM 220; CHEM 223; CHEM 237; and B CHEM 237. Prerequisite: either CHEM 153, CHEM 162, or CHEM 165. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 258": {
+    "description": "For chemistry majors and otherwise qualified students planning three or more quarters of organic chemistry. Structure, nomenclature, reactions, and synthesis of organic compounds. Theory and mechanism of organic reactions. Studies of biomolecules. Course overlaps with: CHEM 238 and B CHEM 238. Prerequisite: a minimum grade of 2.2 in CHEM 257. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 259": {
+    "description": "For chemistry majors and other qualified students. Structure, reactions, and synthesis of organic compounds. Discussion of physical properties and transformations of molecules such as enols, enolates, amines, and phenols. Polyfunctional compounds and biological polymers (e.g., carbohydrates, amino acids, proteins, and nucleic acids). Course overlaps with: CHEM 221; CHEM 224; CHEM 239; and B CHEM 239. Prerequisite: a minimum grade of 2.2 in CHEM 258. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/chem.html"
+  },
+  "CHEM 261": {
+    "description": "Introduction to organic laboratory techniques. Preparation, purification, and analytical characterization of organic compounds. Designed to be taken with CHEM 258. Course overlaps with: CHEM 241 and B CHEM 241. Prerequisite: a minimum grade of 1.7 in CHEM 257; and a minimum grade of 1.7 in CHEM 258, which may be taken concurrently. Offered: W.",
     "source": "https://www.washington.edu/students/crscat/chem.html"
   },
   "CHEM E 476": {
@@ -57,6 +197,10 @@
   },
   "CSE 163": {
     "description": "Intermediate data programming. Topics include writing programs that manipulate different types of data; leveraging the growing ecosystem of tools and libraries for data programming; writing programs that are both efficient and elegant; and writing medium-scale programs (100 to 200 lines). Course overlaps with: ATM S 310 and CSSSKL 132. Prerequisite: either CSE 122, CSE 123, CSE 142, CSE 143, or CSE 160.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 180": {
+    "description": "Survey course introducing the essential elements of data science: data collection, management, curation, and cleaning; summarizing and visualizing data; basic ideas of statistical inference, machine learning. Students will gain hands-on experience through computing labs. Course equivalent to: INFO 180 and STAT 180. Course overlaps with: B DATA 200.",
     "source": "https://www.washington.edu/students/crscat/cse.html"
   },
   "CSE 311": {
@@ -103,6 +247,14 @@
     "description": "Provides a theoretical background in, and practical experience with, tools, and techniques for modeling complex digital systems with the Verilog hardware description language, maintaining signal integrity, managing power consumption, and ensuring robust intra- and inter-system communication. Prerequisite: either E E 205 or E E 215; either E E 271 or CSE 369. Offered: jointly with E E 371.",
     "source": "https://www.washington.edu/students/crscat/cse.html"
   },
+  "CSE 373": {
+    "description": "Fundamental algorithms and data structures for implementation. Techniques for solving problems by programming. Linked lists, stacks, queues, directed graphs. Trees: representations, traversals. Searching (hashing, binary search trees, multiway trees). Garbage collection, memory management. Internal and external sorting. Intended for non-majors. Course overlaps with: CSE 326; CSE 332; and T INFO 473. Prerequisite: CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 374": {
+    "description": "Covers key software development concepts and tools not in introductory courses. Concepts of lower-level programming (C/C++) and explicit memory management; techniques and tools for individual and group software development; design, implementation, and testing strategies. Intended for non-majors. Cannot be taken if credit received for CSE 333. Course overlaps with: CSE 303. Prerequisite: CSE 123 or CSE 143.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
   "CSE 401": {
     "description": "Fundamentals of compilers and interpreters; symbol tables; lexical analysis, syntax analysis, semantic analysis, code generation, and optimizations for general purpose programming languages. Course overlaps with: CSE 413. Prerequisite: CSE 332 and CSE 351.",
     "source": "https://www.washington.edu/students/crscat/cse.html"
@@ -117,6 +269,10 @@
   },
   "CSE 414": {
     "description": "Introduces database management systems and writing applications that use such systems; data models, query languages, transactions, database tuning, data warehousing, and parallelism. Intended for non-majors. Course overlaps with: CSE 344. Prerequisite: a minimum grade of 2.5 in either CSE 123, CSE 143, or CSE 163.",
+    "source": "https://www.washington.edu/students/crscat/cse.html"
+  },
+  "CSE 416": {
+    "description": "Provides practical introduction to machine learning. Modules include regression, classification, clustering, retrieval, recommender systems, and deep learning, with a focus on an intuitive understanding grounded in real-world applications. Intelligent applications are designed and used to make predictions on large, complex datasets. Course overlaps with: CEE 415; CSS 486; TCSS 435; TCSS 455; and TSTAT 336. Prerequisite: either CSE 123, CSE 143, CSE 160, or CSE 163; and either STAT 311, STAT 390, STAT 391, IND E 315, MATH 394/STAT 394, STAT 395/MATH 395, or Q SCI 381. Offered: jointly with STAT 416.",
     "source": "https://www.washington.edu/students/crscat/cse.html"
   },
   "CSE 421": {
@@ -311,6 +467,10 @@
     "description": "Undergraduate research carried out under the supervision of a faculty sponsor.",
     "source": "https://www.washington.edu/students/crscat/cse.html"
   },
+  "CSSS 221": {
+    "description": "Develops statistical literacy. Examines objectives and pitfalls of statistical studies; study designs, data analysis, inference; graphical and numerical summaries of numerical and categorical data; correlation and regression; estimation, confidence intervals, and significance tests. Emphasizes social science examples and cases. May only receive credit for one of STAT 220, STAT 221/CSSS 221/SOC 221, or STAT 290. Course overlaps with: STMATH 341. Offered: jointly with SOC 221/STAT 221; AWSp.",
+    "source": "https://www.washington.edu/students/crscat/csss.html"
+  },
   "E E 205": {
     "description": "Introduces analog circuits interfacing sensors to digital systems. /includes connection, attenuation, amplification, sampling, filtering, termination, controls, Kirchhoff's Laws, sources, resistors, op amps, capacitors, inductors, PSice, and MATLAB. Intended for non-EE majors. Prerequisite: either MATH 126 or MATH 136; and either PHYS 122 or PHYS 142. Offered: W.",
     "source": "https://www.washington.edu/students/crscat/ee.html"
@@ -335,6 +495,154 @@
     "description": "Introduces the specification, design, development, and test of real time embedded system software. Use of a modern embedded microcomputer or microcontroller as a target environment for a series of laboratory projects and a comprehensive final project. Course overlaps with: B ME 460; CSS 427; and TCES 460. Prerequisite: CSE 123 or CSE 143 Offered: jointly with CSE 474; AWSpS.",
     "source": "https://www.washington.edu/students/crscat/ee.html"
   },
+  "EDPSY 490": {
+    "description": "Introduces core concepts in measurement scales, sampling distributions (frequentist perspective), null hypothesis significance testing, confidence intervals, and power for 1- and 2-group z/t/chi/F tests, simple linear correlation and regression, and scale reliability and validity (foundational classic test theory). Covers basic coding skills for data analysis and visualization. Recommended: coursework in either pre-algebra or algebra.",
+    "source": "https://www.washington.edu/students/crscat/edpsy.html"
+  },
+  "ENGR 101": {
+    "description": "Presentations and discussions on topics of current interest in engineering. Explores various areas of engineering research, engineering disciplines, and the relevance to today's students. Topics vary by quarter. Credit/no-credit only.",
+    "source": "https://www.washington.edu/students/crscat/engr.html"
+  },
+  "ENGR 115": {
+    "description": "Introduction to fundamental aspects of engineering and exploration of multidisciplinary engineering approaches to improving and promoting human health, including understanding how engineers from different disciplines collaborate, approach, and solve health problems. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/engr.html"
+  },
+  "ENGR 490": {
+    "description": "Develops leadership self-efficacy, with an emphasis on designing and facilitating learning experiences. For students selected to serve as Engineering Ambassadors, Engineering Design Coaches, and Engineering Peer Educators. Credit/no-credit only. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/engr.html"
+  },
+  "ENVIR 310": {
+    "description": "Practical data-analysis workshop that introduces analysis of quantitative and qualitative data from social and environmental topics. Students use public data or research data to develop skills in data organization, visualization, and statistics. Students evaluate the use of socio-environmental data in graphics and learn to use data to make informed decisions. Quantitative methods, qualitative analysis, and survey analysis are introduced. Recommended: either ENVIR 301 or equivalent introductory course on research methods and data collection. Offered: SpS.",
+    "source": "https://www.washington.edu/students/crscat/envst.html"
+  },
+  "ENVIR 333": {
+    "description": "Analysis of geologic constraints upon human activity and the environmental consequences of such activity. Topics include hillslope processes, fluvial and groundwater processes, earthquake and volcanic hazards, and environmental aspects of deforestation and atmospheric pollution. Prerequisite: either ESS 101, ESS 105, ESS 211, or ESS 212. Offered: jointly with ESS 333.",
+    "source": "https://www.washington.edu/students/crscat/envst.html"
+  },
+  "ESS 101": {
+    "description": "Introduction to the processes, materials and structures that shape Earth. Emphasizes the dynamic nature of the earth's tectonic system and its relationship to physical features, volcanism, earthquakes, minerals and rocks and geologic structures. The course emphasizes the intrinsic relationship between human societies and geologic processes, hazards and resources. Optional field trips. Course overlaps with: ESS 210; BEARTH 153; and T GEOS 117. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/ess.html"
+  },
+  "ESS 105": {
+    "description": "Examines a range of natural hazards and their impact on society, including earthquakes, volcanic eruptions, tsunamis, floods, wildfire, and landslides. Focuses on the causes of these extreme events, how they unfold, their differential effects on communities, and how to make society more resilient to natural hazards.",
+    "source": "https://www.washington.edu/students/crscat/ess.html"
+  },
+  "ESS 212": {
+    "description": "Origin, composition and structure of the Earth; identification of important rock-forming minerals; identification and description of igneous, metamorphic, and sedimentary rocks; magmatic, metamorphic, and sedimentary processes; formation of continental and oceanic crust; driving mechanisms for plate tectonics; comparison of Earth to other planets. Recommended: high school or college chemistry (e.g., CHEM 110); and high school or college pre-calculus (e.g., MATH 120). Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/ess.html"
+  },
+  "ESS 333": {
+    "description": "Analysis of geologic constraints upon human activity and the environmental consequences of such activity. Topics include hillslope processes, fluvial and groundwater processes, earthquake and volcanic hazards, and environmental aspects of deforestation and atmospheric pollution. Prerequisite: either ESS 101, ESS 105, ESS 211, or ESS 212. Offered: jointly with ENVIR 333.",
+    "source": "https://www.washington.edu/students/crscat/ess.html"
+  },
+  "HCDE 210": {
+    "description": "Explores the core principles, methodologies, and applications of human centered design practice. Areas of investigation include user research, ideation, interaction design, visualization, prototyping, and usability. Cannot be taken for credit if credit has already been earned for HCDE 302.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 302": {
+    "description": "Explores the human-centered design paradigm from a broad perspective. Emphasizes the importance of developing and applying design processes and strategies. Students learn to think like a user-centered designer and carry out activities that are key to user-centered design.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 303": {
+    "description": "Explores the human-centered design paradigm from a broad perspective. Emphasizes the importance of developing and applying design processes and strategies. Students learn to think like a user-centered designer and carry out activities that are key to user-centered design. Prerequisite: HCDE 302.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 308": {
+    "description": "Introduces principles of visual communication and design used in human centered design and engineering so that students gain a systematic understanding as they create visual communication components of print, interactive, and video media. Students develop this understanding through hands-on exercises, design critiques, discussions, lectures, and readings in a studio environment.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 310": {
+    "description": "Provides opportunities to identify and build interactive systems to solve problems in human centered design and engineering. Students specify, design, build, and justify design solutions in terms of user experience and technical design choices. Prerequisite: either CSE 121, CSE 122, CSE 123, CSE 142, or CSE 160.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 313": {
+    "description": "Introduces user research methods, such as interviews, surveys, usability tests, content analysis, and focus groups. Reviews selecting an appropriate research method, how to conduct research and analyze results, conveying research data in the form of design requirements, and ethics.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 315": {
+    "description": "Surveys a range of methods that examine, support, and interrogate design and engineering for disability and inclusivity. Students enact inclusive methods, reflect on their capacities to broaden design and engineering goals, and critique and evaluate their effectiveness from a variety of perspectives.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 316": {
+    "description": "Explores the environmental and societal impacts of digital products and services while mastering sustainable design principles. Introduces key concepts like lifecycle assessment and cradle-to-cradle design. Through hands-on projects, students build a sustainable design framework that applies to both physical and digital materials.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 321": {
+    "description": "Prepares students for professional practice by developing expertise and artifacts that make up an effective professional portfolio for careers in human centered design and engineering. Covers job searches, networking, recruiting, and interviewing, as well as development of resumes, cover letters, and online portfolios. Credit/no-credit only.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 322": {
+    "description": "Introduces students to teamwork and leadership competencies of particular significance to interdisciplinary, design-oriented, creative, and distributed work of human-centered design and engineering. Particular emphasis on competencies related to interpersonal interactions, group dynamics, and civic responsibility. Credit/no-credit only.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 351": {
+    "description": "Introduces students to a variety of prototyping techniques for different kinds of user experience design problems. Structured as a series of independent explorations, each on a different prototyping methodology, aimed at many platforms. Prerequisite: either HCDE 300 and HCDE 318, or HCDE 303, which may be taken concurrently.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 410": {
+    "description": "Builds data science literacy anchored in the principles and methods of human centered design. Focuses on principles of data science and its human implications, including research ethics; data privacy; legal frameworks; algorithmic bias, transparency, fairness, and accountability; data provenance, curation, preservation, and reproducibility; user experience design and research for big data; human computation; and social impacts of data science. Prerequisite: either CSE 121, CSE 122, CSE 123, CSE 142, CSE 143, CSE 160, or CSE 163; either HCDE 210, HCDE 303, INFO 360, or both HCDE 300 and HCDE 318; and HCDE 310",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 411": {
+    "description": "Introduces the design and presentation of digital information. Covers the use of graphics, animation, sound, and other modalities in presenting information to the user; understanding vision and perception; methods of presenting complex information to enhance comprehension and analysis; and the incorporation of visualization techniques into human-computer interfaces. Course overlaps with: CSE 412; CSE 442; and STAT 451. Prerequisite: HCDE 310; and either HCDE 210, HCDE 303, INFO 360, or both HCDE 300 and HCDE 318.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 412": {
+    "description": "Explores qualitative research methodologies, particularly the use of grounded theory methods to conduct field research for design and engineering. Develops skills for understanding and investigating why and how people experience, make meaning, and participate in their own social worlds, including how to create and iterate research questions, observations, and interviews. Course overlaps with: COM 383. Prerequisite: HCDE 313; and either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 417": {
+    "description": "Introduces usability research methods used in the product-development process; contextual inquiry, surveys and interviews, focus groups, user profiling, usability testing, cognitive walkthroughs, heuristics, and others. Prerequisite: HCDE 313; and either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 418": {
+    "description": "Explores advanced topics in human centered design. Students engage with and discuss an advanced topic and then apply it by researching, designing, and implementing a solution to a design challenge. Team-based investigations culminate in a project response to the challenge. Prerequisite: either HCDE 303, INFO 360, CSE 440, or HCDE 300 and HCDE 318.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 419": {
+    "description": "Studies the social, cognitive, behavioral, and contextual aspects of information systems and informational dimensions of the human-computer interface, and other user-centered design concepts. Surveys research literature of human information behavior, as well as ethical standards. Prerequisite: either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 438": {
+    "description": "Covers technical knowledge and skills related to web development including design issues, markup languages, client-side and server-side scripting, and data management technologies. Students learn to use these technologies at a core level of functionality, and leverage this knowledge either to manage others using these technologies or to expand and extend their abilities with these technologies Prerequisite: either HCDE 310 or CSE 160; and either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 439": {
+    "description": "Introduction to engineering and prototyping interactive systems and environments for human-centered applications that employ basic digital electronics components and circuits. Students build systems using micro-controllers and software tools. Provides hands-on experience in a project-based, studio environment. Prerequisite: HCDE 310; and either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 450": {
+    "description": "Introduction to product management. Students learn the broader organizational context within which they might work, helping them to better understand product development generally or as a preparatory step towards a career in product management. Covers key topics including strategic planning, effective communication, leadership skills, management principles, and the phases of the product development lifecycle. Prerequisite: either HCDE 300 and HCDE 318, or HCDE 303.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 485": {
+    "description": "Project based course which examines the merging of data science, and arts and design practices. Draws from a range of theoretical texts and artistic works, combining textile and statistics literatures. Emphasizes mingling of ideas, multiple interpretations, and translations to critically represent, express, and challenge biased datasets and skewed machine learning systems. Offered: jointly with DXARTS 485.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 492": {
+    "description": "Helps students define capstone topics, form project teams, and develop initial concepts, deliverables, and schedules for the HCDE capstone project. Prerequisite: HCDE 308; HCDE 310; HCDE 313; HCDE 315 or HCDE 316; HCDE 321; HCDE 322; either HCDE 300 and HCDE 318, or HCDE 303; and HCDE 351 or HCDE 451",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 493": {
+    "description": "Capstone design experience. Integrates knowledge and skills acquired during major program into one paper or project. Prerequisite: HCDE 492.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "HCDE 496": {
+    "description": "Students work in teams under the supervision of individual faculty members on projects related to research, design, engineering, or outreach. Credit/no-credit only.",
+    "source": "https://www.washington.edu/students/crscat/hcde.html"
+  },
+  "IND E 315": {
+    "description": "Application of probability theory and statistics to engineering problems, distribution theory and discussion of particular distributions of interest in engineering, statistical estimation and data analysis. Illustrative statistical applications may include quality control, linear regression, and analysis of engineering data sets. Course overlaps with: TME 351. Prerequisite: either MATH 135, MATH 136, MATH 207, or AMATH 351. Offered: AWS.",
+    "source": "https://www.washington.edu/students/crscat/inde.html"
+  },
+  "INFO 180": {
+    "description": "Survey course introducing the essential elements of data science: data collection, management, curation, and cleaning; summarizing and visualizing data; basic ideas of statistical inference, machine learning. Students will gain hands-on experience through computing labs. Course equivalent to: CSE 180 and STAT 180. Course overlaps with: B DATA 200.",
+    "source": "https://www.washington.edu/students/crscat/info.html"
+  },
+  "INFO 360": {
+    "description": "Introduces design paradigms and methods for envisioning information systems that meet the needs of people, organizations, and society. Topics include design thinking, creativity, and the sketching, prototyping, evaluating, and specifying of information experiences. Engages questions of design justice, examining who is and is not served by design.",
+    "source": "https://www.washington.edu/students/crscat/info.html"
+  },
   "LING 200": {
     "description": "Language as the fundamental characteristic of the human species; diversity and complexity of human languages; phonological and grammatical analysis; dimensions of language use; and language acquisition and historical language change. Cannot be taken for credit if credit has already been earned for LING 400. Course overlaps with: LING 201.",
     "source": "https://www.washington.edu/students/crscat/ling.html"
@@ -346,6 +654,22 @@
   "LING 461": {
     "description": "Study of the structural properties of language; introduction to generative transformational syntax. Prerequisite: either LING 200 or LING 400.",
     "source": "https://www.washington.edu/students/crscat/ling.html"
+  },
+  "M E 123": {
+    "description": "Methods of depicting three-dimensional objects and communicating design information. Development of three-dimensional skills through freehand sketching and computer-aided design using parametric solid modeling. Course overlaps with: B ME 315 and TME 315. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/meche.html"
+  },
+  "M E 230": {
+    "description": "Kinematics of particles, systems of particles, and rigid bodies; moving reference frames; kinetics of particles, systems of particles, and rigid bodies; equilibrium, energy, linear momentum, angular momentum. Course equivalent to: B ME 223 and TME 223. Prerequisite: A A 210.",
+    "source": "https://www.washington.edu/students/crscat/meche.html"
+  },
+  "MATH 112": {
+    "description": "Rates of change, tangent, derivative, accumulation, area, integrals in specific contexts, particularly economics. Techniques of differentiation and integration. Application to problem solving. Optimization. Credit does not apply toward a mathematics major. Course equivalent to: B MATH 144 and TMATH 122. Course overlaps with: MATH 124; Q SCI 291; STMATH 113; STMATH 114; STMATH 124; and TMATH 124. Prerequisite: a minimum grade of 2.0 in either MATH 111 or MATH 120, or a minimum score of 2 on the AP MATH AB exam. Offered: WSp.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 120": {
+    "description": "Basic properties of functions, graphs; with emphasis on linear, quadratic, trigonometric, exponential functions and their inverses. Emphasis on multi-step problem solving. Maximum 10 credits allowed between TMATH 115; TMATH 116; TMATH 120; and MATH 120. Course equivalent to: TMATH 120. Course overlaps with: B MATH 123. Recommended: completion of Department of Mathematics' Guided Self-Placement. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
   },
   "MATH 124": {
     "description": "First quarter in calculus of functions of a single variable. Emphasizes differential calculus. Emphasizes applications and problem solving using the tools of calculus. Course equivalent to: STMATH 124 and TMATH 124. Course overlaps with: MATH 112; B MATH 144; STMATH 113; STMATH 114; and TMATH 122. Recommended: completion of Department of Mathematics' Guided Self-Placement. Offered: AWSpS.",
@@ -379,9 +703,69 @@
     "description": "Systems of linear equations, vector spaces, matrices, subspaces, orthogonality, least squares, eigenvalues, eigenvectors, applications. For students in engineering, mathematics, and the sciences. Course overlaps with: BIS 231; STMATH 208; and TMATH 208. Recommended: completion of Department of Mathematics' Guided Self-Placement. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/math.html"
   },
+  "MATH 209": {
+    "description": "First order systems of linear differential equations, Fourier series and partial differential equations, and the phase plane. Prerequisite: either a minimum grade of 2.0 in both MATH 207 and MATH 208, or a minimum grade of 2.0 in MATH 136. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 224": {
+    "description": "Fourth quarter in calculus sequence. Introduction to multivariate integration including double and triple integrals, vector fields, line and surface integrals. Culminates with theorems of Green and Stokes, and the Divergence Theorem. Course overlaps with: STMATH 224 and TMATH 224. Prerequisite: a minimum grade of 2.0 in either MATH 126 or MATH 136. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 300": {
+    "description": "Mathematical arguments and the writing of proofs in an elementary setting. Elementary set theory, elementary examples of functions and operations on functions, the principle of induction, counting, elementary number theory, elementary combinatorics, recurrence relations. Prerequisite: a minimum grade of 2.0 in either MATH 126 or MATH 136. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 301": {
+    "description": "Brief introduction to some of the fundamental ideas of elementary number theory. Prerequisite: either a minimum grade of 2.0 in both MATH 126 and MATH 300, a minimum grade of 2.0 in MATH 136, or a minimum grade of 2.0 in MATH 334.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 327": {
+    "description": "Covers number systems, fields, order, the least upper bound property, sequences, limits, liminf and limsup, series, convergence tests, alternating series, absolute convergence, re-arrangements of series, continuous functions of a real variable, and uniform continuity. Course overlaps with: STMATH 424 and TMATH 424. Prerequisite: a minimum grade of 2.0 in either MATH 300 or MATH 334. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 334": {
+    "description": "Introduction to proofs and rigor; uniform convergence, Fourier series and partial differential equations, vector calculus, complex variables. Second year of an accelerated two-year sequence; prepares students for senior-level mathematics courses. Prerequisite: either a minimum grade of 2.0 in MATH 136, or a minimum grade of 3.0 in MATH 126 and a minimum grade of 3.0 in either MATH 207 or MATH 307 and a minimum grade of 3.0 in either MATH 208 or MATH 308. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 335": {
+    "description": "Introduction to proofs and rigor; uniform convergence, Fourier series and partial differential equations, vector calculus, complex variables. Second year of an accelerated two-year sequence; prepares students for senior-level mathematics courses. Prerequisite: a minimum grade of 2.0 in MATH 334. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 336": {
+    "description": "Introduction to proofs and rigor; uniform convergence, Fourier series and partial differential equations, vector calculus, complex variables. Second year of an accelerated two-year sequence; prepares students for senior-level mathematics courses. Prerequisite: a minimum grade of 2.0 in MATH 335. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 340": {
+    "description": "Linear algebra from a theoretical point of view. Abstract vector spaces and linear transformations, bases and linear independence, matrix representations, Jordan canonical form, linear functionals, dual space, bilinear forms and inner product spaces. Course overlaps with: STMATH 409. Prerequisite: either a minimum grade of 2.0 in both MATH 208 and MATH 300, or a minimum grade of 2.0 in MATH 334.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
   "MATH 394": {
     "description": "Axiomatic definitions of probability; random variables; conditional probability and Bayes' theorem; expectations and variance; named distributions: binomial, geometric, Poisson, uniform (discrete and continuous), normal and exponential; normal and Poisson approximations to binomial. Transformations of a single random variable. Markov and Chebyshev's inequality. Weak law of large numbers for finite variance. Course overlaps with: E E 391; STMATH 392; TMATH 393; and TSTAT 345. Prerequisite: either a minimum grade of 2.0 in MATH 126, or a minimum grade of 2.0 in MATH 136. Offered: jointly with STAT 394; AWSpS.",
     "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MATH 395": {
+    "description": "Jointly distributed random variables; conditional distributions and densities; conditional expectations and variance; covariance, correlation, and Cauchy-Schwarz inequality; bivariate normal distribution; multivariate transformations; moment generating functions; sums of independent random variables; Central Limit Theorem; Chernoff's inequality; Jensen's inequality. Prerequisite: either a minimum grade of 2.0 in MATH 394/STAT 394, or a minimum grade of 2.0 in STAT 340. Offered: jointly with STAT 395; WSpS.",
+    "source": "https://www.washington.edu/students/crscat/math.html"
+  },
+  "MSE 170": {
+    "description": "Fundamental principles of structure and properties of materials utilized in the practice of engineering. Properties of materials as related to atomic, molecular, and crystalline structures. Metals, ceramics, multiphase systems, and polymeric materials. Relationships between structure and electrical, mechanical, thermal, and chemical properties. Course overlaps with: B ENGR 320 and TME 320. Prerequisite: Either CHEM 142, CHEM 143, or CHEM 145. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/mse.html"
+  },
+  "NME 220": {
+    "description": "Introduction to theories and concepts of molecular and nanoscale systems to raise awareness of technological and societal transformations anticipated through progress in nanotechnology. Prerequisite: either CHEM 142, CHEM 144, or CHEM 145; either MATH 126 or MATH 136; PHYS 121.",
+    "source": "https://www.washington.edu/students/crscat/nme.html"
+  },
+  "NURS 301": {
+    "description": "Introduces the student to general human anatomy, examining both cellular and gross anatomy. The relationship between structure and function is a central focus of course content. Course overlaps with: BIOL 413. Offered: jointly with B STR 301.",
+    "source": "https://www.washington.edu/students/crscat/nursing.html"
+  },
+  "OCEAN 295": {
+    "description": "Explores the movement of organic carbon through the global carbon cycle, in the context of earth sciences and marine biogeochemical cycles. Prerequisite: either CHEM 152 or CHEM 120. Offered: WSp.",
+    "source": "https://www.washington.edu/students/crscat/ocean.html"
+  },
+  "PHIL 120": {
+    "description": "Elementary symbolic logic. The development, application, and theoretical properties of an artificial symbolic language designed to provide a clear representation of the logical structure of deductive arguments. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/phil.html"
   },
   "PHYS 121": {
     "description": "Basic principles of mechanics and experiments in mechanics for physical science and engineering majors. Lecture tutorial and lab components must all be taken to receive credit. Maximum 5 credits allowed between PHYS 114; PHYS 117; PHYS 121; and PHYS 141 (or equivalents). Course equivalent to: B PHYS 121. Course overlaps with: PHYS 114; PHYS 117; PHYS 141; B PHYS 114; and B PHYS 117. Prerequisite: either MATH 124 or MATH 134, which may be taken concurrently. Offered: AWSpS.",
@@ -391,6 +775,10 @@
     "description": "Covers the basic principles of electromagnetism and experiments in these topics for physical science and engineering majors. Lecture tutorial and lab components must all be taken to receive credit. Maximum 5 credits allowed between PHYS 115; PHYS 118; PHYS 122; and PHYS 142 (or equivalents). Course equivalent to: B PHYS 122. Course overlaps with: PHYS 115; PHYS 118; PHYS 142; B PHYS 115; B PHYS 118; and T PHYS 122. Prerequisite: either PHYS 121 or PHYS 141; and either MATH 125 or MATH 134, which may be taken concurrently. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
+  "PHYS 123": {
+    "description": "Explores oscillatory motion, electromagnetic waves, optics, waves in matter, fluids, thermodynamics, and related experiments for physical science and engineering majors. Lecture, laboratory, and tutorial components must all be taken to receive credit. Maximum 5 credits allowed between PHYS 116; PHYS 119; PHYS 123; and PHYS 143 (or equivalents). Course equivalent to: B PHYS 123. Course overlaps with: PHYS 116; PHYS 119; PHYS 143; B PHYS 116; B PHYS 119; and T PHYS 123. Prerequisite: either PHYS 122 or PHYS 142; and either MATH 126 or MATH 134, which may be taken concurrently. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
   "PHYS 141": {
     "description": "Addresses same material as PHYS 121 in more depth and with additional topics such as current research and cross-disciplinary applications. For students with strong calculus preparation. Maximum 5 credits allowed between PHYS 114; PHYS 117; PHYS 121; and PHYS 141 (or equivalents). Course overlaps with: PHYS 114; PHYS 117; PHYS 121; B PHYS 114; B PHYS 117; and B PHYS 121. Prerequisite: either a minimum grade of 2.5 in MATH 124, MATH 134, which may be taken concurrently, a minimum score of 4 on the AP Calculus AB exam, or a minimum score of 3 on the AP Calculus BC exam; recommended: high school-level physics course. Offered: A.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
@@ -398,6 +786,98 @@
   "PHYS 142": {
     "description": "Addresses same material as PHYS 122 in more depth and with additional topics such as current research and cross-disciplinary applications. For students with strong calculus preparation. Maximum 5 credits allowed between PHYS 115; PHYS 118; PHYS 122; and PHYS 142 (or equivalents). Course overlaps with: PHYS 115; PHYS 118; PHYS 122; B PHYS 115; B PHYS 118; and B PHYS 122. Prerequisite: a minimum grade of 2.5 in PHYS 141; and MATH 125 or MATH 134, either of which may be taken concurrently; recommended: high-school-level physics course. Offered: W.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 143": {
+    "description": "Addresses same material as PHYS 123 in more depth and with additional topics such as current research and cross-disciplinary applications. For students with strong calculus preparation. Maximum 5 credits allowed between PHYS 116; PHYS 119; PHYS 123; and PHYS 143 (or equivalents). Course overlaps with: PHYS 116; PHYS 119; PHYS 123; B PHYS 116; B PHYS 119; and B PHYS 123. Prerequisite: a minimum grade of 2.5 in PHYS 142; and MATH 126 or MATH 135, either of which may be taken concurrently; recommended: high school-level physics course. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 224": {
+    "description": "Introduces heat, thermodynamics, elementary kinetic theory, and statistical physics. Prerequisite: either MATH 126 or MATH 136; and PHYS 123. Offered: ASpS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 225": {
+    "description": "Emphasizes two-state systems. Introduces spin and applications in nuclear magnetic resonance. Prerequisite: a minimum grade of 2.0 in either PHYS 227, MATH 136, both MATH 207 and MATH 208, both MATH 307 and MATH 308, or both AMATH 351 and AMATH 352. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 226": {
+    "description": "Introduction to the fundamental constituents of matter and the symmetries which characterize their interactions. Topics include special relativity; strong, weak, and electromagnetic interactions; quarks and leptons; baryons and mesons; and neutrinos and nuclei. Course overlaps with: B PHYS 330. Prerequisite: minimum grade of 2.0 in PHYS 225 and PHYS 227 Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 227": {
+    "description": "First part of a two-quarter sequence. Applications of mathematics in physics with emphasis on the mechanics of particles and continuous systems. Develops and applies computational methods, both analytic and numerical. Course overlaps with: B PHYS 317. Prerequisite: a minimum grade of 2.0 in PHYS 121; a minimum grade of 2.0 in PHYS 122; a minimum grade of 2.0 in PHYS 123; and a minimum grade of 2.0 in MATH 126. Offered: ASp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 228": {
+    "description": "Second part of a two-quarter sequence. Applications of mathematics in physics with emphasis on the mechanics of particles and continuous systems. Develops and applies computational methods, both analytic and numerical. Prerequisite: a minimum 2.0 grade in PHYS 227. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 231": {
+    "description": "Introduction to data acquisition and analysis using experiments which measure fundamental constants or properties of nature (Planck's constant, Boltzmann's constant, speed of light, charge of electron). Course overlaps with: B PHYS 231. Prerequisite: a minimum 2.0 grade in PHYS 123. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 321": {
+    "description": "First of a three-quarter sequence. Charges at rest and in motion; dielectric and magnetic media; electromagnetic waves; relativity and electromagnetism; physical optics. Course overlaps with: B PHYS 321. Prerequisite: a minimum grade of 2.0 in PHYS 227; and either PHYS 228, MATH 207, AMATH 351, MATH 208, AMATH 352, MATH 209, AMATH 353, MATH 224, MATH 334, MATH 335, or AMATH 401. Offered: ASp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 328": {
+    "description": "Elements of statistical mechanics and their applications. Course overlaps with: B PHYS 328. Prerequisite: a minimum grade of 2.0 in PHYS 224; and a minimum grade of 2.0 in PHYS 225. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 329": {
+    "description": "Mathematical methods applied to classical mechanics, including Lagrangian mechanics. Prerequisite: minimum grade of 2.0 in PHYS 228. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 334": {
+    "description": "Basic principles of circuit design and analysis; DC, AC, equivalent circuits, analog devices such as transistors, op-amps, and circuits made from them. Prerequisite: a minimum 2.0 grade in PHYS 123. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 335": {
+    "description": "Principles of digital electronics: switching circuits, logic gates and sequential logic, memory, analog/digital conversion, microprocessor operation and programming. Prerequisite: a minimum grade of 2.0 in PHYS 334. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "Q SCI 190": {
+    "description": "Covers applications of precalculus techniques and concepts to environmental, ecological, biological, and natural resource problems stressing the formulation, solution, and interpretation of mathematical procedures. Cannot be taken if credit received for MATH 124. Prerequisite: minimum grade of 2.0 in MATH 098 or MATH 103, a score of 151-169 on the MPT-GS test, or a score of 145-163 on the MPT-AS test. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/quantsci.html"
+  },
+  "Q SCI 291": {
+    "description": "Introduction to differential calculus, emphasizing development of basic skills. Examples promote understanding of mathematics and applications to modeling and solving biological problems. Topics include optimization and curve analysis. Cannot be taken for credit if student received a minimum grade of 2.0 or above in MATH 124 (or equivalent). Course overlaps with: MATH 112; B MATH 144; and TMATH 122. Recommended: completion of Department of Mathematics' Guided Self-Placement for MATH 124. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/quantsci.html"
+  },
+  "Q SCI 292": {
+    "description": "Introduction to integral calculus, emphasizing development of basic skills. Examples promote understanding of mathematics and applications to modeling and solving biological problems. Topics include areas under curves, volumes, and differential equations. Cannot be taken for credit if student received a minimum grade of 2.0 or above in MATH 125 (or equivalent). Prerequisite: either MATH 124, Q SCI 291, or a minimum score of 3 on the AP MATH test (AB or BC). Offered: WSp.",
+    "source": "https://www.washington.edu/students/crscat/quantsci.html"
+  },
+  "Q SCI 381": {
+    "description": "Applications to biological and natural resource problems stressing the formulation and interpretation of statistical tests. Random variables, expectations, variances, binomial, hypergeometric, Poisson, normal, chi-square, \"t\" and \"F\" distributions. Course overlaps with: STMATH 341; STMATH 390; and TME 351. Prerequisite: either MATH 120, MATH 124, MATH 125, MATH 126, MATH 134, MATH 135, MATH 136, QMETH 201, Q SCI 190, Q SCI 291, Q SCI 292, STAT 220, STAT 221/CSSS 221/SOC 221, or STAT 290. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/quantsci.html"
+  },
+  "QMETH 201": {
+    "description": "Survey of principles of data analysis and their applications for management problems. Elementary techniques of classification, summarization, and visual display of data. Applications of probability models for inference and decision making are illustrated through examples. Prerequisite: either MATH 112, MATH 124, MATH 125, MATH 134, or MATH 145.",
+    "source": "https://www.washington.edu/students/crscat/qmeth.html"
+  },
+  "SOC 221": {
+    "description": "Develops statistical literacy. Examines objectives and pitfalls of statistical studies; study designs, data analysis, inference; graphical and numerical summaries of numerical and categorical data; correlation and regression; estimation, confidence intervals, and significance tests. Emphasizes social science examples and cases. May only receive credit for one of STAT 220, STAT 221/CSSS 221/SOC 221, or STAT 290. Course overlaps with: STMATH 341. Offered: jointly with CSSS 221/STAT 221; AWSp.",
+    "source": "https://www.washington.edu/students/crscat/soc.html"
+  },
+  "STAT 180": {
+    "description": "Survey course introducing the essential elements of data science: data collection, management, curation, and cleaning; summarizing and visualizing data; basic ideas of statistical inference, machine learning. Students will gain hands-on experience through computing labs. Course equivalent to: CSE 180 and INFO 180. Course overlaps with: B DATA 200. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 220": {
+    "description": "Introduces statistical reasoning. Focuses primarily on the what and why rather than the how. Helps students gain an understanding of the rationale behind many statistical methods, as well as an appreciation of the use and misuse of statistics. Encourages and requires critical thinking. May only receive credit for one of STAT 220, STAT 221/CS&SS 221/SOC 221, or STAT 290. Course overlaps with: B HLTH 215; B MATH 215; BIS 215; STMATH 341; and TME 351. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 221": {
+    "description": "Develops statistical literacy. Examines objectives and pitfalls of statistical studies; study designs, data analysis, inference; graphical and numerical summaries of numerical and categorical data; correlation and regression; estimation, confidence intervals, and significance tests. Emphasizes social science examples and cases. May only receive credit for one of STAT 220, STAT 221/CSSS 221/SOC 221, or STAT 290. Course overlaps with: STMATH 341. Offered: jointly with CSSS 221/SOC 221; AWSp.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 311": {
+    "description": "Elements of good study design. Descriptive statistics including correlation and regression. Introductory concepts of probability and sampling; binomial and normal distributions. Basic concepts of hypothesis testing, estimation, and confidence intervals; t-tests and chi-square tests. Experience with computer software. Course overlaps with: STMATH 341. Prerequisite: either STAT 220, STAT 221/CS&SS 221/SOC 221, STAT 290, MATH 120, MATH 124, MATH 125, MATH 126, MATH 134, MATH 135, MATH 136, QMETH 201, Q SCI 190, Q SCI 291, or Q SCI 292. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 340": {
+    "description": "Fundamentals of probability for statistics; axioms of probability, conditional and joint probability, independence; random variables, univariate and multivariate distributions and densities, moments, and moment generating functions; binomial, negative binomial, geometric, Poisson, uniform, normal, exponential distributions; and transformations of a random variable. Course overlaps with: TSTAT 345. Prerequisite: either MATH 126 or MATH 136; and either STAT 311, STAT 390, or Q SCI 381. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
   },
   "STAT 390": {
     "description": "Concepts of probability and statistics. Conditional probability, independence, random variables, distribution functions. Descriptive statistics, transformations, sampling errors, confidence intervals, least squares and maximum likelihood. Exploratory data analysis and interactive computing. Course overlaps with: STMATH 341; STMATH 390; and TMATH 390. Prerequisite: either MATH 126 or MATH 136. Offered: AWSpS.",
@@ -409,6 +889,10 @@
   },
   "STAT 394": {
     "description": "Axiomatic definitions of probability; random variables; conditional probability and Bayes' theorem; expectations and variance; named distributions: binomial, geometric, Poisson, uniform (discrete and continuous), normal and exponential; normal and Poisson approximations to binomial. Transformations of a single random variable. Markov and Chebyshev's inequality. Weak law of large numbers for finite variance. Course overlaps with: E E 391; STMATH 392; TMATH 393; and TSTAT 345. Prerequisite: either a minimum grade of 2.0 in MATH 126, or a minimum grade of 2.0 in MATH 136. Offered: jointly with MATH 394; AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 395": {
+    "description": "Jointly distributed random variables; conditional distributions and densities; conditional expectations and variance; covariance, correlation, and Cauchy-Schwarz inequality; bivariate normal distribution; multivariate transformations; moment generating functions; sums of independent random variables; Central Limit Theorem; Chernoff's inequality; Jensen's inequality. Prerequisite: either a minimum grade of 2.0 in MATH 394/STAT 394, or a minimum grade of 2.0 in STAT 340. Offered: jointly with MATH 395; WSpS.",
     "source": "https://www.washington.edu/students/crscat/stat.html"
   }
 }

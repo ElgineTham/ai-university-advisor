@@ -69,6 +69,26 @@ def _load_descriptions(path) -> dict:
     return data
 
 
+def _used_courses(catalog: dict) -> dict:
+    """The catalog's courses that its degree names, with all their prerequisites."""
+    courses = catalog["courses"]
+    degree = catalog["degree"]
+    requirements = list(degree["requirements"])
+    for path in (degree.get("admission") or {}).get("paths", []):
+        requirements += path.get("requirements", [])
+    todo = [cid for req in requirements for cid in req["courses"]]
+    for point in degree.get("starting_points", []):
+        for option in point["options"]:
+            todo += [option["course"], *option["done_by"]]
+    used = set()
+    while todo:
+        cid = todo.pop()
+        if cid in courses and cid not in used:
+            used.add(cid)
+            todo += [p for group in courses[cid].get("prereqs") or [] for p in group]
+    return {cid: c for cid, c in courses.items() if cid in used}
+
+
 def build_index(
     catalog_path,
     descriptions_path,
@@ -82,6 +102,7 @@ def build_index(
     if not isinstance(catalog, dict):
         raise SourceError(f"{Path(catalog_path).name}: catalog must be a JSON object")
     descriptions = _load_descriptions(descriptions_path)
+    catalog = {**catalog, "courses": _used_courses(catalog)}
     structured = make_structured_chunks(catalog, descriptions)
     docs = load_sources(sources_dir)
     prose = []

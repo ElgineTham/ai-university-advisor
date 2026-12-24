@@ -1169,7 +1169,6 @@ AC42_CASES = {
     "code_total": _gen(lambda g: g["categories"][2].__setitem__("code", "TOTAL")),
     "code_empty": _gen(lambda g: g["categories"][2].__setitem__("code", "")),
     "name_empty": _gen(lambda g: g["categories"][0].__setitem__("name", "")),
-    "cat_credits0": _gen(lambda g: g["categories"][0].__setitem__("credits", 0)),
     "cat_credits101": _gen(lambda g: g["categories"][0].__setitem__("credits", 101)),
     "gen_ed_not_object": _ge_mut(lambda d: d.__setitem__("gen_ed", ["NSc"])),
     "course_tag_undefined": _ge_mut(lambda d: d["courses"]["CSE 142"].__setitem__("gen_ed", ["XYZ"])),

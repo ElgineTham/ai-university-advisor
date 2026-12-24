@@ -7,7 +7,7 @@ import pytest
 
 from advisor.knowledge.chunks import load_source
 from advisor.knowledge.ingest import build_index
-from real_catalog import real_data
+from real_catalog import cs_course_ids, real_data
 from corpus_helpers import (REAL_CATALOG, REAL_DESC, REAL_MANIFEST, REAL_SOURCES,
                             REAL_VERIFICATION, fake_embed)
 
@@ -31,7 +31,10 @@ def _cards(manifest):
 
 def test_ac28_build_index_real(built):
     report, manifest = built
+    # specs/hcde-data.md section 5: the index has only the courses its degree uses.
     assert report.course_cards == 103
+    assert sorted(r["course_id"] for r in _cards(manifest)[0]
+                  if r["type"] == "course_card") == cs_course_ids()
     assert report.requirements == 8
     assert report.gen_ed == 1
     assert report.prose >= 10
@@ -44,7 +47,7 @@ def test_ac28_build_index_real(built):
 def test_ac29_descriptions_cover_catalog():
     cat = real_data()
     desc = json.loads(REAL_DESC.read_text(encoding="utf-8"))
-    assert len(cat["courses"]) == 103
+    assert len(cs_course_ids(cat)) == 103
     assert set(desc) == set(cat["courses"])
     for cid, entry in desc.items():
         assert len(entry["description"]) >= 40, cid

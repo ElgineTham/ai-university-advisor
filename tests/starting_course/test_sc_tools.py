@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from advisor.api import create_app
 from advisor.planner import load_catalog
 from advisor.tools import Toolbox
-from real_catalog import real_data
+from real_catalog import cs_course_ids, real_data
 from sc_helpers import (BAD_STARTING_POINTS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS,
                         START_POINT, course, plain_data, start_data, state, two_point_data,
                         without_facts, write)
@@ -74,8 +74,16 @@ def test_ac11_get_course_recommended(tb):
         c = ok(tb, "get_course", {"course_id": cid})
         assert c["recommended"] == expected
         assert c["recommended"] == api.get(f"/courses/{cid}").json()["recommended"]
-        assert set(c) == {"id", "title", "credits", "prereqs", "offered", "offered_verified",
-                          "gen_ed", "unlocks", "description", "source", "recommended"}
+        keys = {"id", "title", "credits", "prereqs", "offered", "offered_verified",
+                "gen_ed", "unlocks", "description", "source", "recommended"}
+        # get_course has `overlaps` and `credit_note` only for a course that overlaps one. Among the courses CS had,
+        # that is CSE 123 (with CSE 143); HCDE's new courses may overlap the others.
+        others = set(COURSES[cid].get("overlaps", [])) | {
+            x for x, v in COURSES.items() if cid in v.get("overlaps", [])}
+        old = set(cs_course_ids())
+        assert sorted(others & old) == (["CSE 143"] if cid == "CSE 123" else [])
+        assert set(c) == (keys | {"overlaps", "credit_note"} if others else keys)
+        assert c.get("overlaps", []) == sorted(others)
 
 
 def test_ac22_get_course_result_is_isolated(tb):

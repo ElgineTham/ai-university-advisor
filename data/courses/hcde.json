@@ -1,0 +1,438 @@
+{
+ "HCDE 210": {
+  "title": "Explorations in Human Centered Design",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "HCDE 302": {
+  "title": "Foundations of Human Centered Design I",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [],
+  "majors_only": [
+   "hcde"
+  ]
+ },
+ "HCDE 303": {
+  "title": "Foundations of Human Centered Design II",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 302"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [],
+  "majors_only": [
+   "hcde"
+  ]
+ },
+ "HCDE 308": {
+  "title": "Visual Communication in Human Centered Design and Engineering",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "A&H",
+   "AoI"
+  ]
+ },
+ "HCDE 310": {
+  "title": "Interactive Systems Design and Technology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 121",
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 160"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 313": {
+  "title": "Introduction to User Research",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "W"
+  ]
+ },
+ "HCDE 315": {
+  "title": "Inclusive Design and Engineering",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "HCDE 316": {
+  "title": "Sustainable Design",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 321": {
+  "title": "Professional Portfolio",
+  "credits": 2,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 322": {
+  "title": "Organizational Teamwork",
+  "credits": 2,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 351": {
+  "title": "User Experience Prototyping Techniques",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 410": {
+  "title": "Human Data Interaction",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 121",
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 143",
+    "CSE 160",
+    "CSE 163"
+   ],
+   [
+    "HCDE 210",
+    "HCDE 303",
+    "INFO 360"
+   ],
+   [
+    "HCDE 310"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 411": {
+  "title": "Information Visualization",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 310"
+   ],
+   [
+    "HCDE 210",
+    "HCDE 303",
+    "INFO 360"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "SSc",
+   "A&H",
+   "AoI"
+  ],
+  "overlaps": [
+   "CSE 442"
+  ]
+ },
+ "HCDE 412": {
+  "title": "Qualitative Research Methods in Human Centered Design and Engineering",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 313"
+   ],
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 417": {
+  "title": "Usability Research Techniques",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 313"
+   ],
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "W"
+  ]
+ },
+ "HCDE 418": {
+  "title": "Advanced Projects in Human Centered Design and Engineering",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 303",
+    "INFO 360",
+    "CSE 440"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 419": {
+  "title": "Concepts in Human-Computer Interaction",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "SSc",
+   "W",
+   "AoI"
+  ]
+ },
+ "HCDE 438": {
+  "title": "Web Technologies",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 310",
+    "CSE 160"
+   ],
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 439": {
+  "title": "Physical Computing",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 310"
+   ],
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 450": {
+  "title": "Product Management",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 303"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 485": {
+  "title": "Material and Cultural Bias in Algorithmic Systems",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": [
+   "A&H",
+   "AoI"
+  ]
+ },
+ "HCDE 492": {
+  "title": "Capstone Planning",
+  "credits": 2,
+  "prereqs": [
+   [
+    "HCDE 308"
+   ],
+   [
+    "HCDE 310"
+   ],
+   [
+    "HCDE 313"
+   ],
+   [
+    "HCDE 315",
+    "HCDE 316"
+   ],
+   [
+    "HCDE 321"
+   ],
+   [
+    "HCDE 322"
+   ],
+   [
+    "HCDE 303"
+   ],
+   [
+    "HCDE 351"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 493": {
+  "title": "Senior Capstone",
+  "credits": 5,
+  "prereqs": [
+   [
+    "HCDE 492"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ },
+ "HCDE 496": {
+  "title": "Directed Research in Human Centered Design and Engineering",
+  "credits": 2,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/hcde.html",
+  "gen_ed": []
+ }
+}

@@ -15,6 +15,20 @@ GET_COURSE_KEYS = {"id", "title", "credits", "prereqs", "offered", "offered_veri
 SHARED = ("id", "title", "credits", "prereqs", "offered", "gen_ed", "unlocks", "recommended")
 
 
+def expected_keys(cid):
+    """specs/planner-major-rules.md: get_course has `overlaps` and `credit_note` only for a course
+    that overlaps one, whichever of the two lists the other, and `majors_only` and `majors_note`
+    only for a course limited to some majors."""
+    overlapping = COURSES[cid].get("overlaps") or any(
+        cid in c.get("overlaps", []) for c in COURSES.values())
+    keys = set(GET_COURSE_KEYS)
+    if overlapping:
+        keys |= {"overlaps", "credit_note"}
+    if COURSES[cid].get("majors_only"):
+        keys |= {"majors_only", "majors_note"}
+    return keys
+
+
 def api_course(client, cid):
     r = client.get("/courses/" + quote(cid))
     assert r.status_code == 200
@@ -25,7 +39,7 @@ def test_ac3_get_course_cse332(tb, client):
     res = call(tb, "get_course", {"course_id": "CSE 332"})
     assert res.ok is True
     c = res.content
-    assert set(c) == GET_COURSE_KEYS
+    assert set(c) == expected_keys("CSE 332")
     api = api_course(client, "CSE 332")
     for k in SHARED:
         assert c[k] == api[k], k
@@ -42,7 +56,7 @@ def test_ac4_every_course_matches_api(tb, client, cid):
     res = call(tb, "get_course", {"course_id": cid})
     assert res.ok is True, res.content
     c = res.content
-    assert set(c) == GET_COURSE_KEYS
+    assert set(c) == expected_keys(cid)
     api = api_course(client, cid)
     for k in SHARED:
         assert c[k] == api[k], (cid, k)
@@ -178,7 +192,7 @@ def test_ac28_missing_description_gives_null(tmp_path):
     assert res.ok is True
     assert res.content["description"] is None
     assert res.content["source"] is None
-    assert set(res.content) == GET_COURSE_KEYS
+    assert set(res.content) == expected_keys("CSE 332")
     other = call(t, "get_course", {"course_id": "CSE 311"})
     assert other.content["description"] == DESCS["CSE 311"]["description"]
 

@@ -4,6 +4,7 @@ import json
 import pytest
 
 from advisor.planner import load_catalog
+from real_catalog import cs_data
 from sc_helpers import (DESCRIPTIONS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS,
                         real_data)
 
@@ -34,6 +35,9 @@ def test_ac7_no_other_new_keys():
     # Structural check only; the tester cannot compare with the file's previous revision.
     assert set(RAW["degree"]) == {"name", "requirements", "starting_points"}
     known = {"title", "credits", "prereqs", "offered", "offered_verified", "gen_ed",
-             "source", "notes", "recommended"}
-    assert {k for c in RAW["courses"].values() for k in c} <= known
-    assert len(RAW["courses"]) == 103
+             "source", "notes", "recommended",
+             "overlaps"}  # specs/planner-major-rules.md, section 6
+    # Only the courses CS had: specs/hcde-data.md adds others, with fields such as `majors_only`.
+    old = cs_data()["courses"]
+    assert {k for c in old.values() for k in c} <= known
+    assert len(old) == 103

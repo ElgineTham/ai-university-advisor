@@ -10,6 +10,7 @@ export interface Plan {
   quarters: Quarter[];
   ignored_completed: string[];
   total_credits: number;
+  overlaps?: { course: string; with: string }[];
 }
 
 export interface CourseSummary {

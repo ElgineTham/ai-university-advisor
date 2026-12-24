@@ -1,0 +1,24 @@
+{
+ "CSSS 221": {
+  "title": "Statistical Concepts and Methods for the Social Sciences",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/csss.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "SOC 221",
+   "STAT 220",
+   "STAT 221"
+  ]
+ }
+}

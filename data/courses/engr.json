@@ -1,0 +1,39 @@
+{
+ "ENGR 101": {
+  "title": "Engineering Exploration",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/engr.html",
+  "gen_ed": []
+ },
+ "ENGR 115": {
+  "title": "Engineering Transformation of Health",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/engr.html",
+  "gen_ed": []
+ },
+ "ENGR 490": {
+  "title": "Engineering Leadership",
+  "credits": 2,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/engr.html",
+  "gen_ed": []
+ }
+}

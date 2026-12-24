@@ -19,6 +19,7 @@ from advisor.planner import (
     CatalogError,
     InfeasiblePlanError,
     InputError,
+    _categories_of,
     make_plan,
     parse_catalog,
     resolve_starting_points,
@@ -61,6 +62,13 @@ def _is_int(v) -> bool:
 
 def _compact(s: str) -> str:
     return re.sub(r"[\s\-]+", "", s.upper())
+
+
+def _either(names: list[str]) -> str:
+    """['A', 'B', 'C'] as 'A, B or C'."""
+    if len(names) == 1:
+        return names[0]
+    return f"{', '.join(names[:-1])} or {names[-1]}"
 
 
 def _is_credits(v) -> bool:
@@ -165,8 +173,8 @@ _SCHEMAS = [
             "required), the "
             "quarters the course is offered (AU, WI, SP, SU), gen-ed "
             "categories, the courses it unlocks, and the catalog description "
-            "with its source URL. Use it when the student asks about a "
-            "specific course."),
+            "with its source URL, plus any overlaps or major-only limit. Use "
+            "it when the student asks about a specific course."),
         "input_schema": {
             "type": "object",
             "properties": {"course_id": {"type": "string"}},
@@ -364,6 +372,16 @@ class Toolbox:
             tool["description"] += (
                 " Optionally pass starting_points, an object mapping an id to "
                 "the course the student starts in: " + ". ".join(texts) + ".")
+        admission = self._catalog._admission
+        if admission is not None:
+            ids = [p.id for p in admission.paths]
+            tool["input_schema"]["properties"]["admission"] = {
+                "type": ["string", "null"], "enum": ids + [None]}
+            tool["input_schema"]["required"].append("admission")
+            labels = ", ".join(f"'{p.id}' ({p.label})" for p in admission.paths)
+            tool["description"] += (
+                f" Pass admission, the answer to '{admission.question}': one "
+                f"of {labels}, or null if the student hasn't said.")
         return schemas
 
     def starting_points(self) -> list[dict]:
@@ -424,7 +442,7 @@ class Toolbox:
         c = self._courses[cid]
         offered = set(c["offered"])
         d = self._desc.get(cid)
-        return {
+        result = {
             "id": cid,
             "title": c["title"],
             "credits": c["credits"],
@@ -437,6 +455,19 @@ class Toolbox:
             "description": d["description"] if d else None,
             "source": d["source"] if d else None,
         }
+        if cid in self._catalog._overlaps:
+            others = sorted(self._catalog._overlaps[cid])
+            result["overlaps"] = others
+            result["credit_note"] = (
+                "UW doesn't give full credit for both this course and "
+                f"{_either(others)}.")
+        majors = c.get("majors_only")
+        if majors:
+            result["majors_only"] = list(majors)
+            result["majors_note"] = (
+                "Only students admitted to "
+                f"{_either([m.upper() for m in majors])} can take this course.")
+        return result
 
     def _get_unlocks(self, input) -> dict:
         cid = self._course_id(input)
@@ -456,6 +487,9 @@ class Toolbox:
         props = ("start", "graduate_by", "completed", "max_credits",
                  "include_summer", "area_credits", "other_credits",
                  "starting_points", "total_credits_earned")
+        rules = self._catalog._admission
+        if rules is not None:
+            props += ("admission",)
         self._check_keys(input, props, ("start", "graduate_by"))
         if "total_credits_earned" not in input:
             raise _ToolError(
@@ -503,6 +537,20 @@ class Toolbox:
                 "invalid_input",
                 "starting_points must be an object of strings or null")
 
+        admission = input.get("admission")
+        if rules is not None:
+            if "admission" not in input:
+                raise _ToolError(
+                    "invalid_input",
+                    "missing required field: admission (pass a path id, or "
+                    "null if the student hasn't said)")
+            if admission is None:
+                labels = "; ".join(p.label for p in rules.paths)
+                return {"ask_student": f"{rules.question} {labels}"}
+            if admission not in [p.id for p in rules.paths]:
+                raise _ToolError("invalid_input",
+                                 f"unknown admission: {admission!r}")
+
         def lenient(x: str) -> str:
             cid = self._resolve(x) if len(x.strip()) <= _MAX_ID else None
             return cid if cid is not None else x
@@ -513,7 +561,10 @@ class Toolbox:
 
         # The planner's own id normalization: count what it will count.
         done = {" ".join(x.split()).upper() for x in resolved}
-        known = [self._courses[cid] for cid in done if cid in self._courses]
+        # Overlapping courses give credit only once.
+        counted = self._catalog._count_once(
+            [cid for cid in done if cid in self._courses])[0]
+        known = [self._courses[cid] for cid in counted]
         listed = sum(c["credits"] for c in known)
 
         def build(credits, limit: int = max_credits,
@@ -522,7 +573,7 @@ class Toolbox:
                              input["graduate_by"], completed=resolved,
                              max_credits=limit, include_summer=summer,
                              completed_credits=copy.deepcopy(credits),
-                             starting_points=sp)
+                             starting_points=sp, admission=admission)
 
         # Decide which of the reported credits are on top of the courses.
         if total is not None and total < listed:
@@ -530,12 +581,15 @@ class Toolbox:
                 f"You said you have {total} credits in total, but the courses "
                 f"you listed already add up to {listed}. Which is right?")}
         room = other if total is None else total - listed
-        in_area = {
-            a: sum(c["credits"] for c in known if a in c.get("gen_ed", []))
-            for a in areas}
+        ge = self._catalog._gen_ed
+        in_area = dict.fromkeys(areas, 0)
+        for c in known:
+            for a in _categories_of(ge, c.get("gen_ed", [])) if ge else ():
+                in_area[a] += c["credits"]
         extra, undecided, not_added = _split_area_credits(
             reported, areas, in_area,
-            add_unexplained=room is not None or len(known) < len(done))
+            add_unexplained=room is not None
+            or any(cid not in self._courses for cid in done))
         sure = sum(extra.values())
         if room is not None and sure > room:
             if total is None:
@@ -584,6 +638,10 @@ class Toolbox:
             result["options"] = self._options(
                 build_with, max_credits, include_summer,
                 facts["lowest_credit_limit"])
+        # The student sees the plan, or else the plans among the options.
+        shown = ([result["plan"]] if result["feasible"] else
+                 [o["plan"] for o in result["options"] if o["plan"]])
+        result["notes"] += self._plan_notes(shown)
         return result
 
     def _area_list(self, credits: dict) -> str:
@@ -593,6 +651,32 @@ class Toolbox:
         if len(parts) == 1:
             return parts[0]
         return f"{', '.join(parts[:-1])} and {parts[-1]}"
+
+    @staticmethod
+    def _plan_notes(plans: list) -> list[str]:
+        """Instructions to Claude about overlaps, admission and suggestions."""
+        notes = []
+        for plan in plans:
+            planned = {c for q in plan["quarters"] for c in q["courses"]}
+            for o in plan.get("overlaps", ()):
+                advice = (
+                    f"to check with an adviser whether they need {o['course']}"
+                    if o["course"] in planned else
+                    "that the plan counts only one")
+                notes.append(
+                    f"Say that {o['course']} and {o['with']} overlap, that UW "
+                    f"doesn't give full credit for both, and {advice}.")
+            opens = (plan.get("admission") or {}).get("opens")
+            if opens:
+                notes.append(
+                    "Say that the plan assumes the student is admitted to the "
+                    f"major for {opens}, which is the earliest possible and "
+                    "not guaranteed.")
+            if plan.get("suggested"):
+                notes.append(
+                    f"Say that {', '.join(plan['suggested'])} are suggestions, "
+                    "and that other courses count too.")
+        return list(dict.fromkeys(notes))
 
     def _notes(self, has_courses: bool, earned: dict,
                not_added: dict) -> list[str]:
@@ -652,7 +736,12 @@ class Toolbox:
         if plan is not None:
             not_used = 0
             if not any("ELECTIVE" in q["slots"] for q in plan["quarters"]):
-                surplus = total + plan["total_credits"] - self._degree_credits
+                planned = {c for q in plan["quarters"] for c in q["courses"]}
+                lost = sum(self._courses[o["course"]]["credits"]
+                           for o in plan.get("overlaps", ())
+                           if o["course"] in planned)
+                surplus = (total + plan["total_credits"] - lost
+                           - self._degree_credits)
                 not_used = max(0, min(other - areas, surplus))
         return {"total": total, "from_listed_courses": listed,
                 "other": other, "not_used_yet": not_used}

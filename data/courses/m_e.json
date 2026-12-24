@@ -1,0 +1,37 @@
+{
+ "M E 123": {
+  "title": "Introduction to Visualization and Computer-Aided Design",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/meche.html",
+  "gen_ed": [
+   "A&H",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "M E 230": {
+  "title": "Kinematics and Dynamics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "A A 210"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/meche.html",
+  "gen_ed": []
+ }
+}

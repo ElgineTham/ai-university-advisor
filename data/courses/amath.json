@@ -1,4 +1,27 @@
 {
+ "AMATH 301": {
+  "title": "Beginning Scientific Computing",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 125",
+    "MATH 135",
+    "Q SCI 292"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "AMATH 351": {
   "title": "Introduction to Differential Equations and Applications",
   "credits": 3,
@@ -36,6 +59,46 @@
   ],
   "offered_verified": false,
   "source": "https://www.washington.edu/students/crscat/amath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "AMATH 353": {
+  "title": "Partial Differential Equations and Waves",
+  "credits": 3,
+  "prereqs": [
+   [
+    "AMATH 351",
+    "MATH 136",
+    "MATH 207"
+   ]
+  ],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "AMATH 401": {
+  "title": "Vector Calculus and Complex Variables",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
   "gen_ed": [
    "NSc",
    "AoI"

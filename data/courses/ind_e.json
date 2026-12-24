@@ -1,0 +1,25 @@
+{
+ "IND E 315": {
+  "title": "Probability and Statistics for Engineers",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 135",
+    "MATH 136",
+    "MATH 207",
+    "AMATH 351"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/inde.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

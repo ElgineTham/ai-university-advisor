@@ -20,6 +20,9 @@
    "NSc",
    "RSN",
    "AoI"
+  ],
+  "overlaps": [
+   "PHYS 141"
   ]
  },
  "PHYS 122": {
@@ -46,6 +49,38 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "PHYS 142"
+  ]
+ },
+ "PHYS 123": {
+  "title": "Waves, Light, and Heat",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 122",
+    "PHYS 142"
+   ],
+   [
+    "MATH 126",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 143"
   ]
  },
  "PHYS 141": {
@@ -65,6 +100,9 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "PHYS 121"
   ]
  },
  "PHYS 142": {
@@ -81,6 +119,293 @@
   ],
   "offered": [
    "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 122"
+  ]
+ },
+ "PHYS 143": {
+  "title": "Honors Waves, Light and Heat",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 142"
+   ],
+   [
+    "MATH 126",
+    "MATH 135"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 123"
+  ]
+ },
+ "PHYS 224": {
+  "title": "Thermal Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 225": {
+  "title": "Introduction to Quantum Mechanics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 227",
+    "MATH 136",
+    "MATH 207",
+    "AMATH 351"
+   ],
+   [
+    "PHYS 227",
+    "MATH 136",
+    "MATH 207",
+    "AMATH 352"
+   ],
+   [
+    "PHYS 227",
+    "MATH 136",
+    "MATH 208",
+    "AMATH 351"
+   ],
+   [
+    "PHYS 227",
+    "MATH 136",
+    "MATH 208",
+    "AMATH 352"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 226": {
+  "title": "Particles and Symmetries",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 227"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 227": {
+  "title": "Mathematical Physics I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 121"
+   ],
+   [
+    "PHYS 122"
+   ],
+   [
+    "PHYS 123"
+   ],
+   [
+    "MATH 126"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 228": {
+  "title": "Mathematical Physics II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 227"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 231": {
+  "title": "Introductory Experimental Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 321": {
+  "title": "Electromagnetism I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 227"
+   ],
+   [
+    "PHYS 228",
+    "MATH 207",
+    "AMATH 351",
+    "MATH 208",
+    "AMATH 352",
+    "MATH 209",
+    "AMATH 353",
+    "MATH 224",
+    "MATH 334",
+    "MATH 335",
+    "AMATH 401"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 328": {
+  "title": "Statistical Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ],
+   [
+    "PHYS 225"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 329": {
+  "title": "Mathematical Methods and Classical Mechanics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 228"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 334": {
+  "title": "Advanced Laboratory: Analog Electronics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 335": {
+  "title": "Advanced Laboratory: Digital Electronics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 334"
+   ]
+  ],
+  "offered": [
+   "SP"
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/phys.html",

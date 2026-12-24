@@ -1,0 +1,25 @@
+{
+ "MSE 170": {
+  "title": "Fundamentals of Materials Science",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 142",
+    "CHEM 143",
+    "CHEM 145"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

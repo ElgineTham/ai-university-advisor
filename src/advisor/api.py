@@ -42,7 +42,8 @@ _MAX_QUESTION = 1000
 _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _ALLOWED_FIELDS = {"start", "graduate_by", "completed", "max_credits",
-                   "include_summer", "completed_credits", "starting_points"}
+                   "include_summer", "completed_credits", "starting_points",
+                   "admission"}
 
 
 def _normalize(course_id: str) -> str:
@@ -96,10 +97,13 @@ def _validate_plan_body(data) -> dict:
                 or not all(isinstance(v, str) for v in sp.values())):
             raise ValueError(
                 "starting_points must be an object of strings or null")
+    admission = data.get("admission")
+    if admission is not None and not isinstance(admission, str):
+        raise ValueError("admission must be a string or null")
     return {"start": data["start"], "graduate_by": data["graduate_by"],
             "completed": completed, "max_credits": max_credits,
             "include_summer": include_summer, "completed_credits": cc,
-            "starting_points": sp}
+            "starting_points": sp, "admission": admission}
 
 
 def _validate_ask_body(data) -> tuple[str, list | None]:
