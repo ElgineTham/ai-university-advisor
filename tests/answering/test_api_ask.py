@@ -351,7 +351,9 @@ def test_ac25_existing_endpoints_unchanged_without_kb_or_key(catalog, tmp_path, 
     c = TestClient(create_app(catalog))
     r = c.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "degree_name": "Mini CS", "course_count": 8}
+    # specs/major-choice.md: /health also lists the major ids.
+    assert r.json() == {"status": "ok", "degree_name": "Mini CS", "course_count": 8,
+                        "majors": ["cs"]}
     r = c.get("/courses")
     assert r.status_code == 200
     assert [x["id"] for x in r.json()["courses"]] == [

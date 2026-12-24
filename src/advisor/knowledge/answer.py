@@ -5,12 +5,17 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from advisor.majors import _CS
+
 from .retriever import Retrieved
 
-REFUSAL_MESSAGE = (
-    "I can't answer that reliably from the information I have. "
-    "Please contact an Allen School academic adviser."
-)
+
+def _refusal_message(major) -> str:
+    return ("I can't answer that reliably from the information I have. "
+            f"Please contact {major.adviser}.")
+
+
+REFUSAL_MESSAGE = _refusal_message(_CS)
 
 SYSTEM_PROMPT = """You are an academic advising assistant for the University of Washington Allen School CS B.S. program.
 

@@ -37,7 +37,7 @@ describe("AC-33 no other network use and no persistence", () => {
 
     const allowed = new Set([
       `${BASE}/courses`,
-      `${BASE}/starting-points`,
+      `${BASE}/majors`,
       `${BASE}/plan`,
       `${BASE}/courses/CSE%20311`,
     ]);
@@ -46,7 +46,7 @@ describe("AC-33 no other network use and no persistence", () => {
     expect(urls.length).toBeGreaterThanOrEqual(3);
     for (const u of urls) expect(allowed.has(u)).toBe(true);
     expect(urls.filter((u) => u === `${BASE}/courses`)).toHaveLength(1);
-    expect(urls.filter((u) => u === `${BASE}/starting-points`)).toHaveLength(1);
+    expect(urls.filter((u) => u === `${BASE}/majors`)).toHaveLength(1);
 
     expect(setItem).not.toHaveBeenCalled();
     expect(localStorage.length).toBe(0);
@@ -54,7 +54,7 @@ describe("AC-33 no other network use and no persistence", () => {
     expect(document.cookie).toBe("");
   });
 
-  it("AC-33 only GET /courses, GET /starting-points, POST /plan and GET /courses/<id> methods are used", async () => {
+  it("AC-33 only GET /courses, GET /majors, POST /plan and GET /courses/<id> methods are used", async () => {
     const { api, user } = await setupApp();
     await openDetails(user);
     for (const [url, init] of api.fn.mock.calls as any[][]) {

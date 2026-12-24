@@ -13,8 +13,10 @@ from pathlib import Path
 
 from advisor.catalog_files import read_catalog
 from advisor.knowledge import KnowledgeError
+from advisor.knowledge.ingest import _used_courses
 from advisor.knowledge.retriever import HybridRetriever
 from advisor.knowledge.store import ChunkStore
+from advisor.majors import load_major
 from advisor.planner import (
     CatalogError,
     InfeasiblePlanError,
@@ -315,7 +317,9 @@ class Toolbox:
             raise
         except Exception as e:
             raise CatalogError(f"invalid catalog: {e}") from e
+        self.major = load_major(raw)
         self._courses: dict = raw["courses"]
+        self._used = set(_used_courses(raw))
         self._degree_credits: int = raw.get("gen_ed", {}).get(
             "total_credits", 0)
 
@@ -353,6 +357,8 @@ class Toolbox:
     def schemas(self) -> list[dict]:
         schemas = copy.deepcopy(_SCHEMAS)
         tool = next(s for s in schemas if s["name"] == "make_plan")
+        tool["description"] = tool["description"].replace(
+            "UW CS B.S.", f"UW {self.major.short} B.S.")
         areas = list(self._catalog.gen_ed_names)
         if areas:
             item = tool["input_schema"]["properties"]["area_credits"]["items"]
@@ -480,8 +486,19 @@ class Toolbox:
         def titled(ids):
             return [{"id": u, "title": self._courses[u]["title"]} for u in ids]
 
-        return {"id": cid, "unlocks": titled(unlocks),
-                "recommended_for": titled(recommended_for)}
+        others = [u for u in unlocks if u not in self._used]
+        result = {"id": cid,
+                  "unlocks": titled([u for u in unlocks if u in self._used]),
+                  "other_unlocks": others,
+                  "recommended_for": titled(recommended_for)}
+        if others:
+            courses = ("course that isn't" if len(others) == 1
+                       else "courses that aren't")
+            result["note"] = (
+                f"Say in one sentence that it also unlocks {len(others)} other "
+                f"{courses} part of the {self.major.short} degree, naming at "
+                "most three.")
+        return result
 
     def _make_plan(self, input) -> dict:
         props = ("start", "graduate_by", "completed", "max_credits",
@@ -642,6 +659,11 @@ class Toolbox:
         shown = ([result["plan"]] if result["feasible"] else
                  [o["plan"] for o in result["options"] if o["plan"]])
         result["notes"] += self._plan_notes(shown)
+        if self.major.draft and shown:
+            result["notes"].append(
+                f"Say that {self.major.short} plans are a draft that no "
+                f"{self.major.short} adviser has checked yet, so the student "
+                "should confirm the plan with an adviser.")
         return result
 
     def _area_list(self, credits: dict) -> str:
@@ -799,5 +821,10 @@ class Toolbox:
             if store.count() == 0:
                 raise _ToolError("knowledge_base_unavailable",
                                  f"knowledge base is empty: {path}")
-            self._retriever = HybridRetriever(store)
+            major = self.major.id
+            if not any(major in c.degrees for c in store.all_chunks(major)):
+                raise _ToolError("knowledge_base_unavailable",
+                                 f"knowledge base has nothing for {major}: "
+                                 f"{path}")
+            self._retriever = HybridRetriever(store, degree=major)
             return self._retriever

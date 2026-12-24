@@ -94,9 +94,9 @@ function failing() {
 }
 
 describe("contract: tabs and layout", () => {
-  it("heading is UW CS Advisor and the nav has Chat then Plan only", async () => {
+  it("heading is UW Advisor and the nav has Chat then Plan only", async () => {
     await setupChat();
-    expect(screen.getByRole("heading", { level: 1, name: "UW CS Advisor" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "UW Advisor" })).toBeInTheDocument();
     const buttons = within(screen.getByRole("navigation")).getAllByRole("button");
     expect(buttons.map((b) => norm(b))).toEqual(["Chat", "Plan"]);
     for (const b of buttons) expect(b).toBeEnabled();
@@ -183,7 +183,7 @@ describe("contract: before the first message", () => {
     expect(thinking()).toHaveLength(1);
     expect(api.posts()).toHaveLength(1);
     expect(String(api.posts()[0][0])).toBe(`${BASE}/ask/stream`);
-    expect(api.bodies()[0]).toEqual({ question: text });
+    expect(api.bodies()[0]).toEqual({ question: text, major: "cs" });
     await act(async () => d.resolve(okStream(chatReply("example answer"))));
     await waitFor(() => expect(logText()).toContain("example answer"));
     for (const e of EXAMPLES) expect(example(e)).toBeNull();
@@ -203,7 +203,7 @@ describe("sending", () => {
     const [url, init] = api.posts()[0];
     expect(String(url)).toBe(`${BASE}/ask/stream`);
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
-    expect(JSON.parse(init.body)).toEqual({ question: "What is CSE 311?" });
+    expect(JSON.parse(init.body)).toEqual({ question: "What is CSE 311?", major: "cs" });
     await act(async () => d.resolve(okStream(chatReply("Foundations of Computing."))));
     await waitFor(() => expect(logText()).toContain("Foundations of Computing."));
     expect(thinking()).toHaveLength(0);
@@ -215,7 +215,7 @@ describe("sending", () => {
     const { api, user } = await setupChat({ ask: answers("sent fine") });
     await exchange(user, "by button", "sent fine");
     expect(box()).toHaveValue("");
-    expect(api.bodies()).toEqual([{ question: "by button" }]);
+    expect(api.bodies()).toEqual([{ question: "by button", major: "cs" }]);
   });
 
   it("while waiting, typing works but nothing else can be sent", async () => {
@@ -293,7 +293,7 @@ describe("sending", () => {
     expect(box()).toHaveValue("line one\nline two");
     expect(api.posts()).toHaveLength(0);
     await user.type(box(), "{Enter}");
-    expect(api.bodies()).toEqual([{ question: "line one\nline two" }]);
+    expect(api.bodies()).toEqual([{ question: "line one\nline two", major: "cs" }]);
     await settle();
   });
 
@@ -308,7 +308,7 @@ describe("sending", () => {
     fireEvent.compositionEnd(box());
     enter();
     await settle();
-    expect(api.bodies()).toEqual([{ question: "nihon" }]);
+    expect(api.bodies()).toEqual([{ question: "nihon", major: "cs" }]);
   });
 
   it("AC-21 Enter with keyCode 229 and isComposing false does not send", async () => {
@@ -320,7 +320,7 @@ describe("sending", () => {
     expect(box()).toHaveValue("nihon");
     enter({ isComposing: false, keyCode: 13 });
     await settle();
-    expect(api.bodies()).toEqual([{ question: "nihon" }]);
+    expect(api.bodies()).toEqual([{ question: "nihon", major: "cs" }]);
   });
 });
 
@@ -347,7 +347,7 @@ describe("AC-17 length limits", () => {
       expect(sendBtn()).toBeEnabled();
       expect(norm(chat())).not.toContain(TOO_LONG);
       await user.click(sendBtn());
-      expect(api.bodies()).toEqual([{ question: value }]);
+      expect(api.bodies()).toEqual([{ question: value, major: "cs" }]);
       await settle();
     },
   );
@@ -389,7 +389,7 @@ describe("AC-17 limits count code points", () => {
     expect(sendBtn()).toBeEnabled();
     expect(norm(chat())).not.toContain(TOO_LONG);
     await user.click(sendBtn());
-    expect(api.bodies()).toEqual([{ question: value }]);
+    expect(api.bodies()).toEqual([{ question: value, major: "cs" }]);
     await settle();
   });
 
@@ -429,9 +429,10 @@ describe("AC-9 history", () => {
     await exchange(user, "first question", "Here it is");
     await exchange(user, "second question", "second reply");
     expect(api.bodies()).toEqual([
-      { question: "first question" },
+      { question: "first question", major: "cs" },
       {
         question: "second question",
+        major: "cs",
         history: [
           { role: "user", content: "first question" },
           { role: "assistant", content: "Here it is [1]." },
@@ -740,6 +741,7 @@ describe("AC-15 errors", () => {
     expect(api.bodies()[2]).toEqual(api.bodies()[1]);
     expect(api.bodies()[2]).toEqual({
       question: "second one",
+      major: "cs",
       history: [
         { role: "user", content: "first one" },
         { role: "assistant", content: "good-0." },
@@ -770,7 +772,7 @@ describe("AC-15 errors", () => {
     await user.click(retry()!);
     await waitFor(() => expect(api.posts()).toHaveLength(2));
     await settle();
-    expect(api.bodies()).toEqual([{ question: "stubborn" }, { question: "stubborn" }]);
+    expect(api.bodies()).toEqual([{ question: "stubborn", major: "cs" }, { question: "stubborn", major: "cs" }]);
     expect(norm(chat())).toContain(NETWORK_MSG);
     expect(count(logText(), "stubborn")).toBe(1);
   });
@@ -785,6 +787,7 @@ describe("AC-15 errors", () => {
     expect(norm(chat())).not.toContain(GENERIC_MSG);
     expect(api.bodies()[2]).toEqual({
       question: "third one",
+      major: "cs",
       history: [
         { role: "user", content: "first one" },
         { role: "assistant", content: "good-0." },
@@ -828,7 +831,7 @@ describe("AC-12 and AC-20 New chat", () => {
     expect(norm(chat())).toContain(DISCLAIMER);
     for (const e of EXAMPLES) expect(example(e)).toBeEnabled();
     await exchange(user, "new question", "fresh reply");
-    expect(api.bodies()[1]).toEqual({ question: "new question" });
+    expect(api.bodies()[1]).toEqual({ question: "new question", major: "cs" });
   });
 
   it("AC-12 New chat also clears an error", async () => {
@@ -855,7 +858,7 @@ describe("AC-12 and AC-20 New chat", () => {
     const { api, user } = await setupChat({ ask: answers("example reply") });
     setText("my own draft");
     await user.click(example(EXAMPLES[1])!);
-    expect(api.bodies()).toEqual([{ question: EXAMPLES[1] }]);
+    expect(api.bodies()).toEqual([{ question: EXAMPLES[1], major: "cs" }]);
     expect(box()).toHaveValue("my own draft");
     await waitFor(() => expect(logText()).toContain("example reply"));
     expect(box()).toHaveValue("my own draft");
@@ -872,7 +875,7 @@ describe("AC-12 and AC-20 New chat", () => {
     expect(thinking()).toHaveLength(0);
     await send(user, "current question");
     expect(api.posts()).toHaveLength(2);
-    expect(api.bodies()[1]).toEqual({ question: "current question" });
+    expect(api.bodies()[1]).toEqual({ question: "current question", major: "cs" });
 
     await act(async () => first.resolve(okStream(chatReply("stale reply"))));
     await settle();
@@ -915,7 +918,7 @@ describe("AC-12 and AC-20 New chat", () => {
     expect(norm(chat())).not.toContain(NETWORK_MSG);
     expect(retry()).toBeNull();
     await exchange(user, "after", "works");
-    expect(api.bodies()[1]).toEqual({ question: "after" });
+    expect(api.bodies()[1]).toEqual({ question: "after", major: "cs" });
   });
 });
 
@@ -938,7 +941,10 @@ describe("AC-22 memory only", () => {
     expect(setItem).not.toHaveBeenCalled();
     expect(cookie).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
-    expect(replace).not.toHaveBeenCalled();
+    // specs/major-choice.md: the major is written with replaceState; the address stays the same.
+    for (const [, , url] of replace.mock.calls) {
+      expect(new URL(String(url ?? href), href).href).toBe(href);
+    }
     expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);
     expect(document.cookie).toBe("");
@@ -1050,6 +1056,7 @@ describe("AC-29 off-topic history", () => {
     await exchange(user, "and CSE 311?", "next reply");
     expect(api.bodies()[1]).toEqual({
       question: "and CSE 311?",
+      major: "cs",
       history: [
         { role: "user", content: "weather?" },
         { role: "assistant", content: OFF_TOPIC_MSG },

@@ -1,6 +1,6 @@
 import { planToCsv } from "./csv";
 import { slotName, termLabel } from "./labels";
-import type { Infeasible, Plan } from "./types";
+import type { Area, Infeasible, Major, Plan } from "./types";
 
 export type ResultState =
   | { kind: "idle" }
@@ -11,6 +11,7 @@ export type ResultState =
 
 interface Props {
   state: ResultState;
+  major: Major;
   raiseTo: number | null;
   canGraduateLater: boolean;
   onRaise: (to: number) => void;
@@ -20,7 +21,7 @@ interface Props {
 
 const LOAD_SCALE = 20;
 
-function groupSlots(slots: string[]): string {
+function groupSlots(slots: string[], areas: Area[]): string {
   const order: string[] = [];
   const counts = new Map<string, number>();
   for (const s of slots) {
@@ -30,13 +31,13 @@ function groupSlots(slots: string[]): string {
   return order
     .map((s) => {
       const n = counts.get(s) ?? 0;
-      return n > 1 ? `${slotName(s)} ×${n}` : slotName(s);
+      return n > 1 ? `${slotName(s, areas)} ×${n}` : slotName(s, areas);
     })
     .join(", ");
 }
 
-function download(plan: Plan) {
-  const blob = new Blob([planToCsv(plan)], { type: "text/csv" });
+function download(plan: Plan, areas: Area[]) {
+  const blob = new Blob([planToCsv(plan, areas)], { type: "text/csv" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -47,7 +48,7 @@ function download(plan: Plan) {
   setTimeout(() => URL.revokeObjectURL?.(url), 1000);
 }
 
-function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onOpenCourse"] }) {
+function PlanView({ plan, major, onOpenCourse }: { plan: Plan } & Pick<Props, "major" | "onOpenCourse">) {
   const n = plan.quarters.length;
   const planned = new Set(plan.quarters.flatMap((q) => q.courses));
   const overlapNotes = plan.overlaps?.map((o) => (
@@ -57,6 +58,20 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
         : `${o.course} and ${o.with} overlap. UW doesn't give full credit for both, so we counted only one.`}
     </p>
   ));
+  const opens = plan.admission?.opens;
+  const majorNotes = (
+    <>
+      {opens && (
+        <p className="note">{`This plan assumes you're admitted for ${termLabel(opens)}. That's the earliest possible, and it isn't guaranteed.`}</p>
+      )}
+      {plan.suggested && plan.suggested.length > 0 && (
+        <p className="note">{`These courses are suggestions, and others count too: ${plan.suggested.join(", ")}.`}</p>
+      )}
+      {major.draft && (
+        <p className="note">{`${major.short} plans are a draft. No ${major.short} adviser has checked them yet, so confirm yours with one.`}</p>
+      )}
+    </>
+  );
   return (
     <>
       <h2>Your plan</h2>
@@ -64,6 +79,7 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
         <>
           <p className="summary">You've already met every requirement. Nothing left to plan.</p>
           {overlapNotes}
+          {majorNotes}
         </>
       ) : (
         <>
@@ -103,7 +119,7 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
                     <td role="cell">
                       <ul className="slots">
                         {q.slots.map((s, j) => (
-                          <li key={j}>{slotName(s)}</li>
+                          <li key={j}>{slotName(s, major.areas)}</li>
                         ))}
                       </ul>
                     </td>
@@ -119,10 +135,11 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
             </table>
           </div>
           {plan.ignored_completed.length > 0 && (
-            <p className="note">{`Not in the CS course list, ignored: ${plan.ignored_completed.join(", ")}`}</p>
+            <p className="note">{`Not in our course list, ignored: ${plan.ignored_completed.join(", ")}`}</p>
           )}
           {overlapNotes}
-          <button type="button" className="secondary" onClick={() => download(plan)}>
+          {majorNotes}
+          <button type="button" className="secondary" onClick={() => download(plan, major.areas)}>
             Download CSV
           </button>
         </>
@@ -133,6 +150,7 @@ function PlanView({ plan, onOpenCourse }: { plan: Plan; onOpenCourse: Props["onO
 
 export default function Results({
   state,
+  major,
   raiseTo,
   canGraduateLater,
   onRaise,
@@ -154,7 +172,7 @@ export default function Results({
       body = <p className="empty">Building your plan…</p>;
       break;
     case "plan":
-      body = <PlanView plan={state.plan} onOpenCourse={onOpenCourse} />;
+      body = <PlanView plan={state.plan} major={major} onOpenCourse={onOpenCourse} />;
       break;
     case "error":
       body = (
@@ -171,7 +189,7 @@ export default function Results({
             <p>{`Courses that didn't fit: ${state.data.unscheduled.join(", ")}`}</p>
           )}
           {state.data.unscheduled_slots.length > 0 && (
-            <p>{`Gen-ed and elective slots that didn't fit: ${groupSlots(state.data.unscheduled_slots)}`}</p>
+            <p>{`Gen-ed and elective slots that didn't fit: ${groupSlots(state.data.unscheduled_slots, major.areas)}`}</p>
           )}
           <p>Try more credits per quarter or a later graduation date.</p>
           <div className="actions">

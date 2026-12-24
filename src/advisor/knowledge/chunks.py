@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import datetime
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+
+from advisor.majors import load_major
 
 from .errors import SourceError
 
 CHUNK_ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_DEGREES = ("cs", "all")
+_DEGREE_FILES = Path(__file__).resolve().parents[3] / "data" / "degrees"
 _TYPES = ("course_card", "requirement", "gen_ed", "prose")
 _TERMS = (("AU", "Autumn"), ("WI", "Winter"), ("SP", "Spring"), ("SU", "Summer"))
 
@@ -55,6 +58,10 @@ def _prereq_text(prereqs) -> str:
 
 
 def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
+    major = load_major(catalog)
+    # CS ids have no prefix, so that they stay as they were.
+    prefix = "" if major.id == "cs" else f"{major.id}-"
+    tags = (major.id,)
     courses = catalog["courses"]
     categories = catalog["gen_ed"]["categories"]
     cat_names = {c["code"]: c["name"] for c in categories}
@@ -87,12 +94,12 @@ def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
             lines.append(f"Description: {str(desc['description']).strip()}")
         out.append(
             Chunk(
-                id=cid.lower().replace(" ", "-") + "-card",
+                id=prefix + cid.lower().replace(" ", "-") + "-card",
                 text="\n".join(lines),
                 title=f"{cid} {c['title']}",
                 source=c["source"],
                 type="course_card",
-                degrees=("cs",),
+                degrees=tags,
                 course_id=cid,
             )
         )
@@ -108,19 +115,19 @@ def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
             raise ValueError(f"unknown requirement type: {req['type']!r}")
         text = "\n".join(
             [
-                f"CS B.S. requirement: {req['name']}",
+                f"{major.short} B.S. requirement: {req['name']}",
                 f"Rule: {rule}",
                 f"Courses: {', '.join(req['courses'])}",
             ]
         )
         out.append(
             Chunk(
-                id=f"cs-requirement-{i:02d}",
+                id=f"{major.id}-requirement-{i:02d}",
                 text=text,
-                title=f"CS B.S. requirement: {req['name']}",
+                title=f"{major.short} B.S. requirement: {req['name']}",
                 source=req_source,
                 type="requirement",
-                degrees=("cs",),
+                degrees=tags,
                 course_id=None,
             )
         )
@@ -131,12 +138,12 @@ def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
     lines.append(f"Total credits to graduate: {catalog['gen_ed']['total_credits']}")
     out.append(
         Chunk(
-            id="uw-gen-ed-requirements",
+            id=prefix + "uw-gen-ed-requirements",
             text="\n".join(lines),
             title="UW general education requirements",
             source=req_source,
             type="gen_ed",
-            degrees=("all",),
+            degrees=tags,
             course_id=None,
         )
     )
@@ -159,7 +166,14 @@ class SourceDoc:
 _KEYS = {"title", "source", "retrieved", "degrees"}
 
 
-def load_source(path) -> SourceDoc:
+def _major_ids() -> tuple:
+    """The ids of the degree files that come with the project."""
+    return tuple(
+        load_major(json.loads(f.read_text(encoding="utf-8"))).id
+        for f in sorted(_DEGREE_FILES.glob("*.json")))
+
+
+def load_source(path, majors=None) -> SourceDoc:
     p = Path(path)
     name = p.name
 
@@ -212,7 +226,8 @@ def load_source(path) -> SourceDoc:
         raise bad(f"invalid retrieved date {meta['retrieved']!r}")
     degs = [d.strip() for d in meta["degrees"].split(",")]
     for d in degs:
-        if d not in _DEGREES:
+        if d != "all" and d not in (_major_ids() if majors is None
+                                    else majors):
             raise bad(f"invalid degree {d!r}")
     body = "\n".join(lines[end + 1 :]).strip()
     if not body:
@@ -227,7 +242,7 @@ def load_source(path) -> SourceDoc:
     )
 
 
-def load_sources(dir) -> list[SourceDoc]:
+def load_sources(dir, majors=None) -> list[SourceDoc]:
     d = Path(dir)
     if not d.is_dir():
         raise SourceError(f"sources directory not found: {d}")
@@ -235,7 +250,7 @@ def load_sources(dir) -> list[SourceDoc]:
         (f for f in d.iterdir() if f.is_file() and f.name.endswith(".md")),
         key=lambda f: f.name,
     )
-    return [load_source(f) for f in files]
+    return [load_source(f, majors) for f in files]
 
 
 # ------------------------------------------------------------------ chunking

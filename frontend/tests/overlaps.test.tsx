@@ -1,8 +1,11 @@
 // specs/planner-major-rules.md, AC-25: overlap notes under a plan on the Plan tab.
 import { describe, expect, it } from "vitest";
-import { INFEASIBLE, PLAN_A, feasible } from "./fixtures";
+import { CS_AREAS, INFEASIBLE, PLAN_A, feasible } from "./fixtures";
 import { built, norm, okJson, screen, setupApp, ui, within } from "./helpers";
-import { planToCsv } from "../src/csv";
+import { planToCsv as toCsv } from "../src/csv";
+
+// The names come from the major's `areas` (specs/major-choice.md, section 5).
+const planToCsv = (p: any) => toCsv(p, CS_AREAS);
 
 const completedText = (x: string, y: string) =>
   `${x} and ${y} overlap. UW doesn't give full credit for both, so we counted only one.`;
@@ -66,7 +69,7 @@ describe("AC-25 overlap notes", () => {
       ignored_completed: ["ENGL 131"],
       overlaps: [pair("CSE 311", "MATH 136")],
     });
-    expect(norm(ui.results())).toContain("Not in the CS course list, ignored: ENGL 131");
+    expect(norm(ui.results())).toContain("Not in our course list, ignored: ENGL 131");
     expect(overlapNotes()).toHaveLength(1);
   });
 

@@ -3,14 +3,8 @@ import type { FormEvent, KeyboardEvent } from "react";
 import { streamAnswer } from "./api";
 import { termLabel } from "./labels";
 import Markdown from "./Markdown";
-import type { Answer, AskRequest, ChatMessage, Citation } from "./types";
+import type { Answer, AskRequest, ChatMessage, Citation, Major } from "./types";
 
-const EXAMPLES = [
-  "I'm new to programming. Make me a plan from autumn 2026 to spring 2030.",
-  "What do I need to take before CSE 332?",
-  "How do I apply to the CS major?",
-];
-const ADVISING_URL = "https://www.cs.washington.edu/academics/undergraduate/advising/";
 const MAX_QUESTION = 1000;
 const MAX_ANSWER_SENT = 12000;
 const MAX_EXCHANGES_SENT = 10;
@@ -75,7 +69,8 @@ function Sources({ citations }: { citations: Citation[] }) {
 }
 
 /** The advisor's message: the text so far while it arrives, then the answer. */
-function Reply({ answer, partial = "", fill }: { answer?: Answer; partial?: string; fill: boolean }) {
+function Reply(props: { answer?: Answer; partial?: string; fill: boolean; advising: Major["advising"] }) {
+  const { answer, partial = "", fill, advising } = props;
   const body = (
     <>
       <Markdown text={answer ? answer.answer : partial} />
@@ -85,13 +80,15 @@ function Reply({ answer, partial = "", fill }: { answer?: Answer; partial?: stri
   return (
     <li className="msg advisor" aria-busy={answer ? undefined : true} data-fill={fill || undefined} data-scroll>
       <div className="advisor-card">
-        {answer?.status === "refused" && answer.refusal_reason !== "off_topic" ? (
+        {answer?.status === "refused" &&
+        answer.refusal_reason !== "off_topic" &&
+        answer.refusal_reason !== "other_major" ? (
           <div className="handoff">
             <p className="handoff-title">Best for a human adviser</p>
             {body}
             <p className="handoff-link">
-              <a href={ADVISING_URL} target="_blank" rel="noopener noreferrer">
-                Contact Allen School advising
+              <a href={advising.url} target="_blank" rel="noopener noreferrer">
+                {advising.label}
               </a>
             </p>
           </div>
@@ -103,7 +100,14 @@ function Reply({ answer, partial = "", fill }: { answer?: Answer; partial?: stri
   );
 }
 
-export default function Chat({ hidden }: { hidden: boolean }) {
+interface Props {
+  hidden: boolean;
+  major: Major;
+  /** Called once there is something that switching majors would clear. */
+  onUsed: () => void;
+}
+
+export default function Chat({ hidden, major, onUsed }: Props) {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState(false);
@@ -112,6 +116,14 @@ export default function Chat({ hidden }: { hidden: boolean }) {
   const abort = useRef<AbortController | null>(null);
   /** Bumped by "New chat" so that a late reply is dropped. */
   const conversation = useRef(0);
+  // Switching majors unmounts the chat: stop an answer that is still arriving.
+  useEffect(
+    () => () => {
+      conversation.current++;
+      abort.current?.abort();
+    },
+    [],
+  );
   const nextId = useRef(0);
   const sectionRef = useRef<HTMLElement>(null);
   const uid = useId();
@@ -199,8 +211,9 @@ export default function Chat({ hidden }: { hidden: boolean }) {
     const history = historyOf(exchanges);
     const exchange: Exchange = {
       id: nextId.current++,
-      request: history.length > 0 ? { question, history } : { question },
+      request: history.length > 0 ? { major: major.id, question, history } : { major: major.id, question },
     };
+    onUsed();
     setExchanges((list) => [...list, exchange]);
     void run(exchange);
     return true;
@@ -243,13 +256,13 @@ export default function Chat({ hidden }: { hidden: boolean }) {
     <section ref={sectionRef} aria-label="Chat" className="chat" hidden={hidden}>
       {exchanges.length === 0 ? (
         <div className="welcome">
-          <h2>Ask about your CS degree</h2>
+          <h2>{`Ask about your ${major.short} degree`}</h2>
           <p>Get help with courses, prerequisites, degree plans and applying to the major.</p>
           <p className="help-line">
             I can make mistakes. Check important decisions with an adviser. Don't share private details like your student number.
           </p>
           <div className="examples">
-            {EXAMPLES.map((text) => (
+            {major.examples.map((text) => (
               <button key={text} type="button" className="example" onClick={() => send(text)}>
                 {text}
               </button>
@@ -271,7 +284,12 @@ export default function Chat({ hidden }: { hidden: boolean }) {
               </li>
               {(x.answer || x.partial) && (
                 // Only the newest reply, if it streamed, keeps room below it.
-                <Reply answer={x.answer} partial={x.partial} fill={x === last && !!x.partial} />
+                <Reply
+                  answer={x.answer}
+                  partial={x.partial}
+                  fill={x === last && !!x.partial}
+                  advising={major.advising}
+                />
               )}
             </Fragment>
           ))}

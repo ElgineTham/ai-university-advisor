@@ -1,0 +1,148 @@
+[
+ {
+  "name": "get_course",
+  "description": "Look up one UW course by its id (for example 'CSE 332'). Returns the title, credits, prerequisites (a list of groups; every group is required and any one course in a group satisfies it), the recommended courses (same grouping; advised by the catalog, not required), the quarters the course is offered (AU, WI, SP, SU), gen-ed categories, the courses it unlocks, and the catalog description with its source URL, plus any overlaps or major-only limit. Use it when the student asks about a specific course.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "course_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "course_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "get_unlocks",
+  "description": "List the courses that a given course directly unlocks, meaning the courses that name it in a prerequisite group. It lists only the direct unlocks, not the whole chain of later courses. It also lists recommended_for: courses for which the given course is recommended, not required. Use it when the student asks what taking a course lets them take next.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "course_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "course_id"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "make_plan",
+  "description": "Build a quarter-by-quarter course plan for the UW CS B.S. It needs a start quarter and a graduation quarter in the AU2026 format (AU, WI, SP or SU followed by a four-digit year). Optionally pass completed courses, a per-quarter credit cap, whether summer quarters may be used, and reported credits (area_credits, other_credits); the planner decides what counts. Returns the plan, or feasible=false with the courses that could not be scheduled. The result also has facts: the lowest credit limit that works with and without summer, the last quarter with named courses, the last quarter of the plan, the heaviest quarter's credits and the summers used. It has notes to follow and, if it doesn't fit, options; or it is only ask_student, a question to ask. Optionally pass starting_points, an object mapping an id to the course the student starts in: 'programming' (Where are you starting in programming?) takes one of CSE 121 (New to programming), CSE 122 (Some experience), CSE 123 (A lot of experience); default CSE 121.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "string"
+    },
+    "graduate_by": {
+     "type": "string"
+    },
+    "completed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "max_credits": {
+     "type": "integer"
+    },
+    "include_summer": {
+     "type": "boolean"
+    },
+    "area_credits": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "object",
+      "properties": {
+       "area": {
+        "type": "string",
+        "enum": [
+         "C",
+         "RSN",
+         "W",
+         "A&H",
+         "SSc",
+         "NSc",
+         "AoI",
+         "DIV"
+        ]
+       },
+       "credits": {
+        "type": "integer"
+       },
+       "source": {
+        "type": "string",
+        "enum": [
+         "included",
+         "extra",
+         "unclear"
+        ]
+       }
+      },
+      "required": [
+       "area",
+       "credits",
+       "source"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Credits the student said are in a gen-ed area; report only what they said. included: they said they are from the listed courses, or \"of the credits\" or \"of those credits\", as in \"10 of the credits are in natural sciences\". extra: they said another, additional, more, on top of or besides, or are answering about unused credits. unclear: only without any such words, as in \"I have 10 credits in natural sciences\"."
+    },
+    "other_credits": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Credits the student said they have on top of the listed courses, when they gave no overall total; includes any extra area credits."
+    },
+    "total_credits_earned": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Every credit the student says they have earned so far, including the courses in completed. Copy the number they gave, now or earlier in the conversation; don't add or subtract anything. null if they never gave a total. Not the per-quarter limit. Keep passing it in follow-ups."
+    },
+    "starting_points": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "start",
+    "graduate_by",
+    "total_credits_earned"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "search_knowledge",
+  "description": "Search the UW knowledge base and return the most relevant text passages with their sources. Use it for questions about admissions, degree requirements, policies and other general UW information that the other tools do not cover.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

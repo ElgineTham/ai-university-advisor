@@ -10,6 +10,8 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date("2026-12-19T12:00:00"));
   tracking.unexpected = [];
+  // The site opens on the major choice without this (specs/major-choice.md, section 5).
+  window.history.replaceState(null, "", "/?major=cs");
   storageSpy = vi.spyOn(Storage.prototype, "setItem");
   if (!Element.prototype.scrollIntoView) {
     Element.prototype.scrollIntoView = () => {};

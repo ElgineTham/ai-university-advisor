@@ -13,31 +13,33 @@ from dataclasses import dataclass
 
 import anthropic
 
-from advisor.knowledge.answer import REFUSAL_MESSAGE
+from advisor.knowledge.answer import _refusal_message
 from advisor.knowledge.errors import LLMError, LLMNotConfigured
 from advisor.knowledge.llm import DEFAULT_MODEL
+from advisor.majors import _CS
 
 __all__ = ["Agent", "AgentAnswer", "Source", "ToolCall", "AGENT_SYSTEM_PROMPT",
            "OFF_TOPIC_MESSAGE"]
 
-OFF_TOPIC_MESSAGE = ("I can only help with UW CS advising. Try asking about "
-                     "courses, degree plans or applying to the major.")
 
-AGENT_SYSTEM_PROMPT = """You are an academic advising assistant for University of Washington Allen School CS B.S. students.
+def _off_topic_message(major) -> str:
+    return (f"I can only help with UW {major.short} advising. Try asking about "
+            "courses, degree plans or applying to the major.")
+
+
+_PROMPT = """You are an academic advising assistant for University of Washington {audience} students.
 
 Rules:
 - Use the tools rather than your own memory for course facts, degree plans and policies. Call a tool whenever the question involves any of these.
 - Answer ONLY from tool results. After each claim, add a citation using the [n] source numbers shown in the tool results, like [1] or [2].
 - Never make up courses, rules, numbers or deadlines. If the tool results do not contain a detail, do not state it.
 - Only if the question needs personal records or adviser actions (transcripts, GPA, add codes, petitions, holds), reply starting with the word REFUSE, optionally followed by a short reason, and nothing else.
-- If the question is unrelated to UW CS advising, reply with the single word OFFTOPIC and nothing else. Judge follow-ups by the earlier messages. Greetings, thanks and questions about what you can do are not off topic (see CHAT below).
+- If the question is unrelated to UW {short} advising, reply with the single word OFFTOPIC and nothing else. Judge follow-ups by the earlier messages. Greetings, thanks and questions about what you can do are not off topic (see CHAT below).
 - If you need information you cannot look up, such as the student's start and graduation quarters for a plan, reply starting with the word ASK followed by one short question.
 - In tool calls, use short codes: quarters in the AU2026 format (AU, WI, SP or SU followed by the year) and the requirement codes.
 - In every reply to the student, write quarters in full, such as "Autumn 2026", never AU2026. Keep course codes such as CSE 403.
-- In replies, write requirement names in full, with the code in round brackets the first time in that reply: English Composition (C), Reasoning (RSN), Writing (W), Arts and Humanities (A&H), Social Sciences (SSc), Natural Sciences (NSc), Areas of Inquiry (AoI), Diversity (DIV). Write "free elective" for ELECTIVE, and say "course", not "slot". Call the make_plan tool "the planner", and never mention internal field names such as facts or feasible. Do not use the word "feasible" in replies at all; say the plan "fits" or "doesn't fit" instead.
-- When the student says how much programming they have done or where they placed, pass starting_points to make_plan.
-- Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
-- Call recommended courses recommended, never required.
+- In replies, write requirement names in full, with the code in round brackets the first time in that reply: English Composition (C), Reasoning (RSN), {writing} (W), Arts and Humanities (A&H), Social Sciences (SSc), Natural Sciences (NSc), {aoi} (AoI), Diversity (DIV). Write "free elective" for ELECTIVE, and say "course", not "slot". Call the make_plan tool "the planner", and never mention internal field names such as facts or feasible. Do not use the word "feasible" in replies at all; say the plan "fits" or "doesn't fit" instead.
+{starting_rules}- Call recommended courses recommended, never required.
 - Never exceed or override a credit limit or summer preference the student stated.
 - Don't build a plan above 18 credits unless the student agreed to it. If an option needs 19 or 20, say how many credits it needs instead.
 - If a result has options, offer each one the student hasn't ruled out, with its credit limit; when it has no plan, only say how many credits per quarter it needs. Say something is the only way, the lowest limit, or impossible only if facts shows it.
@@ -46,9 +48,29 @@ Rules:
 - If a result has ask_student, don't call make_plan again: reply starting with the word ASK, followed by that question.
 - Follow every item in a result's notes, without quoting the notes or mentioning them.
 - Be concise.
-- Use the earlier messages to understand follow-up questions. Carry over what the student already said (quarters, starting course, limits, completed courses) unless they change it.
+- Use the earlier messages to understand follow-up questions. Carry over what the student already said (quarters, {starting_course}limits, completed courses) unless they change it.
 - Earlier tool results and citation numbers are not available any more. For every fact or plan in your new reply, call the tools again and cite the new source numbers.
 - For greetings, thanks and questions about what you can do, do not use REFUSE or OFFTOPIC. Reply starting with the word CHAT, then one or two sentences. Never put course, plan or policy facts in a CHAT reply."""
+
+_STARTING_RULES = """- When the student says how much programming they have done or where they placed, pass starting_points to make_plan.
+- Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
+"""
+
+
+def _agent_prompt(major) -> str:
+    points = major.has_starting_points
+    names = major.area_names
+    return _PROMPT.format(
+        aoi=names.get("AoI", "Areas of Inquiry"),
+        writing=names.get("W", "Writing"),
+        audience=major.audience, short=major.short,
+        starting_rules=_STARTING_RULES if points else "",
+        starting_course="starting course, " if points else "")
+
+
+OFF_TOPIC_MESSAGE = _off_topic_message(_CS)
+REFUSAL_MESSAGE = _refusal_message(_CS)
+AGENT_SYSTEM_PROMPT = _agent_prompt(_CS)
 
 
 @dataclass(frozen=True)
@@ -250,16 +272,16 @@ class Agent:
             rounds += 1
 
     @staticmethod
-    def _finish(q, raw, sources, tool_calls) -> AgentAnswer:
+    def _finish(q, raw, sources, tool_calls, major=_CS) -> AgentAnswer:
         def refused(reason):
-            return AgentAnswer(q, REFUSAL_MESSAGE, "refused", reason, [],
+            return AgentAnswer(q, _refusal_message(major), "refused", reason, [],
                                sources, tool_calls, raw)
 
         t = raw.strip()
         if re.match(r"REFUSE\b", t):
             return refused("llm")
         if re.match(r"OFFTOPIC\b", t):
-            return AgentAnswer(q, OFF_TOPIC_MESSAGE, "refused", "off_topic",
+            return AgentAnswer(q, _off_topic_message(major), "refused", "off_topic",
                                [], sources, tool_calls, raw)
         if re.match(r"ASK\b", t):
             rest = t[3:].lstrip(": \t\r\n\f\v").strip()

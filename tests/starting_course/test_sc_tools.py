@@ -103,17 +103,26 @@ def unlocked_by(cid):
     return sorted(c for c, v in COURSES.items() if any(cid in g for g in v["prereqs"]))
 
 
+# specs/major-choice.md: `unlocks` has only the courses the major uses; the ids of the rest are in
+# `other_unlocks`.
+def check_unlocks(j, cid):
+    used = set(cs_course_ids())
+    full = unlocked_by(cid)
+    assert j["unlocks"] == titled(*[c for c in full if c in used])
+    assert j.get("other_unlocks", []) == [c for c in full if c not in used]
+
+
 def test_ac12_cse121(tb):
     j = ok(tb, "get_unlocks", {"course_id": "CSE 121"})
-    assert set(j) == {"id", "unlocks", "recommended_for"}
+    assert set(j) - {"other_unlocks", "note"} == {"id", "unlocks", "recommended_for"}
     assert j["recommended_for"] == titled("CSE 122")
-    assert j["unlocks"] == titled(*unlocked_by("CSE 121"))
+    check_unlocks(j, "CSE 121")
 
 
 def test_ac12_cse332_has_none(tb):
     j = ok(tb, "get_unlocks", {"course_id": "CSE 332"})
     assert j["recommended_for"] == []
-    assert j["unlocks"] == titled(*unlocked_by("CSE 332"))
+    check_unlocks(j, "CSE 332")
 
 
 @pytest.mark.parametrize("cid", ["CSE 121", "CSE 122", "CSE 312", "CSE 446", "CSE 451",
@@ -133,6 +142,7 @@ def test_ac12_sorted_and_unlocked_courses_left_out(tmp_path):
         "E 100": course()},
         "degree": {"name": "R", "requirements": [{"type": "all_of", "courses": ["C 100"]}]}}
     j = ok(Toolbox(catalog_path=write(tmp_path, d)), "get_unlocks", {"course_id": "a100"})
+    assert j.pop("other_unlocks", []) == []  # specs/major-choice.md
     assert j == {"id": "A 100", "unlocks": [{"id": "C 100", "title": "T"}],
                  "recommended_for": [{"id": "B 100", "title": "T"}, {"id": "D 100", "title": "T"}]}
 

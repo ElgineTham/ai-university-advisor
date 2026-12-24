@@ -4,9 +4,9 @@ import type {
   CourseDetail,
   CourseSummary,
   Infeasible,
+  Major,
   Plan,
   PlanRequest,
-  StartingPoint,
 } from "./types";
 
 const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
@@ -25,11 +25,12 @@ export async function fetchCourses(): Promise<CourseSummary[]> {
   return data.courses;
 }
 
-export async function fetchStartingPoints(): Promise<StartingPoint[]> {
-  const res = await fetch(API_BASE + "/starting-points");
+export async function fetchMajors(): Promise<Major[]> {
+  const res = await fetch(API_BASE + "/majors");
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
-  return Array.isArray(data.starting_points) ? data.starting_points : [];
+  if (!Array.isArray(data.majors) || data.majors.length === 0) throw new Error("No majors");
+  return data.majors;
 }
 
 export async function fetchCourse(id: string): Promise<CourseDetail> {

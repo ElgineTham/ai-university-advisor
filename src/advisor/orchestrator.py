@@ -18,13 +18,14 @@ import anthropic
 
 from advisor.advisor_agent import ADVISOR_PROMPT
 from advisor.agent import (
-    AGENT_SYSTEM_PROMPT,
     Agent,
     AgentAnswer,
+    _agent_prompt,
     _prepare,
 )
-from advisor.knowledge.answer import REFUSAL_MESSAGE
+from advisor.knowledge.answer import _refusal_message
 from advisor.knowledge.errors import LLMError, LLMNotConfigured
+from advisor.majors import _CS
 from advisor.plan_table import plan_table
 
 __all__ = ["Orchestrator", "ROUTE_PROMPT", "ADVISOR_PROMPT", "WRITE_PROMPT",
@@ -39,32 +40,57 @@ MINIMAL_THINKING = (
     "steps: always work that out in your thinking, using only numbers. Your "
     "reply should still be complete.")
 
-ROUTE_PROMPT = (
-    "You are the front desk of an advising assistant for University of "
-    "Washington CS B.S. students. For each student message do exactly one of "
-    "these: (1) Greetings, thanks and questions about what you can do: reply "
-    "starting with the word CHAT, then one or two sentences. You can help with "
-    "course facts, prerequisites, degree plans, requirements and applying to "
-    "the major. Never state a course, plan, credit or policy fact yourself. "
-    "(2) Needs personal records or adviser actions (transcripts, GPA, add "
-    "codes, petitions, holds): reply starting with REFUSE. (3) Unrelated to UW "
-    "CS advising: reply with the single word OFFTOPIC. Judge follow-ups by the "
-    "earlier messages. (4) Asks for a plan but the start or graduation quarter "
-    "is unknown: reply starting with ASK, then one short question. (5) "
-    "Everything else, however simple it looks: call hand_off and write no "
-    "text.") + "\n\n" + MINIMAL_THINKING
+def _route_prompt(major) -> str:
+    short = major.short
+    return (
+        "You are the front desk of an advising assistant for University of "
+        f"Washington {short} B.S. students. For each student message do "
+        "exactly one of these: (1) Greetings, thanks and questions about what "
+        "you can do: reply starting with the word CHAT, then one or two "
+        "sentences. You can help with course facts, prerequisites, degree "
+        "plans, requirements and applying to the major. Never state a course, "
+        "plan, credit or policy fact yourself. (2) Needs personal records or "
+        "adviser actions (transcripts, GPA, add codes, petitions, holds): "
+        f"reply starting with REFUSE. (3) Unrelated to UW {short} advising, "
+        "and not about another UW major: reply with the single word OFFTOPIC. "
+        "Judge follow-ups by the earlier messages. (4) Asks for a degree plan, "
+        "the requirements or the admission rules of a different major: reply "
+        "with the single word OTHERMAJOR. Comparing majors, applying to "
+        f"{short}, and courses of any department are not this. (5) Asks for a "
+        "plan but the start or graduation quarter is unknown: reply starting "
+        "with ASK, then one short question. (6) Everything else, however "
+        "simple it looks: call hand_off and write no text."
+    ) + "\n\n" + MINIMAL_THINKING
 
-WRITE_PROMPT = AGENT_SYSTEM_PROMPT + "\n\n" + (
-    "The tools have already been run for you. Their results, with source "
-    "numbers, are in the last message. You cannot call tools now. Write the "
-    "final reply to the student from those results. If something is missing, "
-    "say what you could not find.") + "\n\n" + (
-    "When the student asks for a plan, changes one, or you offer an option "
-    "that has a plan, put its marker, such as {{PLAN_1}}, alone on its own "
-    "line where the table belongs. It is replaced with the finished table. If "
-    "they only ask something about a plan, answer without the marker. Never "
-    "write a plan out quarter by quarter yourself, even if earlier replies in "
-    "the conversation contain a table.") + "\n\n" + MINIMAL_THINKING
+
+def _write_prompt(major) -> str:
+    return _agent_prompt(major) + "\n\n" + (
+        "The tools have already been run for you. Their results, with source "
+        "numbers, are in the last message. You cannot call tools now. Write "
+        "the final reply to the student from those results. If something is "
+        "missing, say what you could not find.") + "\n\n" + (
+        "When the student asks for a plan, changes one, or you offer an option "
+        "that has a plan, put its marker, such as {{PLAN_1}}, alone on its own "
+        "line where the table belongs. It is replaced with the finished table. "
+        "If they only ask something about a plan, answer without the marker. "
+        "Never write a plan out quarter by quarter yourself, even if earlier "
+        "replies in the conversation contain a table."
+    ) + "\n\n" + MINIMAL_THINKING
+
+
+ROUTE_PROMPT = _route_prompt(_CS)
+WRITE_PROMPT = _write_prompt(_CS)
+
+
+def _other_major_message(short: str, others: list[str]) -> str:
+    if not others:
+        return f"I can only help with {short} so far."
+    listed = others[-1]
+    if len(others) > 1:
+        listed = f"{', '.join(others[:-1])} or {listed}"
+    return (f"This chat is about {short}. I can also help with {listed}: "
+            "choose it at the top of the page.")
+
 
 # A reply that starts with one of these words is not a written answer.
 _KEYWORD = re.compile(r"(?:CHAT|REFUSE|OFFTOPIC|ASK)\b")
@@ -108,7 +134,7 @@ def _replace_markers(text: str, tables: dict, done: bool = False) -> str:
     return _MARKER.sub(table, text)
 
 
-def _plans(findings) -> tuple[dict, list[str]]:
+def _plans(findings, names: dict) -> tuple[dict, list[str]]:
     """Return ({marker: table}, one line describing each marker)."""
     # Each successful make_plan call has one source, in the same order.
     sources = [s for s in findings.sources if s.id.startswith("make_plan:")]
@@ -124,7 +150,7 @@ def _plans(findings) -> tuple[dict, list[str]]:
         for plan, limits in found:
             marker = f"{{{{PLAN_{len(tables) + 1}}}}}"
             summer = "with" if limits["include_summer"] else "without"
-            tables[marker] = plan_table(plan, source.n)
+            tables[marker] = plan_table(plan, source.n, names)
             lines.append(
                 f"{marker}: from [{source.n}], up to {limits['credit_limit']} "
                 f"credits per quarter, {summer} summer quarters")
@@ -132,7 +158,8 @@ def _plans(findings) -> tuple[dict, list[str]]:
 
 
 class Orchestrator:
-    def __init__(self, agents, client=None, model=None, max_tokens=8192):
+    def __init__(self, agents, client=None, model=None, max_tokens=8192,
+                 major=None, other_majors: list[str] = []):
         if not isinstance(agents, list) or not agents:
             raise ValueError("agents must be a non-empty list")
         if len({a.name for a in agents}) != len(agents):
@@ -146,6 +173,8 @@ class Orchestrator:
         self._model = (model or os.environ.get("ADVISOR_ORCHESTRATOR_MODEL")
                        or _DEFAULT_MODEL)
         self._max_tokens = max_tokens
+        self._major = _CS if major is None else major
+        self._other_majors = list(other_majors)
 
     @property
     def model(self) -> str:
@@ -182,7 +211,7 @@ class Orchestrator:
                 yield {"type": "status", "stage": stage}
         if findings.step_limit:
             yield {"type": "done", "answer": AgentAnswer(
-                q, REFUSAL_MESSAGE, "refused", "step_limit", [],
+                q, _refusal_message(self._major), "refused", "step_limit", [],
                 findings.sources, findings.tool_calls, None)}
             return
         if findings.ask_student is not None:
@@ -217,7 +246,7 @@ class Orchestrator:
             resp = self._client.messages.create(
                 model=self._model,
                 max_tokens=self._max_tokens,
-                system=ROUTE_PROMPT,
+                system=_route_prompt(self._major),
                 tools=[self._hand_off_tool()],
                 messages=list(messages),
                 output_config={"effort": "low"},
@@ -231,8 +260,13 @@ class Orchestrator:
                 return next((a for a in self._agents if a.name == wanted),
                             self._agents[0]), None
         text = _text_of(resp)
+        if re.match(r"OTHERMAJOR\b", text.strip()):
+            message = _other_major_message(self._major.short,
+                                           self._other_majors)
+            return None, AgentAnswer(q, message, "refused", "other_major",
+                                     [], [], [], text)
         if _KEYWORD.match(text.strip()):
-            return None, Agent._finish(q, text, [], [])
+            return None, Agent._finish(q, text, [], [], self._major)
         return self._agents[0], None
 
     def _write(self, q, history, findings):
@@ -241,7 +275,7 @@ class Orchestrator:
         results += [f"Tool error: {json.dumps(c.content)}"
                     for c in findings.tool_calls if not c.ok]
         joined = "\n\n".join(results) or "No results."
-        tables, lines = _plans(findings)
+        tables, lines = _plans(findings, self._major.area_names)
         if lines:
             joined += "\n\nPlan tables you can insert:\n" + "\n".join(lines)
         messages = history + [{
@@ -253,7 +287,7 @@ class Orchestrator:
             with self._client.messages.stream(
                 model=self._model,
                 max_tokens=self._max_tokens,
-                system=WRITE_PROMPT,
+                system=_write_prompt(self._major),
                 messages=messages,
                 output_config={"effort": "low"},
             ) as stream:
@@ -288,5 +322,6 @@ class Orchestrator:
         reply = _replace_markers(final, tables, done=True)
         if _KEYWORD.match(reply.lstrip()):
             reply = _replace_markers(final, {}, done=True)
-        answer = Agent._finish(q, reply, findings.sources, findings.tool_calls)
+        answer = Agent._finish(q, reply, findings.sources, findings.tool_calls,
+                               self._major)
         yield {"type": "done", "answer": replace(answer, raw=final)}

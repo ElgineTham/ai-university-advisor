@@ -33,7 +33,10 @@ def test_ac7_recommended_courses_are_named_in_the_catalog_text(cid):
 
 def test_ac7_no_other_new_keys():
     # Structural check only; the tester cannot compare with the file's previous revision.
-    assert set(RAW["degree"]) == {"name", "requirements", "starting_points"}
+    assert set(RAW["degree"]) == {"name", "requirements", "starting_points",
+                                  # specs/major-choice.md, section 1
+                                  "id", "short", "title", "audience", "adviser", "advising",
+                                  "examples"}
     known = {"title", "credits", "prereqs", "offered", "offered_verified", "gen_ed",
              "source", "notes", "recommended",
              "overlaps"}  # specs/planner-major-rules.md, section 6

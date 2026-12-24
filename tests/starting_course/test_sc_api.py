@@ -51,28 +51,29 @@ def assert_invalid(r):
 
 # ---------------------------------------------------------------- AC-9
 
+# specs/major-choice.md: GET /majors replaces GET /starting-points.
+def points_of(c):
+    r = c.get("/majors")
+    assert r.status_code == 200, r.text
+    (major,) = r.json()["majors"]
+    return major["starting_points"]
+
+
 def test_ac9_starting_points_start(start):
-    r = start.get("/starting-points")
-    assert r.status_code == 200
-    assert r.json() == {"starting_points": [public(START_POINT)]}
+    assert points_of(start) == [public(START_POINT)]
 
 
 def test_ac9_starting_points_real(real):
-    r = real.get("/starting-points")
-    assert r.status_code == 200
-    assert r.json() == {"starting_points": [public(REAL_STARTING_POINTS[0])]}
+    assert points_of(real) == [public(REAL_STARTING_POINTS[0])]
 
 
 def test_ac9_starting_points_none(plain):
-    r = plain.get("/starting-points")
-    assert r.status_code == 200
-    assert r.json() == {"starting_points": []}
+    assert points_of(plain) == []
 
 
 def test_ac9_catalog_order(tmp_path):
     c = client_for(write(tmp_path, two_point_data()))
-    assert c.get("/starting-points").json() == {
-        "starting_points": [public(START_POINT), public(LANG_POINT)]}
+    assert points_of(c) == [public(START_POINT), public(LANG_POINT)]
 
 
 # ---------------------------------------------------------------- AC-10, AC-23
@@ -219,7 +220,7 @@ def test_ac8_mini_plan_bodies_unchanged(tmp_path, gen_ed):
         "feasible": True,
         "plan": {"degree_name": "Mini CS", "quarters": qs, "ignored_completed": [],
                  "total_credits": total}}
-    assert c.get("/starting-points").json() == {"starting_points": []}
+    assert points_of(c) == []
 
 
 # ---------------------------------------------------------------- AC-5, AC-6 (real data)

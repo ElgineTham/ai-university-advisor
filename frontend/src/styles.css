@@ -153,6 +153,26 @@ p {
   gap: 1.25rem;
 }
 
+.top-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.major {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.major select {
+  width: auto;
+  min-height: 2.75rem;
+}
+
 .tab {
   font: inherit;
   font-size: 0.9375rem;
@@ -173,6 +193,27 @@ p {
 
 .tab:disabled {
   cursor: not-allowed;
+}
+
+/* ---------- start and major choice ---------- */
+
+.start {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem);
+}
+
+.start h2 {
+  font-size: 1.5rem;
+}
+
+.majors {
+  display: grid;
+  gap: 0.625rem;
+  width: min(100%, 24rem);
 }
 
 /* ---------- layout ---------- */
@@ -876,6 +917,10 @@ button.course:hover {
   margin-top: 0.5rem;
 }
 
+.dialog .actions .secondary {
+  margin-top: 0;
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -890,6 +935,11 @@ button.course:hover {
 @media (max-width: 30rem) {
   .top h1 {
     font-size: 1.5rem;
+    padding-bottom: 0;
+  }
+  .top-side {
+    width: 100%;
+    align-items: flex-start;
   }
   .plan th,
   .plan td {

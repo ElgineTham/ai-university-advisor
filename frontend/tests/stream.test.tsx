@@ -92,7 +92,7 @@ describe("contract: the request", () => {
     const [url, init] = api.posts()[0];
     expect(String(url)).toBe(`${BASE}/ask/stream`);
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
-    expect(JSON.parse(init.body)).toEqual({ question: "my question" });
+    expect(JSON.parse(init.body)).toEqual({ question: "my question", major: "cs" });
   });
 });
 
@@ -162,6 +162,7 @@ describe("AC-10 status, growing answer, sources", () => {
     await send(user, "second");
     expect(api.bodies()[1]).toEqual({
       question: "second",
+      major: "cs",
       history: [
         { role: "user", content: "my question" },
         { role: "assistant", content: "The finished answer [1]." },
@@ -306,7 +307,7 @@ describe("AC-15 failures", () => {
     await flush(() => stream.fail());
     await waitFor(() => expect(retry()).not.toBeNull());
     await send(user, "another");
-    expect(api.bodies()[1]).toEqual({ question: "another" });
+    expect(api.bodies()[1]).toEqual({ question: "another", major: "cs" });
   });
 });
 
@@ -329,7 +330,7 @@ describe("AC-22 New chat", () => {
     expect(norm(chat())).not.toContain(GENERIC_MSG);
     expect(norm(chat())).not.toContain(NETWORK_MSG);
     await send(user, "fresh");
-    expect(api.bodies()[1]).toEqual({ question: "fresh" });
+    expect(api.bodies()[1]).toEqual({ question: "fresh", major: "cs" });
     await waitFor(() => expect(logText()).toContain("next reply"));
   });
 

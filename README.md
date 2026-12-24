@@ -1,6 +1,6 @@
 # AI University Advisor
 
-An AI advisor for University of Washington students. The AI handles routine questions, such as course plans and prerequisites, and escalates anything that needs authentication or advisor access to a human advisor. It currently supports the Computer Science B.S.
+An AI advisor for University of Washington students. The AI handles routine questions, such as course plans and prerequisites, and escalates anything that needs authentication or advisor access to a human advisor. It supports the Computer Science B.S. and, as a draft that no HCDE adviser has checked, the Human Centered Design & Engineering (HCDE) B.S.
 
 ## What it does
 
@@ -9,7 +9,7 @@ An AI advisor for University of Washington students. The AI handles routine ques
 - Counts courses you have already taken and credits earned elsewhere.
 - Adds general-education slots (for example "take one A&H") to reach 180 credits.
 - Looks up a course's prerequisites and what it unlocks.
-- Answers questions about UW CS admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
+- Answers questions about CS and HCDE admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
 - Has a website with a chat (the home page) and a Plan tab. Chat answers stream in as they are written, with progress messages, and you can ask follow-up questions.
 
 ## Quick start
@@ -24,18 +24,20 @@ Then open http://127.0.0.1:8000/docs and try the planner:
 ```
 curl -X POST http://127.0.0.1:8000/plan \
   -H "Content-Type: application/json" \
-  -d '{"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}'
+  -d '{"major": "cs", "start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}'
 ```
+
+`GET /majors` lists the majors. `/plan`, `/ask` and `/ask/stream` take a `major` (`cs` or `hcde`); it can be left out only when the API runs with one degree file (`ADVISOR_CATALOG`). Each file in `data/degrees/` is one major.
 
 ### AI answers
 
-Create a `.env` file in the project root with `ANTHROPIC_API_KEY=your-key` (never commit it; it is gitignored). Build the knowledge base once, then ask a question:
+Create a `.env` file in the project root with `ANTHROPIC_API_KEY=your-key` (never commit it; it is gitignored). Build the knowledge base once (one index for every file in `data/degrees/`; rebuild it after changing data or source pages), then ask a question:
 
 ```
 python3 -m advisor.knowledge.ingest
 curl -X POST http://127.0.0.1:8000/ask \
   -H "Content-Type: application/json" \
-  -d '{"question": "How do I apply to the Allen School as a transfer student?"}'
+  -d '{"major": "cs", "question": "How do I apply to the Allen School as a transfer student?"}'
 ```
 
 #### How it works
@@ -62,6 +64,6 @@ Run the tests with `python3 -m pytest tests/` and `npm --prefix frontend test`.
 
 ## Status
 
-The planner, UW CS data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
+The planner, UW CS and draft HCDE data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
 
 This is not an official UW tool. Confirm your plan with an advisor.

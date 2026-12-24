@@ -11,6 +11,8 @@ export interface Plan {
   ignored_completed: string[];
   total_credits: number;
   overlaps?: { course: string; with: string }[];
+  admission?: { path: string; assumed: boolean; opens: string | null };
+  suggested?: string[];
 }
 
 export interface CourseSummary {
@@ -37,6 +39,25 @@ export interface StartingPoint {
   options: { course: string; label: string }[];
 }
 
+/** One entry of GET /majors. */
+export interface Major {
+  id: string;
+  short: string;
+  title: string;
+  draft: boolean;
+  examples: string[];
+  advising: { label: string; url: string };
+  starting_points: StartingPoint[];
+  admission: { question: string; default: string; options: { id: string; label: string }[] } | null;
+  /** The gen-ed areas this degree has. */
+  areas: Area[];
+}
+
+export interface Area {
+  code: string;
+  name: string;
+}
+
 export interface Infeasible {
   message: string;
   unscheduled: string[];
@@ -44,6 +65,7 @@ export interface Infeasible {
 }
 
 export type PlanRequest = {
+  major: string;
   start: string;
   graduate_by: string;
   completed: string[];
@@ -51,6 +73,7 @@ export type PlanRequest = {
   include_summer: boolean;
   completed_credits?: Record<string, number>;
   starting_points?: Record<string, string>;
+  admission?: string;
 };
 
 export interface Citation {
@@ -72,6 +95,7 @@ export interface ChatMessage {
 }
 
 export type AskRequest = {
+  major: string;
   question: string;
   history?: ChatMessage[];
 };

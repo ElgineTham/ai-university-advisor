@@ -76,6 +76,20 @@
  },
  "degree": {
   "id": "hcde",
+  "short": "HCDE",
+  "title": "Human Centered Design & Engineering",
+  "audience": "HCDE B.S.",
+  "adviser": "an HCDE academic adviser",
+  "advising": {
+   "label": "Contact HCDE advising",
+   "url": "https://www.hcde.washington.edu/advising"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before HCDE 310?",
+   "How do I apply to the HCDE major?"
+  ],
+  "draft": true,
   "name": "Human Centered Design & Engineering B.S. (University of Washington)",
   "requirements": [
    {

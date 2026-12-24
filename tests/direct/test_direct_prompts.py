@@ -10,7 +10,8 @@ from orch_helpers import prompt
 # sha256 of the prompts before the change for specs/direct-from-code.md.
 UNCHANGED = {
     "AGENT_SYSTEM_PROMPT": "96ca691850a5d8e26b8e2510f11c7c07d2afe1d0f4aed4549496c7edeaa06aeb",
-    "ROUTE_PROMPT": "5cfff73c26e648d8280ad0b83114ae84b0cd637091cca4a10bc2a42ab0509c07",
+    # specs/major-choice.md changes this one: the old text with its two replacements.
+    "ROUTE_PROMPT": "02d0b5431ca7e2e185dd41acabeded4600109428ccbb8b68af11c504d8adfbfc",
 }
 MARKER_RULE = (
     "When the student asks for a plan, changes one, or you offer an option that has a plan, "

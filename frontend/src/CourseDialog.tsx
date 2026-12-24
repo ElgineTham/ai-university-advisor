@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { fetchCourse } from "./api";
 import { slotName, termName } from "./labels";
-import type { CourseDetail } from "./types";
+import type { Area, CourseDetail } from "./types";
 
 interface Props {
   id: string;
+  areas: Area[];
   opener: HTMLElement | null;
   onClose: () => void;
 }
@@ -17,7 +18,7 @@ function prereqText(groups: string[][]): string {
     .join(" and ");
 }
 
-export default function CourseDialog({ id, opener, onClose }: Props) {
+export default function CourseDialog({ id, areas, opener, onClose }: Props) {
   const [detail, setDetail] = useState<CourseDetail | null>(null);
   const [failed, setFailed] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -104,7 +105,7 @@ export default function CourseDialog({ id, opener, onClose }: Props) {
                 : "Unlocks: nothing in this course list"}
             </p>
             {detail.gen_ed.length > 0 && (
-              <p>{`Counts toward: ${detail.gen_ed.map(slotName).join(", ")}`}</p>
+              <p>{`Counts toward: ${detail.gen_ed.map((code) => slotName(code, areas)).join(", ")}`}</p>
             )}
           </div>
         )}

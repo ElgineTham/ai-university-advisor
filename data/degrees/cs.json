@@ -51,6 +51,20 @@
   "fetched": "2026-12-19"
  },
  "degree": {
+  "id": "cs",
+  "short": "CS",
+  "title": "Computer Science",
+  "audience": "Allen School CS B.S.",
+  "adviser": "an Allen School academic adviser",
+  "advising": {
+   "label": "Contact Allen School advising",
+   "url": "https://www.cs.washington.edu/academics/undergraduate/advising/"
+  },
+  "examples": [
+   "I'm new to programming. Make me a plan from autumn 2026 to spring 2030.",
+   "What do I need to take before CSE 332?",
+   "How do I apply to the CS major?"
+  ],
   "name": "Computer Science B.S. (University of Washington, Paul G. Allen School)",
   "starting_points": [
    {

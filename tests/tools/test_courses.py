@@ -5,10 +5,14 @@ from urllib.parse import quote
 import pytest
 
 from advisor.tools import Toolbox
+from real_catalog import cs_course_ids
 from tools_helpers import (call, expect_err, expected_unlocks, load_catalog,
                            load_descriptions, mini_data, write_json)
 
 COURSES = load_catalog()
+# specs/major-choice.md: get_unlocks splits the direct unlocks into `unlocks` (courses the major
+# uses) and `other_unlocks` (the ids of the rest), with a `note` if there are any of those.
+CS_USED = set(cs_course_ids())
 DESCS = load_descriptions()
 GET_COURSE_KEYS = {"id", "title", "credits", "prereqs", "offered", "offered_verified",
                    "gen_ed", "unlocks", "description", "source", "recommended"}
@@ -61,7 +65,8 @@ def test_ac4_every_course_matches_api(tb, client, cid):
     for k in SHARED:
         assert c[k] == api[k], (cid, k)
     gu = call(tb, "get_unlocks", {"course_id": cid})
-    assert c["unlocks"] == [u["id"] for u in gu.content["unlocks"]]
+    assert c["unlocks"] == sorted([u["id"] for u in gu.content["unlocks"]]
+                                  + gu.content.get("other_unlocks", []))
     raw = COURSES[cid]
     assert c["offered_verified"] is raw.get("offered_verified", False)
     assert c["recommended"] == raw.get("recommended", [])
@@ -121,11 +126,13 @@ def test_ac5_ambiguous_compact_form_requires_exact_match(tmp_path):
 def test_ac6_unlocks_every_course(tb, cid):
     res = call(tb, "get_unlocks", {"course_id": cid})
     assert res.ok is True
-    assert set(res.content) == {"id", "unlocks", "recommended_for"}
+    assert set(res.content) - {"other_unlocks", "note"} == {"id", "unlocks", "recommended_for"}
     assert res.content["id"] == cid
     exp = expected_unlocks(COURSES, cid)
     got = res.content["unlocks"]
-    assert [u["id"] for u in got] == exp
+    assert [u["id"] for u in got] == [c for c in exp if c in CS_USED]
+    assert res.content.get("other_unlocks", []) == [c for c in exp if c not in CS_USED]
+    assert ("note" in res.content) is any(c not in CS_USED for c in exp)
     for u in got:
         assert set(u) == {"id", "title"}
         assert u["title"] == COURSES[u["id"]]["title"]
@@ -140,8 +147,9 @@ def test_ac6_known_values(tb):
     assert [u["id"] for u in res.content["unlocks"]] == [
         "CSE 421", "CSE 422", "CSE 426", "CSE 427", "CSE 428", "CSE 431", "CSE 434",
         "CSE 438", "CSE 446", "CSE 447", "CSE 473", "CSE 481", "STAT 391"]
-    assert call(tb, "get_unlocks", {"course_id": "CSE 421"}).content == {"id": "CSE 421", "unlocks": [],
-                                                                       "recommended_for": []}
+    none = call(tb, "get_unlocks", {"course_id": "CSE 421"}).content
+    assert none.pop("other_unlocks", []) == []
+    assert none == {"id": "CSE 421", "unlocks": [], "recommended_for": []}
     # direct only: CSE 421 is two steps from CSE 311 and must not appear
     ids = [u["id"] for u in call(tb, "get_unlocks", {"course_id": "CSE 311"}).content["unlocks"]]
     assert "CSE 332" in ids and "CSE 421" not in ids
@@ -151,7 +159,8 @@ def test_ac6_some_course_unlocks_nothing(tb):
     empties = [c for c in COURSES if not expected_unlocks(COURSES, c)]
     assert empties
     for c in empties:
-        assert call(tb, "get_unlocks", {"course_id": c}).content["unlocks"] == []
+        got = call(tb, "get_unlocks", {"course_id": c}).content
+        assert got["unlocks"] == [] and got.get("other_unlocks", []) == []
         assert call(tb, "get_course", {"course_id": c}).content["unlocks"] == []
 
 
@@ -220,7 +229,8 @@ def test_gen_ed_default_when_missing(tmp_path):
     assert c["prereqs"] == [["CSE 142"]]
     assert c["unlocks"] == ["CSE 311"]
     u = call(t, "get_unlocks", {"course_id": "CSE 142"}).content
-    assert u == {"id": "CSE 142", "unlocks": [{"id": "CSE 143", "title": "Intro II"}],
+    assert u.pop("other_unlocks", []) == []
+    assert u =={"id": "CSE 142", "unlocks": [{"id": "CSE 143", "title": "Intro II"}],
                  "recommended_for": []}
 
 
@@ -228,6 +238,8 @@ def test_unlocks_include_course_listing_id_in_any_group(tmp_path):
     data = mini_data({"CSE 400": {"title": "Capstone", "credits": 3,
                                   "prereqs": [["CSE 311"], ["CSE 142", "CSE 143"]],
                                   "offered": ["AU"], "offered_verified": True}})
+    # specs/major-choice.md: `unlocks` has only courses the degree uses.
+    data["degree"]["requirements"][0]["courses"].append("CSE 400")
     cat = write_json(tmp_path / "c.json", data)
     d = write_json(tmp_path / "d.json", {})
     t = Toolbox(catalog_path=cat, descriptions_path=d)

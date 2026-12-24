@@ -35,8 +35,10 @@ CLEANED = [{"role": "user", "content": "Plan AU2026 to SP2030"},
 def test_contract_signatures():
     cls = orch_mod().Orchestrator
     params = inspect.signature(cls).parameters
-    assert list(params) == ["agents", "client", "model", "max_tokens"]
-    assert [params[n].default for n in list(params)[1:]] == [None, None, 8192]
+    # specs/major-choice.md adds `major` and `other_majors`.
+    assert list(params)[:4] == ["agents", "client", "model", "max_tokens"]
+    assert set(list(params)[4:]) == {"major", "other_majors"}
+    assert [params[n].default for n in list(params)[1:4]] == [None, None, 8192]
     for name in ("stream", "ask"):
         p = inspect.signature(getattr(cls, name)).parameters
         assert list(p) == ["self", "question", "history"]

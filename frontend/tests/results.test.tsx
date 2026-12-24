@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { INFEASIBLE, PLAN_A, feasible } from "./fixtures";
+import { CS_AREAS, INFEASIBLE, PLAN_A, feasible } from "./fixtures";
 import {
   built,
   deferred,
@@ -120,14 +120,14 @@ describe("AC-12 ignored courses", () => {
     const { user } = await setupApp({ plan: () => okJson(feasible(plan)) });
     await built(user);
     expect(norm(ui.results())).toContain(
-      "Not in the CS course list, ignored: ENGL 131, PHYS 121",
+      "Not in our course list, ignored: ENGL 131, PHYS 121",
     );
   });
 
   it("AC-12 no ignored text when the list is empty", async () => {
     const { user } = await setupApp();
     await built(user);
-    expect(norm(ui.results())).not.toContain("Not in the CS course list");
+    expect(norm(ui.results())).not.toContain("Not in our course list");
   });
 });
 
@@ -399,7 +399,7 @@ describe("AC-19 Download CSV", () => {
       const blob = create.mock.calls[0][0];
       expect(blob).toBeInstanceOf(Blob);
       expect(blob.type).toBe("text/csv");
-      expect(await readBlob(blob)).toBe(planToCsv(PLAN_A));
+      expect(await readBlob(blob)).toBe(planToCsv(PLAN_A, CS_AREAS));
       expect(clickSpy).toHaveBeenCalledTimes(1);
       expect(anchors).toEqual([{ download: "uw-course-plan.csv" }]);
     } finally {

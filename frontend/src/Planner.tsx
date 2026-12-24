@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { fetchCourses, fetchStartingPoints, requestPlan } from "./api";
+import { fetchCourses, requestPlan } from "./api";
 import CourseDialog from "./CourseDialog";
 import CoursePicker from "./CoursePicker";
 import { AREA_CODES, QUARTER_CODES, slotName, termName } from "./labels";
 import type { AreaCode } from "./labels";
 import Results from "./Results";
 import type { ResultState } from "./Results";
-import type { CourseSummary, PlanRequest, StartingPoint } from "./types";
+import type { CourseSummary, Major, PlanRequest } from "./types";
 
 interface FormState {
   startQ: string;
@@ -19,8 +19,10 @@ interface FormState {
   total: string;
   areas: Record<AreaCode, string>;
   completed: string[];
-  /** Chosen starting course per starting point id; empty if none are shown. */
+  /** Chosen starting course per starting point id; empty if the major has none. */
   starting: Record<string, string>;
+  /** Chosen admission path; empty if the major doesn't ask. */
+  admission: string;
 }
 
 interface Errors {
@@ -44,7 +46,7 @@ function isWhole(s: string, min: number, max: number): boolean {
 }
 
 /** Returns a request body, or the validation errors that stop it. */
-function build(form: FormState): { body: PlanRequest } | { errors: Errors } {
+function build(form: FormState, major: string): { body: PlanRequest } | { errors: Errors } {
   const errors: Errors = { areas: {} };
   let bad = false;
 
@@ -80,6 +82,7 @@ function build(form: FormState): { body: PlanRequest } | { errors: Errors } {
   if (bad) return { errors };
 
   const body: PlanRequest = {
+    major,
     start: form.startQ + form.startY,
     graduate_by: form.gradQ + form.gradY,
     completed: form.completed,
@@ -93,6 +96,7 @@ function build(form: FormState): { body: PlanRequest } | { errors: Errors } {
   }
   if (Object.keys(credits).length > 0) body.completed_credits = credits;
   if (Object.keys(form.starting).length > 0) body.starting_points = { ...form.starting };
+  if (form.admission) body.admission = form.admission;
   return { body };
 }
 
@@ -149,7 +153,14 @@ function QuarterYear(props: {
   );
 }
 
-export default function Planner({ hidden }: { hidden: boolean }) {
+interface Props {
+  hidden: boolean;
+  major: Major;
+  /** Called once there is something that switching majors would clear. */
+  onUsed: () => void;
+}
+
+export default function Planner({ hidden, major, onUsed }: Props) {
   const [thisYear] = useState(() => new Date().getFullYear());
   const years: number[] = [];
   for (let y = thisYear - 2; y <= thisYear + 8; y++) years.push(y);
@@ -164,9 +175,9 @@ export default function Planner({ hidden }: { hidden: boolean }) {
     total: "",
     areas: emptyAreas(),
     completed: [],
-    starting: {},
+    starting: Object.fromEntries(major.starting_points.map((p) => [p.id, p.default])),
+    admission: major.admission?.default ?? "",
   }));
-  const [startingPoints, setStartingPoints] = useState<StartingPoint[]>([]);
   const [errors, setErrors] = useState<Errors>({ areas: {} });
   const [advanced, setAdvanced] = useState(false);
   const [courses, setCourses] = useState<CourseSummary[] | null>(null);
@@ -192,30 +203,19 @@ export default function Planner({ hidden }: { hidden: boolean }) {
     };
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchStartingPoints().then(
-      (list) => {
-        if (cancelled) return;
-        setStartingPoints(list);
-        setForm((f) => ({ ...f, starting: Object.fromEntries(list.map((p) => [p.id, p.default])) }));
-      },
-      () => {
-        /* Without the list the form has no starting question. */
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  /** Every change the student makes to the form goes through here. */
+  function change(update: (f: FormState) => FormState) {
+    onUsed();
+    setForm(update);
+  }
 
   function patch(p: Partial<FormState>) {
-    setForm((f) => ({ ...f, ...p }));
+    change((f) => ({ ...f, ...p }));
   }
 
   async function submit(f: FormState) {
     if (inFlight.current) return;
-    const built = build(f);
+    const built = build(f, major.id);
     if ("errors" in built) {
       setErrors(built.errors);
       if (Object.keys(built.errors.areas).length > 0) setAdvanced(true);
@@ -223,6 +223,7 @@ export default function Planner({ hidden }: { hidden: boolean }) {
     }
     setErrors({ areas: {} });
     inFlight.current = true;
+    onUsed();
     setResult({ kind: "loading" });
     try {
       const outcome = await requestPlan(built.body);
@@ -284,7 +285,24 @@ export default function Planner({ hidden }: { hidden: boolean }) {
             onYear={(v) => patch({ gradY: v })}
           />
 
-          {startingPoints.map((point) => (
+          {major.admission && (
+            <div className="field">
+              <label htmlFor={`${uid}-admission`}>{major.admission.question}</label>
+              <select
+                id={`${uid}-admission`}
+                value={form.admission}
+                onChange={(e) => patch({ admission: e.target.value })}
+              >
+                {major.admission.options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {major.starting_points.map((point) => (
             <div className="field" key={point.id}>
               <label htmlFor={`${uid}-start-${point.id}`}>{point.question}</label>
               <select
@@ -333,8 +351,8 @@ export default function Planner({ hidden }: { hidden: boolean }) {
             courses={courses}
             failed={coursesFailed}
             selected={form.completed}
-            onAdd={(id) => setForm((f) => (f.completed.includes(id) ? f : { ...f, completed: [...f.completed, id] }))}
-            onRemove={(id) => setForm((f) => ({ ...f, completed: f.completed.filter((c) => c !== id) }))}
+            onAdd={(id) => change((f) => (f.completed.includes(id) ? f : { ...f, completed: [...f.completed, id] }))}
+            onRemove={(id) => change((f) => ({ ...f, completed: f.completed.filter((c) => c !== id) }))}
           />
 
           <div className="field">
@@ -368,11 +386,11 @@ export default function Planner({ hidden }: { hidden: boolean }) {
             </button>
             {advanced && (
               <div id={`${uid}-areas`} className="areas">
-                {AREA_CODES.map((code) => {
+                {AREA_CODES.filter((code) => major.areas.some((a) => a.code === code)).map((code) => {
                   const err = errors.areas[code];
                   return (
                     <div className="area" key={code}>
-                      <label htmlFor={`${uid}-area-${code}`}>{slotName(code)}</label>
+                      <label htmlFor={`${uid}-area-${code}`}>{slotName(code, major.areas)}</label>
                       <input
                         id={`${uid}-area-${code}`}
                         type="number"
@@ -402,6 +420,7 @@ export default function Planner({ hidden }: { hidden: boolean }) {
         <div ref={resultsRef} className="results-col">
           <Results
             state={result}
+            major={major}
             raiseTo={raiseTo}
             canGraduateLater={canGraduateLater}
             onRaise={raise}
@@ -411,7 +430,7 @@ export default function Planner({ hidden }: { hidden: boolean }) {
         </div>
       </div>
 
-      {open && <CourseDialog id={open.id} opener={open.opener} onClose={() => setOpen(null)} />}
+      {open && <CourseDialog id={open.id} areas={major.areas} opener={open.opener} onClose={() => setOpen(null)} />}
     </>
   );
 }

@@ -29,6 +29,9 @@ def stripped():
     content = cs_data()
     for course in content["courses"].values():
         course.pop("overlaps", None)
+    # specs/major-choice.md section 1 adds these to `degree`.
+    for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
+        content["degree"].pop(key)
     return content
 
 

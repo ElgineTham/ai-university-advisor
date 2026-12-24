@@ -1,0 +1,2802 @@
+{
+ "amath-351-card": {
+  "title": "AMATH 351 Introduction to Differential Equations and Applications",
+  "text_sha256": "fb0dfe700bdc22ac13e3221408eb0fa9cdff230b331ffa683a1b7834fdd5820e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "amath-352-card": {
+  "title": "AMATH 352 Applied Linear Algebra and Numerical Analysis",
+  "text_sha256": "4d39c4b1d62d50e288c43acffdb4e789d43568540b513c855a8e5477c2ae86e1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "bioen-423-card": {
+  "title": "BIOEN 423 Introduction to Synthetic Biology",
+  "text_sha256": "30706f213a6801bef2ff164417e9cf0433a6904326f10548b7c8276f64d4eb59",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "biol-180-card": {
+  "title": "BIOL 180 Introductory Biology",
+  "text_sha256": "3f65c3f0186377a2bb792b10122f2e1ff5889769027bf0c6573368f0f13f6384",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "chem-142-card": {
+  "title": "CHEM 142 General Chemistry I",
+  "text_sha256": "8463638812bd77690526f1760e4188a01984ce5afab6b51428d74fd740ed7425",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "chem-143-card": {
+  "title": "CHEM 143 Accelerated General Chemistry I",
+  "text_sha256": "2d2b694e35bc78da75fc3a325d60d1e038be9754c83a3fdb43f6a7606ef65e19",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "chem-145-card": {
+  "title": "CHEM 145 Honors General Chemistry",
+  "text_sha256": "e423ba6b2e2d0cb31c6a4f56ddbbd19878c193c23f087e91a442240ef4c325d0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "chem-e-476-card": {
+  "title": "CHEM E 476 Introduction to Synthetic Biology",
+  "text_sha256": "23c9d7b34e27c5e528a627ad5a132f311e9fcad3c0b9ad175bc7e3c1e7fcedbe",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-121-card": {
+  "title": "CSE 121 Introduction to Computer Programming I",
+  "text_sha256": "67393d07a79ec84e0ad170eb8a9237457fd1de7be172c024767b038b552ca25d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-122-card": {
+  "title": "CSE 122 Introduction to Computer Programming II",
+  "text_sha256": "06ce2691a0d00024b6e3142e6621e131191d2919d169a12344e683af9e2c4d18",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-123-card": {
+  "title": "CSE 123 Introduction to Computer Programming III",
+  "text_sha256": "c1cffbcb37f9ced72d9ec761b0fb6ac8c6dc3e3c5216f8ff4ce07c5660fd5a02",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-142-card": {
+  "title": "CSE 142 Computer Programming I",
+  "text_sha256": "90859e47b0bb7c78d5027d484df27c7ec129af97ec8a3bca54fc64b70bf1de3b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-143-card": {
+  "title": "CSE 143 Computer Programming II",
+  "text_sha256": "b3f24a757a2b709246fe6e54296e66d66efa6eb6fcdcc39908669ef077cb3d8c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-160-card": {
+  "title": "CSE 160 Data Programming",
+  "text_sha256": "f3eef4b4fd2e636751cf4cdab51edbb68959848f6bfbecb898790b7492282f40",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-163-card": {
+  "title": "CSE 163 Intermediate Data Programming",
+  "text_sha256": "e43df083db28aa35fab9a2b69337cd5d7aa2f260a82f4f4a1b3b22b623d21298",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-311-card": {
+  "title": "CSE 311 Foundations of Computing I",
+  "text_sha256": "c5962cb64c2423c5c7c1ce007efafc33edbe516a3c21dc435cf3f37c5f97f527",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-312-card": {
+  "title": "CSE 312 Foundations of Computing II",
+  "text_sha256": "2a483714d51a9f25794dbbaf71f11ae1cce70a21bf69f62b2c268b0b2dbf930f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-331-card": {
+  "title": "CSE 331 Software Design and Implementation",
+  "text_sha256": "4fafe4bf46efecc34b2306e9ebc8f390d3c38f2dc870f6f4bb03d31f47202ce3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-332-card": {
+  "title": "CSE 332 Data Structures and Parallelism",
+  "text_sha256": "c7748c8528fbeff62c8ec8886c992b7ec99dabd994b629cfd5c767250e671437",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-333-card": {
+  "title": "CSE 333 Systems Programming",
+  "text_sha256": "73c25e88751ab30110fb88d53d91e7c91ead6726e506f70a11948b13fd83255a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-340-card": {
+  "title": "CSE 340 Interaction Programming",
+  "text_sha256": "fd3e5ac1ec787164c7111268a3883fcaebf264fcd83048d9b72a7caeb660345f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-341-card": {
+  "title": "CSE 341 Programming Languages",
+  "text_sha256": "fecf6336b97f43975cf5ba4f48acf0f82e38f5db3a07942467fd20c1c08789ec",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-344-card": {
+  "title": "CSE 344 Introduction to Data Management",
+  "text_sha256": "a961f49a861dfe4806f346b7950ab6cc6412cd66dfb35122dc3b4ab7772f4716",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-351-card": {
+  "title": "CSE 351 The Hardware/Software Interface",
+  "text_sha256": "feb7fa24bacbb236fed4aba8c8d951f9c2cc6543919eb273ccc989c128537d68",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-369-card": {
+  "title": "CSE 369 Introduction to Digital Design",
+  "text_sha256": "c632f9409f1bf964d431e253e00557a6316cccce721ea20876b8ede4d5345184",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-371-card": {
+  "title": "CSE 371 Design of Digital Circuits and Systems",
+  "text_sha256": "96bea3e876e8c06ecb895b6a14c45409a90528b4f5835f7bd8663a404e8f1d06",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-401-card": {
+  "title": "CSE 401 Introduction to Compiler Construction",
+  "text_sha256": "4495a6933f7708172b1e8d072f54c1a5782033621dde93fa387a44edc3d581bb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-402-card": {
+  "title": "CSE 402 Design and Implementation of Domain-Specific Languages",
+  "text_sha256": "74a6faa074164e21103610fdf751bac7450b1a64b45151dca40ae865dc9c2b22",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-403-card": {
+  "title": "CSE 403 Software Engineering",
+  "text_sha256": "26c34b1cc26cc8c22192471058fb78ab0087a576ddfa6fdb9e74a4a1ec1fc04f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-414-card": {
+  "title": "CSE 414 Introduction to Database Systems",
+  "text_sha256": "c055001be75e485caec222bd112cb8ff03324d68cc55235dc188c506b621d357",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-421-card": {
+  "title": "CSE 421 Introduction to Algorithms",
+  "text_sha256": "aea1396b090916f5e2de901ab57a369bd23ee6cb5501cc58068441561db7fd57",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-422-card": {
+  "title": "CSE 422 Toolkit for Modern Algorithms",
+  "text_sha256": "cb9466e478f02937c07926da1ee3acd8acc618f2af9a1fe4e90203ff7dc0427d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-426-card": {
+  "title": "CSE 426 Cryptography",
+  "text_sha256": "a789a3365dca8f838f207389ce811495d2eb48ccf7a5d3970a394244f229e052",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-427-card": {
+  "title": "CSE 427 Computational Biology",
+  "text_sha256": "ea85e2201e5616a4f66e031d18152fb69435ea2478c241360c725b9a42f737d3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-428-card": {
+  "title": "CSE 428 Computational Biology Capstone",
+  "text_sha256": "701adbf16d52f6a28da43ef27eb913655b1abff5fe27edc70706e511e0d38844",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-431-card": {
+  "title": "CSE 431 Introduction to Theory of Computation",
+  "text_sha256": "4052423ea170cb1d953ed9fcc952a36df5ae377aff762102e1e156a3170bc13a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-434-card": {
+  "title": "CSE 434 Introduction to Quantum Computation",
+  "text_sha256": "9078799444b6f6df3a852e719744f6289ee11078f24c1cc129939660fd6b94fb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-438-card": {
+  "title": "CSE 438 Computational Neuroscience",
+  "text_sha256": "1dc96000d14c44a476feec5164e89f423527d83819da1f2c4cd5d3fc3ce93278",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-440-card": {
+  "title": "CSE 440 Introduction to HCI: User Interface Design, Prototyping, and Evaluation",
+  "text_sha256": "c800c936eea8f5962bcdc39e69ca275c399c5d371a98b7c3d6cb3fdaf39583fa",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-441-card": {
+  "title": "CSE 441 Advanced HCI: Advanced User Interface Design, Prototyping, and Evaluation",
+  "text_sha256": "c0dcf7cb86f6d5eb81f8fbc07442e3cdf691264849b9e05ee1b306e1ad20431d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-442-card": {
+  "title": "CSE 442 Data Visualization",
+  "text_sha256": "47b7a15b4d1a84ca234c13fe38c38c817ebed2aa9d69a2c88e5833468f3156d7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-443-card": {
+  "title": "CSE 443 Digital Accessibility",
+  "text_sha256": "5ac24219c07c1b8c60f9bbeec5d31988c263ed65865cb3f83af142ac57981e42",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-444-card": {
+  "title": "CSE 444 Database Systems Internals",
+  "text_sha256": "f796e8f31620cd10e149c54f45fcccde892e88ee42ff5703c59ce998b3a5b326",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-446-card": {
+  "title": "CSE 446 Machine Learning",
+  "text_sha256": "47341d7bbdc9417ca2a01adbc32ca5c12dffbba33b5d917a6371286f2b3cf6d9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-447-card": {
+  "title": "CSE 447 Natural Language Processing",
+  "text_sha256": "a254948f0d1f901872e259570001feb2171257889962a3a19bb4e174a6c63cb9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-450-card": {
+  "title": "CSE 450 Animation Production Seminar",
+  "text_sha256": "30d2f48fb7fbf1b687a51156e2e8673e3f052c8546540cf15fa51598664bea59",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-451-card": {
+  "title": "CSE 451 Introduction to Operating Systems",
+  "text_sha256": "f728d735bf60b3f730988689baff9afb4549c2dfa74bbb6dc616b5871d0e22e6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-452-card": {
+  "title": "CSE 452 Introduction to Distributed Systems",
+  "text_sha256": "5aadea3b524ec83a7a9c82bc7536dcdb9daa5a521f7d2617762d1b44b711a30a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-453-card": {
+  "title": "CSE 453 Datacenter Systems",
+  "text_sha256": "0f06d6bb7c85af58ff7b25dc79fc02ce230e9c87c371ab3615e6434aff1c2a95",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-454-card": {
+  "title": "CSE 454 Advanced Internet and Web Services",
+  "text_sha256": "d4bbe28495393e894710c19e626ef1838cd02507ba819c0e6f668ef3b38c143a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-455-card": {
+  "title": "CSE 455 Computer Vision",
+  "text_sha256": "91fa04b3d0aa16d2be971e004e327d42438b445c4b7bc9ae9df605b1df3edc18",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-456-card": {
+  "title": "CSE 456 Story Design for Computer Animation",
+  "text_sha256": "b4d7299930e107628e61650fb11852b9149225852c93de58228a887659ecd660",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-457-card": {
+  "title": "CSE 457 Computer Graphics",
+  "text_sha256": "a564176a711bdb99adad2f5a430a9296c831ae771267b6bf3f75e58fada6b684",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-458-card": {
+  "title": "CSE 458 Computer Animation",
+  "text_sha256": "cbb7a2a5655fa0e9e68ce228988c7dccff54ae6fad0fa6ec1804592133438b49",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-459-card": {
+  "title": "CSE 459 Pre-Production for Collaborative Animation",
+  "text_sha256": "1090ea1ba33f41d811423af83d0c92680bd4b1780fd3269f45d1859c41486495",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-460-card": {
+  "title": "CSE 460 Animation Capstone",
+  "text_sha256": "02f31bdc0f42b0d679a0a9d66911393de0df7ae865b9eb112d7278619030843d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-461-card": {
+  "title": "CSE 461 Introduction to Computer-Communication Networks",
+  "text_sha256": "4bb1d2c282d251758a0cbed37d0a92c1eb7260182d17e0fa56330946144cada0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-462-card": {
+  "title": "CSE 462 Wireless Communication",
+  "text_sha256": "c933efe834455c85751dc71163bd9e972c1961d753624150652020252637ff8d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-464-card": {
+  "title": "CSE 464 Advanced Topics in Digital Animation",
+  "text_sha256": "47acbac1171d7f8134ace12729ab7a53c8baa90687c5c64f9c807a3f6823d7db",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-469-card": {
+  "title": "CSE 469 Computer Architecture I",
+  "text_sha256": "ea351c68a368d7138f5a663a623c1d7592b16bd250abe2dbd97f2e22c7b3f5fc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-470-card": {
+  "title": "CSE 470 Computer Architecture II",
+  "text_sha256": "81e6d08ac81aef23fb014d334b619cd3a9e9e706d3548eef21003a48426f88bc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-472-card": {
+  "title": "CSE 472 Introduction to Computational Linguistics",
+  "text_sha256": "e24064093a4f404428ae5a654841f1b27da90b847ec4c630d5318bad3a16cc81",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-473-card": {
+  "title": "CSE 473 Artificial Intelligence",
+  "text_sha256": "e8700505cc7c260732bbda5e00b4ca0fcb512d52d39d778b1cc28ac00662445c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-474-card": {
+  "title": "CSE 474 Introduction to Embedded Systems",
+  "text_sha256": "d47cda34a6f689c8ea96832c83c60f9958b28b5f88624d11efcba2e625ccb6cd",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-475-card": {
+  "title": "CSE 475 Embedded Systems Capstone",
+  "text_sha256": "90f7193cd80d5a1e0556a1f4fa0f519cb9dc7f594c66e101f433dd76dbee8c50",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-478-card": {
+  "title": "CSE 478 Autonomous Robotics",
+  "text_sha256": "b1eebd7b1d3902d87f981ba22c43d8e72611c3c978a782a1ccd1be85819748e3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-480-card": {
+  "title": "CSE 480 Computer Ethics Seminar",
+  "text_sha256": "8e141a1270cd766616546fe3bd274cc58e9db2d620b0779c375488bdf84b8b7b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-481-card": {
+  "title": "CSE 481 Capstone Software Design",
+  "text_sha256": "20f7b13a7d2a9f2411e0a13762d648cff0f993e6339ef9928e3cda2c32bdec5e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-482-card": {
+  "title": "CSE 482 Capstone Software Design to Empower Underserved Populations",
+  "text_sha256": "ac552a9b40d7c23de3c1818b6a66a0997799dfffe7442c2d2ef8ab8e2bd77673",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-484-card": {
+  "title": "CSE 484 Computer Security",
+  "text_sha256": "7d55c2841eb03463a50ab5ff27eb31e84f5ffc3731d5c5f3ee7fad772ef2db06",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-486-card": {
+  "title": "CSE 486 Introduction to Synthetic Biology",
+  "text_sha256": "c082610703ffaaa87dfb2300e52ccc70cd37e87fc0a4c2b39d62731fb1c7b67b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-487-card": {
+  "title": "CSE 487 Advanced Systems and Synthetic Biology",
+  "text_sha256": "00b6ea5e81c9207607ded56aa0ee64812322e123cb6e5044f84e60541a05bc0c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-488-card": {
+  "title": "CSE 488 Laboratory Methods in Synthetic Biology",
+  "text_sha256": "7e7f6435267760fa0e7dc8eaa9bfe569336301ef662fb4a92e7078ab08b55434",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-490-card": {
+  "title": "CSE 490 Special Topics in Computer Science and Engineering",
+  "text_sha256": "bdc6627fb7bcedca3d02a776d40aacca5a898bd7e15f1aa07da89d70133d2330",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-493-card": {
+  "title": "CSE 493 Advanced Special Topics in Computer Science and Engineering",
+  "text_sha256": "b1abf6ef40c1430a4cc22cb07c7f4e3546d1f11339321391d27c94ad9533906f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-495-card": {
+  "title": "CSE 495 Project Practicum",
+  "text_sha256": "6237668c61393ffad2ff75f0ff79389dd65f6ffdab6c7066cc681ac8a898743e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-496-card": {
+  "title": "CSE 496 Honors Undergraduate Research",
+  "text_sha256": "e40f59b9b359db36a0fd0b8cbfc6ba6f5df287e715dca2d81503732aae309839",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cse-498-card": {
+  "title": "CSE 498 Undergraduate Research",
+  "text_sha256": "47bf0cde9a9efccd1e2cb599f075e8e2de8d24ec37d0cf8903228bbe251b1aaf",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-205-card": {
+  "title": "E E 205 Introduction to Signal Conditioning",
+  "text_sha256": "f5f445d1c54f608e9c03e08ee3d9de58bf8ce79da84ca7e56ced4d4ff591d33c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-215-card": {
+  "title": "E E 215 Fundamentals of Electrical Engineering",
+  "text_sha256": "d23bde857b727f5d69e68c719b0716d30fee9853d905537415d055f656cd5a6c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-271-card": {
+  "title": "E E 271 Digital Circuits and Systems",
+  "text_sha256": "ec41f3c4db82db74dfddab2a76273c603dae81d1647568c18746e1ee74de64be",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-423-card": {
+  "title": "E E 423 Introduction to Synthetic Biology",
+  "text_sha256": "918f516b4d1e16331ff99d93ac1f7d29135ea7aad6a9bfbc96588a45dbf57755",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-469-card": {
+  "title": "E E 469 Computer Architecture I",
+  "text_sha256": "ee0a0a5e248b1b83e961453570d2ffd653b29fe7bd7f33210923dfa79b932419",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "e-e-474-card": {
+  "title": "E E 474 Introduction to Embedded Systems",
+  "text_sha256": "36d81d8e081a8361ac2385cbbbd96d1e78bbace1cab5c554d8945543476dd66c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "ling-200-card": {
+  "title": "LING 200 Introduction to Linguistics",
+  "text_sha256": "2145558be1e954ff7db69a6c6dde114e2e1108d219a19f1ba3be288fc1cbd486",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "ling-400-card": {
+  "title": "LING 400 Survey of Linguistic Method and Theory",
+  "text_sha256": "06223f36ad1c2cf2fab2864bc6319507a89c7b270cc57614db8046ca13ac9dd5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "ling-461-card": {
+  "title": "LING 461 Syntax I",
+  "text_sha256": "72e8e1818cab603eefb9c5fc9a68fdad733d37cbfea2fee87cf7c8b31acff54a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-124-card": {
+  "title": "MATH 124 Calculus with Analytic Geometry I",
+  "text_sha256": "50ae446a55b487b257104b526873abdd0e86823e837a58b7b670b0361f93c4f4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-125-card": {
+  "title": "MATH 125 Calculus with Analytic Geometry II",
+  "text_sha256": "49706000919be735b817d30524f53c72ff4739fce8514b77150813a4c3923ca2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-126-card": {
+  "title": "MATH 126 Calculus with Analytic Geometry III",
+  "text_sha256": "b3fb68f690d9affcabb398465f7c159100270dd03b1d99ced31eae07ef1dfe37",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-134-card": {
+  "title": "MATH 134 Accelerated [Honors] Calculus",
+  "text_sha256": "ca0396e7578f30c0f31fb806c58cc49270b841db6abf7dbeb022c0139764897b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-135-card": {
+  "title": "MATH 135 Accelerated [Honors] Calculus",
+  "text_sha256": "c72024e52b2fadb65d048fb743de9eca6801da7878402053de21f6e5e7d2c10e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-136-card": {
+  "title": "MATH 136 Accelerated [Honors] Calculus",
+  "text_sha256": "7061ffa42634c2839d57b96bb40a5f648406ec7dcaa8e689099bda3cca2d0e2d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-207-card": {
+  "title": "MATH 207 Introduction to Differential Equations",
+  "text_sha256": "906eeffa41aa2f8dc9c2825526b964bc7b72cd1dad2fdb3eb7f896bc0c4a228b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-208-card": {
+  "title": "MATH 208 Matrix Algebra with Applications",
+  "text_sha256": "a4a9a34e44e6d422ddd81dc53d65ff89e21ac52db454241884479d5b2ecc7ed7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "math-394-card": {
+  "title": "MATH 394 Probability I",
+  "text_sha256": "f5acebc40bb34716c4f1f05b35c7597de5f6e16d0bffd000467390c01bbad79d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "phys-121-card": {
+  "title": "PHYS 121 Mechanics",
+  "text_sha256": "8b5a394ac26bc37cf43b9c9858e5246d9f9eebf4d2566f31e38cfa0402d414dc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "phys-122-card": {
+  "title": "PHYS 122 Electromagnetism",
+  "text_sha256": "1358996d1fd693c5bba3f87cfba79109ce4916f180de99b8e34416553d21bc70",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "phys-141-card": {
+  "title": "PHYS 141 Honors Mechanics",
+  "text_sha256": "dec19fb8909624f2be46c1c58c35c870dadd3b676e60cfd55a8a6d398b0e4c6f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "phys-142-card": {
+  "title": "PHYS 142 Honors Electromagnetism",
+  "text_sha256": "a181f2993195f5ce420a692a6acea5ae306dc5c0b7c6a0d8f5b68fbce39669b6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "stat-390-card": {
+  "title": "STAT 390 Statistical Methods in Engineering and Science",
+  "text_sha256": "65328ed4ecccad091bd57c1f0ba68e920c39142fb7400fd2619edd08e57a885f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "stat-391-card": {
+  "title": "STAT 391 Quantitative Introductory Statistics for Data Science",
+  "text_sha256": "b8ff2209066552abf534f6a2a70838b8581876af897093f8718cfdc7cacc93a0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "stat-394-card": {
+  "title": "STAT 394 Probability I",
+  "text_sha256": "e898ea419b64ce492a9456dd765d0572905c24ef0ee45db7ed81e69b80eda982",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-01": {
+  "title": "CS B.S. requirement: Mathematics: MATH 124, 125, 126 and MATH 208",
+  "text_sha256": "85f7c75340aea707e7d01cc73da8e30c759ca65a2cc8bae5d0119d521ea0bb73",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-02": {
+  "title": "CS B.S. requirement: Natural Science: 5 credits from approved list",
+  "text_sha256": "a89e1120f233975a04ffe23e69a7e154d1d94d66f085d7b12e32846f5121e985",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-03": {
+  "title": "CS B.S. requirement: Fundamentals: CSE 123 or CSE 143",
+  "text_sha256": "05a9d0b0e0f69c268b75e0dcec2dc2a9711e854b5729de35c305bb6ad0b1f84f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-04": {
+  "title": "CS B.S. requirement: Fundamentals: CSE 311, 312, 331, 332, 351",
+  "text_sha256": "5ceb73168b98eb98c50290cc9ecdf6840260e401667ff716e0467b01a8720aaa",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-05": {
+  "title": "CS B.S. requirement: Four 400-level CSE Core Courses",
+  "text_sha256": "61aa4e50c7af86f07bc3eb5c9bfba9ddc455cdab9e126dc937478f07c3865581",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-06": {
+  "title": "CS B.S. requirement: Six CSE Core Courses in total (300 or 400 level)",
+  "text_sha256": "4d9b14f1c2b5dcaa48b829d21393ecf2dfce8cb09369e86c5c2d3bd89926c1ea",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-07": {
+  "title": "CS B.S. requirement: Seven in total: Core Courses plus one more Core or Capstone",
+  "text_sha256": "31220b850671358ed304cd6b09306576cb18d22193eefc414e9d0d4a93a6fa8a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "cs-requirement-08": {
+  "title": "CS B.S. requirement: 33 credits of CSE Core, Capstone and CSE Elective courses",
+  "text_sha256": "59dbdf2c128bf5db16a3f12ada3dc4e78901ec5d963eda32c1989543761b1581",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-gen-ed-requirements": {
+  "title": "UW general education requirements",
+  "text_sha256": "5d5fe629109b20bf513a8ebe5052573f5e24641d940b87212665c95b14eca142",
+  "degrees": [
+   "all"
+  ]
+ },
+ "allen-admissions-current-uw-001": {
+  "title": "Allen School Admissions for Current UW Students > Current UW Student Admissions",
+  "text_sha256": "5106a5638eee212c73d5bc9f0467ee130a83699b3720c9acebe7d46d9bd7ac4c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-002": {
+  "title": "Allen School Admissions for Current UW Students > Am I a current UW applicant?",
+  "text_sha256": "57c419bc6fc479f5f0562dba92c087011714a04160da9d55b7fead9da996040d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-003": {
+  "title": "Allen School Admissions for Current UW Students > Preparing to Apply",
+  "text_sha256": "d263d2d010d005e55bf6116c5ab6501203cc4023acce6f844e8b9bf219c7f02e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-004": {
+  "title": "Allen School Admissions for Current UW Students > Key Dates & Deadlines",
+  "text_sha256": "c6b0aa08eef7d82402850754e4b07f17995af6436bd6da1c296833db0d0ca06a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-005": {
+  "title": "Allen School Admissions for Current UW Students > Spring Admissions",
+  "text_sha256": "eb52506778bae5513b6d7faba80ad72ec20042bd21294e27299ec67c4caf18f2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-006": {
+  "title": "Allen School Admissions for Current UW Students > Autumn Admissions",
+  "text_sha256": "3893dd2e93be5842705ac3502562c44ba3c42afbf94cd11bf842d9d1e6a80520",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-007": {
+  "title": "Allen School Admissions for Current UW Students > Allen School Departmental Application",
+  "text_sha256": "2b44d028a5de52bd0f4ea47a065a5cd80309f42249dc353f5b047d295caee12d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-008": {
+  "title": "Allen School Admissions for Current UW Students > Personal Statement Review Resources",
+  "text_sha256": "815c816d5e3d8cffd5bc859e5420552c432c120505c84d7a353687606504ff23",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-009": {
+  "title": "Allen School Admissions for Current UW Students > Personal Statement Review Resources",
+  "text_sha256": "6caa29633397618694d0ad3607d16203802ac2f6ea25e88b589e48e97e53b5de",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-010": {
+  "title": "Allen School Admissions for Current UW Students > Minimum Academic Requirements",
+  "text_sha256": "e4ad7c91604bdb37b49774b97ddac66caea94788398af7a4d0c418ad92dfb4ba",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-011": {
+  "title": "Allen School Admissions for Current UW Students > Transferable Courses",
+  "text_sha256": "be0efc3e02e47f7873d29f79fc16b168dce577d888c2d9e0757d3e4e9ac5b066",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-012": {
+  "title": "Allen School Admissions for Current UW Students > Prerequisite Substitutions",
+  "text_sha256": "ca1a21527ea8174803c51268a2a43b4a4d67a35a87e95f2629dc27a23e59d919",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-013": {
+  "title": "Allen School Admissions for Current UW Students > Information Sessions",
+  "text_sha256": "3d75290528b8e7f057efc614dc8d21259c009f53d0db1e907a4ea7868cfe9a8c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-014": {
+  "title": "Allen School Admissions for Current UW Students > Current UW Admissions Statistics",
+  "text_sha256": "88637baf80550606791e050c9dc5ecb477b122d8898639382b28569428af9208",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-015": {
+  "title": "Allen School Admissions for Current UW Students > Past Years\u2019 Admissions Statistics",
+  "text_sha256": "10171a00af29eb9e0ec43990abb7d8ac9491710da0b33da0cd05d37af4cb38f8",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-016": {
+  "title": "Allen School Admissions for Current UW Students > Frequently Asked Questions (FAQs)",
+  "text_sha256": "048c15f25fdbad013d77011dda677d745eb75d6e6f319955c2ebb66fec451671",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-017": {
+  "title": "Allen School Admissions for Current UW Students > Who can I reach out to for help?",
+  "text_sha256": "c9d9e0977e2168c1aac00e66cd19c7712695691ec749f2d58719cef7d76ef408",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-018": {
+  "title": "Allen School Admissions for Current UW Students > What are some resources I can use to help me write a strong personal statement?",
+  "text_sha256": "4238c77dc97c1bf63ba1380df3c5c1c174935c159f667d53a96077a21ddf812b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-019": {
+  "title": "Allen School Admissions for Current UW Students > Do I need to provide transcripts from all colleges or universities I have attended?",
+  "text_sha256": "e12fa028b4eeb4cf890b961cd274a5ae440b459881449352c16b55bb0ea6f424",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-020": {
+  "title": "Allen School Admissions for Current UW Students > What happens if I attempt to apply without meeting the minimum academic requirements?",
+  "text_sha256": "033395a8fadc8b303e0d8ebd65245a0a3a21cace768dceb6956965d8adcfb66a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-021": {
+  "title": "Allen School Admissions for Current UW Students > What are my chances of admission?",
+  "text_sha256": "d7937383c82c87cae3e053a26e5ff159e90049b5f80ffb239981a452fe9b16a3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-022": {
+  "title": "Allen School Admissions for Current UW Students > What factors are considered in the review process?",
+  "text_sha256": "63a46c625f410896cc658d1a0346b2c52e57f434725450fe3df780546fe49cf7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-023": {
+  "title": "Allen School Admissions for Current UW Students > How are applications to the Allen School evaluated?",
+  "text_sha256": "a02a59864d60ca1505b25a58d6a44e27d544abd1ea5696b9c9f93c73f68bdb49",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-024": {
+  "title": "Allen School Admissions for Current UW Students > What should I do if I am not admitted?",
+  "text_sha256": "230b6dd994993a9e531d8e2d9bc8dafc2511ca96aad69c05e39b99478dde3db2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-025": {
+  "title": "Allen School Admissions for Current UW Students > What should I do if I am not admitted?",
+  "text_sha256": "374be97e6070a5ac854026ff0390a198785b43bae9673218d68891df73615e65",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-current-uw-026": {
+  "title": "Allen School Admissions for Current UW Students > Questions?",
+  "text_sha256": "fe83c99c091163cdf2f91f006ed91531479859f6a081776eacb437aef3d836a5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-001": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Direct to Major (First-Year) Admissions",
+  "text_sha256": "a1870fffe774ba93ad2e40db4cfb5512c4ddabea9a190f130823a75e896ffa53",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-002": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Am I a first-year, DTM applicant?",
+  "text_sha256": "b2ac1bf6af6e0b1e7c9eed435ac56370c03c9cbd24d2c16b53878fb5f497e58d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-003": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Key Dates & Deadlines",
+  "text_sha256": "12d0e0a1e9934e02615b66dac1dd55a129ab4f386304ff87bc78da164e52cd2c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-004": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Direct to Major Admissions Timeline",
+  "text_sha256": "c78d85d9cab6c65884fd060897a9582bf5def1c447e65dc31fad2a939032e7b4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-005": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > UW First-Year Application",
+  "text_sha256": "38a0131dd2d6549bb19f6bb2839878ae801bfdec23913fbaec91d176028331cc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-006": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Strengthen Your Application",
+  "text_sha256": "6c97d5dfd994b3c9d8fe30dd0475d015a21aaab8e2fc7134354eac5eb8d88794",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-007": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Second Choice Major",
+  "text_sha256": "f6cbda7699948ac8f0d14ed5f933de64312e05f107303b9dde428ec336d171a2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-008": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Decisions",
+  "text_sha256": "57d7f79a7af7c360081bc8ba10f19a78e0d2b03044eff9231b8cb1a1ae4ec292",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-009": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > DTM Admissions Statistics",
+  "text_sha256": "d794b11a1170bb6135768a0948d2a2c27c7a4448b215b6985917a44af78a8687",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-010": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Past Years\u2019 Admissions Statistics",
+  "text_sha256": "551bfead61cf166c5a8f873542fb4b06c16277c7800611a7ad820c796c91a1f1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-011": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Who can I reach out to for help?",
+  "text_sha256": "9cde7193e3febdf7a3c13026b951e5bffcfddc542071aa4f85bf7c78860defd7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-012": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > What are the benefits of applying for DTM admission?",
+  "text_sha256": "ce7dac358dac90851e0393104be6aefd9fd40c1805cdbfb66e75ad4721685940",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-013": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Is there a minimum GPA to apply for DTM admission?",
+  "text_sha256": "d31a0c612cb327a18dcb2331cc7992f5ad2a7627a86f1342bea2ccf480a9a533",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-014": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Which Allen School Major should I apply for - Computer Science or Computer Engineering?",
+  "text_sha256": "6256f577255966c845e7570a6f7eddf79b8dab9826445dfb4453a78ed769864c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-015": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Do you expect students to have had programming experience in high school?",
+  "text_sha256": "d864c33249c2a5d454d3cb2dabfe3db960a6f3787c993e7725b0e76e369aff3d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-016": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > What classes should I take in high school?",
+  "text_sha256": "422ee5e292962542ea225da6b672123a8b6cee8fc3cd6eaf5c947b5f4927fcbe",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-017": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > I am a Running Start student, how do I know if my class will transfer?",
+  "text_sha256": "a8dec7b43b813aef342084866b3503e588014e36fbd12b7551eb6c6a6a5d25f5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-018": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > What happens if I am admitted to the UW but not the Allen School?",
+  "text_sha256": "2fe5a79dcd1607ec01d82b4753acd998c00f2835fe72944414d035cf7b4063d0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-019": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Can students in the Allen School pursue a double-major, double-degree, or minor?",
+  "text_sha256": "c1b71d6755281b3b330fd78126df7a9958fff8bd53652531e628bc1b275ab4f0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-020": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > What if I am offered DTM admission but decide I would like to pursue a different major?",
+  "text_sha256": "41856626cb3578189c4c9ffcd03dfec746309550027756250aa63b262089e154",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-direct-to-major-021": {
+  "title": "Allen School Direct to Major (First-Year) Admissions > Questions?",
+  "text_sha256": "2717e22771207cafbb2e8e1582e02823334b73ea9be379379a4a4f6f6a85e7ca",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-001": {
+  "title": "Allen School Transfer Admissions > Transfer Admissions",
+  "text_sha256": "bcae2e16b7d09b57870a05d3e361df71472b3d37179adf9f2c7300767eb2f990",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-002": {
+  "title": "Allen School Transfer Admissions > Am I a transfer applicant?",
+  "text_sha256": "70f1e8da5bbc87fa274e7cd649535f6ca1b3d0cd4270e77ae0388f5639ebc2f7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-003": {
+  "title": "Allen School Transfer Admissions > Preparing to Apply",
+  "text_sha256": "2bd896aa5f5dcbe369401404d5f3a3305aa18d0191e927d0717a2c69856e9ba4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-004": {
+  "title": "Allen School Transfer Admissions > Key Dates & Deadlines",
+  "text_sha256": "cbed42ed907f2a7055b38f4d294eb7e8046ce52b1f5caa3eb006c3679f55228b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-005": {
+  "title": "Allen School Transfer Admissions > Spring Admissions",
+  "text_sha256": "8a184d91b07e2de2df762668a19a927bd5dd68756b908f084c23c557ae41d075",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-006": {
+  "title": "Allen School Transfer Admissions > Autumn Admissions",
+  "text_sha256": "8981817c51cfdd9e2255e23a13f8bf3c47948c8085389dbc67ccadb4e0a3ed90",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-007": {
+  "title": "Allen School Transfer Admissions > Step 1: UW Transfer Application",
+  "text_sha256": "201798f4a036ef3b7b127c592c9518ea628383b65c8adc77092ed1847b7779ae",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-008": {
+  "title": "Allen School Transfer Admissions > Step 2: Allen School Departmental Application",
+  "text_sha256": "ddc321305389829bdc4c8806ca4b8ef0d3b2643d242c944d1d862d1cca37bd52",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-009": {
+  "title": "Allen School Transfer Admissions > Minimum Academic Requirements",
+  "text_sha256": "2c1e89a05a0478cf241902d1ee22e196c5c06b53f270fccd8c5e2a8eecf73856",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-010": {
+  "title": "Allen School Transfer Admissions > Determining Course Equivalency",
+  "text_sha256": "b21f9f8bb6bd3f810b70c27163cb1e9abc46c7b9794359a05e4983e7ed268ccb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-011": {
+  "title": "Allen School Transfer Admissions > Determining Course Equivalency",
+  "text_sha256": "b021c6c88b7bd5a088627611892531919350bad598a7329d692b2a0531a17bf6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-012": {
+  "title": "Allen School Transfer Admissions > Prerequisite Exception Requests",
+  "text_sha256": "e0ef3538d431fd9034dc9dab51455ec3449570cce701f3842bfa8f30d60a22db",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-013": {
+  "title": "Allen School Transfer Admissions > Prerequisite Exception Requests",
+  "text_sha256": "72645acdb49e9c08e40718845ac3cdb58cbe100fe8b1ec0dc3c89c37e7488a66",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-014": {
+  "title": "Allen School Transfer Admissions > Strengthen Your Application",
+  "text_sha256": "21b62e2d9c182c899b91fe5d20ee02eddcd6da3ad2c9533e7956d9e5ddc600f2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-015": {
+  "title": "Allen School Transfer Admissions > Holistic Review Considerations",
+  "text_sha256": "ce603dff73e41f36c4f4b9fcb3400833ace24c785c884170187823fe98594259",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-016": {
+  "title": "Allen School Transfer Admissions > Holistic Review Considerations",
+  "text_sha256": "b8f77b812c3dc604caec9cb83f70821e2a866af1e1d86b62a849a53afb5d7204",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-017": {
+  "title": "Allen School Transfer Admissions > Decisions",
+  "text_sha256": "208f6c7566010678928d810c2724f42b1ba740b4d23143722aa6b17b127da5a2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-018": {
+  "title": "Allen School Transfer Admissions > Transfer Admissions Statistics",
+  "text_sha256": "d5214d6b0885ba7e78279e3a3348eafed4e6dd040edd71c3bd09c00c54cda334",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-019": {
+  "title": "Allen School Transfer Admissions > Past Years\u2019 Admissions Statistics",
+  "text_sha256": "9fb83a4bf00e578140af4e08bbb5c41094468b1dd10dae8fb89d73e9746a9e63",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-020": {
+  "title": "Allen School Transfer Admissions > Who can I reach out to for help?",
+  "text_sha256": "58b462d27f421a7e96a5b77cc1df1d92729a9105cdb67debfb3de78d269c63c5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-021": {
+  "title": "Allen School Transfer Admissions > Do I need to complete an associate\u2019s degree before transferring?",
+  "text_sha256": "3e0a5da0159c17db486bc942d6d8ba255d5f935d7c28486ec4068ab275f3e295",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-022": {
+  "title": "Allen School Transfer Admissions > Is there a minimum GPA required to apply for Allen School transfer admissions?",
+  "text_sha256": "6de048ff2342f168b4e7013ed4beeba812e43eae9aae4765ee176143feb48d29",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-023": {
+  "title": "Allen School Transfer Admissions > If I have a prior bachelor\u2019s degree, can I still apply as a transfer applicant?",
+  "text_sha256": "39dc85f571baef8c4b274812ca1b38dfdfbad02e16aac3a139434c2b491b9317",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-024": {
+  "title": "Allen School Transfer Admissions > Do I need to provide transcripts from all colleges or universities I have attended?",
+  "text_sha256": "bc2de3bba64194a8047481717736a29384e1e4cb10ad847ec9dc76c866f4c1f2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-025": {
+  "title": "Allen School Transfer Admissions > Can I use the same personal statement for both the UW transfer application and the Allen School departmental application?",
+  "text_sha256": "9365ef88c76ba41b2915273cdf02b5f8b9340a276921b2d9eb16296fca8013c6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-026": {
+  "title": "Allen School Transfer Admissions > What happens if I attempt to apply without meeting the minimum academic requirements?",
+  "text_sha256": "3da66af7e0685327b87b1b3dd16ba7eb4372aedcbe4b944e41c223e4ef1e91c4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-027": {
+  "title": "Allen School Transfer Admissions > Am I eligible for Allen School transfer admissions if I have been previously denied admission into the Allen School?",
+  "text_sha256": "eaef7cf1a3f4854e1cdf29566bf1689a3a1b0ca95d675cb1b3b5ae5f45fbdcb0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-028": {
+  "title": "Allen School Transfer Admissions > Are transfer students eligible for UW scholarships and financial aid?",
+  "text_sha256": "addc68dcadbd082ad4e9cb45575c71d8f27701f555617e3be2509dd923d84716",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-transfer-029": {
+  "title": "Allen School Transfer Admissions > Questions?",
+  "text_sha256": "8aba9376ef431767f7e86e1e44e037eb92c27a08c6b9669ebe78a54557b93db9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-001": {
+  "title": "Allen School Undergraduate Admissions > Allen School Undergraduate Admissions",
+  "text_sha256": "44e8d2f41de35029f223780a5f1ee48a4ba58fdd990e7e275b3a3e3c111b4362",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-002": {
+  "title": "Allen School Undergraduate Admissions > Why the Allen School?",
+  "text_sha256": "ce2d0a7d38033a22caed813c3ffafadb841126d29c123dab1f320c62f211bb66",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-003": {
+  "title": "Allen School Undergraduate Admissions > Undergraduate Admissions",
+  "text_sha256": "742f2229ff68ddaeb23eb384798aba89de697744ad0dc6b225efe186947b1ab2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-004": {
+  "title": "Allen School Undergraduate Admissions > Direct to Major (First-Year) Admissions",
+  "text_sha256": "d5813012af7e08d76731463c3a097d55a08f4c14a095b48953c84db44d026d58",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-005": {
+  "title": "Allen School Undergraduate Admissions > Transfer Admissions",
+  "text_sha256": "d70ee8350f9622ce60d7687805a7f7d2c23504d8142c964fe7078088308cfc3e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-006": {
+  "title": "Allen School Undergraduate Admissions > Current UW Student Admissions",
+  "text_sha256": "82dad20db91593a89d344e7a355099f1c4ca50740354522ae58a006bfa084b06",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-007": {
+  "title": "Allen School Undergraduate Admissions > Allen School Resources",
+  "text_sha256": "bc4c7fed0df30172d778a33af8afebb0d73e9cc7f8d0646eaf0ab3dbf6f6a28b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-008": {
+  "title": "Allen School Undergraduate Admissions > Student Recruitment Representatives",
+  "text_sha256": "5fd235ecab95862e19a2fab3e44825855d4ebc2f529edcd975b785aeec8f2714",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-009": {
+  "title": "Allen School Undergraduate Admissions > Peer Advisers",
+  "text_sha256": "da4972a33da91e5f086423a4c1e2b174ac9d554fa67237a83e0a42d9436d10ff",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-010": {
+  "title": "Allen School Undergraduate Admissions > University of Washington Resources",
+  "text_sha256": "54ff71de15e2a6aa4ccb2f6337a22410c1bf783e1c9aa870794a50a905dee588",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-011": {
+  "title": "Allen School Undergraduate Admissions > UW Office of Admissions",
+  "text_sha256": "eb23d1313fe1fd50617a9ca97676eb1a03fd40db9ea38f50bd6f8a7aca5efd89",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-012": {
+  "title": "Allen School Undergraduate Admissions > Multicultural Outreach & Recruitment",
+  "text_sha256": "a4980d2201effb08a37cd3d4175d4696cb50f7c536a4881587a03e5fd0b96b7e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-013": {
+  "title": "Allen School Undergraduate Admissions > UW Residency Office",
+  "text_sha256": "67ccdb06d324ad0aefcbe0686421f82ebaf0ff0fa97dfaa0e554dd6a0daa53e8",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-014": {
+  "title": "Allen School Undergraduate Admissions > International Student Services",
+  "text_sha256": "d1790cf23ea8875eb04a7222308299b1c43cb5cfff0639b5f1c324a5ff34a59b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-015": {
+  "title": "Allen School Undergraduate Admissions > Office of Student Financial Aid",
+  "text_sha256": "988310596c661975bce8f52eeea8c3c69fc130b14f16d7909f02dfb770228d22",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-016": {
+  "title": "Allen School Undergraduate Admissions > Other Computing-Related Opportunities",
+  "text_sha256": "62d0b2f6b1a3b9035f841eab45e34ab95df28cab948950732bdcf0e31bb0342f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-017": {
+  "title": "Allen School Undergraduate Admissions > Equal Opportunity & Accessibility",
+  "text_sha256": "b0fe5b1a9f13be153d69bbd0344c0903617155b71f543db7d8dacba45104d2ef",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-admissions-018": {
+  "title": "Allen School Undergraduate Admissions > Statement of Nondiscrimination",
+  "text_sha256": "484e24b00952d879fff9d1e68e392a177f08115581fdbb768a55dddf4786d9c4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-001": {
+  "title": "Allen School Undergraduate Advising > Welcome to Allen School Advising!",
+  "text_sha256": "3b279a2edfdaff78dacc9fe34411180b3d4eb7edcf6fd9a631b94c77120a99a2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-002": {
+  "title": "Allen School Undergraduate Advising > Email an Advisor",
+  "text_sha256": "550593f22890fc0eac645a8bb7485e6ccad3fd95c7b58aae2e6bf44928708e6c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-003": {
+  "title": "Allen School Undergraduate Advising > Appointments & Quick Questions",
+  "text_sha256": "e630f6fdfdfdd518e8e0095e05bf4a86161e7257af57975973f98b068ef3f87c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-004": {
+  "title": "Allen School Undergraduate Advising > 10 minute Quick Questions session:",
+  "text_sha256": "507f7c783d45c484da7b661fca0234d3ccfcd4dc29f60080fd44ca3faae90a70",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-005": {
+  "title": "Allen School Undergraduate Advising > Schedule an appointment to talk about:",
+  "text_sha256": "38dd64a8b9dc96614848ae5c81123551651991c813fc8dab7ad8ed3d34db23f9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-006": {
+  "title": "Allen School Undergraduate Advising > Quick Questions Advising Sessions",
+  "text_sha256": "a7be9a9a3b40d5d7171fd1309b9eb5a245939482dadc3c42241529abc947fb61",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-007": {
+  "title": "Allen School Undergraduate Advising > Scheduled Appointments",
+  "text_sha256": "73c1850a4679f8023c67914666c04794fc1e1ae9b2a45b4ad552c4ad9127d4d0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-008": {
+  "title": "Allen School Undergraduate Advising > Scheduled Appointments",
+  "text_sha256": "83f955f830a122a6a58d474fb67ef473bd21f40473442804734de457155af834",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-009": {
+  "title": "Allen School Undergraduate Advising > Meet with Peer Advising",
+  "text_sha256": "6086e6f93f0fc7b463412d3ff20034d83ff571dab1d3cd93a477eff5343928e9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-010": {
+  "title": "Allen School Undergraduate Advising > Meet with Peer Advising",
+  "text_sha256": "8d31e73b51e733a7293cdb14710aab7817f89a6ea9ed8c6a83ae0cd2a754a200",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-011": {
+  "title": "Allen School Undergraduate Advising > Assigned Advising",
+  "text_sha256": "a6e620a50ebb538304dabaabbf8aa48f08365b1b0630099036cc88d441aaa9e7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-012": {
+  "title": "Allen School Undergraduate Advising > Navigating the Allen School",
+  "text_sha256": "68bcb58a9932de1dc899190e25cad64c87b0cbbe6887b413b3e8d7ba1f80ad47",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-013": {
+  "title": "Allen School Undergraduate Advising > UW General Advising",
+  "text_sha256": "697b5b22bf56bfc97643cc6c7312b80842d91193c61c74fcc9d568d19f49e233",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-014": {
+  "title": "Allen School Undergraduate Advising > Personal Counseling",
+  "text_sha256": "02919317537a2869f69a33196a2d798ec5094a255dba9a9970894d2e71f4749e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-advising-015": {
+  "title": "Allen School Undergraduate Advising > Study Skills/Academic Struggles",
+  "text_sha256": "3752ae9036937fb03f7fd25d3d9d2e13b958667031a6097881f68d12480f5e1d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-001": {
+  "title": "Allen School Capstones > Capstones",
+  "text_sha256": "9309afb35d03a7ec59d637871effa78c6b86028b3fbbab09dcd142bc10d31512",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-002": {
+  "title": "Allen School Capstones > Capstone Goals",
+  "text_sha256": "3f9f1f0af271455095a4d5645c84437f02df86217f42fd78ba64280013e4a76b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-003": {
+  "title": "Allen School Capstones > Capstones 2026-2027",
+  "text_sha256": "1dc53ca342c9edaf83a3fdafc18b2a2a4e1ffe3bb7f8d32d027940799640ab40",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-004": {
+  "title": "Allen School Capstones > Capstones 2026-2027",
+  "text_sha256": "081e0c78dd12122635a55ac1ebb5f9832b918febf82b025346f9900b67ddabcf",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-005": {
+  "title": "Allen School Capstones > Capstones 2026-2027",
+  "text_sha256": "9a4f3fb142467c7db84ce315dfc0ab30f4799474b6a085dff484599ee2834086",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-006": {
+  "title": "Allen School Capstones > Capstones 2026-2027",
+  "text_sha256": "1913b4c29906e906de886b1d99f4d4c836a5ffb205939fa44a87cf3c1fb2dac8",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-capstones-007": {
+  "title": "Allen School Capstones > Capstones 2026-2027",
+  "text_sha256": "abe2347e94b9f9cc0b0e988511b28ecd13bc5351ad11879252ac92e5c94286dc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-001": {
+  "title": "Allen School Computing Specializations > Computing Specializations",
+  "text_sha256": "15c2cf941e3f4878486189d6d03ad097a9d09daa6003404003e273418231550e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-002": {
+  "title": "Allen School Computing Specializations > General Advice",
+  "text_sha256": "9017a7bed9f1855a9a803ca3dc5e06d88b99b654d833d12dfaf364cb3b9e9daa",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-003": {
+  "title": "Allen School Computing Specializations > General Advice",
+  "text_sha256": "250c7a9e012e6e30df4818576508d79f353d53100645b243eeef87397594ba0a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-004": {
+  "title": "Allen School Computing Specializations > Specializations",
+  "text_sha256": "6401b83749675189b8eb74f115bb23ad7a77791682f1224a7ff39225383755f6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-005": {
+  "title": "Allen School Computing Specializations > Databases",
+  "text_sha256": "a2717c9ca5dcb4c98255ed3afa9e58496828b46e4324b6a16c08c9dbb91bfb8d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-006": {
+  "title": "Allen School Computing Specializations > Education",
+  "text_sha256": "b5c440c1bfde06a266f6f85c18e2f454312deb5cdf84da2796f6881aca66b13c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-007": {
+  "title": "Allen School Computing Specializations > Data Mining",
+  "text_sha256": "48e57d127c20353d1c094efc97816bb85a0e7d21bf283cbd7a3c8f3f79d26acd",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-008": {
+  "title": "Allen School Computing Specializations > Hardware Design/Engineering",
+  "text_sha256": "185995787f45bae2e6f144a3cf3d3bb33258131cf9e7df31329ee625c1052de0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-009": {
+  "title": "Allen School Computing Specializations > Embedded Systems",
+  "text_sha256": "b8bac09b635fb837f64e6bce184c534d14150f0485251684910f4de05bd898fd",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-010": {
+  "title": "Allen School Computing Specializations > Embedded Systems",
+  "text_sha256": "0243ed96992b12d8c1073b36ab9cf15b430f1b11320f3f8dde4756fb4d59cecc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-011": {
+  "title": "Allen School Computing Specializations > Graphics, Vision, Games, and Animation",
+  "text_sha256": "9b2e95ee57b133baaf89b1d445e25f8a89839080c762d1368e6f730aaeed6cf1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-012": {
+  "title": "Allen School Computing Specializations > Informations & Communications Technologies for Development (ICTD)",
+  "text_sha256": "b8dc5ccc47ae3b680ccfec29618112be23c3bedda7c5719f062fd8bde232a0a5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-013": {
+  "title": "Allen School Computing Specializations > Informations & Communications Technologies for Development (ICTD)",
+  "text_sha256": "37f3cfd1adaf3ed9fd15d51a99ae9a88a0e9c96062881b9333b8e6f95d1f2a45",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-014": {
+  "title": "Allen School Computing Specializations > Interactions with Biology, Bioengineering, Medicine & Genomics",
+  "text_sha256": "cfe0cfb385c6bcb409ddbb34da80ffa8682cc1b5c544b23b02f26b2698866e66",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-015": {
+  "title": "Allen School Computing Specializations > Interactions with Biology, Bioengineering, Medicine & Genomics",
+  "text_sha256": "d36081398bc2ab565693ab8e267770aa61aadfd7c2efdd14098aa9d07a70de6d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-016": {
+  "title": "Allen School Computing Specializations > Mathematical Foundations",
+  "text_sha256": "11ad883871a863b4aa261dd038f6567a7a72e636ddb456628438bf353ef9c495",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-017": {
+  "title": "Allen School Computing Specializations > Ph.D. in CSE",
+  "text_sha256": "8d7e7015b8f12092af4bed20bd8f81effa9411bf9b55581186c168a955e5f204",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-018": {
+  "title": "Allen School Computing Specializations > Ph.D. in CSE",
+  "text_sha256": "e00e738f7835b006cc2823fca59ea139317c1a9705fde52fc321bdbbde758b7b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-019": {
+  "title": "Allen School Computing Specializations > Ph.D. in CSE",
+  "text_sha256": "2d9930694d0eac077ab8e73418e1420419de46d2c2e25be2a25c50f85c42d9b4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-020": {
+  "title": "Allen School Computing Specializations > Ph.D. in CSE",
+  "text_sha256": "065e64117a4ff0ca14533ecf0ca087379c68fc240a9db51d029e8389db85cb94",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-021": {
+  "title": "Allen School Computing Specializations > Ph.D. in CSE",
+  "text_sha256": "9df0d3ac9287d8a5ea06b246298c1875a604d6891ffee3288dc8393aab29283a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-022": {
+  "title": "Allen School Computing Specializations > Robotics & Control Systems",
+  "text_sha256": "c208b4abf8c98d76afb913a09e3a22991f063af2da5d343418b0cb3fb9228476",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-023": {
+  "title": "Allen School Computing Specializations > Scientific Computing",
+  "text_sha256": "a6308d719a08313e1d262433df267c88a643409efda80e04357993df548aa0c2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-024": {
+  "title": "Allen School Computing Specializations > Security",
+  "text_sha256": "10f13254ce309398cf2d7512712934f360d67ed2a27e2f77e0b4bb43e3baf3b0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-025": {
+  "title": "Allen School Computing Specializations > Systems Development",
+  "text_sha256": "f78f32ca10b5357e5a2623f1cb9307949ad848cdba900f3ac24baf9f2c9d8895",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-026": {
+  "title": "Allen School Computing Specializations > Software Engineering",
+  "text_sha256": "cf4b146cf913890c2ec95f36027bc9570ed628728948a445f3115cc00c028fe6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-027": {
+  "title": "Allen School Computing Specializations > User Interface & Human-Computer Interaction",
+  "text_sha256": "3cb5dd06673df8414f39dc3a3a26fc968092902d5c2d0028e5e36531553754b3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-028": {
+  "title": "Allen School Computing Specializations > User Interface & Human-Computer Interaction",
+  "text_sha256": "5f2c03148ec2354451573cd14f6e33547f3361f8a0a14f093eda012b8fd5291b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-029": {
+  "title": "Allen School Computing Specializations > Web Development",
+  "text_sha256": "ec357d38c6a9a0217282421ff8f5110b291207f23779ff178ebca15704d5ec77",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-030": {
+  "title": "Allen School Computing Specializations > Specializations Listed By Department and Course Number",
+  "text_sha256": "38b5e29a7b215d9e840d51ac9dad5346df72570b9d345284bcef4474e9be7ea9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-031": {
+  "title": "Allen School Computing Specializations > Courses in Computer Science & Engineering",
+  "text_sha256": "c65a174bf591a9ad13e75c64a5ae84e9e80d07057f3fd97ee1f33c42ddc9bf42",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-032": {
+  "title": "Allen School Computing Specializations > Courses in Computer Science & Engineering",
+  "text_sha256": "6ad2c6ba0f17f056812d7159be715b6fbb0c9b97d9b3aaf0a877704ae99688ea",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-033": {
+  "title": "Allen School Computing Specializations > Courses in Electrical Engineering",
+  "text_sha256": "efe0744dd4ae3301ba4a0feeeff401b5b83fd683dfc977ebd1d35243790745da",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-034": {
+  "title": "Allen School Computing Specializations > Courses in Human Centered Design & Engineering",
+  "text_sha256": "1216a7e6a639f488c8f5c6ac4e6ee9e620ba48c6d61a07f5094cf68d9a392ea7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-035": {
+  "title": "Allen School Computing Specializations > Courses in Informatics",
+  "text_sha256": "d2f92c1ed78a128503e3eba5d6b2d256a165b65f9abb34de1547ccd6f9056bfb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-036": {
+  "title": "Allen School Computing Specializations > Courses in Mathematics",
+  "text_sha256": "d0b014b4bb0229565b30c1cae9ca23f4dbdd450fc508da83aa3221c521ceffd1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-037": {
+  "title": "Allen School Computing Specializations > Courses in Medical Education & Biomedical Informatics",
+  "text_sha256": "493b8b14575aadb1069a2a940de654dac86bbe165fe50d1da4a11d13d38b8b4f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-computing-specializations-038": {
+  "title": "Allen School Computing Specializations > Courses in Statistics",
+  "text_sha256": "14261827dbfc33604034b51ca606554261a9ec1a46f2f2f01361e87a6dee0deb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-001": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Continuation Policy",
+  "text_sha256": "eeed472f3a2ce306c333ede1cc25ca9c895adbf234d171c94bf784f96c1da42f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-002": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Enrollment & Grade Requirements",
+  "text_sha256": "39e01f797b16188fdc83e1dc3fe347ffafb97d6da8f54fc29a007c4051e0971d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-003": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Enrollment & Grade Requirements",
+  "text_sha256": "560d0a9d05c0b04f737b0b5c4ad95ec54121057941c5616d89990c784b9bbf18",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-004": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Benchmark Requirements",
+  "text_sha256": "527de93b2c4063e926b80740fbcf5a3df756707b6a940d2278405442e90619b3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-005": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Exceptions",
+  "text_sha256": "40252f7817557ecba834bf958c91267d90a841df417ada8b9126673885d1154f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-006": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Excessive Course Repeats and/or Drops",
+  "text_sha256": "a96ead05f91ebfb2c6375a1143efb2ea0a39874187d94c39c01f4fe399bc8982",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-007": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Quarterly Review of Progress",
+  "text_sha256": "01d50d601761a6613cb746be2cf6993e4483bc70f99262c58f613b2934b90a63",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-008": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Reinstatement",
+  "text_sha256": "db8af100caeee2d8a95a6c3ae82a7bb31843e90acc7fe0bd0dacb7eeba59afc2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-009": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Reinstatement",
+  "text_sha256": "be464076797595d7cb6c4bd23c68d97e4fcf04fd0437837f35327200fe7953d0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-010": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Reinstatement",
+  "text_sha256": "eb6fe23595f4fd345e7c81b7987529930e4b1b0551df85ad427d91f55941dba5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-011": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Course Repeats",
+  "text_sha256": "d89f4638e25259f2c1da4ab43b3056968e97863cf4aa6ec3b3edd95609e440a3",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-012": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Academic Satisfactory Progress Petition",
+  "text_sha256": "323051d7f39e16eeeedc9067515b45884b89f3397c9f089f42e6054354345a10",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-013": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Frequently Asked Questions",
+  "text_sha256": "fcf339247128f9ab6b6e7004690cc7615e9ef94c6adbef56a932347b88d63292",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-014": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Frequently Asked Questions",
+  "text_sha256": "015f72573a8181f56b60bf352ce6b083c3b77a01e7f3fbcfce115163717ca69c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-015": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Frequently Asked Questions",
+  "text_sha256": "4a53e8fdf8698f4cdd03a8dbabe0cb11299aea69cb31f4ea4d2e71f618697370",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-016": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Frequently Asked Questions",
+  "text_sha256": "c1ede5b2db2edb6b69f0efccda605480b09755fa3d4538a834fedba0d79eb727",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-continuation-policy-017": {
+  "title": "Allen School Continuation Policy (Satisfactory Progress) > Frequently Asked Questions",
+  "text_sha256": "2a472c6516e97fafc3fc81ec2615f88f5f22e0ae522cf4793a65e3d1d2b87004",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-001": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE Core Courses",
+  "text_sha256": "c19831b22bf5846afbd72a1302c9efcac9756bfca9a0df838b8af559f06ef3fc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-002": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > List of CSE Core Courses",
+  "text_sha256": "66040959bd5768fc55ddce45bf60c3b50ba660f6f8f31dc5cfbd40f129b2ac20",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-003": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Computer Science Natural Science Requirement",
+  "text_sha256": "108141afdd85e2402e506bb3cffa544716eeaa4fd0f35201550fcdd863f7d9eb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-004": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Computer Engineering Natural Science Requirement",
+  "text_sha256": "dc7b3c83eedf73a90f6c4a0af9d00c033cf2be38856e5232467921d4e060e6d8",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-005": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Biology",
+  "text_sha256": "748feafc7a4481b8e817624ebe2102314821fe7635d1b48f7e27b26a685b35b6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-006": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Chemistry",
+  "text_sha256": "6ff9dd49cacafba946021524bc7942debc219965bfd1bed95a4022cc3045bcaf",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-007": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Physics",
+  "text_sha256": "a6bca003fc6bfca614f468494f99e9d6d81ee85f6459cba2adfd3951fb260292",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-008": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Earth & Space Sciences",
+  "text_sha256": "47a995e332a8349f8801349a6106c23ba38819fe0b312f0189f68e66439b1e41",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-009": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Astronomy",
+  "text_sha256": "4f5a3abf6fe12adf9b37120d165b46eb1dad3f5bfdaedf22643e21110baaae3b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-010": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Atmospheric Science",
+  "text_sha256": "97f5ecf67bf90b5e41a21d20b8481d631a64d59adabb1b1ad554417c419b6e22",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-011": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE Senior Electives Courses",
+  "text_sha256": "caf3e5145d38104283a78c8e40d08d43c46ec4d5c0ee87be281e1992fa8e54d0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-012": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE",
+  "text_sha256": "d7d1dc2975fbef861531057068d4b276b76ccd3106ec536760fafd27366d5ba4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-013": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > AMATH",
+  "text_sha256": "a8d8354c637d4c6e6551d2f4e2e8f47ee8a8be7c06f47d61530cbc2a784a0bce",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-014": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > BIOEN",
+  "text_sha256": "f6c9d91903d69e97ba78199c99d9c1537625d69f94965d19eb0cc07ee02b4f53",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-015": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > DXARTS/MUSIC",
+  "text_sha256": "2157c7f6a2c4e6ace8fe281ee46683af3b34105db4cf5905692553989df6cb5f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-016": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > EE",
+  "text_sha256": "f7181aaa119cca8b3ab7106e57b6c5992ff5783e01b2be15c258913d8b508dcc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-017": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > ENGR",
+  "text_sha256": "587246112984fbe8e4bfc4e82b529ef0f02b581105df1dc5357024830c425457",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-018": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > ENTRE",
+  "text_sha256": "008a786a0b75601053b9b0ca79988207dc631ae934157aaa641f8304709303be",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-019": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > GEOG",
+  "text_sha256": "25694d5f2f03b26187583e5dd5edc5a00f97684c6040fc0a715257406711dde5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-020": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > INFO",
+  "text_sha256": "c8eb9377ff4fff6a147435ba4bcd836cf8ba709bd3a3153be2173852e9067690",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-021": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > LING",
+  "text_sha256": "5c4caa692a5bad2a51b1ddbd781e4e0ef5dae34d116e9c7bef6945a3f8707a0c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-022": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > MATH",
+  "text_sha256": "8df671ef2e3e176acc6f385664ebcc3a2a399479633e1d9b379ffa18df78effb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-023": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > MUSIC",
+  "text_sha256": "3886ed07057d80a1b84224cc4d894973436850d65a5e97e1bb924612779ae0ba",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-024": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > STAT",
+  "text_sha256": "df0be80c8ab06b1583ff5adda85a5011450188c0c7d9fc761888db7af563aa94",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-025": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > STAT/MATH",
+  "text_sha256": "0072a534d55bea4028266e6e96df9c49529ab77133e9076d8fc495e3f7ebf10e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-026": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Full list of CE Systems Electives",
+  "text_sha256": "744ef3bbfd6f785d1a5638e3f422bf577b3f534d0a091cb9ebf7668e855ad6bb",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-027": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Special Topics Courses",
+  "text_sha256": "e97012e8a86a1fec4038b522b5b323b384278ebe7fd791f67e88b28be2d2498d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-028": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 490- Special Topics",
+  "text_sha256": "b6a00761d8fadddfc503a0b29c0fb74d44ad2ecbf7526b702337f943f78303ca",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-029": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 492- Seminars",
+  "text_sha256": "0bbc6dab41c886ef200d1333b2abf7fc2425a2e0121eaf2fca8266ab5fdb1a35",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-030": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "b6adb9dce8b854545ca82b25cf0339a75204af2d6d37a8df2f01ee6fa36dc667",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-031": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 490- Special Topics",
+  "text_sha256": "c310b46b67a3023b1b829cc0e2dca7685102ea8e44fe91d45accb89db5c96d1b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-032": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 492- Seminars",
+  "text_sha256": "e31b24c7984935e1e870948c9ecfb24461c05695d56479f47037de34df69af91",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-033": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 492- Seminars",
+  "text_sha256": "b8630c06e3a3ee874d32a871f99f486e671041caaf3c7cf062839372edd7c7d7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-034": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 492- Seminars",
+  "text_sha256": "90f838f13d088131902e4724dc1ee052fe9c1eb229c2e35222588ed91f2e5d3d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-035": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "57aa6130aa32878489bb295a7fdd1044e23f2c2919ddafb9f5a7819346e85dce",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-036": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "da519b89f16355c802fbf3335923b2fbd78bf46700771d7d35d2ad9124459312",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-037": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 492- Seminars",
+  "text_sha256": "bf6ef43bce9b1ac6d5557e6041461539880c179c3fc252df5ce9f8dc3a25b1d6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-038": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "8ff5f24b8c56301949f6d1ecfddf90b813db6f9b5942615b63b244da1804a5b2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-039": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "e315c083ecdc1e2f8746fbc925a43204ba0b7e6959f26495d4bbeaada46738a7",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-040": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > CSE 493- Advanced Special Topics in CSE",
+  "text_sha256": "abf3ae6cf8fcd731a13c7b6ff4bf725151020b60b7aa1621f6ba567aa6ab1723",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-041": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Allen School Courses",
+  "text_sha256": "8fc2b14ecf638e671d1d0f2253ab880afcf974ba51d3d5f928f20b1451a1a85d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-042": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Non-CSE Courses",
+  "text_sha256": "674c237774a61b25a5429ab5ddc425bfde18f5cc72dec4889fd480ba3695a0b0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-course-lists-043": {
+  "title": "Allen School Course Lists (CSE core, science, senior electives) > Time Schedules",
+  "text_sha256": "2b5cfadf367e156bdee961e6f43eb006d33d4e83d9bcf7702a142c890e34a22c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-001": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Degree Overview",
+  "text_sha256": "5676e997699abaf44aa9ae5aaf6c2cc1d6350f2f0b37abbf9f1587531c713b3e",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-002": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > General Advice",
+  "text_sha256": "38a89b1bc2cf341985901ea5dd086c1267c4d211ff4771142e4afd4dcbe147df",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-003": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > General Advice",
+  "text_sha256": "1d211fc68554eb9b1eb0f7e51575733fcb26cf62b9d2cffb98204f4316f9b994",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-004": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > CSE Pre-majors",
+  "text_sha256": "2069a1347a2750f2a10c303c2f1e1bf80d6ecc015bf206c36a264b2f05c06e32",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-005": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > New CSE Majors",
+  "text_sha256": "be74f7b2584e07f7e52547b34825b5a6ff0e90d6fd8b195ef94e3c7cb8bab5a5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-006": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > New CSE Majors",
+  "text_sha256": "c43df96010c9e5f47aeefe7fc2e1e64699550a24183682694e68a1aef033a03d",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-007": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > CSE Majors",
+  "text_sha256": "3812f66259631a1249c0101182805963773f5c3b0e587ea9a20f50065f7c919a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-008": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Degree Requirements",
+  "text_sha256": "0ac2f9c8b2a4fcc02288f4912bce06ae029489c57e69b15505f1a8b4756e61c1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-009": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Double Majors",
+  "text_sha256": "9983c8257268e9b7438e4fcbb5795d0c7ad7aa963e628014906e9232c17350ce",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-010": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Degree Requirements Petition",
+  "text_sha256": "bb26f7a87dcb6aaa6dadd32e5ecb359aa8485c60674ba4b2291ccecc9040ace4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-011": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Degree Requirements Petition",
+  "text_sha256": "339e245d470726c47e409bed50c7cbdf891138690c89e7b1d063813e7fd95fa6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-012": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Degree Requirements Petition",
+  "text_sha256": "a9bd5c93cde94390d303123a0c098d5215d27db766c61318d7c57c7133245c4a",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-013": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Academic Satisfactory Progress Petition",
+  "text_sha256": "fe74df858a883c2b1a1b356fed4a25a31b57c7504bc46ea19bade2ba837923f4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-014": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Applying for Undergraduate Graduation",
+  "text_sha256": "0026255c9cb28e465f134c1e339113a7901ec0dc181a1b1a9d31d02e7e25583b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-015": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Applying for Undergraduate Graduation",
+  "text_sha256": "75aa0afca40b48347fc7d725fa0a7a36637edc4fbf0dad0a7b42a66d0f740dab",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-016": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > CSE 300-Level Courses & their Prerequisites",
+  "text_sha256": "28170040f5ff4c33e702c63c2a7a26402f8cb630ec33161704b73691e59df0a2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-017": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Data Science Option",
+  "text_sha256": "e225ed4b6f467bf16c348766ce4688ce8d8be09881eed17a9ef6c2e3d257565c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-018": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Curriculum",
+  "text_sha256": "418b0c3cdcb8c0ceafe70d22dadaab8b7717462bd732789c69e34ed015c8a043",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-019": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > CSE Honors",
+  "text_sha256": "1802f20ef65412e6cf1568b05bea3253d6fa87bb7b3b406a15968789193e1058",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-020": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Declaring CSE Honors",
+  "text_sha256": "507a085c63c3ab73de8d488a671cfda27f6f10046eb10d7eed5b6b4bd3bb1808",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-021": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Requirements to Graduate with CSE Honors",
+  "text_sha256": "5f355518659d35f62096ba395a87a282f7f30adec2c69c346ad89f436d5732e5",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-022": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Requirements to Graduate with CSE Honors",
+  "text_sha256": "b6fe99e5b8b72013269474c7c3d4e8576a902f782a6874c9315f53d900a99609",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-degree-requirements-023": {
+  "title": "Allen School CS B.S. Degree Planning and Requirements > Prior Years\u2019 Degree Requirements",
+  "text_sha256": "2c3a611399cbb538b6ab912afa7d74aafce8dbf69db5bbd767afed3b4facd2de",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-policy-procedures-001": {
+  "title": "Allen School Undergraduate Policy and Procedures > Policy & Procedures",
+  "text_sha256": "f17956f2454ed1c446f321288102a4d6dbb3c0bdae3f1998545cf6904bfd5e88",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-policy-procedures-002": {
+  "title": "Allen School Undergraduate Policy and Procedures > Satisfactory Progress Policy",
+  "text_sha256": "819ab98d85d670725ef63e4d0428bf61356f5327e1b76b559f768bdf5e125921",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-policy-procedures-003": {
+  "title": "Allen School Undergraduate Policy and Procedures > CSE Honors",
+  "text_sha256": "bfd936b56fbbca33b7747e5f2d00fc5fed11e81c57ea9b3483d4b37effb61fa2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-policy-procedures-004": {
+  "title": "Allen School Undergraduate Policy and Procedures > Applying for Graduation",
+  "text_sha256": "99d9bf9923c13540225d5e930038014fe2ce5cba225ca26d3403e95bed498a80",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-policy-procedures-005": {
+  "title": "Allen School Undergraduate Policy and Procedures > School-Wide Policies",
+  "text_sha256": "04a86bb49ca0bcf56ddffdbf1724baa0ec66ef36a95f547964c452003a220048",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-001": {
+  "title": "Allen School Schoolwide Policies > Schoolwide Policies",
+  "text_sha256": "b3ed55d881426f1bcbad09bd8605cb4647512ea60da1eb7d2c5a66b7c217536f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-002": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "83aab69bbd15ec16e25c198620290586ba06f70af49a37dc2579fa0ef235798c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-003": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "d62b7b2eba6e072de46431ac17deaaff3fc3ee272b7a4fbc39aec77fb9a75347",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-004": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "175368dfb3dd88e808e74c929f6d4ed3659577d5dd2e34968904f6fc189b0b72",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-005": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "6cad7234c5928473eeebdd36ca10f5d02b60f46bad07ba8bdee26f91eb18ade1",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-006": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "8225341f518adec166d6e4c970fce10e7109345de1d3cd6d272161df3a32a6e4",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-007": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "1cad2fe8fce1dc0cd30a7be465f6baa1fed20c8b222550f18a6264be92b29323",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-008": {
+  "title": "Allen School Schoolwide Policies > Academic Misconduct",
+  "text_sha256": "7ad52ea9a4be94721659bac195b86854f9cbe9759dafa7d822cac6af92be56a9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-009": {
+  "title": "Allen School Schoolwide Policies > Student Privacy",
+  "text_sha256": "70bc2a45779e90230c9cb7efc3f614ca861fb0f68e8be08a742caf772a021d6b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-010": {
+  "title": "Allen School Schoolwide Policies > Discrimination, Harassment & Sexual Misconduct Policy",
+  "text_sha256": "f99389c001f58a45b306036a602c0f0b587bbe9d9b5c13454ce07e9fdeb3215b",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-011": {
+  "title": "Allen School Schoolwide Policies > Discrimination, Harassment & Sexual Misconduct Policy",
+  "text_sha256": "cf90bafcca1c755cb3bab50d66ef98a0fcf89f7df4d1a6254efa7a72bf896fcc",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-012": {
+  "title": "Allen School Schoolwide Policies > Discrimination, Harassment & Sexual Misconduct Policy",
+  "text_sha256": "4773bb17a6593a0173d519cbf72454be4e9b930004f9010eb5a837fe391ba668",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-013": {
+  "title": "Allen School Schoolwide Policies > Table of Contents",
+  "text_sha256": "2acf561a3d0e648893777351546bd060da2cc651327ea0250dc8c1f57816b200",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-014": {
+  "title": "Allen School Schoolwide Policies > About this Code of Conduct",
+  "text_sha256": "0adda1a893cf7dcf501bdb6e525690c3f33620228d9f8ed265965adc730bcc4f",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-015": {
+  "title": "Allen School Schoolwide Policies > Allen School Conflict Management Process",
+  "text_sha256": "05029748ce1241ceb862447a1856bfff89d017e23b6b8dbbf634ad9771383509",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-016": {
+  "title": "Allen School Schoolwide Policies > Guidelines for Use of Artificial Intelligence in Research",
+  "text_sha256": "40704e5ddab85a59a5c7779730a8df356e5e08e49b76bbcf7a38b1ba1c7a01f9",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-017": {
+  "title": "Allen School Schoolwide Policies > Originality and Accuracy",
+  "text_sha256": "ee0a096ef41b2aad31d709cb77ef93e1957d7a761d5745bb8e9f74a1dbcae547",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-018": {
+  "title": "Allen School Schoolwide Policies > Data Privacy and Intellectual Property",
+  "text_sha256": "186380ddef313e59ce6ad4b8f9803b85c4d9c79736e08941a6fd3e4da68fdd49",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-019": {
+  "title": "Allen School Schoolwide Policies > Peer Review",
+  "text_sha256": "a6034925e251d808255555568de52e86787846c71a06b230b39b8dc9ab28e3c0",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-020": {
+  "title": "Allen School Schoolwide Policies > Transparency and Disclosure",
+  "text_sha256": "fbae8777275a14602a2415d9a7a2714f6a9672cf028febce5a47ba51eb6c9d62",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-021": {
+  "title": "Allen School Schoolwide Policies > Student-Advisor Communication",
+  "text_sha256": "1461996d06a367808f4fa3cf024f89e383e28272a2657ae19c970490821f6dff",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-022": {
+  "title": "Allen School Schoolwide Policies > Scholarly Responsibility",
+  "text_sha256": "fc8f6326a5d380d408f11b15381a6bdb3fd66ecaf4c2b74245800c8f76a12b74",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "allen-schoolwide-policies-023": {
+  "title": "Allen School Schoolwide Policies > References",
+  "text_sha256": "49e00169db0014d5c998f196e3dc460e811381b929db55a67db8edd2a39925f6",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-001": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Computer Science",
+  "text_sha256": "549c6c4fb8e0e90d98c4d3c16231a60466271baec8489efbe01b181c24a6bb5c",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-002": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Computer Science",
+  "text_sha256": "9bf13878d1749a3d05323e70e2c37237f2731bbf8941ce61d2d614b0050eeaa2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-003": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Program of Study: Major: Computer Science",
+  "text_sha256": "f68c22ab4f889782104b978dd442abd1046da29a265ea0e5c494d6842377c6a2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-004": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Program of Study: Major: Computer Science",
+  "text_sha256": "35ba9cb833db6606facc6be4e2fe1719cc99996f7aaa95b548cc2b04a613e030",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-005": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Program of Study: Major: Computer Science",
+  "text_sha256": "11aee6eeab3b108e6e2e457865914b502aa3ef38bf76bf9600763bb41d76ceee",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-006": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Bachelor of Science degree with a major in Computer Science",
+  "text_sha256": "e6b6975237414aa43cfc66e524c3ddee83ee4653cb609897ddb878dd8742a391",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-007": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Bachelor of Science degree with a major in Computer Science: Data Science",
+  "text_sha256": "6f5cfe1f273982bf96beaf0a4c058a4a03b67e17706e505975f0a958b6a2faa2",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-008": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Bachelor of Science degree with a major in Computer Science: Data Science",
+  "text_sha256": "02880f9f4dc59a350de8ae01f54807e5807d8c9cf3e1b923c0a0e64790fe4539",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-catalog-computer-science-009": {
+  "title": "UW General Catalog Computer Science (B.S.) Program > Bachelor of Science degree with a major in Computer Science: Data Science",
+  "text_sha256": "d705b589d02476081a08085551075334f77e6cfb9e7fa7018449a96f627dc630",
+  "degrees": [
+   "cs"
+  ]
+ },
+ "uw-gen-ed-001": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > College of Arts and Sciences",
+  "text_sha256": "9ce7d5b3d670deb5657e5768b009cbc1bbfb08cf34f2920a7d9792cea7b10bd2",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-002": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Graduation Requirements",
+  "text_sha256": "fc4d91fac38ffd1e437ebaf3cd7750da8ac2c6d3a4efafd33f6da40acf920446",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-003": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Language Skills",
+  "text_sha256": "703b7612a61b8705780106fcaa90a5b7ccba90b6a220d544fa40a850a4631e2c",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-004": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Reasoning and Writing in Context",
+  "text_sha256": "70edffb91ccad8c8443bbafed1aaf9605e55191a5161278fa22a9eb7c7d8eacf",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-005": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Areas of Inquiry",
+  "text_sha256": "c4ae70ac47d1445f88540f306fd20607acb6364493d259dcf6bac4acc9387f5f",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-006": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Diversity",
+  "text_sha256": "869aabf7fee3f37314b42138a4d2089bb2aaeff691763a33ff9638ea4215ca4c",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-007": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Course Designators",
+  "text_sha256": "228d1a8481107f637bf9d831aeab4eaf39cf4e8e743b85a46c195967ab93eb6a",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-008": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Major",
+  "text_sha256": "a209dad5f4f61dfd85929525f7a57cfe59b4d0b0722afedcbc2c10a962a94404",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-009": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Minor",
+  "text_sha256": "1d9b5ffc83c1774871de7cfb46c66a4d66be9bf38f30587a04856b9c3ef0cda2",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-010": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Credits Required Outside Major Department",
+  "text_sha256": "85b5c5b4603c5a2481d9079c045a13bce19708a3b5e46854d58b88a3d4c88ca3",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-011": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > GPA Required for Graduation",
+  "text_sha256": "48179dd750a358960aafbe752d1886162ce8872e45d39a5dce4010fcdcf74861",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-012": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Applying for Graduation",
+  "text_sha256": "e07ff8d8d3cca07f5d37513ee8cd4b4e38267d51b6b37d14b5e8d4b83fcd97a3",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-013": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Limits on Physical Education Courses Allowed Toward Graduation",
+  "text_sha256": "fc602afeaf5dc0ae3dcb372e4744f7e240ff459f90dbe4e94c68be0b8d119da2",
+  "degrees": [
+   "all"
+  ]
+ },
+ "uw-gen-ed-014": {
+  "title": "UW College of Arts and Sciences Graduation Requirements (General Education) > Graduate Study",
+  "text_sha256": "048cb77d408ab501e1671a2c8211308f08c147eee9a9d947e399a5e0ba90c7eb",
+  "degrees": [
+   "all"
+  ]
+ }
+}

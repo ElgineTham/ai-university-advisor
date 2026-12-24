@@ -35,6 +35,9 @@ def test_ac1_read_catalog_equals_old_file_exactly():
     # specs/planner-major-rules.md AC-21 added `overlaps`; everything else is the old data.
     for course in data["courses"].values():
         course.pop("overlaps", None)
+    # specs/major-choice.md section 1 adds these to `degree`.
+    for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
+        data["degree"].pop(key)
     text = json.dumps(data, ensure_ascii=False)
     assert hashlib.sha256(text.encode("utf-8")).hexdigest() == OLD_SHA256
 

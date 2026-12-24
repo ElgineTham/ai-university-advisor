@@ -2,7 +2,7 @@
 title: UW College of Arts and Sciences Graduation Requirements (General Education)
 source: https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html
 retrieved: 2026-12-20
-degrees: all
+degrees: cs
 ---
 # College of Arts and Sciences
 

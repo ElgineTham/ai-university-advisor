@@ -2,7 +2,9 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import App from "../src/App";
-import { BASE, DETAILS_311, MINI_COURSES, PLAN_A, PROGRAMMING, feasible } from "./fixtures";
+import {
+  BASE, CS_MAJOR, DETAILS_311, HCDE_MAJOR, MINI_COURSES, PLAN_A, PROGRAMMING, feasible,
+} from "./fixtures";
 import { tracking } from "./tracking";
 
 export type User = ReturnType<typeof userEvent.setup>;
@@ -25,7 +27,10 @@ export interface ApiOpts {
   courses?: unknown[] | "http500" | "reject";
   plan?: (body: any, callIndex: number) => Response | Promise<Response>;
   details?: (id: string) => Response | Promise<Response>;
-  startingPoints?: unknown[] | "http500" | "reject";
+  /** The CS major's `starting_points` in the default GET /majors body. */
+  startingPoints?: unknown[];
+  /** GET /majors: the list of majors, a failure, or a response per call. */
+  majors?: unknown[] | "http500" | "reject" | ((callIndex: number) => Response | Promise<Response>);
   /** Answers POST /ask/stream (specs/orchestrator.md): see okStream, errorStream, liveStream. */
   ask?: (body: any, callIndex: number, init: RequestInit) => Response | Promise<Response>;
 }
@@ -107,6 +112,8 @@ export function mockApi(opts: ApiOpts = {}) {
   let planCalls = 0;
   let askCalls = 0;
   let coursesSettled = false;
+  let majorsCalls = 0;
+  let majorsSettled = false;
   const fn = vi.fn(async (input: any, init?: any) => {
     const url = typeof input === "string" ? input : (input?.url ?? String(input));
     const method = String(init?.method ?? "GET").toUpperCase();
@@ -120,11 +127,20 @@ export function mockApi(opts: ApiOpts = {}) {
         coursesSettled = true;
       }
     }
-    if (method === "GET" && url === `${BASE}/starting-points`) {
-      const s = opts.startingPoints ?? [PROGRAMMING];
-      if (s === "reject") throw new TypeError("Failed to fetch");
-      if (s === "http500") return jsonResponse(500, { error: "boom", message: "boom" });
-      return okJson({ starting_points: s });
+    if (method === "GET" && url === `${BASE}/majors`) {
+      const idx = majorsCalls++;
+      try {
+        const m = opts.majors ?? [
+          { ...CS_MAJOR, starting_points: opts.startingPoints ?? [PROGRAMMING] },
+          HCDE_MAJOR,
+        ];
+        if (typeof m === "function") return await m(idx);
+        if (m === "reject") throw new TypeError("Failed to fetch");
+        if (m === "http500") return jsonResponse(500, { error: "boom", message: "boom" });
+        return okJson({ majors: m });
+      } finally {
+        majorsSettled = true;
+      }
     }
     if (method === "GET" && url.startsWith(`${BASE}/courses/`)) {
       const id = decodeURIComponent(url.slice(`${BASE}/courses/`.length));
@@ -147,7 +163,8 @@ export function mockApi(opts: ApiOpts = {}) {
   const isPost = (c: any[]) => String(c[1]?.method ?? "GET").toUpperCase() === "POST";
   return {
     fn,
-    isCoursesSettled: () => coursesSettled,
+    /** Both page-load requests, /courses and /majors, have been answered. */
+    isCoursesSettled: () => coursesSettled && majorsSettled,
     urls: () => fn.mock.calls.map((c: any[]) => String(c[0])),
     posts: () => fn.mock.calls.filter(isPost) as any[][],
     bodies: () => fn.mock.calls.filter(isPost).map((c: any[]) => JSON.parse(c[1].body)),

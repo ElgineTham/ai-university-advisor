@@ -48,7 +48,7 @@ describe("AC-08 credits from elsewhere", () => {
     const { api, user } = await setupApp();
     await submit(user);
     expect(Object.keys(api.bodies()[0]).sort()).toEqual(
-      ["completed", "graduate_by", "include_summer", "max_credits", "start", "starting_points"].sort(),
+      ["completed", "graduate_by", "include_summer", "major", "max_credits", "start", "starting_points"].sort(),
     );
     expect("completed_credits" in api.bodies()[0]).toBe(false);
   });

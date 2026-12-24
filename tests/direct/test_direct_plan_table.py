@@ -21,7 +21,9 @@ def mk_plan(*quarters, total=0):
 
 def test_contract_signature():
     mod = importlib.import_module("advisor.plan_table")
-    assert list(inspect.signature(mod.plan_table).parameters) == ["plan", "n"]
+    params = inspect.signature(mod.plan_table).parameters
+    assert list(params) == ["plan", "n", "names"]  # names: specs/major-choice.md, section 3
+    assert params["names"].default is None
 
 
 def test_ac1_exact_rows_for_the_spec_example():

@@ -11,8 +11,9 @@ from typing import Iterator
 
 import anthropic
 
-from advisor.agent import AGENT_SYSTEM_PROMPT, Source, ToolCall, _execute
+from advisor.agent import Source, ToolCall, _agent_prompt, _execute
 from advisor.knowledge.errors import LLMError, LLMNotConfigured
+from advisor.majors import _CS
 
 __all__ = ["AdvisorAgent", "Findings", "ADVISOR_PROMPT"]
 
@@ -20,11 +21,21 @@ _DEFAULT_MODEL = "claude-sonnet-5-6"
 _STAGES = {"make_plan": "plan", "get_course": "course",
            "get_unlocks": "course", "search_knowledge": "search"}
 
-ADVISOR_PROMPT = AGENT_SYSTEM_PROMPT + "\n\n" + (
-    "In this step you only gather information; another agent writes the reply. "
-    "Call every tool needed for a complete answer, following the rules above. "
-    "When you have everything, reply with the single word DONE. Never write "
-    "the answer itself.")
+def _advisor_prompt(major) -> str:
+    return _agent_prompt(major) + "\n\n" + (
+        "In this step you only gather information; another agent writes the "
+        "reply. Call every tool needed for a complete answer, following the "
+        "rules above. When you have everything, reply with the single word "
+        "DONE. Never write the answer itself.")
+
+
+def _description(major) -> str:
+    return (f"UW {major.short} advising: course facts, prerequisites and what "
+            "a course unlocks, degree plans, degree requirements, policies and "
+            "applying to the major.")
+
+
+ADVISOR_PROMPT = _advisor_prompt(_CS)
 
 
 @dataclass(frozen=True)
@@ -47,9 +58,7 @@ def _question(tool_calls: list[ToolCall]) -> str | None:
 
 class AdvisorAgent:
     name = "advisor"
-    description = ("UW CS advising: course facts, prerequisites and what a "
-                   "course unlocks, degree plans, degree requirements, "
-                   "policies and applying to the major.")
+    description = _description(_CS)
 
     def __init__(self, toolbox, client=None, model=None, max_tokens=4096,
                  max_steps=5):
@@ -58,6 +67,9 @@ class AdvisorAgent:
                 raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
             client = anthropic.Anthropic()
         self._toolbox = toolbox
+        major = getattr(toolbox, "major", _CS)
+        self._system = _advisor_prompt(major)
+        self.description = _description(major)
         self._client = client
         self._model = (model or os.environ.get("ADVISOR_AGENT_MODEL")
                        or _DEFAULT_MODEL)
@@ -73,7 +85,7 @@ class AdvisorAgent:
             return self._client.messages.create(
                 model=self._model,
                 max_tokens=self._max_tokens,
-                system=ADVISOR_PROMPT,
+                system=self._system,
                 tools=self._toolbox.schemas(),
                 messages=messages,
                 output_config={"effort": "low"},

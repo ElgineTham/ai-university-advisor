@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { planToCsv } from "../src/csv";
-import { PLAN_A } from "./fixtures";
+import { planToCsv as toCsv } from "../src/csv";
+import { CS_AREAS, PLAN_A } from "./fixtures";
+
+// The names come from the major's `areas` (specs/major-choice.md, section 5).
+const planToCsv = (p: any) => toCsv(p, CS_AREAS);
 
 const HEADER = "Quarter,Courses,Gen-ed and electives,Credits";
 

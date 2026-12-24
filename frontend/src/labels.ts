@@ -1,3 +1,5 @@
+import type { Area } from "./types";
+
 export const TERM_NAMES: Record<string, string> = {
   AU: "Autumn",
   WI: "Winter",
@@ -7,23 +9,27 @@ export const TERM_NAMES: Record<string, string> = {
 
 export const QUARTER_CODES = ["AU", "WI", "SP", "SU"] as const;
 
-export const SLOT_NAMES: Record<string, string> = {
-  C: "English Composition",
-  RSN: "Reasoning",
-  W: "Additional Writing",
-  "A&H": "Arts and Humanities",
-  SSc: "Social Sciences",
-  NSc: "Natural Sciences",
-  AoI: "Areas of Inquiry (any of A&H, SSc, NSc)",
-  DIV: "Diversity",
-  ELECTIVE: "Free elective",
-};
-
 /** Gen-ed areas a student can enter credit for, in display order. */
 export const AREA_CODES = ["C", "RSN", "W", "A&H", "SSc", "NSc", "AoI", "DIV"] as const;
 export type AreaCode = (typeof AREA_CODES)[number];
 
-export function slotName(code: string): string {
+/** Names for codes the major has no name for. */
+const SLOT_NAMES: Record<string, string> = {
+  C: "English Composition",
+  RSN: "Reasoning",
+  W: "Writing",
+  "A&H": "Arts and Humanities",
+  SSc: "Social Sciences",
+  NSc: "Natural Sciences",
+  AoI: "Areas of Inquiry",
+  DIV: "Diversity",
+  ELECTIVE: "Free elective",
+};
+
+/** The major's name for a gen-ed code, else the usual one. An unknown code is returned unchanged. */
+export function slotName(code: string, areas: Area[]): string {
+  const area = areas.find((a) => a.code === code);
+  if (area) return area.name;
   return Object.prototype.hasOwnProperty.call(SLOT_NAMES, code) ? SLOT_NAMES[code] : code;
 }
 

@@ -39,7 +39,9 @@ def assert_err(r, status, code):
 def test_ac01_health(mini):
     r = mini.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "degree_name": "Mini CS", "course_count": 8}
+    # specs/major-choice.md: /health also lists the major ids.
+    assert r.json() == {"status": "ok", "degree_name": "Mini CS", "course_count": 8,
+                        "majors": ["cs"]}
 
 
 def test_ac02_courses_list(mini):

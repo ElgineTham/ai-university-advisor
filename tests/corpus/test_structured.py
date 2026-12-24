@@ -164,7 +164,7 @@ def test_ac6_gen_ed_chunk():
                       "- Natural Sciences (NSc): 20 credits\n"
                       "- Areas of Inquiry (any of A&H, SSc, NSc) (AoI): 15 credits\n"
                       "Total credits to graduate: 180")
-    assert g.degrees == ("all",)
+    assert g.degrees == ("cs",)  # specs/major-choice.md: the credits differ per major
     assert g.type == "gen_ed"
     assert g.course_id is None
     assert g.title == "UW general education requirements"

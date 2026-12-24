@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from advisor.catalog_files import read_catalog
+from advisor.majors import load_major
 from advisor.planner import CatalogError
 
 from .chunks import chunk_document, load_sources, make_structured_chunks
@@ -89,6 +90,20 @@ def _used_courses(catalog: dict) -> dict:
     return {cid: c for cid, c in courses.items() if cid in used}
 
 
+def _sibling_ids(paths: list) -> set:
+    """The ids of the degree files that are in the same folders as `paths`."""
+    ids = set()
+    for folder in {Path(p).resolve().parent for p in paths}:
+        for f in folder.glob("*.json"):
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+                if isinstance(data["degree"].get("id"), str):
+                    ids.add(data["degree"]["id"])
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                continue  # not a degree file
+    return ids
+
+
 def build_index(
     catalog_path,
     descriptions_path,
@@ -98,13 +113,31 @@ def build_index(
     embed=None,
     embedder_name=None,
 ) -> IngestReport:
-    catalog = _load_catalog(catalog_path)
-    if not isinstance(catalog, dict):
-        raise SourceError(f"{Path(catalog_path).name}: catalog must be a JSON object")
+    paths = ([catalog_path] if isinstance(catalog_path, (str, os.PathLike))
+             else list(catalog_path))
+    if not paths:
+        raise SourceError("no catalog files")
+    catalogs, majors = [], []
+    for path in paths:
+        catalog = _load_catalog(path)
+        if not isinstance(catalog, dict):
+            raise SourceError(f"{Path(path).name}: catalog must be a JSON object")
+        try:
+            major = load_major(catalog).id
+        except CatalogError as e:
+            raise SourceError(f"{Path(path).name}: {e}") from e
+        if major in majors:
+            raise SourceError(f"two catalog files have the id {major!r}")
+        catalogs.append(catalog)
+        majors.append(major)
     descriptions = _load_descriptions(descriptions_path)
-    catalog = {**catalog, "courses": _used_courses(catalog)}
-    structured = make_structured_chunks(catalog, descriptions)
-    docs = load_sources(sources_dir)
+    structured = []
+    for catalog in catalogs:
+        structured += make_structured_chunks(
+            {**catalog, "courses": _used_courses(catalog)}, descriptions)
+    # A page may name a major that isn't loaded; such a page alone is left out.
+    docs = load_sources(sources_dir, _sibling_ids(paths) | set(majors))
+    docs = [d for d in docs if not {"all", *majors}.isdisjoint(d.degrees)]
     prose = []
     for doc in docs:
         prose.extend(chunk_document(doc))
@@ -143,7 +176,8 @@ def build_index(
 def main(argv=None) -> int:
     root = Path(__file__).resolve().parents[3]
     ap = argparse.ArgumentParser(prog="python -m advisor.knowledge.ingest")
-    ap.add_argument("--catalog", default="data/degrees/cs.json")
+    ap.add_argument("--catalog", action="append",
+                    help="degree file, repeatable (default: all in data/degrees)")
     ap.add_argument("--descriptions", default="data/knowledge/course_descriptions.json")
     ap.add_argument("--sources", default="data/knowledge/sources")
     ap.add_argument("--db", default="data/knowledge/chroma")
@@ -154,9 +188,11 @@ def main(argv=None) -> int:
         p = Path(p)
         return p if p.is_absolute() else root / p
 
+    catalogs = ([res(c) for c in a.catalog] if a.catalog
+                else sorted((root / "data" / "degrees").glob("*.json")))
     try:
         r = build_index(
-            res(a.catalog), res(a.descriptions), res(a.sources), res(a.db), res(a.manifest)
+            catalogs, res(a.descriptions), res(a.sources), res(a.db), res(a.manifest)
         )
     except KnowledgeError as e:
         print(str(e) or e.__class__.__name__, file=sys.stderr)

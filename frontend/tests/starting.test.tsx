@@ -47,7 +47,7 @@ describe("AC-16 starting course select", () => {
     expect(options.map((o) => norm(o))).toEqual(OPTIONS);
     expect(el).toHaveValue("CSE 121");
     expect(options[0].selected).toBe(true);
-    expect(api.urls().filter((u) => u === `${BASE}/starting-points`)).toHaveLength(1);
+    expect(api.urls().filter((u) => u === `${BASE}/majors`)).toHaveLength(1);
   });
 
   it("AC-16 is inside the form, after Graduate by, with the help text", async () => {
@@ -109,15 +109,13 @@ describe("AC-16 starting course select", () => {
 });
 
 describe("AC-24 no starting points", () => {
-  it.each(["reject", "http500", "empty"])(
-    "AC-24 /starting-points %s: no select, no field, planning still works",
-    async (kind) => {
-      const { api, user } = await setupApp({
-        startingPoints: kind === "empty" ? [] : (kind as "reject" | "http500"),
-      });
-      expect(api.urls()).toContain(`${BASE}/starting-points`);
+  it(
+    "AC-24 a major without starting points: no select, no field, planning still works",
+    async () => {
+      const { api, user } = await setupApp({ startingPoints: [] });
+      expect(api.urls()).toContain(`${BASE}/majors`);
       expect(screen.queryByRole("combobox", { name: QUESTION })).toBeNull();
-      const selects = document.querySelectorAll("select");
+      const selects = screen.getByRole("form", { name: "Plan settings" }).querySelectorAll("select");
       expect(selects).toHaveLength(4); // start and graduate-by quarter and year only
       expect(document.body.textContent).not.toContain("already taken are skipped");
       await built(user);
@@ -127,13 +125,14 @@ describe("AC-24 no starting points", () => {
         completed: [],
         max_credits: 15,
         include_summer: false,
+        major: "cs",
       });
       expect(screen.getByRole("table")).toBeInTheDocument();
     },
   );
 
   it("AC-24 fix buttons still omit the field", async () => {
-    const { api, user } = await setupApp({ startingPoints: "reject", plan: infeasibleThenOk });
+    const { api, user } = await setupApp({ startingPoints: [], plan: infeasibleThenOk });
     await user.click(ui.build());
     await user.click(await screen.findByRole("button", { name: "Graduate one quarter later" }));
     await waitFor(() => expect(api.bodies()).toHaveLength(2));

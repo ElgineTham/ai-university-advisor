@@ -314,5 +314,12 @@ def test_ac24_cli_default_paths_resolve_against_project_root(tmp_path):
     out = r.stdout.strip()
     assert len(out.splitlines()) == 1
     import re
-    for n, t in ((103, "course_card"), (8, "requirement"), (1, "gen_ed")):
+    # specs/major-choice.md: the default is every degree file, so the counts cover all majors.
+    rows = [json.loads(ln) for ln in
+            (tmp_path / "m.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert sum(r["type"] == "course_card" and r["degrees"] == ["cs"] for r in rows) == 103
+    assert sum(r["type"] == "requirement" and r["degrees"] == ["cs"] for r in rows) == 8
+    assert sum(r["type"] == "gen_ed" for r in rows) == 2
+    for t in ("course_card", "requirement", "gen_ed"):
+        n = sum(r["type"] == t for r in rows)
         assert re.search(rf"\b{n} {t}\b", out), (n, t, out)

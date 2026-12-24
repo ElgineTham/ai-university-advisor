@@ -28,7 +28,7 @@ export const INFEASIBLE = {
   unscheduled_slots: ["A&H", "ELECTIVE", "ELECTIVE"],
 };
 
-// GET /starting-points body for the real CS degree.
+// The CS starting point, as GET /majors returns it in `starting_points`.
 export const PROGRAMMING = {
   id: "programming",
   question: "Where are you starting in programming?",
@@ -62,3 +62,56 @@ export const AREA_LABELS = [
   "Diversity",
 ];
 export const AREA_CODES = ["C", "RSN", "W", "A&H", "SSc", "NSc", "AoI", "DIV"];
+
+// GET /majors entries (specs/major-choice.md, section 2): `areas` is [{code, name}].
+export const CS_AREAS = AREA_CODES.map((code, i) => ({ code, name: AREA_LABELS[i] }));
+export const HCDE_AREAS = [
+  { code: "C", name: "English Composition" },
+  { code: "W", name: "Writing" },
+  { code: "A&H", name: "Arts and Humanities" },
+  { code: "SSc", name: "Social Sciences" },
+  { code: "AoI", name: "Additional Arts and Humanities or Social Sciences" },
+  { code: "DIV", name: "Diversity" },
+];
+export const CS_MAJOR = {
+  id: "cs",
+  short: "CS",
+  title: "Computer Science",
+  draft: false,
+  examples: [
+    "I'm new to programming. Make me a plan from autumn 2026 to spring 2030.",
+    "What do I need to take before CSE 332?",
+    "How do I apply to the CS major?",
+  ],
+  advising: {
+    label: "Contact Allen School advising",
+    url: "https://www.cs.washington.edu/academics/undergraduate/advising/",
+  },
+  starting_points: [PROGRAMMING] as unknown[],
+  admission: null,
+  areas: CS_AREAS,
+};
+
+export const HCDE_MAJOR = {
+  id: "hcde",
+  short: "HCDE",
+  title: "Human Centered Design & Engineering",
+  draft: true,
+  examples: [
+    "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+    "What do I need to take before HCDE 310?",
+    "How do I apply to the HCDE major?",
+  ],
+  advising: { label: "Contact HCDE advising", url: "https://www.hcde.washington.edu/advising" },
+  starting_points: [] as unknown[],
+  admission: {
+    question: "Are you already admitted to HCDE?",
+    default: "other",
+    options: [
+      { id: "admitted", label: "Yes, I'm in HCDE" },
+      { id: "engineering", label: "I'm in Engineering Undeclared" },
+      { id: "other", label: "Not yet, I'm in another major or undecided" },
+    ],
+  },
+  areas: HCDE_AREAS,
+};

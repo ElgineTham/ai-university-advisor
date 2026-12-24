@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterator
 
@@ -23,9 +24,12 @@ from advisor.knowledge.errors import (
     LLMError,
     LLMNotConfigured,
 )
+from advisor.majors import Major, load_major
 from advisor.orchestrator import Orchestrator
 from advisor.tools import Toolbox
 from advisor.planner import (
+    Catalog,
+    CatalogError,
     InfeasiblePlanError,
     InputError,
     make_plan,
@@ -43,7 +47,62 @@ _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _ALLOWED_FIELDS = {"start", "graduate_by", "completed", "max_credits",
                    "include_summer", "completed_credits", "starting_points",
-                   "admission"}
+                   "admission", "major"}
+
+
+@dataclass(frozen=True)
+class _Degree:
+    """One degree file of the app."""
+    path: str | os.PathLike
+    major: Major
+    catalog: Catalog
+    raw: dict
+    starting_points: list
+
+
+def _load_degree(path) -> _Degree:
+    raw = read_catalog(path)
+    catalog = parse_catalog(raw)
+    starting_points = [
+        {"id": p["id"], "question": p["question"], "default": p["default"],
+         "options": [{"course": o["course"], "label": o["label"]}
+                     for o in p["options"]]}
+        for p in catalog.starting_points
+    ]
+    return _Degree(path, load_major(raw), catalog, raw, starting_points)
+
+
+def _major_summary(degree: _Degree) -> dict:
+    major, rules = degree.major, degree.catalog._admission
+    categories = (degree.raw.get("gen_ed") or {}).get("categories", [])
+    return {
+        "id": major.id,
+        "short": major.short,
+        "title": major.title,
+        "draft": major.draft,
+        "examples": list(major.examples),
+        "advising": {"label": major.advising_label, "url": major.advising_url},
+        "starting_points": degree.starting_points,
+        "admission": None if rules is None else {
+            "question": rules.question,
+            "default": rules.default,
+            "options": [{"id": p.id, "label": p.label} for p in rules.paths],
+        },
+        "areas": [{"code": c["code"], "name": c["name"]}
+                  for c in categories if c["credits"] > 0],
+    }
+
+
+def _pick_major(data: dict, degrees: dict) -> _Degree:
+    """The degree a request body asks for, or raise ValueError(message)."""
+    wanted = data.get("major")
+    if wanted is None:
+        if len(degrees) > 1:
+            raise ValueError("major is required")
+        return next(iter(degrees.values()))
+    if not isinstance(wanted, str) or wanted not in degrees:
+        raise ValueError(f"unknown major: {wanted!r}")
+    return degrees[wanted]
 
 
 def _normalize(course_id: str) -> str:
@@ -110,7 +169,7 @@ def _validate_ask_body(data) -> tuple[str, list | None]:
     """Return (stripped question, history), or raise ValueError(message)."""
     if not isinstance(data, dict):
         raise ValueError("request body must be a JSON object")
-    extra = sorted(set(data) - {"question", "history"})
+    extra = sorted(set(data) - {"question", "history", "major"})
     if extra:
         raise ValueError(f"unknown field(s): {', '.join(extra)}")
     if "question" not in data:
@@ -128,10 +187,12 @@ def _validate_ask_body(data) -> tuple[str, list | None]:
     return q, history
 
 
-def _build_default_orchestrator(catalog_path) -> Orchestrator:
+def _build_default_orchestrator(degree: _Degree,
+                                other_majors: list[str]) -> Orchestrator:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise LLMNotConfigured("ANTHROPIC_API_KEY is not set")
-    return Orchestrator([AdvisorAgent(Toolbox(catalog_path=catalog_path))])
+    agent = AdvisorAgent(Toolbox(catalog_path=degree.path))
+    return Orchestrator([agent], major=degree.major, other_majors=other_majors)
 
 
 def _failure(e: Exception) -> tuple[int, str, str]:
@@ -208,26 +269,35 @@ class _LineResponse(StreamingResponse):
             await self.body_iterator.aclose()
 
 
-def create_app(catalog_path: str | os.PathLike,
-               answerer: Callable[..., AgentAnswer] | None = None,
-               streamer: Callable[..., Iterator[dict]] | None = None) -> FastAPI:
-    raw = read_catalog(catalog_path)
-    catalog = parse_catalog(raw)
-    raw_courses = raw["courses"]
+def create_app(
+    catalog_path: str | os.PathLike | list,
+    answerer: Callable[..., AgentAnswer] | dict | None = None,
+    streamer: Callable[..., Iterator[dict]] | dict | None = None,
+) -> FastAPI:
+    paths = ([catalog_path] if isinstance(catalog_path, (str, os.PathLike))
+             else list(catalog_path))
+    if not paths:
+        raise CatalogError("no catalog files")
+    degrees: dict[str, _Degree] = {}
+    for path in paths:
+        degree = _load_degree(path)
+        if degree.major.id in degrees:
+            raise CatalogError(
+                f"two catalog files have the id {degree.major.id!r}")
+        degrees[degree.major.id] = degree
+
+    # Every degree file reads the same courses, so the first one stands for all.
+    first = next(iter(degrees.values()))
+    catalog = first.catalog
+    raw_courses = first.raw["courses"]
 
     summaries = [
         {"id": cid, "title": c["title"], "credits": c["credits"]}
         for cid, c in sorted(raw_courses.items())
     ]
     health = {"status": "ok", "degree_name": catalog.degree_name,
-              "course_count": len(raw_courses)}
-
-    starting_points = [
-        {"id": p["id"], "question": p["question"], "default": p["default"],
-         "options": [{"course": o["course"], "label": o["label"]}
-                     for o in p["options"]]}
-        for p in catalog.starting_points
-    ]
+              "course_count": len(raw_courses), "majors": list(degrees)}
+    majors = [_major_summary(d) for d in degrees.values()]
 
     app = FastAPI()
     app.add_middleware(
@@ -245,9 +315,9 @@ def create_app(catalog_path: str | os.PathLike,
     def get_health():
         return _json(200, health)
 
-    @app.get("/starting-points")
-    def get_starting_points():
-        return _json(200, {"starting_points": starting_points})
+    @app.get("/majors")
+    def get_majors():
+        return _json(200, {"majors": majors})
 
     @app.get("/courses")
     def get_courses():
@@ -280,18 +350,19 @@ def create_app(catalog_path: str | os.PathLike,
             return _error(422, "invalid_input", "request body is not valid JSON")
         try:
             kwargs = _validate_plan_body(data)
+            degree = _pick_major(data, degrees)
         except ValueError as e:
             return _error(422, "invalid_input", str(e))
         chosen, completed = kwargs["starting_points"], kwargs["completed"]
 
         def respond(result: dict) -> Response:
-            if starting_points:
+            if degree.starting_points:
                 result["starting_points"] = resolve_starting_points(
-                    catalog, chosen, completed)
+                    degree.catalog, chosen, completed)
             return _json(200, result)
 
         try:
-            plan = make_plan(catalog, kwargs.pop("start"),
+            plan = make_plan(degree.catalog, kwargs.pop("start"),
                              kwargs.pop("graduate_by"), **kwargs)
         except InputError as e:
             return _error(422, "invalid_input", str(e))
@@ -304,25 +375,34 @@ def create_app(catalog_path: str | os.PathLike,
             })
         return respond({"feasible": True, "plan": plan.to_dict()})
 
-    default_cache: list = []
+    orchestrators: dict[str, Orchestrator] = {}
     build_lock = threading.Lock()
 
-    def default_orchestrator() -> Orchestrator:
+    def default_orchestrator(major: str) -> Orchestrator:
         with build_lock:
-            if not default_cache:
-                default_cache.append(_build_default_orchestrator(catalog_path))
-            return default_cache[0]
+            if major not in orchestrators:
+                others = [d.major.short for i, d in degrees.items()
+                          if i != major]
+                orchestrators[major] = _build_default_orchestrator(
+                    degrees[major], others)
+            return orchestrators[major]
 
-    def call_answerer(q: str, history: list | None) -> AgentAnswer:
-        answer = answerer or default_orchestrator().ask
+    def given(callables, major: str):
+        if isinstance(callables, dict):
+            return callables.get(major)
+        return callables
+
+    def call_answerer(major: str, q: str, history: list | None) -> AgentAnswer:
+        answer = given(answerer, major) or default_orchestrator(major).ask
         return answer(q, history) if history else answer(q)
 
-    def call_streamer(q: str, history: list | None) -> Iterator[dict]:
-        stream = streamer or default_orchestrator().stream
+    def call_streamer(major: str, q: str,
+                      history: list | None) -> Iterator[dict]:
+        stream = given(streamer, major) or default_orchestrator(major).stream
         return stream(q, history) if history else stream(q)
 
     async def read_question(request: Request):
-        """Return ((question, history), None), or (None, the 422 response)."""
+        """Return ((major, question, history), None), or (None, the 422)."""
         body = await request.body()
         try:
             data = json.loads(body)
@@ -330,7 +410,9 @@ def create_app(catalog_path: str | os.PathLike,
             return None, _error(422, "invalid_input",
                                 "request body is not valid JSON")
         try:
-            return _validate_ask_body(data), None
+            question, history = _validate_ask_body(data)
+            major = _pick_major(data, degrees).major.id
+            return (major, question, history), None
         except ValueError as e:
             return None, _error(422, "invalid_input", str(e))
 
@@ -357,11 +439,11 @@ def create_app(catalog_path: str | os.PathLike,
     return app
 
 
-def _default_catalog_path() -> Path:
+def _default_catalog_path() -> Path | list[Path]:
     env = os.environ.get("ADVISOR_CATALOG")
     if env:
         return Path(env)
-    return _PROJECT_ROOT / "data" / "degrees" / "cs.json"
+    return sorted((_PROJECT_ROOT / "data" / "degrees").glob("*.json"))
 
 
 app = create_app(_default_catalog_path())

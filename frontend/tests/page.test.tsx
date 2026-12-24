@@ -14,7 +14,7 @@ describe("AC-01 header and tabs", () => {
   it("AC-01 shows h1, current Plan tab and an enabled Chat tab", async () => {
     await setupApp();
     expect(
-      screen.getByRole("heading", { level: 1, name: "UW CS Advisor" }),
+      screen.getByRole("heading", { level: 1, name: "UW Advisor" }),
     ).toBeInTheDocument();
     const plan = screen.getByRole("button", { name: "Plan" });
     expect(plan).toBeEnabled();
@@ -32,11 +32,11 @@ describe("AC-01 header and tabs", () => {
 });
 
 describe("AC-02 mount request", () => {
-  it("AC-02 calls GET /courses and GET /starting-points exactly once each on mount", async () => {
+  it("AC-02 calls GET /courses and GET /majors exactly once each on mount", async () => {
     const { api } = await setupApp();
     expect(API_BASE).toBe("http://127.0.0.1:8000");
     expect(api.fn).toHaveBeenCalledTimes(2);
-    expect(api.urls().sort()).toEqual([`${BASE}/courses`, `${BASE}/starting-points`]);
+    expect(api.urls().sort()).toEqual([`${BASE}/courses`, `${BASE}/majors`]);
     for (const [, init] of api.fn.mock.calls as any[][]) {
       expect(String(init?.method ?? "GET").toUpperCase()).toBe("GET");
     }
@@ -114,6 +114,7 @@ describe("AC-05 default request", () => {
       max_credits: 15,
       include_summer: false,
       starting_points: { programming: "CSE 121" },
+      major: "cs",
     });
     expect(PLAN_A.total_credits).toBe(33);
   });

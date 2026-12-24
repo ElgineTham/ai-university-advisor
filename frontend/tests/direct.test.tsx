@@ -99,6 +99,7 @@ describe("AC-15 the direct credit question", () => {
     await send("38");
     expect(api.bodies()[1]).toEqual({
       question: "38",
+      major: "cs",
       history: [
         { role: "user", content: "I have 28 credits" },
         { role: "assistant", content: QUESTION },

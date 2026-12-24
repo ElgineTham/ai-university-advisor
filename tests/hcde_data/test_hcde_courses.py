@@ -162,6 +162,9 @@ def test_ac8_old_courses_and_cs_json_are_unchanged_except_for_overlaps():
     for cid in sorted(cs_ids()):
         old[cid] = {k: v for k, v in courses[cid].items() if k != "overlaps"}
     assert len(old) == 103
+    # specs/major-choice.md section 1 adds these to `degree`.
+    for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
+        degree["degree"].pop(key)
     data = {"source": degree["source"], "degree": degree["degree"], "courses": old,
             "gen_ed": degree["gen_ed"]}
     assert list(degree) == ["source", "degree", "gen_ed"]
