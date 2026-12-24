@@ -4,9 +4,10 @@ import json
 import pytest
 
 from advisor.planner import load_catalog
-from sc_helpers import DESCRIPTIONS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS
+from sc_helpers import (DESCRIPTIONS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS,
+                        real_data)
 
-RAW = json.loads(REAL_PATH.read_text(encoding="utf-8"))
+RAW = real_data()
 DESCS = json.loads(DESCRIPTIONS.read_text(encoding="utf-8"))
 
 

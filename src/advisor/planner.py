@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -344,13 +343,10 @@ def parse_catalog(data: dict) -> Catalog:
 
 
 def load_catalog(path: str | os.PathLike) -> Catalog:
-    with open(path, "r", encoding="utf-8") as f:
-        text = f.read()
-    try:
-        data = json.loads(text)
-    except ValueError as e:  # includes JSONDecodeError
-        raise CatalogError(f"invalid JSON: {e}") from e
-    return parse_catalog(data)
+    # Imported here because catalog_files imports CatalogError from this module.
+    from advisor.catalog_files import read_catalog
+
+    return parse_catalog(read_catalog(path))
 
 
 @dataclass(frozen=True)

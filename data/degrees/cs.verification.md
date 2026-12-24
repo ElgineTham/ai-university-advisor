@@ -1,4 +1,4 @@
-# Verification: uw_cs_bs.json
+# Verification: degrees/cs.json and courses/*.json
 
 Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against fresh General Catalog fetches)
 

@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 from advisor.planner import InfeasiblePlanError, InputError, load_catalog, make_plan
+from real_catalog import REAL_PATH
 
 ROOT = Path(__file__).resolve().parents[2]
-REAL_PATH = ROOT / "data" / "uw_cs_bs.json"
 
 FACT_KEYS = {"credit_limit", "include_summer", "lowest_credit_limit", "last_course_quarter",
              "last_quarter", "heaviest_quarter_credits", "summer_quarters", "earned_credits"}

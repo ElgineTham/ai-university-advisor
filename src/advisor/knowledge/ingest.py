@@ -9,6 +9,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from advisor.catalog_files import read_catalog
+from advisor.planner import CatalogError
+
 from .chunks import chunk_document, load_sources, make_structured_chunks
 from .errors import IngestError, KnowledgeError, SourceError
 from .store import ChunkStore
@@ -37,6 +40,18 @@ def _load_json(path, what: str, error=SourceError):
         raise error(f"{what} file {p} is not valid JSON: {e}")
 
 
+def _load_catalog(path):
+    p = Path(path)
+    try:
+        return read_catalog(p)
+    except FileNotFoundError:
+        raise SourceError(f"catalog file not found: {p}")
+    except OSError as e:
+        raise SourceError(f"cannot read catalog file {p}: {e}")
+    except CatalogError as e:
+        raise SourceError(str(e)) from e
+
+
 def _load_descriptions(path) -> dict:
     data = _load_json(path, "descriptions")
     name = Path(path).name
@@ -63,7 +78,7 @@ def build_index(
     embed=None,
     embedder_name=None,
 ) -> IngestReport:
-    catalog = _load_json(catalog_path, "catalog")
+    catalog = _load_catalog(catalog_path)
     if not isinstance(catalog, dict):
         raise SourceError(f"{Path(catalog_path).name}: catalog must be a JSON object")
     descriptions = _load_descriptions(descriptions_path)
@@ -107,7 +122,7 @@ def build_index(
 def main(argv=None) -> int:
     root = Path(__file__).resolve().parents[3]
     ap = argparse.ArgumentParser(prog="python -m advisor.knowledge.ingest")
-    ap.add_argument("--catalog", default="data/uw_cs_bs.json")
+    ap.add_argument("--catalog", default="data/degrees/cs.json")
     ap.add_argument("--descriptions", default="data/knowledge/course_descriptions.json")
     ap.add_argument("--sources", default="data/knowledge/sources")
     ap.add_argument("--db", default="data/knowledge/chroma")

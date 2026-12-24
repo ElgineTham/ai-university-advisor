@@ -2,16 +2,14 @@
 import datetime
 import json
 import re
-from pathlib import Path
 from urllib.parse import urlparse
 
 import pytest
 
 from advisor.planner import load_catalog, make_plan
+from real_catalog import REAL_PATH, REPORT_PATH, real_data, real_files
 
-ROOT = Path(__file__).resolve().parents[2]
-JSON_PATH = ROOT / "data" / "uw_cs_bs.json"
-REPORT_PATH = ROOT / "data" / "uw_cs_bs.verification.md"
+JSON_PATH = REAL_PATH
 
 ID_RE = re.compile(r"^[A-Z]+( [A-Z]+)* \d{3}$")
 URL_RE = re.compile(r"https?://\S+")
@@ -47,7 +45,7 @@ def _no_dups(pairs):
 @pytest.fixture(scope="module")
 def raw():
     assert JSON_PATH.exists(), f"missing {JSON_PATH}"
-    return json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    return real_data()
 
 
 @pytest.fixture(scope="module")
@@ -98,7 +96,8 @@ def _rows(report):
 # ---------------- AC-1 ----------------
 def test_ac01_json_exists_utf8_and_loads():
     assert JSON_PATH.exists(), f"missing {JSON_PATH}"
-    json.loads(JSON_PATH.read_bytes().decode("utf-8"))
+    for path in real_files():
+        json.loads(path.read_bytes().decode("utf-8"))
     load_catalog(JSON_PATH)
     load_catalog(str(JSON_PATH))
 
@@ -272,8 +271,10 @@ def test_ac15_unverified_offered_default(courses):
 # ---------------- AC-16 ----------------
 def test_ac16_no_duplicate_keys():
     assert JSON_PATH.exists(), f"missing {JSON_PATH}"
-    with open(JSON_PATH, encoding="utf-8") as f:
-        json.load(f, object_pairs_hook=_no_dups)
+    assert len(real_files()) > 1, "no course files"
+    for path in real_files():
+        with open(path, encoding="utf-8") as f:
+            json.load(f, object_pairs_hook=_no_dups)
 
 
 def test_ac16_dup_detector_self_check():

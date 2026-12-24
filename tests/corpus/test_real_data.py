@@ -7,6 +7,7 @@ import pytest
 
 from advisor.knowledge.chunks import load_source
 from advisor.knowledge.ingest import build_index
+from real_catalog import real_data
 from corpus_helpers import (REAL_CATALOG, REAL_DESC, REAL_MANIFEST, REAL_SOURCES,
                             REAL_VERIFICATION, fake_embed)
 
@@ -41,7 +42,7 @@ def test_ac28_build_index_real(built):
 
 
 def test_ac29_descriptions_cover_catalog():
-    cat = json.loads(REAL_CATALOG.read_text(encoding="utf-8"))
+    cat = real_data()
     desc = json.loads(REAL_DESC.read_text(encoding="utf-8"))
     assert len(cat["courses"]) == 103
     assert set(desc) == set(cat["courses"])

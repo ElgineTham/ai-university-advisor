@@ -3,8 +3,9 @@ import copy
 import json
 from pathlib import Path
 
+from real_catalog import REAL_PATH, real_data  # noqa: F401
+
 ROOT = Path(__file__).resolve().parents[2]
-REAL_PATH = ROOT / "data" / "uw_cs_bs.json"
 DESCRIPTIONS = ROOT / "data" / "knowledge" / "course_descriptions.json"
 # Plans recorded from the planner as it was BEFORE this spec was implemented (AC-6).
 PRECHANGE = json.loads((Path(__file__).parent / "prechange_plans.json").read_text(encoding="utf-8"))

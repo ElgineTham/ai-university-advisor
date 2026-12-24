@@ -207,7 +207,7 @@ def test_importing_package_does_not_import_api_module():
     code = ("import sys; import advisor.tools; "
             "sys.exit(1 if 'advisor.api' in sys.modules else 0)")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
-                       cwd=str(CATALOG.parents[1]))
+                       cwd=str(CATALOG.parents[2]))
     assert r.returncode == 0, r.stderr
 
 

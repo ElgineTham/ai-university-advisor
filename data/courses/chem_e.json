@@ -1,0 +1,26 @@
+{
+ "CHEM E 476": {
+  "title": "Introduction to Synthetic Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 207",
+    "AMATH 351",
+    "CSE 311",
+    "MATH 136"
+   ],
+   [
+    "MATH 208",
+    "AMATH 352"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cheme.html",
+  "gen_ed": []
+ }
+}

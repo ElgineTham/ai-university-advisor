@@ -1,0 +1,19 @@
+{
+ "BIOL 180": {
+  "title": "Introductory Biology",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biol.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

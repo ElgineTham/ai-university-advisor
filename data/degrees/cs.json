@@ -1,0 +1,376 @@
+{
+ "source": {
+  "urls": [
+   "https://www.cs.washington.edu/academics/undergraduate/degree-requirements/",
+   "https://www.cs.washington.edu/academics/undergraduate/degree-requirements/courses/",
+   "https://www.cs.washington.edu/academics/undergraduate/degree-requirements/capstones/",
+   "https://www.cs.washington.edu/academics/undergraduate/non-major-options/",
+   "https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/gencat/program/S/ComputerScience-210.html",
+   "https://www.washington.edu/students/crscat/amath.html",
+   "https://www.washington.edu/students/crscat/bioen.html",
+   "https://www.washington.edu/students/crscat/biol.html",
+   "https://www.washington.edu/students/crscat/chem.html",
+   "https://www.washington.edu/students/crscat/cheme.html",
+   "https://www.washington.edu/students/crscat/cse.html",
+   "https://www.washington.edu/students/crscat/ee.html",
+   "https://www.washington.edu/students/crscat/ling.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/phys.html",
+   "https://www.washington.edu/students/crscat/stat.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/cse.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/cse.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/cse.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/cse.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/math.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/math.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/math.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/math.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/stat.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/stat.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/stat.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/stat.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/phys.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/phys.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/phys.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/chem.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/chem.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/chem.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/chem.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/biology.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/biology.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/biology.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/biology.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/ee.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/ee.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/ee.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/ee.html"
+  ],
+  "fetched": "2026-12-19"
+ },
+ "degree": {
+  "name": "Computer Science B.S. (University of Washington, Paul G. Allen School)",
+  "starting_points": [
+   {
+    "id": "programming",
+    "question": "Where are you starting in programming?",
+    "default": "CSE 121",
+    "options": [
+     {
+      "course": "CSE 121",
+      "label": "New to programming",
+      "done_by": [
+       "CSE 142"
+      ]
+     },
+     {
+      "course": "CSE 122",
+      "label": "Some experience",
+      "done_by": []
+     },
+     {
+      "course": "CSE 123",
+      "label": "A lot of experience",
+      "done_by": [
+       "CSE 143"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Mathematics: MATH 124, 125, 126 and MATH 208",
+    "type": "all_of",
+    "courses": [
+     "MATH 124",
+     "MATH 125",
+     "MATH 126",
+     "MATH 208"
+    ]
+   },
+   {
+    "name": "Natural Science: 5 credits from approved list",
+    "type": "credits",
+    "min": 5,
+    "courses": [
+     "PHYS 121",
+     "PHYS 141",
+     "CHEM 142",
+     "CHEM 143",
+     "CHEM 145",
+     "BIOL 180"
+    ]
+   },
+   {
+    "name": "Fundamentals: CSE 123 or CSE 143",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "CSE 123",
+     "CSE 143"
+    ]
+   },
+   {
+    "name": "Fundamentals: CSE 311, 312, 331, 332, 351",
+    "type": "all_of",
+    "courses": [
+     "CSE 311",
+     "CSE 312",
+     "CSE 331",
+     "CSE 332",
+     "CSE 351"
+    ]
+   },
+   {
+    "name": "Four 400-level CSE Core Courses",
+    "type": "n_of",
+    "n": 4,
+    "courses": [
+     "CSE 401",
+     "CSE 402",
+     "CSE 403",
+     "CSE 421",
+     "CSE 422",
+     "CSE 426",
+     "CSE 427",
+     "CSE 431",
+     "CSE 434",
+     "CSE 438",
+     "CSE 440",
+     "CSE 442",
+     "CSE 443",
+     "CSE 444",
+     "CSE 446",
+     "CSE 447",
+     "CSE 451",
+     "CSE 452",
+     "CSE 453",
+     "CSE 455",
+     "CSE 457",
+     "CSE 458",
+     "CSE 461",
+     "CSE 462",
+     "CSE 469",
+     "CSE 470",
+     "CSE 473",
+     "CSE 474",
+     "CSE 478",
+     "CSE 484",
+     "CSE 486",
+     "CSE 493"
+    ]
+   },
+   {
+    "name": "Six CSE Core Courses in total (300 or 400 level)",
+    "type": "n_of",
+    "n": 6,
+    "courses": [
+     "CSE 333",
+     "CSE 340",
+     "CSE 341",
+     "CSE 344",
+     "CSE 369",
+     "CSE 371",
+     "CSE 401",
+     "CSE 402",
+     "CSE 403",
+     "CSE 421",
+     "CSE 422",
+     "CSE 426",
+     "CSE 427",
+     "CSE 431",
+     "CSE 434",
+     "CSE 438",
+     "CSE 440",
+     "CSE 442",
+     "CSE 443",
+     "CSE 444",
+     "CSE 446",
+     "CSE 447",
+     "CSE 451",
+     "CSE 452",
+     "CSE 453",
+     "CSE 455",
+     "CSE 457",
+     "CSE 458",
+     "CSE 461",
+     "CSE 462",
+     "CSE 469",
+     "CSE 470",
+     "CSE 473",
+     "CSE 474",
+     "CSE 478",
+     "CSE 484",
+     "CSE 486",
+     "CSE 493",
+     "STAT 391"
+    ]
+   },
+   {
+    "name": "Seven in total: Core Courses plus one more Core or Capstone",
+    "type": "n_of",
+    "n": 7,
+    "courses": [
+     "CSE 333",
+     "CSE 340",
+     "CSE 341",
+     "CSE 344",
+     "CSE 369",
+     "CSE 371",
+     "CSE 401",
+     "CSE 402",
+     "CSE 403",
+     "CSE 421",
+     "CSE 422",
+     "CSE 426",
+     "CSE 427",
+     "CSE 431",
+     "CSE 434",
+     "CSE 438",
+     "CSE 440",
+     "CSE 442",
+     "CSE 443",
+     "CSE 444",
+     "CSE 446",
+     "CSE 447",
+     "CSE 451",
+     "CSE 452",
+     "CSE 453",
+     "CSE 455",
+     "CSE 457",
+     "CSE 458",
+     "CSE 461",
+     "CSE 462",
+     "CSE 469",
+     "CSE 470",
+     "CSE 473",
+     "CSE 474",
+     "CSE 478",
+     "CSE 484",
+     "CSE 486",
+     "CSE 493",
+     "STAT 391",
+     "CSE 428",
+     "CSE 460",
+     "CSE 475",
+     "CSE 481",
+     "CSE 482"
+    ]
+   },
+   {
+    "name": "33 credits of CSE Core, Capstone and CSE Elective courses",
+    "type": "credits",
+    "min": 33,
+    "courses": [
+     "CSE 333",
+     "CSE 340",
+     "CSE 341",
+     "CSE 344",
+     "CSE 369",
+     "CSE 371",
+     "CSE 401",
+     "CSE 402",
+     "CSE 403",
+     "CSE 421",
+     "CSE 422",
+     "CSE 426",
+     "CSE 427",
+     "CSE 431",
+     "CSE 434",
+     "CSE 438",
+     "CSE 440",
+     "CSE 442",
+     "CSE 443",
+     "CSE 444",
+     "CSE 446",
+     "CSE 447",
+     "CSE 451",
+     "CSE 452",
+     "CSE 453",
+     "CSE 455",
+     "CSE 457",
+     "CSE 458",
+     "CSE 461",
+     "CSE 462",
+     "CSE 469",
+     "CSE 470",
+     "CSE 473",
+     "CSE 474",
+     "CSE 478",
+     "CSE 484",
+     "CSE 486",
+     "CSE 493",
+     "STAT 391",
+     "CSE 428",
+     "CSE 460",
+     "CSE 475",
+     "CSE 481",
+     "CSE 482",
+     "CSE 441",
+     "CSE 450",
+     "CSE 454",
+     "CSE 456",
+     "CSE 459",
+     "CSE 464",
+     "CSE 472",
+     "CSE 480",
+     "CSE 487",
+     "CSE 488",
+     "CSE 490",
+     "CSE 495",
+     "CSE 496",
+     "CSE 498"
+    ]
+   }
+  ]
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ]
+ }
+}

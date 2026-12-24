@@ -1,0 +1,60 @@
+{
+ "LING 200": {
+  "title": "Introduction to Linguistics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ling.html",
+  "gen_ed": [
+   "A&H",
+   "SSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "LING 400": {
+  "title": "Survey of Linguistic Method and Theory",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ling.html",
+  "gen_ed": [
+   "SSc",
+   "A&H",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "LING 461": {
+  "title": "Syntax I",
+  "credits": 5,
+  "prereqs": [
+   [
+    "LING 200",
+    "LING 400"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ling.html",
+  "gen_ed": [
+   "SSc",
+   "A&H",
+   "AoI"
+  ]
+ }
+}

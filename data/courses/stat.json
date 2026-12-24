@@ -1,0 +1,62 @@
+{
+ "STAT 390": {
+  "title": "Statistical Methods in Engineering and Science",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "STAT 391": {
+  "title": "Quantitative Introductory Statistics for Data Science",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 312",
+    "MATH 394",
+    "STAT 394"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": []
+ },
+ "STAT 394": {
+  "title": "Probability I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

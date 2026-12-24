@@ -11,6 +11,7 @@ import threading
 from dataclasses import dataclass
 from pathlib import Path
 
+from advisor.catalog_files import read_catalog
 from advisor.knowledge import KnowledgeError
 from advisor.knowledge.retriever import HybridRetriever
 from advisor.knowledge.store import ChunkStore
@@ -292,11 +293,14 @@ class Toolbox:
     def __init__(self, catalog_path=None, descriptions_path=None,
                  retriever=None):
         if catalog_path is None:
-            catalog_path = _PROJECT_ROOT / "data" / "uw_cs_bs.json"
+            catalog_path = _PROJECT_ROOT / "data" / "degrees" / "cs.json"
         if descriptions_path is None:
             descriptions_path = (_PROJECT_ROOT / "data" / "knowledge"
                                  / "course_descriptions.json")
-        raw = _load_json(catalog_path, "catalog")
+        try:
+            raw = read_catalog(catalog_path)
+        except (OSError, TypeError, ValueError) as e:
+            raise CatalogError(f"cannot read catalog: {e}") from e
         try:
             self._catalog = parse_catalog(raw)
         except CatalogError:

@@ -5,9 +5,10 @@ import sys
 from pathlib import Path
 
 from advisor.knowledge.chunks import Chunk
+from real_catalog import REAL_PATH, real_data
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "data" / "uw_cs_bs.json"
+CATALOG = REAL_PATH
 DESCRIPTIONS = ROOT / "data" / "knowledge" / "course_descriptions.json"
 TOOL_KEY = ROOT / "eval" / "tool_questions.jsonl"
 
@@ -15,7 +16,7 @@ TOOL_NAMES = ("get_course", "get_unlocks", "make_plan", "search_knowledge")
 
 
 def load_catalog():
-    return json.loads(CATALOG.read_text(encoding="utf-8"))["courses"]
+    return real_data()["courses"]
 
 
 def load_descriptions():

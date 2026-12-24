@@ -8,13 +8,14 @@ from fastapi.testclient import TestClient
 from advisor.api import create_app
 from advisor.planner import load_catalog
 from advisor.tools import Toolbox
+from real_catalog import real_data
 from sc_helpers import (BAD_STARTING_POINTS, REAL_PATH, REAL_RECOMMENDED, REAL_STARTING_POINTS,
                         START_POINT, course, plain_data, start_data, state, two_point_data,
                         without_facts, write)
 
 PLAN = {"start": "AU2026", "graduate_by": "AU2028"}
 REAL_PLAN = {"start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}
-COURSES = json.loads(REAL_PATH.read_text(encoding="utf-8"))["courses"]
+COURSES = real_data()["courses"]
 
 
 @pytest.fixture(scope="module")

@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 
 from advisor.knowledge.chunks import Chunk, load_source
+from real_catalog import REAL_PATH
 
 ROOT = Path(__file__).resolve().parents[2]
 PY = ROOT / ".venv" / "bin" / "python"
-REAL_CATALOG = ROOT / "data" / "uw_cs_bs.json"
+REAL_CATALOG = REAL_PATH
 REAL_KB = ROOT / "data" / "knowledge"
 REAL_DESC = REAL_KB / "course_descriptions.json"
 REAL_SOURCES = REAL_KB / "sources"

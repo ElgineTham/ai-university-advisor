@@ -1,0 +1,55 @@
+{
+ "CHEM 142": {
+  "title": "General Chemistry I",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CHEM 143": {
+  "title": "Accelerated General Chemistry I",
+  "credits": 6,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CHEM 145": {
+  "title": "Honors General Chemistry",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ }
+}

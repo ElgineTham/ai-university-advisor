@@ -1,0 +1,44 @@
+{
+ "AMATH 351": {
+  "title": "Introduction to Differential Equations and Applications",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 125",
+    "MATH 135"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/amath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "AMATH 352": {
+  "title": "Applied Linear Algebra and Numerical Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/amath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

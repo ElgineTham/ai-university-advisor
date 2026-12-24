@@ -1,0 +1,92 @@
+{
+ "PHYS 121": {
+  "title": "Mechanics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "PHYS 122": {
+  "title": "Electromagnetism",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 121",
+    "PHYS 141"
+   ],
+   [
+    "MATH 125",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 141": {
+  "title": "Honors Mechanics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 142": {
+  "title": "Honors Electromagnetism",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 141"
+   ],
+   [
+    "MATH 125",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

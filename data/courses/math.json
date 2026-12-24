@@ -1,0 +1,175 @@
+{
+ "MATH 124": {
+  "title": "Calculus with Analytic Geometry I",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "MATH 125": {
+  "title": "Calculus with Analytic Geometry II",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 126": {
+  "title": "Calculus with Analytic Geometry III",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 125",
+    "MATH 135"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 134": {
+  "title": "Accelerated [Honors] Calculus",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "MATH 135": {
+  "title": "Accelerated [Honors] Calculus",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 136": {
+  "title": "Accelerated [Honors] Calculus",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 135"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 207": {
+  "title": "Introduction to Differential Equations",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 125"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 208": {
+  "title": "Matrix Algebra with Applications",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "MATH 394": {
+  "title": "Probability I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

@@ -10,7 +10,7 @@ from advisor.planner import InfeasiblePlanError, InputError, make_plan
 from pf_helpers import brute_lowest, derived_facts, real_catalog
 
 REAL = real_catalog()
-RAW = json.loads((__import__("pf_helpers").REAL_PATH).read_text(encoding="utf-8"))
+RAW = __import__("real_catalog").real_data()
 COURSES = RAW["courses"]
 CATEGORIES = [c["code"] for c in RAW["gen_ed"]["categories"]]
 NAMES = {c["code"]: c["name"] for c in RAW["gen_ed"]["categories"]}

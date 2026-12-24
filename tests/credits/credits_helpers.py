@@ -6,9 +6,10 @@ import sys
 from pathlib import Path
 
 from advisor.planner import InfeasiblePlanError, load_catalog, make_plan
+from real_catalog import REAL_PATH
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "data" / "uw_cs_bs.json"
+CATALOG = REAL_PATH
 REAL = load_catalog(CATALOG)
 
 FOUR = ["CSE 121", "CSE 122", "MATH 124", "MATH 125"]  # 4 + 4 + 5 + 5 = 18 credits

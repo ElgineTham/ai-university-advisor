@@ -1,0 +1,141 @@
+{
+ "E E 205": {
+  "title": "Introduction to Signal Conditioning",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 122",
+    "PHYS 142"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
+ "E E 215": {
+  "title": "Fundamentals of Electrical Engineering",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "MATH 207",
+    "AMATH 351",
+    "MATH 136"
+   ],
+   [
+    "PHYS 122",
+    "PHYS 142"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "E E 271": {
+  "title": "Digital Circuits and Systems",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 121",
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ },
+ "E E 423": {
+  "title": "Introduction to Synthetic Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 207",
+    "AMATH 351",
+    "CSE 311",
+    "MATH 136"
+   ],
+   [
+    "MATH 208",
+    "AMATH 352"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ },
+ "E E 469": {
+  "title": "Computer Architecture I",
+  "credits": 5,
+  "prereqs": [
+   [
+    "E E 271",
+    "CSE 369"
+   ],
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ },
+ "E E 474": {
+  "title": "Introduction to Embedded Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ }
+}

@@ -1,0 +1,1342 @@
+{
+ "CSE 121": {
+  "title": "Introduction to Computer Programming I",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 122": {
+  "title": "Introduction to Computer Programming II",
+  "credits": 4,
+  "prereqs": [],
+  "recommended": [
+   [
+    "CSE 121"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 123": {
+  "title": "Introduction to Computer Programming III",
+  "credits": 4,
+  "prereqs": [],
+  "recommended": [
+   [
+    "CSE 122"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 142": {
+  "title": "Computer Programming I",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 143": {
+  "title": "Computer Programming II",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 142"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 160": {
+  "title": "Data Programming",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "CSE 163": {
+  "title": "Intermediate Data Programming",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 143",
+    "CSE 160"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
+ "CSE 311": {
+  "title": "Foundations of Computing I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ],
+   [
+    "MATH 126",
+    "MATH 135"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
+ "CSE 312": {
+  "title": "Foundations of Computing II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 311"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
+ "CSE 331": {
+  "title": "Software Design and Implementation",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 332": {
+  "title": "Data Structures and Parallelism",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 311"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 333": {
+  "title": "Systems Programming",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 351"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 340": {
+  "title": "Interaction Programming",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 341": {
+  "title": "Programming Languages",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 344": {
+  "title": "Introduction to Data Management",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 311"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 351": {
+  "title": "The Hardware/Software Interface",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 369": {
+  "title": "Introduction to Digital Design",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 311"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 371": {
+  "title": "Design of Digital Circuits and Systems",
+  "credits": 5,
+  "prereqs": [
+   [
+    "E E 205",
+    "E E 215"
+   ],
+   [
+    "E E 271",
+    "CSE 369"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 401": {
+  "title": "Introduction to Compiler Construction",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 402": {
+  "title": "Design and Implementation of Domain-Specific Languages",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 403": {
+  "title": "Software Engineering",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 331"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 414": {
+  "title": "Introduction to Database Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143",
+    "CSE 163"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 421": {
+  "title": "Introduction to Algorithms",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 422": {
+  "title": "Toolkit for Modern Algorithms",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 426": {
+  "title": "Cryptography",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 312"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 427": {
+  "title": "Computational Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 428": {
+  "title": "Computational Biology Capstone",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 331"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 431": {
+  "title": "Introduction to Theory of Computation",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 312"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 434": {
+  "title": "Introduction to Quantum Computation",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 438": {
+  "title": "Computational Neuroscience",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "MATH 208"
+   ],
+   [
+    "CSE 312"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 440": {
+  "title": "Introduction to HCI: User Interface Design, Prototyping, and Evaluation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 441": {
+  "title": "Advanced HCI: Advanced User Interface Design, Prototyping, and Evaluation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 440"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 442": {
+  "title": "Data Visualization",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 443": {
+  "title": "Digital Accessibility",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 340"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "DIV"
+  ]
+ },
+ "CSE 444": {
+  "title": "Database Systems Internals",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 344",
+    "CSE 414"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 446": {
+  "title": "Machine Learning",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ],
+   [
+    "STAT 390",
+    "STAT 391",
+    "CSE 312"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 447": {
+  "title": "Natural Language Processing",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "recommended": [
+   [
+    "MATH 208"
+   ],
+   [
+    "CSE 446"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 450": {
+  "title": "Animation Production Seminar",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 451": {
+  "title": "Introduction to Operating Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 333"
+   ],
+   [
+    "CSE 351"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 452": {
+  "title": "Introduction to Distributed Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 333"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 453": {
+  "title": "Datacenter Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 333"
+   ]
+  ],
+  "recommended": [
+   [
+    "CSE 451",
+    "CSE 452"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 454": {
+  "title": "Advanced Internet and Web Services",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ],
+   [
+    "CSE 331"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 455": {
+  "title": "Computer Vision",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 456": {
+  "title": "Story Design for Computer Animation",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 457": {
+  "title": "Computer Graphics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 458": {
+  "title": "Computer Animation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 457"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 459": {
+  "title": "Pre-Production for Collaborative Animation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 458"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 460": {
+  "title": "Animation Capstone",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 458"
+   ],
+   [
+    "CSE 459"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 461": {
+  "title": "Introduction to Computer-Communication Networks",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 333"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 462": {
+  "title": "Wireless Communication",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 333"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 464": {
+  "title": "Advanced Topics in Digital Animation",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 469": {
+  "title": "Computer Architecture I",
+  "credits": 5,
+  "prereqs": [
+   [
+    "E E 271",
+    "CSE 369"
+   ],
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 470": {
+  "title": "Computer Architecture II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 469",
+    "E E 469"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 472": {
+  "title": "Introduction to Computational Linguistics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "LING 200",
+    "LING 400"
+   ],
+   [
+    "LING 461",
+    "CSE 311"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "A&H",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CSE 473": {
+  "title": "Artificial Intelligence",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 474": {
+  "title": "Introduction to Embedded Systems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 123",
+    "CSE 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 475": {
+  "title": "Embedded Systems Capstone",
+  "credits": 5,
+  "prereqs": [
+   [
+    "E E 271",
+    "CSE 369"
+   ],
+   [
+    "CSE 474",
+    "E E 474"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 478": {
+  "title": "Autonomous Robotics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ]
+  ],
+  "recommended": [
+   [
+    "CSE 312"
+   ],
+   [
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 480": {
+  "title": "Computer Ethics Seminar",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "DIV"
+  ]
+ },
+ "CSE 481": {
+  "title": "Capstone Software Design",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 312"
+   ],
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ],
+   [
+    "CSE 331",
+    "CSE 333",
+    "CSE 369"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 482": {
+  "title": "Capstone Software Design to Empower Underserved Populations",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ],
+   [
+    "CSE 331"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": [
+   "DIV"
+  ]
+ },
+ "CSE 484": {
+  "title": "Computer Security",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 332"
+   ],
+   [
+    "CSE 351"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 486": {
+  "title": "Introduction to Synthetic Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 207",
+    "AMATH 351",
+    "CSE 311",
+    "MATH 136"
+   ],
+   [
+    "MATH 208",
+    "AMATH 352"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 487": {
+  "title": "Advanced Systems and Synthetic Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "E E 423",
+    "BIOEN 423",
+    "CHEM E 476",
+    "CSE 486"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 488": {
+  "title": "Laboratory Methods in Synthetic Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "E E 423",
+    "BIOEN 423",
+    "CHEM E 476",
+    "CSE 486"
+   ],
+   [
+    "CHEM 142",
+    "CHEM 143",
+    "CHEM 145"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 490": {
+  "title": "Special Topics in Computer Science and Engineering",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 493": {
+  "title": "Advanced Special Topics in Computer Science and Engineering",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 495": {
+  "title": "Project Practicum",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 496": {
+  "title": "Honors Undergraduate Research",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ },
+ "CSE 498": {
+  "title": "Undergraduate Research",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cse.html",
+  "gen_ed": []
+ }
+}

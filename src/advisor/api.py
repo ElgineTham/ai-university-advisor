@@ -17,6 +17,7 @@ from starlette.concurrency import run_in_threadpool
 
 from advisor.advisor_agent import AdvisorAgent
 from advisor.agent import AgentAnswer, _check_history
+from advisor.catalog_files import read_catalog
 from advisor.knowledge.errors import (
     KnowledgeError,
     LLMError,
@@ -25,7 +26,6 @@ from advisor.knowledge.errors import (
 from advisor.orchestrator import Orchestrator
 from advisor.tools import Toolbox
 from advisor.planner import (
-    CatalogError,
     InfeasiblePlanError,
     InputError,
     make_plan,
@@ -207,12 +207,7 @@ class _LineResponse(StreamingResponse):
 def create_app(catalog_path: str | os.PathLike,
                answerer: Callable[..., AgentAnswer] | None = None,
                streamer: Callable[..., Iterator[dict]] | None = None) -> FastAPI:
-    with open(catalog_path, "r", encoding="utf-8") as f:
-        text = f.read()
-    try:
-        raw = json.loads(text)
-    except ValueError as e:
-        raise CatalogError(f"invalid JSON: {e}") from e
+    raw = read_catalog(catalog_path)
     catalog = parse_catalog(raw)
     raw_courses = raw["courses"]
 
@@ -362,7 +357,7 @@ def _default_catalog_path() -> Path:
     env = os.environ.get("ADVISOR_CATALOG")
     if env:
         return Path(env)
-    return _PROJECT_ROOT / "data" / "uw_cs_bs.json"
+    return _PROJECT_ROOT / "data" / "degrees" / "cs.json"
 
 
 app = create_app(_default_catalog_path())

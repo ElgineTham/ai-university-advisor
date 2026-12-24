@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from real_catalog import REAL_PATH  # noqa: F401
+
 MINI_DATA = {
     "courses": {
         "CSE 142": {"title": "Intro I", "credits": 4, "prereqs": [], "offered": ["AU", "WI", "SP", "SU"], "offered_verified": True},
@@ -46,7 +48,6 @@ def _build_mini_ge():
 MINI_GE_DATA = _build_mini_ge()
 PRE4 = ["CSE 142", "CSE 143", "MATH 124", "MATH 125"]
 C3 = ["CSE 311", "CSE 332", "CSE 344"]
-REAL_PATH = Path(__file__).resolve().parents[2] / "data" / "uw_cs_bs.json"
 
 
 def write_catalog(tmp_path, data, name="cat.json"):
