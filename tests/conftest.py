@@ -61,6 +61,11 @@ socket.socket.connect_ex = _guard_connect_ex
 socket.getaddrinfo = _guard_getaddrinfo
 
 
+def pytest_configure(config):
+    config.addinivalue_line(
+        "markers", "smoke: a few quick checks of all four majors: pytest tests -m smoke")
+
+
 @pytest.fixture(autouse=True)
 def network_attempts():
     """Fails any test that tried to reach the network."""

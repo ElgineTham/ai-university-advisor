@@ -45,6 +45,8 @@ export interface Major {
   short: string;
   title: string;
   draft: boolean;
+  /** Credits of a foreign language the degree needs, at most. */
+  foreign_language: number | null;
   examples: string[];
   advising: { label: string; url: string };
   starting_points: StartingPoint[];

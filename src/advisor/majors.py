@@ -23,6 +23,16 @@ class Major:
     has_starting_points: bool = True
     # Code to name, for the gen-ed areas that don't mean what they usually do.
     area_names: dict[str, str] = field(default_factory=dict)
+    # Credits of a foreign language the degree needs, at most; None: none.
+    foreign_language: int | None = None
+    starting_questions: tuple = ()
+    # For the examples in prompts and tool texts: a course of the degree, or
+    # None to keep the usual CSE ones.
+    example_course: str | None = None
+
+    @property
+    def degree_type(self) -> str:
+        return "B.A." if self.audience.endswith("B.A.") else "B.S."
 
 
 # What a degree file without these fields means.
@@ -66,6 +76,34 @@ def _area_names(catalog: dict) -> dict:
             and isinstance(c.get("name"), str)}
 
 
+def _foreign_language(catalog: dict) -> int | None:
+    gen_ed = catalog.get("gen_ed")
+    value = (gen_ed.get("foreign_language")
+             if isinstance(gen_ed, dict) else None)
+    # The planner reports a bad value.
+    return value if type(value) is int else None
+
+
+def _starting_questions(degree: dict) -> tuple:
+    points = degree.get("starting_points")
+    if not isinstance(points, list):
+        return ()
+    return tuple(p["question"] for p in points
+                 if isinstance(p, dict) and isinstance(p.get("question"), str))
+
+
+def _example_course(degree: dict) -> str | None:
+    """The first required course, if the degree requires no CSE course."""
+    try:
+        courses = [c for r in degree["requirements"] for c in r["courses"]]
+    except (KeyError, TypeError):
+        return None
+    if (not courses or not all(isinstance(c, str) for c in courses)
+            or any(c.startswith("CSE ") for c in courses)):
+        return None
+    return courses[0]
+
+
 def load_major(catalog: dict) -> Major:
     """The major of a catalog dict, as `read_catalog` returns it."""
     degree = catalog.get("degree") if isinstance(catalog, dict) else None
@@ -88,4 +126,7 @@ def load_major(catalog: dict) -> Major:
         draft=_field(degree, "draft", False, bool, "draft"),
         has_starting_points=bool(degree.get("starting_points")),
         area_names=_area_names(catalog),
+        foreign_language=_foreign_language(catalog),
+        starting_questions=_starting_questions(degree),
+        example_course=_example_course(degree),
     )

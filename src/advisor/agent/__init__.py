@@ -37,7 +37,7 @@ Rules:
 - If the question is unrelated to UW {short} advising, reply with the single word OFFTOPIC and nothing else. Judge follow-ups by the earlier messages. Greetings, thanks and questions about what you can do are not off topic (see CHAT below).
 - If you need information you cannot look up, such as the student's start and graduation quarters for a plan, reply starting with the word ASK followed by one short question.
 - In tool calls, use short codes: quarters in the AU2026 format (AU, WI, SP or SU followed by the year) and the requirement codes.
-- In every reply to the student, write quarters in full, such as "Autumn 2026", never AU2026. Keep course codes such as CSE 403.
+- In every reply to the student, write quarters in full, such as "Autumn 2026", never AU2026. Keep course codes such as {example_course}.
 - In replies, write requirement names in full, with the code in round brackets the first time in that reply: English Composition (C), Reasoning (RSN), {writing} (W), Arts and Humanities (A&H), Social Sciences (SSc), Natural Sciences (NSc), {aoi} (AoI), Diversity (DIV). Write "free elective" for ELECTIVE, and say "course", not "slot". Call the make_plan tool "the planner", and never mention internal field names such as facts or feasible. Do not use the word "feasible" in replies at all; say the plan "fits" or "doesn't fit" instead.
 {starting_rules}- Call recommended courses recommended, never required.
 - Never exceed or override a credit limit or summer preference the student stated.
@@ -52,9 +52,20 @@ Rules:
 - Earlier tool results and citation numbers are not available any more. For every fact or plan in your new reply, call the tools again and cite the new source numbers.
 - For greetings, thanks and questions about what you can do, do not use REFUSE or OFFTOPIC. Reply starting with the word CHAT, then one or two sentences. Never put course, plan or policy facts in a CHAT reply."""
 
-_STARTING_RULES = """- When the student says how much programming they have done or where they placed, pass starting_points to make_plan.
-- Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
+_PROGRAMMING_RULE = "- When the student says how much programming they have done or where they placed, pass starting_points to make_plan.\n"
+_QUESTION_RULE = "- When the student answers {questions} or says where they placed, pass starting_points to make_plan.\n"
+_STARTING_RULE = """- Do not reply with ASK only because the student has not said that. Leave starting_points out so the default is used, and if the result says assumed: true, state which starting course you assumed and that the student can start later if they placed higher.
 """
+
+
+def _starting_rules(major) -> str:
+    # CS, and degree files without questions of their own, ask about programming.
+    if major.id == "cs" or not major.starting_questions:
+        first = _PROGRAMMING_RULE
+    else:
+        first = _QUESTION_RULE.format(questions=" or ".join(
+            f'"{q}"' for q in major.starting_questions))
+    return first + _STARTING_RULE
 
 
 def _agent_prompt(major) -> str:
@@ -64,7 +75,9 @@ def _agent_prompt(major) -> str:
         aoi=names.get("AoI", "Areas of Inquiry"),
         writing=names.get("W", "Writing"),
         audience=major.audience, short=major.short,
-        starting_rules=_STARTING_RULES if points else "",
+        starting_rules=_starting_rules(major) if points else "",
+        example_course=(major.id != "cs" and major.example_course
+                        or "CSE 403"),
         starting_course="starting course, " if points else "")
 
 

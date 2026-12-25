@@ -6,13 +6,15 @@ interface Props {
   courses: CourseSummary[] | null;
   failed: boolean;
   selected: string[];
+  /** A course id of the major, shown as an example. */
+  example?: string;
   onAdd: (id: string) => void;
   onRemove: (id: string) => void;
 }
 
 const MAX_OPTIONS = 8;
 
-export default function CoursePicker({ courses, failed, selected, onAdd, onRemove }: Props) {
+export default function CoursePicker({ courses, failed, selected, example = "CSE 121", onAdd, onRemove }: Props) {
   const uid = useId();
   const inputId = `${uid}-input`;
   const listId = `${uid}-list`;
@@ -64,7 +66,7 @@ export default function CoursePicker({ courses, failed, selected, onAdd, onRemov
         type="text"
         role="combobox"
         autoComplete="off"
-        placeholder="Search by number or title, e.g. CSE 121"
+        placeholder={`Search by number or title, e.g. ${example}`}
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-autocomplete="list"

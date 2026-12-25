@@ -9,14 +9,26 @@ from advisor.planner import load_catalog
 from advisor.tools import Toolbox
 
 from hcde_helpers import cs_ids, hcde_ids
-from mc_helpers import (CS_PATH, HCDE_PATH, INPUTS, PLAN_INPUT, client, course, draft_note, mini,
-                        recorded, write)
+from mc_helpers import (CS_PATH, HCDE_PATH, INPUTS, LANGUAGE_NOTE, PLAN_INPUT, client, course,
+                        draft_note, mini, recorded, write)
 from mr_helpers import major_data
 
 RECORDED_PLANS = json.loads(
     (Path(__file__).resolve().parents[1] / "major_rules" / "old_cs_plans.json")
     .read_text(encoding="utf-8"))
 UNLOCKS = recorded("before_unlocks.json")
+
+
+def courses_added_since():
+    """specs/econ-physics.md adds courses, which show up in unlock lists. UNLOCKS has every course
+    as of then, so anything not in it is one of the new majors' courses."""
+    now = set()
+    for path in sorted((CS_PATH.parents[1] / "courses").glob("*.json")):
+        now |= set(json.loads(path.read_text(encoding="utf-8")))
+    return now - set(UNLOCKS)
+
+
+ADDED = courses_added_since()
 
 
 @pytest.fixture(scope="module")
@@ -92,6 +104,13 @@ def test_ac12_ac8_cs_tool_results_are_todays_and_have_no_draft_note(boxes):
     for entry in with_tool:
         res = run(boxes["cs"], "make_plan", copy.deepcopy(entry["tool_input"]))
         got = json.loads(json.dumps({"ok": res.ok, "content": res.content}))
+        # specs/econ-physics.md section 5: CS results with a plan now have the language note.
+        content = got["content"]
+        has_plan = bool(content.get("plan")) or any(
+            o.get("plan") for o in content.get("options", []))
+        if "notes" in content:
+            assert content["notes"].count(LANGUAGE_NOTE) == int(has_plan), entry["tool_input"]
+            content["notes"] = [n for n in content["notes"] if n != LANGUAGE_NOTE]
         if got != entry["tool"]:
             bad.append(entry["tool_input"])
         assert "draft" not in json.dumps(res.content.get("notes", []))
@@ -163,10 +182,12 @@ def test_ac6_math_126_for_cs(boxes):
     full, used = UNLOCKS["MATH 126"], cs_ids()
     rest = sorted(set(full) - used)
     assert unlock_ids(content) == sorted(set(full) & used)
-    assert sorted(content["other_unlocks"]) == rest
+    # The new majors' courses are never CS courses; they are listed and counted with the others.
+    others = content["other_unlocks"]
+    assert sorted(set(others) - ADDED) == rest
     assert rest and "E E 215" in full
-    assert sorted(unlock_ids(content) + content["other_unlocks"]) == sorted(full)
-    assert content["note"] == note(len(rest), "CS")
+    assert sorted(set(unlock_ids(content) + others) - ADDED) == sorted(full)
+    assert content["note"] == note(len(others), "CS")
 
 
 @pytest.mark.parametrize("mid,short,used", [("cs", "CS", cs_ids), ("hcde", "HCDE", hcde_ids)])
@@ -175,8 +196,9 @@ def test_ac6_every_course_splits_todays_list(boxes, mid, short, used):
     for cid, full in UNLOCKS.items():
         content = ok(boxes[mid], "get_unlocks", {"course_id": cid})
         rest = sorted(set(full) - used)
-        got = (unlock_ids(content), sorted(content.get("other_unlocks", [])), content.get("note"))
-        want = (sorted(set(full) & used), rest, note(len(rest), short) if rest else None)
+        others = content.get("other_unlocks", [])
+        got = (unlock_ids(content), sorted(set(others) - ADDED), content.get("note"))
+        want = (sorted(set(full) & used), rest, note(len(others), short) if others else None)
         if got != want:
             bad.append((cid, want, got))
     assert not bad, f"{len(bad)} differ, first: {bad[0]}"
@@ -186,7 +208,8 @@ def test_ac6_the_course_page_still_lists_everything():
     c = client()
     for cid in ("MATH 126", "CSE 143", "CSE 332"):
         got = c.get(f"/courses/{cid}").json()["unlocks"]
-        assert sorted(u if isinstance(u, str) else u["id"] for u in got) == sorted(UNLOCKS[cid])
+        ids = {u if isinstance(u, str) else u["id"] for u in got}
+        assert sorted(ids - ADDED) == sorted(UNLOCKS[cid])
 
 
 def unlock_box(tmp_path, unused, **degree):

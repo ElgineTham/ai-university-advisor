@@ -228,6 +228,20 @@ def kind(note):
     return "?"
 
 
+# specs/econ-physics.md section 5: CS results with a plan also have this note. These tests are
+# about the credit notes, so call() checks that it is there exactly once and takes it out.
+LANGUAGE_NOTE = ("Say that the degree also needs a foreign language (up to 15 credits, or none "
+                 "with enough high school classes), and that the plan doesn't include it.")
+
+
+def without_language_note(content):
+    if "notes" not in content:
+        return content
+    has_plan = bool(content.get("plan")) or any(o.get("plan") for o in content.get("options", []))
+    assert content["notes"].count(LANGUAGE_NOTE) == int(has_plan), content["notes"]
+    return dict(content, notes=[n for n in content["notes"] if n != LANGUAGE_NOTE])
+
+
 def call(tb, inp):
     """A successful make_plan call; the input must come back untouched."""
     before = copy.deepcopy(inp)
@@ -235,7 +249,7 @@ def call(tb, inp):
     assert res.ok is True, res.content
     assert inp == before, "input was mutated"
     assert json.loads(json.dumps(res.content, allow_nan=False)) == res.content
-    return res.content
+    return without_language_note(res.content)
 
 
 def check(tb, inp):

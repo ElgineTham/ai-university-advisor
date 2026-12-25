@@ -344,6 +344,7 @@
  "gen_ed": {
   "slot_credits": 5,
   "total_credits": 180,
+  "foreign_language": 15,
   "categories": [
    {
     "code": "C",

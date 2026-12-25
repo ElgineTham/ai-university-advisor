@@ -15,7 +15,7 @@ from advisor.tools import Toolbox
 
 from corpus_helpers import PY, fake_embed, write_doc
 from hcde_helpers import cs_ids, hcde_ids
-from mc_helpers import (BOTH, CS_PATH, DESCRIPTIONS, HCDE_PATH, ROOT, SOURCES, course,
+from mc_helpers import (ALL_MAJORS, CS_PATH, DESCRIPTIONS, HCDE_PATH, ROOT, SOURCES, course,
                         fake_store, manifest_rows, mini, recorded, write)
 from tools_helpers import kw_embed, make_store
 
@@ -46,7 +46,7 @@ def address(url):
 def built(tmp_path_factory):
     base = tmp_path_factory.mktemp("both")
     manifest, db = base / "chunks.jsonl", base / "db"
-    report = build_index(BOTH, DESCRIPTIONS, SOURCES, db, manifest,
+    report = build_index(ALL_MAJORS, DESCRIPTIONS, SOURCES, db, manifest,
                          embed=fake_embed, embedder_name="fake-mc")
     return {"rows": manifest_rows(manifest), "db": db, "report": report, "manifest": manifest}
 
@@ -71,7 +71,14 @@ def test_ac13_every_cs_chunk_has_the_same_id_title_text_and_tags(built):
         row = now[cid]
         got = (row["title"], hashlib.sha256(row["text"].encode("utf-8")).hexdigest(),
                row["degrees"])
-        tags = ["cs"] if cid.startswith("uw-gen-ed-") else want["degrees"]
+        # specs/econ-physics.md section 6: the page is tagged cs, econ and physics; the chunk
+        # made from cs.json stays cs.
+        if cid == "uw-gen-ed-requirements":
+            tags = ["cs"]
+        elif cid.startswith("uw-gen-ed-"):
+            tags = ["cs", "econ", "physics"]
+        else:
+            tags = want["degrees"]
         if got != (want["title"], want["text_sha256"], tags):
             bad.append(cid)
     assert not bad, f"{len(bad)} CS chunks changed: {bad[:10]}"
@@ -88,13 +95,14 @@ def test_ac13_the_committed_manifest_is_current(built):
 
 
 def test_ac13_the_uw_gen_ed_page_is_tagged_cs(built):
-    assert load_source(SOURCES / "uw-gen-ed.md").degrees == ("cs",)
+    assert sorted(load_source(SOURCES / "uw-gen-ed.md").degrees) == ["cs", "econ", "physics"]
     page = [r for r in built["rows"] if r["type"] == "prose" and r["id"].startswith("uw-gen-ed-")]
     before = recorded("before_cs_chunks.json")
     old = [i for i in before if i.startswith("uw-gen-ed-") and i != "uw-gen-ed-requirements"]
     assert len(old) == 14 and {r["id"] for r in page} == set(old)
     assert all(before[i]["degrees"] == ["all"] for i in old)
-    assert all(r["degrees"] == ["cs"] for r in page), [r["degrees"] for r in page]
+    assert all(r["degrees"] == ["cs", "econ", "physics"] for r in page), [
+        r["degrees"] for r in page]
 
 
 def test_ac7_an_hcde_search_never_returns_a_uw_gen_ed_chunk(built, monkeypatch):
@@ -149,7 +157,10 @@ def test_contract_every_chunk_is_for_one_major_or_all(built):
     rows = built["rows"]
     assert len({r["id"] for r in rows}) == len(rows)
     for r in rows:
-        assert r["degrees"] in (["cs"], ["hcde"], ["all"]), (r["id"], r["degrees"])
+        assert r["degrees"] in (["cs"], ["econ"], ["hcde"], ["physics"], ["all"]) or (
+            r["type"] == "prose" and r["id"].startswith("uw-gen-ed-")
+            and r["degrees"] == ["cs", "econ", "physics"]), (
+            r["id"], r["degrees"])
         if r["type"] != "prose":
             assert r["degrees"] != ["all"], r["id"]
 
@@ -206,8 +217,9 @@ def test_ac7_a_search_returns_only_the_majors_chunks(built, monkeypatch, path, m
         results = search(box, query)
         assert results, query
         for r in results:
-            assert tags[r["id"]] in ([mid], ["all"]), (query, r["id"], tags[r["id"]])
-            own += tags[r["id"]] == [mid]
+            assert mid in tags[r["id"]] or tags[r["id"]] == ["all"], (query, r["id"],
+                                                                      tags[r["id"]])
+            own += mid in tags[r["id"]]
     assert own > 20
 
 

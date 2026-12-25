@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from advisor.api import create_app
 from advisor.planner import InfeasiblePlanError, load_catalog, make_plan
 from advisor.tools import Toolbox
+from mc_helpers import LANGUAGE_NOTE
 from mr_helpers import CALCULUS_PAIRS, OVERLAP_PAIRS, real_overlaps
 from real_catalog import REAL_PATH, cs_course_ids, cs_data
 
@@ -29,9 +30,12 @@ def stripped():
     content = cs_data()
     for course in content["courses"].values():
         course.pop("overlaps", None)
+        course.pop("counts_as", None)  # econ-physics.md 5b
+        course.pop("min_credits", None)
     # specs/major-choice.md section 1 adds these to `degree`.
     for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
         content["degree"].pop(key)
+    content["gen_ed"].pop("foreign_language")  # specs/econ-physics.md section 5
     return content
 
 
@@ -113,6 +117,13 @@ def test_ac20_tool_results_are_unchanged():
         kw = entry["tool_input"]
         result = box.run("make_plan", copy.deepcopy(kw))
         got = {"ok": result.ok, "content": as_json(result.content)}
+        # specs/econ-physics.md section 5: CS results with a plan now have the language note.
+        content = got["content"]
+        has_plan = bool(content.get("plan")) or any(
+            o.get("plan") for o in content.get("options", []))
+        if "notes" in content:
+            assert content["notes"].count(LANGUAGE_NOTE) == int(has_plan), kw
+            content["notes"] = [n for n in content["notes"] if n != LANGUAGE_NOTE]
         if got != entry["tool"]:
             bad.append((kw, entry["tool"], got))
     check(bad, len(WITH_TOOL))

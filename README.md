@@ -1,6 +1,6 @@
 # AI University Advisor
 
-An AI advisor for University of Washington students. The AI handles routine questions, such as course plans and prerequisites, and escalates anything that needs authentication or advisor access to a human advisor. It supports the Computer Science B.S. and, as a draft that no HCDE adviser has checked, the Human Centered Design & Engineering (HCDE) B.S.
+An AI advisor for University of Washington students. The AI handles routine questions, such as course plans and prerequisites, and escalates anything that needs authentication or advisor access to a human advisor. It supports the Computer Science B.S. and, as drafts that no adviser of those departments has checked, the Human Centered Design & Engineering (HCDE) B.S., the Economics B.A. and the Physics B.S. (Comprehensive).
 
 ## What it does
 
@@ -8,8 +8,9 @@ An AI advisor for University of Washington students. The AI handles routine ques
 - Respects prerequisites, when courses are offered, and per-quarter credit limits.
 - Counts courses you have already taken and credits earned elsewhere.
 - Adds general-education slots (for example "take one A&H") to reach 180 credits.
+- Says when a degree also needs a foreign language, which the plan doesn't include.
 - Looks up a course's prerequisites and what it unlocks.
-- Answers questions about CS and HCDE admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
+- Answers questions about each major's admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
 - Has a website with a chat (the home page) and a Plan tab. Chat answers stream in as they are written, with progress messages, and you can ask follow-up questions.
 
 ## Quick start
@@ -27,7 +28,14 @@ curl -X POST http://127.0.0.1:8000/plan \
   -d '{"major": "cs", "start": "AU2026", "graduate_by": "SP2030", "max_credits": 18}'
 ```
 
-`GET /majors` lists the majors. `/plan`, `/ask` and `/ask/stream` take a `major` (`cs` or `hcde`); it can be left out only when the API runs with one degree file (`ADVISOR_CATALOG`). Each file in `data/degrees/` is one major.
+`GET /majors` lists the majors. `/plan`, `/ask` and `/ask/stream` take a `major` (`cs`, `econ`, `hcde` or `physics`); it can be left out only when the API runs with one degree file (`ADVISOR_CATALOG`). Each file in `data/degrees/` is one major.
+
+Optional fields of a degree file for UW rules:
+
+- `gen_ed.department_limit` (`{"department", "credits", "categories"}`): at most this many credits from that department count toward those gen-ed categories together.
+- `gen_ed.foreign_language`: the major needs a foreign language, up to this many credits. It only adds a note.
+- `min_credits` in an admission path: the admission courses count as finished once completed and planned credits also reach this number.
+- `placement` in a starting point: the options are placement levels, so one needn't be a prerequisite of the next.
 
 ### AI answers
 
@@ -64,6 +72,6 @@ Run the tests with `python3 -m pytest tests/` and `npm --prefix frontend test`.
 
 ## Status
 
-The planner, UW CS and draft HCDE data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
+The planner, UW CS data, draft HCDE, Economics and Physics data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
 
 This is not an official UW tool. Confirm your plan with an advisor.

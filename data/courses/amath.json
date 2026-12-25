@@ -85,6 +85,28 @@
    "AoI"
   ]
  },
+ "AMATH 383": {
+  "title": "Introduction to Continuous Mathematical Modeling",
+  "credits": 3,
+  "prereqs": [
+   [
+    "AMATH 351",
+    "MATH 136",
+    "MATH 207"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "AMATH 401": {
   "title": "Vector Calculus and Complex Variables",
   "credits": 4,
@@ -103,5 +125,70 @@
    "NSc",
    "AoI"
   ]
+ },
+ "AMATH 402": {
+  "title": "Introduction to Dynamical Systems and Chaos",
+  "credits": 4,
+  "prereqs": [
+   [
+    "AMATH 351",
+    "MATH 136",
+    "MATH 207"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "AMATH 481": {
+  "title": "Scientific Computing",
+  "credits": 5,
+  "prereqs": [
+   [
+    "AMATH 301"
+   ],
+   [
+    "AMATH 351",
+    "MATH 135",
+    "MATH 207"
+   ],
+   [
+    "AMATH 352",
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": []
+ },
+ "AMATH 482": {
+  "title": "Computational Methods for Data Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "AMATH 301"
+   ],
+   [
+    "AMATH 352",
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/appmath.html",
+  "gen_ed": []
  }
 }

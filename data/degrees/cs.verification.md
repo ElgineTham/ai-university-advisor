@@ -135,7 +135,7 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 - General education is not part of degree.requirements; it is modeled in the gen_ed section (see the Gen-ed lines under Requirements and the Gen-ed bullets below)
 - Major admission process and the prerequisites flagged with an asterisk as needed before applying
 - Non-CSE technical/senior electives (the approved AMATH, BIOEN, DXARTS/MUSIC, E E, ENGR, ENTRE, GEOG, INFO, LING, MATH, STAT lists)
-- Honors math track: MATH 134/135/136 as alternatives to MATH 124/125/126, and the waiver of MATH 208 when MATH 136 is taken (honors courses appear only where the catalog lists them as prerequisite alternatives)
+- Honors math track: the waiver of MATH 208 when MATH 136 is taken. MATH 134-136 have `counts_as` MATH 124-126, from "(or MATH 134, MATH 135, MATH 136)" in the General Catalog, so completed honors courses meet those requirements and prerequisites
 - AP- or test-based routes: BIOL 162 (AP credit) and PHYS 116 with PHYS 119 for the natural science requirement
 - Natural science petitions for advanced or other highly relevant coursework
 - Up to 2 credits of CSE 301, CSE 394, CSE 492, ENGR 321 and GEN ST 350 counting as CSE senior electives (credit cap cannot be expressed)

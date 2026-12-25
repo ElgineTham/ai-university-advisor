@@ -113,18 +113,19 @@ def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
             rule = f"Earn at least {req['min']} credits from these courses."
         else:
             raise ValueError(f"unknown requirement type: {req['type']!r}")
-        text = "\n".join(
-            [
-                f"{major.short} B.S. requirement: {req['name']}",
-                f"Rule: {rule}",
-                f"Courses: {', '.join(req['courses'])}",
-            ]
-        )
+        heading = (f"{major.short} {major.degree_type} requirement: "
+                   f"{req['name']}")
+        lines = [heading, f"Rule: {rule}",
+                 f"Courses: {', '.join(req['courses'])}"]
+        if req.get("own_courses") is True:
+            lines.append("A course can count for only one of these "
+                         "requirements.")
+        text = "\n".join(lines)
         out.append(
             Chunk(
                 id=f"{major.id}-requirement-{i:02d}",
                 text=text,
-                title=f"{major.short} B.S. requirement: {req['name']}",
+                title=heading,
                 source=req_source,
                 type="requirement",
                 degrees=tags,

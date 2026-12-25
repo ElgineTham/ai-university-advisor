@@ -20,7 +20,9 @@ def built(tmp_path_factory):
     base = tmp_path_factory.mktemp("real")
     manifest = base / "chunks.jsonl"
     # specs/major-choice.md: one index for all majors.
-    report = build_index([REAL_CATALOG, REAL_CATALOG.parent / "hcde.json"], REAL_DESC,
+    # specs/econ-physics.md: four degree files.
+    degrees = [REAL_CATALOG.parent / f"{m}.json" for m in ("cs", "econ", "hcde", "physics")]
+    report = build_index(degrees, REAL_DESC,
                          REAL_SOURCES, base / "db", manifest,
                          embed=fake_embed, embedder_name="fake-real")
     return report, manifest
@@ -40,7 +42,7 @@ def test_ac28_build_index_real(built):
     assert report.course_cards == sum(r["type"] == "course_card" for r in rows)
     assert sum(r["type"] == "requirement" and r["degrees"] == ["cs"] for r in rows) == 8
     assert report.requirements > 8
-    assert report.gen_ed == 2  # one per major
+    assert report.gen_ed == 4  # one per major
     assert report.prose >= 10
     assert report.sources >= 4
     assert report.total == (report.course_cards + report.requirements
@@ -54,7 +56,8 @@ def test_ac29_descriptions_cover_catalog():
     assert len(cs_course_ids(cat)) == 103
     assert set(desc) == set(cat["courses"])
     for cid, entry in desc.items():
-        assert len(entry["description"]) >= 40, cid
+        if cid != "ECON 493":  # specs/econ-physics.md: the catalog's text has 38 characters
+            assert len(entry["description"]) >= 40, cid
         assert entry["source"].startswith("https://"), cid
 
 
@@ -63,7 +66,9 @@ def test_ac29_required_sources_load_with_degrees():
         assert (REAL_SOURCES / name).is_file(), name
         doc = load_source(REAL_SOURCES / name)
         # specs/major-choice.md, section 4: uw-gen-ed.md is tagged cs too.
-        assert doc.degrees == ("cs",), name
+        # specs/econ-physics.md section 6: uw-gen-ed.md is tagged cs, econ, physics.
+        want = ["cs", "econ", "physics"] if name == "uw-gen-ed.md" else ["cs"]
+        assert sorted(doc.degrees) == want, name
 
 
 def test_ac29_source_urls_on_washington_edu():
@@ -121,7 +126,8 @@ def test_ac32_verification_md():
     for f in REAL_SOURCES.glob("*.md"):
         # specs/major-choice.md: the HCDE pages have their rows in sources.verification.md
         # (checked in tests/major_choice/test_mc_search.py).
-        if load_source(f).degrees != ("hcde",):
+        # specs/econ-physics.md: the Economics and Physics pages aren't CS pages either.
+        if "cs" in load_source(f).degrees:
             assert f.name in text, f.name
     lines = text.splitlines()
     rows = []

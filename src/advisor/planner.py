@@ -59,6 +59,8 @@ class _Course:
     offered: frozenset[str]
     gen_ed: tuple[str, ...] = ()
     recommended: tuple[tuple[str, ...], ...] = ()
+    counts_as: str | None = None  # a course that this one can stand in for
+    min_credits: int = 0  # earned before the course, where the plan fits so
 
 
 @dataclass(frozen=True)
@@ -77,12 +79,21 @@ class _StartingPoint:
 
 
 @dataclass(frozen=True)
+class _Limit:
+    """"department_limit": what one department's courses may count for."""
+    department: str
+    credits: int
+    categories: frozenset[str]  # the limit is for these together
+
+
+@dataclass(frozen=True)
 class _GenEd:
     slot_credits: int
     total_credits: int
     categories: tuple[tuple[str, str, int], ...]  # (code, name, credits)
     accepts: Mapping[str, frozenset[str]]  # code -> labels that count
     count_twice: frozenset[str] | None = None  # None: one category per course
+    limit: _Limit | None = None
 
 
 def _categories_of(ge: _GenEd, labels) -> list[str]:
@@ -108,6 +119,7 @@ class _Path:
     requirements: tuple[_Req, ...] = ()
     gen_ed: frozenset[str] = frozenset()
     starts: tuple[tuple[str, str], ...] = ()  # (starts term, done_by term)
+    min_credits: int = 0  # earned before the admission courses count
 
 
 @dataclass(frozen=True)
@@ -136,6 +148,8 @@ class Catalog:
     # _needing() of _blocked, and of _blocked and _majors_only together
     _barred: frozenset = field(repr=False, compare=False, default=frozenset())
     _gated: frozenset = field(repr=False, compare=False, default=frozenset())
+    # course -> the courses whose counts_as names it
+    _stand_ins: dict = field(repr=False, compare=False, default_factory=dict)
 
     def _count_once(self, completed, planned=()) -> tuple[list, list]:
         """(counted courses, [(skipped course, the counted one it overlaps)]).
@@ -204,7 +218,8 @@ def _parse_starting_points(value, courses: dict) -> tuple:
     taken: set[str] = set()  # option courses across all starting points
     for sp in value:
         if (not isinstance(sp, dict)
-                or set(sp) != {"id", "question", "default", "options"}):
+                or set(sp) - {"placement"}
+                != {"id", "question", "default", "options"}):
             _fail("starting point needs exactly id, question, default, options")
         sid, question = sp["id"], sp["question"]
         if not isinstance(sid, str) or not sid or sid in ids:
@@ -212,6 +227,9 @@ def _parse_starting_points(value, courses: dict) -> tuple:
         ids.add(sid)
         if not isinstance(question, str) or not question:
             _fail(f"{sid}: bad question")
+        placement = sp.get("placement", False)
+        if not isinstance(placement, bool):
+            _fail(f"{sid}: bad placement")
         raw = sp["options"]
         if (not isinstance(raw, list) or len(raw) < 2
                 or not all(isinstance(o, dict)
@@ -238,7 +256,8 @@ def _parse_starting_points(value, courses: dict) -> tuple:
             options.append(_Option(o["course"], o["label"], tuple(done_by)))
         if sp["default"] not in own:
             _fail(f"{sid}: default is not an option")
-        for prev, course in zip(own, own[1:]):
+        # Placement levels don't have to lead into each other.
+        for prev, course in [] if placement else zip(own, own[1:]):
             c = courses[course]
             if not any(prev in g for g in c.recommended + c.prereqs):
                 _fail(f"{sid}: {course} does not follow {prev}")
@@ -322,7 +341,8 @@ def _parse_admission(value, courses: dict, codes: set) -> _Admission:
         if set(p) == {"id", "label"}:
             paths.append(_Path(pid, label))
             continue
-        extra = set(p) - {"id", "label", "requirements", "gen_ed", "starts"}
+        extra = set(p) - {"id", "label", "requirements", "gen_ed", "starts",
+                          "min_credits"}
         if extra:
             _fail(f"{pid}: unknown field(s) {sorted(map(str, extra))}")
         reqs = p.get("requirements")
@@ -341,10 +361,13 @@ def _parse_admission(value, courses: dict, codes: set) -> _Admission:
                                    for t in e.values())
                            for e in starts)):
             _fail(f"{pid}: bad starts")
+        min_credits = p.get("min_credits", 0)
+        if not _is_int(min_credits) or min_credits < 0:
+            _fail(f"{pid}: bad min_credits")
         paths.append(_Path(
             pid, label, True, _parse_requirements(reqs, courses),
             frozenset(gen_ed),
-            tuple((e["starts"], e["done_by"]) for e in starts)))
+            tuple((e["starts"], e["done_by"]) for e in starts), min_credits))
     if not isinstance(default, str) or default not in ids:
         _fail("admission: default is not a path")
     return _Admission(question, default, tuple(paths))
@@ -662,6 +685,21 @@ def _ways(courses: dict, overlaps: dict, reqs: list, completed: set,
             for key in sorted(ways, key=order)], exact
 
 
+def _parse_limit(value, codes: set) -> _Limit:
+    if (not isinstance(value, dict)
+            or set(value) != {"department", "credits", "categories"}):
+        _fail("department_limit needs exactly department, credits, categories")
+    department, credits = value["department"], value["credits"]
+    categories = value["categories"]
+    if not isinstance(department, str) or not department:
+        _fail("department_limit: bad department")
+    if not _is_int(credits) or credits < 0:
+        _fail("department_limit: bad credits")
+    if not _is_str_list(categories) or any(c not in codes for c in categories):
+        _fail("department_limit: bad categories")
+    return _Limit(department, credits, frozenset(categories))
+
+
 def parse_catalog(data: dict) -> Catalog:
     if not isinstance(data, dict):
         _fail("catalog must be an object")
@@ -714,7 +752,14 @@ def parse_catalog(data: dict) -> Catalog:
                     or any(x not in seen_codes for x in twice)):
                 _fail("bad can_count_twice")
             count_twice = frozenset(twice)
-        gen_ed = _GenEd(sc, tc, tuple(cats), accepts, count_twice)
+        limit = None
+        if "department_limit" in ge:
+            limit = _parse_limit(ge["department_limit"], seen_codes)
+        # Only checked here: it is a note for the student, not part of a plan.
+        language = ge.get("foreign_language", 0)
+        if not _is_int(language) or language < 0:
+            _fail("bad foreign_language")
+        gen_ed = _GenEd(sc, tc, tuple(cats), accepts, count_twice, limit)
     valid_codes = {k[0] for k in gen_ed.categories} if gen_ed else set()
 
     courses: dict[str, _Course] = {}
@@ -758,8 +803,17 @@ def parse_catalog(data: dict) -> Catalog:
             _fail(f"{cid}: bad majors_only")
         if only:
             majors[cid] = only
+        counts_as = c.get("counts_as")
+        if "counts_as" in c and (not isinstance(counts_as, str)
+                                 or counts_as == cid
+                                 or counts_as not in raw_courses):
+            _fail(f"{cid}: bad counts_as")
+        min_credits = c.get("min_credits", 0)
+        if not _is_int(min_credits) or min_credits < 0:
+            _fail(f"{cid}: bad min_credits")
         courses[cid] = _Course(cid, title, credits, groups,
-                               frozenset(offered), tuple(tags), recommended)
+                               frozenset(offered), tuple(tags), recommended,
+                               counts_as, min_credits)
 
     edges = {cid: [p for g in c.prereqs for p in g]
              for cid, c in courses.items()}
@@ -811,11 +865,16 @@ def parse_catalog(data: dict) -> Catalog:
     names = MappingProxyType({k[0]: k[1] for k in gen_ed.categories}) if gen_ed \
         else MappingProxyType({})
     majors_only = frozenset(majors) - blocked
+    stand_ins: dict[str, tuple] = {}
+    for cid, c in courses.items():
+        if c.counts_as is not None:
+            stand_ins[c.counts_as] = (*stand_ins.get(c.counts_as, ()), cid)
     return Catalog(name, courses, reqs, unlocks_t, names, gen_ed, starting,
                    {k: frozenset(v) for k, v in overlaps.items()},
                    blocked, majors_only, admission,
                    _needing(courses, unlocks_t, blocked),
-                   _needing(courses, unlocks_t, blocked | majors_only))
+                   _needing(courses, unlocks_t, blocked | majors_only),
+                   stand_ins)
 
 
 def load_catalog(path: str | os.PathLike) -> Catalog:
@@ -1003,16 +1062,22 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
     normed = {_normalize(x) for x in comp_raw}
     C = {x for x in normed if x in courses}
     ignored = tuple(sorted(normed - C))
+    # What completed courses satisfy: themselves, and what they count as.
+    done = C | {courses[c].counts_as for c in C if courses[c].counts_as}
+    # Stand-ins matter only to a student who completed one: for anyone else,
+    # also when the plan itself has such a course, nothing changes.
+    honors = any(courses[c].counts_as for c in C)
+    stand_ins = catalog._stand_ins if honors else {}
     waiting = (path is not None and path.waits
                and C.isdisjoint(catalog._majors_only))
     overlaps, blocked = catalog._overlaps, catalog._blocked
     # Completed courses can open a way around the courses that are limited.
     barred, gated = catalog._barred, catalog._gated
-    if not barred.isdisjoint(C):
-        barred = _needing(courses, catalog._unlocks, blocked, frozenset(C))
-    if waiting and not gated.isdisjoint(C):
+    if not barred.isdisjoint(done):
+        barred = _needing(courses, catalog._unlocks, blocked, frozenset(done))
+    if waiting and not gated.isdisjoint(done):
         gated = _needing(courses, catalog._unlocks,
-                         blocked | catalog._majors_only, frozenset(C))
+                         blocked | catalog._majors_only, frozenset(done))
     # True while planning what may have to be finished before admission.
     before_admission = waiting
 
@@ -1020,6 +1085,11 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
 
     def have(x: str, extra=None) -> bool:
         return x in C or x in S or (extra is not None and x in extra)
+
+    def satisfied(x: str, extra=None) -> bool:
+        """Whether a prerequisite that names x is met."""
+        return have(x, extra) or any(have(h, extra)
+                                     for h in stand_ins.get(x, ()))
 
     def overlapping(x: str, extra=None) -> bool:
         return any(have(o, extra) for o in overlaps.get(x, ()))
@@ -1050,7 +1120,7 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         for g in courses[x].prereqs:
             if before_admission:
                 g = without_majors_only(g)
-            if not any(have(p, extra) for p in g):
+            if not any(satisfied(p, extra) for p in g):
                 yield g
 
     def add(x: str) -> None:
@@ -1111,7 +1181,8 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         """
         if r.type == "all_of":
             for c in r.courses:
-                add(c)
+                if c not in done:
+                    add(c)
             return list(r.courses)
         forced = [] if forced is None else forced
         while True:
@@ -1132,8 +1203,11 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
     labeled = [r for r in catalog._requirements if r.own]
     if len(labeled) < 2:
         labeled = []
-    reserved = frozenset(c for r in labeled if r.type == "all_of"
-                         for c in r.courses)
+    # A completed course that stands in for one of an all_of is kept for it.
+    reserved = frozenset(
+        c if c in C or c not in done
+        else next(h for h in stand_ins[c] if h in C)
+        for r in labeled if r.type == "all_of" for c in r.courses)
     shared = [r for r in labeled if r.type != "all_of"]
     # Set by build() for one way of giving out the completed courses.
     taken = reserved  # reserved, and the completed courses given out
@@ -1228,14 +1302,16 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
                 if x not in S or x in kept:
                     continue
                 before, had_exempt = dict(S), exempt
+                stands_for = courses[x].counts_as if honors else None
                 # Without x, something else is left on the lists that have it,
                 # unless it was itself one picked for want of anything else.
                 if not overlapping(x, taken):
                     exempt = {(c, j) for c, j in exempt
                               if x not in shared[j].courses}
                 del S[x]
-                if (all(any(have(p) for p in g)
-                        for d in S for g in courses[d].prereqs if x in g)
+                if (all(any(satisfied(p) for p in g)
+                        for d in S for g in courses[d].prereqs
+                        if x in g or stands_for in g)
                         and all(amount_of(r, counted_for(
                                     r, [] if x in r.courses and x not in forced
                                     else [c for c in forced if have(c)]))
@@ -1283,7 +1359,7 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         # Every plan has these.
         fixed = set(base).union(
             c for r in catalog._requirements if r.type == "all_of"
-            for c in r.courses if c not in C)
+            for c in r.courses if c not in done)
         open_to = [[c for c in r.courses if c not in C and c not in reserved]
                    for r in shared]
         anyway = len(fixed.difference(*open_to))  # count for none of shared
@@ -1384,18 +1460,39 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         need = {code: credits - cc.get(code, 0) for code, _n, credits in ge.categories}
         twice = ge.count_twice
         in_degree = {c for r in catalog._requirements for c in r.courses}
+        # So is a course that stands in for one that an all_of names.
+        in_degree.update(
+            h for r in catalog._requirements if r.type == "all_of"
+            for c in r.courses if c not in C
+            for h in stand_ins.get(c, ()) if h in C)
+        limit = ge.limit
+        left_of_limit = limit.credits if limit else 0
         for cid in sorted(counted):
             matching = _categories_of(ge, courses[cid].gen_ed)
+            # What the course is worth to each category: less than its
+            # credits where its department's limit is nearly used up.
+            worth = dict.fromkeys(matching, courses[cid].credits)
+            limited: frozenset = frozenset()
+            if limit and cid.rsplit(" ", 1)[0] == limit.department:
+                limited = limit.categories
+                for k in limited.intersection(matching):
+                    worth[k] = min(worth[k], left_of_limit)
+            used = 0  # of the limit, once even for two of its categories
             if twice is not None:
                 for k in matching:
                     if k in twice:
-                        need[k] = max(0, need[k] - courses[cid].credits)
+                        if k in limited and need[k] > 0:
+                            used = worth[k]
+                        need[k] = max(0, need[k] - worth[k])
                 matching = ([] if cid in in_degree
                             else [k for k in matching if k not in twice])
-            t = [k for k in matching if need[k] > 0]
+            t = [k for k in matching if need[k] > 0 and worth[k] > 0]
             if t:
                 best = max(t, key=lambda k: (need[k], -order.index(k)))
-                need[best] = max(0, need[best] - courses[cid].credits)
+                need[best] = max(0, need[best] - worth[best])
+                if best in limited:
+                    used = worth[best]
+            left_of_limit -= used
         for code in order:
             slot_queue.extend([code] * -(-max(0, need[code]) // slot_cr))
         total_cc = cc.get("TOTAL", sum(v for k, v in cc.items() if k != "TOTAL"))
@@ -1412,6 +1509,9 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
     dependents: dict[str, list[str]] = {c: [] for c in S}
     for d in S:
         links = {p for g in courses[d].prereqs for p in g}
+        for g in courses[d].prereqs:
+            if not any(p in C or p in S for p in g):
+                links.update(h for p in g for h in stand_ins.get(p, ()))
         if d in after:
             links.add(after[d])
         for p in links:
@@ -1421,6 +1521,7 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
 
     def height(c: str) -> int:
         if c not in heights:
+            heights[c] = 1  # ends a loop that counts_as could close
             heights[c] = 1 + max((height(d) for d in dependents[c]), default=0)
         return heights[c]
 
@@ -1431,8 +1532,12 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
     stack = list(needed)
     while stack:
         c = stack.pop()
-        before = [next((x for x in S if x in without_majors_only(g)), None)
-                  for g in courses[c].prereqs if not any(p in C for p in g)]
+        before = [
+            next((x for x in S if x in g),
+                 next((x for p in g for x in stand_ins.get(p, ()) if x in S),
+                      None))
+            for g in map(without_majors_only, courses[c].prereqs)
+            if done.isdisjoint(g)]
         before.append(after.get(c))
         for p in before:
             if p is not None and p not in needed:
@@ -1440,64 +1545,91 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
                 stack.append(p)
     first_slots = path.gen_ed if waiting else frozenset()
 
-    scheduled: set[str] = set()
-
-    def ready_to_apply() -> bool:
-        return needed <= scheduled and first_slots.isdisjoint(slot_queue)
-
+    min_credits = path.min_credits if waiting else 0
+    # Credits that count toward the degree: earned, and then planned.
+    counting = set(counted)
+    earned = (
+        sum(courses[c].credits for c in counting & C)
+        + cc.get("TOTAL", sum(v for k, v in cc.items() if k != "TOTAL")))
     start_number = sy * 4 + so
-    opening = None  # (quarter number, code) once the major's opening is known
-    if waiting and ready_to_apply():
-        opening = _opening(path, start_number, None)
 
-    result: list[PlannedQuarter] = []
-    for code, term in window:
-        number = int(code[2:]) * 4 + _TERM_ORDER[term]
-        applying = waiting and opening is None
-        closed = waiting and (opening is None or number < opening[0])
-        prior = C | scheduled
-        eligible = [
-            c for c in S
-            if c not in scheduled and term in courses[c].offered
-            and all(any(p in prior for p in g) for g in courses[c].prereqs)
-            and (c not in after or after[c] in prior)
-            and not (closed and c in catalog._majors_only)
-        ]
-        eligible.sort(key=lambda c: (-heights[c], c))
-        chosen: list[str] = []
-        placed: list[str] = []
-        used = 0
+    def schedule(senior: bool) -> tuple:
+        """Put S and the slots into quarters.
 
-        def take(candidates) -> None:
-            nonlocal used
-            for c in candidates:
-                cr = courses[c].credits
-                if used + cr <= max_credits:
-                    chosen.append(c)
-                    used += cr
+        With senior, a course waits for its min_credits.
+        """
+        scheduled: set[str] = set()
+        slots = list(slot_queue)
+        credits_by_now = earned
 
-        if applying:
-            take([c for c in eligible if c in needed])
-            for slot in [x for x in slot_queue if x in first_slots]:
-                if used + slot_cr <= max_credits:
-                    slot_queue.remove(slot)
-                    placed.append(slot)
-                    used += slot_cr
-            take([c for c in eligible if c not in needed])
-        else:
-            take(eligible)
-        scheduled.update(chosen)
-        while slot_queue and used + slot_cr <= max_credits:
-            placed.append(slot_queue.pop(0))
-            used += slot_cr
-        result.append(PlannedQuarter(code, tuple(sorted(chosen)), used, tuple(placed)))
-        if applying and ready_to_apply():
-            opening = _opening(path, start_number, number)
+        def ready_to_apply() -> bool:
+            return (needed <= scheduled and first_slots.isdisjoint(slots)
+                    and credits_by_now >= min_credits)
 
-    left = [c for c in S if c not in scheduled]
-    if left or slot_queue:
+        opening = None  # (quarter number, code) once the opening is known
+        if waiting and ready_to_apply():
+            opening = _opening(path, start_number, None)
+
+        result: list[PlannedQuarter] = []
+        for code, term in window:
+            number = int(code[2:]) * 4 + _TERM_ORDER[term]
+            applying = waiting and opening is None
+            closed = waiting and (opening is None or number < opening[0])
+            prior = C | scheduled
+            met = prior
+            if honors:
+                met = prior | {courses[c].counts_as for c in prior}
+            eligible = [
+                c for c in S
+                if c not in scheduled and term in courses[c].offered
+                and all(any(p in met for p in g) for g in courses[c].prereqs)
+                and (c not in after or after[c] in prior)
+                and not (closed and c in catalog._majors_only)
+                and not (senior and courses[c].min_credits > credits_by_now)
+            ]
+            eligible.sort(key=lambda c: (-heights[c], c))
+            chosen: list[str] = []
+            placed: list[str] = []
+            used = 0
+
+            def take(candidates) -> None:
+                nonlocal used
+                for c in candidates:
+                    cr = courses[c].credits
+                    if used + cr <= max_credits:
+                        chosen.append(c)
+                        used += cr
+
+            if applying:
+                take([c for c in eligible if c in needed])
+                for slot in [x for x in slots if x in first_slots]:
+                    if used + slot_cr <= max_credits:
+                        slots.remove(slot)
+                        placed.append(slot)
+                        used += slot_cr
+                take([c for c in eligible if c not in needed])
+            else:
+                take(eligible)
+            scheduled.update(chosen)
+            while slots and used + slot_cr <= max_credits:
+                placed.append(slots.pop(0))
+                used += slot_cr
+            credits_by_now += (
+                sum(courses[c].credits for c in chosen if c in counting)
+                + slot_cr * len(placed))
+            result.append(PlannedQuarter(code, tuple(sorted(chosen)), used,
+                                         tuple(placed)))
+            if applying and ready_to_apply():
+                opening = _opening(path, start_number, number)
+        return result, opening, [c for c in S if c not in scheduled], slots
+
+    result, opening, left, unplaced = schedule(True)
+    # min_credits never makes a plan fail.
+    if (left or unplaced) and any(courses[c].min_credits for c in S):
+        result, opening, left, unplaced = schedule(False)
+    if left or unplaced:
         raise InfeasiblePlanError("could not schedule all required courses",
-                                  left, slot_queue)
+                                  left, unplaced)
 
     last = max((i for i, q in enumerate(result) if q.courses or q.slots), default=-1)
     quarters = tuple(result[: last + 1])

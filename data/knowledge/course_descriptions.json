@@ -7,6 +7,14 @@
     "description": "Introduction to the basic principles of thermodynamics from a macroscopic point of view. Emphasis on the First and Second Laws and the State Principle, problem solving methodology. Prerequisite: a minimum grade of 2.0 in either CHEM 142, CHEM 143, or CHEM 145; a minimum grade of 2.0 in either MATH 126 or MATH 136; and a minimum grade of 2.0 in either PHYS 121 or PHYS 141. Offered: SpS.",
     "source": "https://www.washington.edu/students/crscat/aa.html"
   },
+  "ACCTG 215": {
+    "description": "Nature and social setting of accounting; uses of accounting information; introduction of basic accounting concepts and procedures; interpretation of financial statements. May not be repeated. Maximum 15 credits allowed between ACCTG 215; ACCTG 225; T ACCT 210; T ACCT 220; and T ACCT 230 (or equivalents). Course equivalent to: B BUS 210.",
+    "source": "https://www.washington.edu/students/crscat/acctg.html"
+  },
+  "ACCTG 219": {
+    "description": "Provides an introduction to basic accounting principles and procedures; use of accounting information to make decisions from the perspective of both external investors and internal managers. Cannot be taken for credit if credit has already been earned for ACCTG 225.",
+    "source": "https://www.washington.edu/students/crscat/acctg.html"
+  },
   "AMATH 301": {
     "description": "Introduction to computing to solve problems arising in data science, engineering, and the physical and biological sciences using Python or Matlab. Emphasis on programming fundamentals for numerical modeling, analysis, and visualization. Prerequisite: either MATH 125, MATH 135, or Q SCI 292. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/appmath.html"
@@ -23,12 +31,76 @@
     "description": "Covers traveling waves of linear equations, dispersion relation, stability, superposition and Fourier analysis, d'Alembert solution, standing waves, vibrations and separation of variables, traveling waves of nonlinear equations, conservation laws, characteristics, breaking, shocks, and rarefaction. Prerequisite: either AMATH 351, MATH 136, or MATH 207. Offered: SpS.",
     "source": "https://www.washington.edu/students/crscat/appmath.html"
   },
+  "AMATH 383": {
+    "description": "Introductory survey of applied mathematics with emphasis on modeling of physical and biological problems in terms of differential equations. Formulation, solution, and interpretation of the results. Prerequisite: either AMATH 351, MATH 136, or MATH 207. Offered: AWS.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
   "AMATH 401": {
     "description": "Emphasizes acquisition of solution techniques; illustrates ideas with specific example problems arising in science and engineering. Includes applications of vector differential calculus, complex variables; line-surface integrals; integral theorems; and Taylor and Laurent series, and contour integration. Prerequisite: either MATH 126 or MATH 136. Offered: A.",
     "source": "https://www.washington.edu/students/crscat/appmath.html"
   },
+  "AMATH 402": {
+    "description": "Overview methods describing qualitative behavior of solutions on nonlinear differential equations. Phase space analysis of fixed pointed and periodic orbits. Bifurcation methods. Description of strange attractors and chaos. Introductions to maps. Applications: engineering, physics, chemistry, and biology. Prerequisite: either AMATH 351, MATH 136, or MATH 207. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "AMATH 481": {
+    "description": "Survey of numerical techniques for differential equations. Emphasis is on implementation of numerical schemes for application problems. For ordinary differential equations, initial value problems and second order boundary value problems are covered. Methods for partial differential equations include finite differences, finite elements and spectral methods. Requires use of a scientific programming language (e.g., MATLAB or Python). Prerequisite: AMATH 301; either AMATH 351, MATH 135, or MATH 207; and either AMATH 352, MATH 136, or MATH 208. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "AMATH 482": {
+    "description": "Exploratory and objective data analysis methods applied to the physical, engineering, and biological sciences. Brief review of statistical methods and their computational implementation for studying time series analysis, spectral analysis, filtering methods, principal component analysis, orthogonal mode decomposition, and image processing and compression. Prerequisite: AMATH 301; and either AMATH 352, MATH 136, or MATH 208 Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/appmath.html"
+  },
+  "ASTR 300": {
+    "description": "Introduction to programming needed for astronomical applications: Linux operating systems, PERL, IDL. Recommended for astronomy majors planning to take 400-level astronomy courses, to pursue individual research projects, or to apply for research experience for undergraduate appointments. Prerequisite: either ASTR 321, ASTR 322, or ASTR 323, any of which may be taken concurrently. Offered: AW.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
   "ASTR 301": {
     "description": "Introduction to astronomy for students in the physical sciences or engineering. Topics similar to ASTR 101, but the approach uses more mathematics and physics. Course overlaps with: ASTR 102. Prerequisite: PHYS 123.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 321": {
+    "description": "Solar system; planetary atmospheres, surfaces and interiors, the moon, comets. The solar wind and interplanetary medium. Formation of the solar system. Prerequisite: PHYS 224 which may be taken concurrently. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 322": {
+    "description": "Introduction to astronomy. Basic properties of stars, stellar systems, interstellar dust and gas, and the structure of our galaxy. Course overlaps with: B PHYS 311. Prerequisite: PHYS 224, which may be taken concurrently. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 323": {
+    "description": "Galaxies, optical and radio morphology and properties. Clusters of galaxies, radio sources, and quasars. Observational cosmology. Course overlaps with: B PHYS 312. Prerequisite: ASTR 322, which may be taken concurrently. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 419": {
+    "description": "Exoplanet properties, discovery, and habitability. Examines the science involved in the search for Earth-like planets and life beyond our Solar System. Topics include: exoplanet environments, modelling exoplanet planetary systems, planetary habitability, detection, and properties of exoplanets. Course overlaps with: ASTR 160. Prerequisite: ASTR 321.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 421": {
+    "description": "Observations and theory of the atmospheres, chemical composition, internal structure, energy sources, and evolutionary history of stars. Prerequisite: ASTR 322. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 423": {
+    "description": "High-energy phenomena in the universe. Includes supernova, pulsars, neutron stars, x-ray and gamma-ray sources, black holes, cosmic rays, quasi stellar objects, active galactic nuclei, diffuse background radiations. Radiative emission, absorption processes, and models derived from observational data. Prerequisite: PHYS 224; PHYS 225.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 425": {
+    "description": "Studies the universe as a whole. Overview of fundamental observations of cosmology and an introduction to general relativity. Examines theories of the past and future history of the universe, the nature of dark matter and dark energy, and the origin of ordinary matter on the large-scale structure. Prerequisite: PHYS 224; PHYS 225.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 427": {
+    "description": "Provides hands-on experiences in writing computer programs to solve astrophysics problems. Topics include: interpolation and extrapolation, integration, ordinary, differential equations, root finding, optimization, linear algebra, Monte-Carlo partial differential equations, and parallel techniques.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 480": {
+    "description": "Hands-on experience with electronic imaging devices (CCDs) and software for image reduction and analysis. Introduction to operating systems, reduction software, and statistical analysis with applications to CCD photometry. Prerequisite: ASTR 300; ASTR 323, which may be taken concurrently. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 481": {
+    "description": "Theory and practice of obtaining optical data at a telescope. Topics include observing preparation and execution, and the subsequent data analysis required for completion of a research project. 3-credit option available for students unable to join overnight trips to the telescope. Prerequisite: ASTR 480. Offered: S.",
+    "source": "https://www.washington.edu/students/crscat/astro.html"
+  },
+  "ASTR 499": {
+    "description": "Special astronomical problems and observational projects, by arrangement with instructor.",
     "source": "https://www.washington.edu/students/crscat/astro.html"
   },
   "ATMOS 211": {
@@ -479,6 +551,10 @@
     "description": "Introduction to electrical engineering. Basic circuit and systems concepts. Mathematical models of components. Kirchhoff's laws. Resistors, sources, capacitors, inductors, and operational amplifiers. Solution of first and second order linear differential equations associated with basic circuit forms. Course overlaps with: TCES 215. Prerequisite: either MATH 136, or MATH 126 and either MATH 207, MATH 307, or AMATH 351, any of which may be taken concurrently; and either PHYS 122 or PHYS 142.",
     "source": "https://www.washington.edu/students/crscat/ee.html"
   },
+  "E E 241": {
+    "description": "Introduction to programming for signal and information processing. Basic syntax and data types. Packages for data manipulation and visualization. Handling a variety of data formats. Prerequisite: either CSE 122, CSE 123, CSE 142, CSE 143, or CSE 160.",
+    "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
   "E E 271": {
     "description": "Overview of digital computer systems. Covers logic, Boolean algebra, combinational and sequential circuits and logic design; programmable logic devices; and the design and operation of digital computers, including ALU, memory, and I/O. Weekly laboratories. Course overlaps with: CSE 369 and B EE 271. Prerequisite: either CSE 121, CSE 122, CSE 123, CSE 142, or CSE 143.",
     "source": "https://www.washington.edu/students/crscat/ee.html"
@@ -494,6 +570,282 @@
   "E E 474": {
     "description": "Introduces the specification, design, development, and test of real time embedded system software. Use of a modern embedded microcomputer or microcontroller as a target environment for a series of laboratory projects and a comprehensive final project. Course overlaps with: B ME 460; CSS 427; and TCES 460. Prerequisite: CSE 123 or CSE 143 Offered: jointly with CSE 474; AWSpS.",
     "source": "https://www.washington.edu/students/crscat/ee.html"
+  },
+  "ECON 200": {
+    "description": "Analysis of markets: consumer demand, production, exchange, the price system, resource allocation, government intervention. Course equivalent to: B BUS 220/BIS 200; TBECON 220; and TECON 200. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 201": {
+    "description": "Analysis of the aggregate economy: national income, inflation, business fluctuations, unemployment, monetary system, federal budget, international trade and finance. Course equivalent to: B BUS 221/BIS 201; TBECON 221; and TECON 201. Prerequisite: ECON 200. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 216": {
+    "description": "Analyzes sports, athletes, sports fans, sports competitions, sports business, and sports policy through economics. Introduces microeconomic concepts including markets, trade, opportunity cost, and resource allocation to understand contemporary issues in the sports world.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 222": {
+    "description": "Explores the hidden economic logic behind personal decisions. Applies economic frameworks to analyze housing purchases, investment strategies, insurance choices, and consumption timing. Develops analytical skills for evaluating tradeoffs through the economic lens of opportunity costs, market efficiency, and uncertainty. Equips students with decision-making tools grounded in economic theory. Prerequisite: ECON 200.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 230": {
+    "description": "Examines how and why people and businesses make choices that lead to over-fishing, hypoxic zones, and oil spills in aquatic environments. Applies economic principles to understand how alternative policies might change these decisions, and how distributional effects influence politically feasible solutions. Offered: jointly with FISH 230; Sp.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 235": {
+    "description": "Introduces environmental and natural resource economics. Discusses fundamental economic concepts, including markets and private property. Includes basic tools used in the economic assessment of environmental problems and applies these methods to key environmental issues. Offered: jointly with ENVIR 235/ESRM 235; SpS.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 282": {
+    "description": "Concerned with estimating economic relationships, confronting economic theory with facts, and testing hypotheses involving economic behavior. Specific topics include mathematical statistics, single and multiple variable regression analysis, the Gauss-Markov Theorem, hypothesis testing, model specification, multicollinearity, dummy variable, heteroskedasticity, and serial correlation.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 300": {
+    "description": "Analysis of decisions by individuals and by firms and of outcomes in factor and product markets. Policy issues and applications. Prerequisite: ECON 200; and either MATH 124 or MATH 134. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 301": {
+    "description": "Analysis of the determinants of the aggregate level of employment, output, prices, and income of an economy. Policy issues and applications with special reference to current monetary and fiscal policy. Course overlaps with: B BECN 303. Prerequisite: a minimum grade of 2.0 in ECON 201; and a minimum grade of 2.0 in ECON 300. Offered: AWSpS.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 344": {
+    "description": "Applies core microeconomic concepts to the study of health care markets and the U.S. health systems. Students use economic models and analytic tools to explore a wide range of topics such as health insurance design, provider incentives, pharmaceutical markets, and current health policy debates. Recommended: ECON 200. Offered: jointly with HEOR 340/PHRMSC 330; A.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 345": {
+    "description": "Introduces the application of health economics and the tools economists use to inform global health solutions in low and middle-income countries. Examines relationship between global health and development, survey of health economic evaluation concepts with focus on diseases and conditions in low and middle-income countries. Recommended: ECON 200 strongly recommended, G H 101 recommended Offered: jointly with G H 345; Sp.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 346": {
+    "description": "Health economics is a growing field and an important aspect of public policy. Introduces health economics and the tools economists use to analyze current issues in health care. Furthers the understanding of economics and how it is used in current debates. Prerequisite: ECON 200. Offered: jointly with HSERV 346; A.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 382": {
+    "description": "Applies statistical methods to economic data: estimating economic relationships using regression analysis and testing hypotheses involving economic behavior. Uses econometric software. Open to economics majors only. Cannot be taken for credit if credit has already been earned for ECON 482. Course overlaps with: B BECN 382. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 400": {
+    "description": "Explores the rigorous development of mathematical models used by economists to explain the behavior of consumers, firms, and markets. Topics include comparative statics for consumption theory, duality in production, and decision-making under uncertainty. Prerequisite: a minimum grade of 2.0 in ECON 300; and a minimum grade of 2.0 in MATH 126.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 401": {
+    "description": "Application of mathematics to macroeconomics. Possible topics include economic dynamics and growth, rational expectations, real business cycle models, and New Keynesian approach. Prerequisite: minimum grade of 2.0 in ECON 301; either MATH 126, MATH 129, or MATH 136.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 402": {
+    "description": "Generalizations and extensions of the course models of competition and monopoly taught in ECON 300. Topics may include: factor markets and effects of monopoly power; game theory and oligopoly theory; decision making over time; uncertainty and under asymmetric information; contracts and incentives. Course overlaps with: ECON 486. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 403": {
+    "description": "Property rights as an economic concept. Delineation of rights as a subject of optimization. Formation of contracts to maximize the value of personal property. Formation of organizations to induce efficient use of resources and minimize losses to public domain. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 404": {
+    "description": "Analysis of firm behavior in imperfectly competitive markets. Topics include monopoly, oligopoly, product differentiation, entry deterrence, and the role of asymmetric information. Game theoretic tools and empirical evidence used to analyze topics. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 405": {
+    "description": "Explores how insights form economics and finance can be used to design policies and formulate strategies to solve important real-life problems. Covers a variety of analytics and computational techniques, particularly those directed toward dynamics, uncertainty, and interactive decision problems. Prerequisite: MATH 207; ECON 301; either ECON 400 or ECON 401; and either ECON 382, ECON 424, ECON 482, or ECON 483.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 406": {
+    "description": "Provides the undergraduate student an opportunity to apply the tools of economic analysis in a critical examination of theoretical and empirical work. A list of topics is available in the departmental office. Prerequisite: minimum grade of 2.0 in ECON 300",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 408": {
+    "description": "Includes contracts, property, torts, securities regulation, antitrust, and intellectual property. Provides students a well-rounded view of both current examples and applications within the practice of law, as well as the underlying economic theory embedded in these areas of law. Course overlaps with: TECON 350. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 409": {
+    "description": "Seminar in political economy with focus on Marxian and public choice approaches to political economy. Explores the questions raised by each approach, the assumption(s) and testability of hypotheses, and applies these approaches to a number of problems in political economy. Offered: jointly with POL S 409.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 410": {
+    "description": "Developing and using mathematical and other tools to describe and analyze networks in economic contexts. Applies tools to topics such as social learning, the effects of peers, and networked markets, as well as theoretical analysis of network formation and games on networks. Prerequisite: a minimum grade of 2.0 in ECON 300; recommended: ECON 400 and ECON 485.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 411": {
+    "description": "Incorporates insights from psychology into economic models. Examines evidence suggesting individuals systematically depart from traditional economic assumptions, and modifies these assumptions to construct models that generate sharp and testable predictions. Students learn how psychology and economics can be used together to understand human behavior. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 412": {
+    "description": "Determinants of income and wealth distribution and how these distributions interact with the macroeconomy; relationship between inequality and growth; interaction between inequality and business cycles; gender, racial, and geographic income and wealth gaps; effects of discrimination on inequality and growth; and effects of policies designed to reduce inequality. Prerequisite: a minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 421": {
+    "description": "Role of money and the banking system in the United States economy. Relation of money to inflation, interest rates, and business fluctuations. Monetary policy and Federal Reserve System. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 422": {
+    "description": "Intertemporal optimization: consumption and portfolio allocation decisions of households, investment and financing decisions of firms. Introduction to financial decisions under uncertainty. Portfolio theory, asset pricing, options, and futures. Financial market institutions and efficiency. Course overlaps with: FIN 467. Prerequisite: a minimum grade of 2.0 in ECON 300; and either ECON 311, STAT 311, STAT 390, or Q SCI 381.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 423": {
+    "description": "Topics of current interest such as regulation of securities markets and valuation of stocks. Allows students to apply tools of economics to real world problems in finance. Prerequisite: minimum grade of 2.0 in ECON 301; and ACCTG 215 or ACCTG 219,",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 424": {
+    "description": "Covers probability models, data analysis, quantitative, and statistical methods using applications in finance. Course overlaps with: CFRM 420. Prerequisite: a minimum grade of 2.0 in ECON 300; and either ECON 311, STAT 311, STAT 341, STAT 390, or Q SCI 381; recommended: MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 425": {
+    "description": "Topics include monetary policy and financial markets, two transmission mechanisms, dynamics of monetary policy, targeting interest rates versus targeting the quantity of money, monetary policy under fixed versus flexible exchange rates, inflation targeting, and practices of central banks, i.e., Fed, ECB, BOJ and PBOC. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 426": {
+    "description": "Provides an introduction to financial derivatives and structured financial products, with emphasis on futures, options, credit derivatives, swaps, economic theory, valuation methods, trading strategies, hedging, and securitization. Emphasizes real world applications and developments in the financial market. Prerequisite: MATH 124; ECON 300; and ECON 422 or ECON 424",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 427": {
+    "description": "Role of central banks and monetary policy in the global economy. History of central banks, mechanics of monetary policy implementation, economic stabilization, lender of last resort, and liquidity provision to financial markets. Prerequisite: minimum grade of 2.0 in ECON 301",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 431": {
+    "description": "Economic effects of various governmental regulatory agencies and policies. Antitrust legislation as a means of promoting desired market performance. Observed economic effects of policies intended to regulate business practices, control prices, conserve resources, or promote competition. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 432": {
+    "description": "Competition and market structure, product differentiation, entry and exit, vertical relationships, cartel, mergers, and consumer dynamics. Special emphasis on empirical aspects of economic models in industrial organization; i.e., identification of demand and supply, merger evaluations, detection of cartels, and estimation of entry-exit models. Econometrics and statistical software employed to conduct empirical exercises. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 435": {
+    "description": "Survey of the economics of renewable and nonrenewable resources including fisheries, forest, minerals, and fuels. Optimal trade-offs between benefits and costs of resource use, including trade-offs between current and future use. Effects of property rights on resource use. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 436": {
+    "description": "Microeconomic analysis of environmental regulation. The problem of social cost, policy instrument choice, enforcement of regulations, methods for damage assessment, and estimating benefits of environmental improvement. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 437": {
+    "description": "Application of economic concepts to biology and biological concepts to economics. Examination of theory of species maximization, parallels in behavior between humans and other biota, animal choices among alternative food sources, games animals play, evidence of risk aversion in animals. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 438": {
+    "description": "Topics include the optimal extraction of depletable resources, the history and economic organization of the energy industries, and trade in energy commodities. Covers energy policies aimed at increasing national security or economic efficiency and those aimed at reducing the environmental effects of energy demand and supply. Prerequisite: 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 442": {
+    "description": "Analyzes the relationship between personnel practices and organizational performance. Economic analysis of compensation policy emphasized. Topics include hiring and retention strategies; incentive pay; relative performance evaluation; teams; promotions; seniority; and organization design. Examines human capital accumulation and labor legislation. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 443": {
+    "description": "Determinants of employment and incomes in the United States: analysis of individual and firm decisions and of equilibrium in the labor market. Topics include decisions to work and retire, education and occupation choices, compensation, discrimination, poverty, unemployment, and unions. Examination of policy issues affecting the labor market. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 444": {
+    "description": "In-depth analysis of special topics in the operation of labor markets and public policies affecting incomes and employment. Course content varies by instructor. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 446": {
+    "description": "Examines formal education as an investment industry, the economics of human capital investment, and competition among government-owned schools and the non-profit sector. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 447": {
+    "description": "Microeconomic analysis of the sources of gender differences in earnings, labor force participation, occupational choice, education, and consumption. Economic theories of discrimination, human capital, fertility, and intrahousehold resource allocation. Economics of the family in developed and developing countries. Prerequisite: minimum grade of 2.0 in ECON 300. Offered: jointly with GWSS 447.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 448": {
+    "description": "International economic development, with a focus on population issues. Demography, poverty and income inequality, fertility choice and sex selection, household production models and intra-household inequality, parental investments in child health and education, including discrimination against girls, and migration and urbanization. Evidence-based policy and differential impacts on diverse communities within developing societies. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 450": {
+    "description": "Application of normative microeconomic theory to analysis of government expenditures. Rationale for government economic activity, collective choice, public goods, and externalities, income redistribution, public sector pricing, and specific expenditure programs. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 451": {
+    "description": "Microeconomics of taxation: efficiency, incidence, effect on distribution of income, personal and corporate income taxes, sales and consumption taxes, taxation of property and estates. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 452": {
+    "description": "Explanation and evaluation of the political system, using elementary economics theory. Topics include alternative voting rules, the political effectiveness of various types of groups, causes and consequences of logrolling, and bureaucratic organizations. Prerequisite: ECON 300. Offered: jointly with POL S 416.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 454": {
+    "description": "Theory and practice of cost-benefit analysis of public sector projects and policies. Welfare criteria, investment criteria, shadow prices, social discount rate, marginal-willingness-to-pay for non-market goods, social risk, and special topics. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 455": {
+    "description": "Topics include general equilibrium analysis of efficiency and equity, income and substitution effects, analysis of alternative welfare programs, intergovernmental grants, price discrimination, price controls, rationing, industry regulation, and public goods. Prerequisite: minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 464": {
+    "description": "Causes, effects, and cures for financial crisis traced through history from the Tulip Bubble, to the Great Depression, to the East Asian Crisis of 1997, and beyond. Explores the original work of Fisher, Keynes, Friedman, and Krugman, among others. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 471": {
+    "description": "Identifies gains/losses from trade, trade policy, trade pacts, and trade organizations, with links to political economy. Highlights global firms/supply chain interdependencies via investment, migration, and outsourcing. Connects trade news to theory and policy. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 472": {
+    "description": "Explores global implications of macroeconomic and monetary theories and policies. Highlights interdependencies of countries through policy choices, trade flows, and financial investments. Connects current international financial news to theory and policy choices. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 473": {
+    "description": "Advanced theory of trade and analysis of government trade policies. International trade and factor mobility. Theory of commercial policy. Prerequisite: minimum grade of 2.0 in ECON 301; ECON 471.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 475": {
+    "description": "Analysis of economic issues relating to the European union. Explores the institutional aspects, the attempt to coordinate social and economic policies - welfare, employment, commercial, fiscal, and monetary - and the economic linkages between the European Union and the rest of the world. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 476": {
+    "description": "Covers the economic theory of foreign trade, foreign direct investment and international labor migration. Focuses on the phenomena of investment and migration, exploring their relations with trade and discussing relevant government policies. Real world examples and experience will be presented and explained in class. Prerequisite: 2.0 in ECON 301",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 481": {
+    "description": "Provides technical foundations required to do rigorous computational analytical work with economic data and models, either in an academic or professional setting. Includes learning how to gather economic data programmatically, use industry standard tools to analyze it, and build custom tools. Prerequisite: a minimum grade of 2.0 in ECON 300; MATH 126; ECON 382 or ECON 482; and either STAT 311, STAT 390, or Q SCI 381; recommended: MATH 208.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 482": {
+    "description": "Applies statistical modeling to empirical work in economics. Focuses on regression analysis; derivations of regression estimators and their properties; and applied computer work in estimating multiple regression models. Prerequisite: a minimum grade of 2.0 in ECON 300; and either ECON 311, STAT 311, STAT 390, or Q SCI 381.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 483": {
+    "description": "Provides opportunity to learn econometric model building for a particular problem while applying the theory learned in various courses to specific economic cases. Estimate, test, and forecast economic models. Extensive use of the computer and econometric programs. Prerequisite: minimum grade of 2.0 in ECON 301; either ECON 311/STAT 311, STAT 341, MATH 390/STAT 390, or Q SCI 381.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 484": {
+    "description": "Advanced continuation of ECON 482 and ECON 483. Traditional topics: structural modeling, non-linear and logistic regression, the LASSO, and non-traditional topics: regression and classification trees, bagging, boosting, and random forests. Computer based, uses the R language, emphasizing interpretation, not formal proofs. Prerequisite: ECON 482; MATH 126.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 485": {
+    "description": "Introduction to the main concepts of game theory: strategy, solution concepts for games, strategic behavior, commitment, cooperation, and incentives. Application to economics oligopoly theory, bargaining theory, and contract theory. Course overlaps with: B BECN 469 and TECON 420. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 486": {
+    "description": "Basic models of decision making and strategic interaction in the presence of imperfect and incomplete information. Information issues in market exchange and in hierarchical settings. Includes adverse selection, moral hazard, signaling, and screening. Course overlaps with: ECON 402. Prerequisite: a minimum grade of 2.0 in ECON 300.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 487": {
+    "description": "Focuses on applying data science techniques using economic principles. Applies the theory of optimal pricing to real-world datasets using the statistical program R. Data science and machine learning for policy evaluation also covered. Prerequisite: minimum grade of 2.0 in ECON 300; minimum grade of 2.0 in either ECON 382 or ECON 482 (ECON 482 recommended).",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 488": {
+    "description": "Statistical methods for inference about counterfactuals. Focuses on uncovering causal relationships, whereby the researcher is interested in quantifying the effect of a cause on one or more outcome variables of interest. Program evaluation with data from randomized control trials, matching, instrumental variables and LATE, difference-in-difference, synthetic controls, and regression discontinuity design (sharp and fuzzy). Prerequisite: ECON 482; recommended: MATH 126",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 490": {
+    "description": "Study of resource allocation, growth, and income distribution in capitalist, market socialist, and centrally planned economies. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 491": {
+    "description": "Examines factors contributing to the economic problems of developing countries and possible solutions. Theory and applications in economic development and international trade. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 492": {
+    "description": "Examines how the standard macroeconomic models that are used in industrial countries can be modified to help understand the macroeconomic issues facing emerging and developing countries. Covers topics including fiscal policy, inflation targeting, financial market stability, natural resource dependence, and institutional reforms. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 493": {
+    "description": "Prerequisite: minimum 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 494": {
+    "description": "Analysis of the economic growth of Japan since about 1850 to the present. The reasons for rapid industrialization, various effects of sustained economic growth, and significant contemporary issues are investigated. Prerequisite: ECON 201.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
+  },
+  "ECON 495": {
+    "description": "Analysis of the interaction between institutional change and economic performance in the transforming socialist economies. Resources allocation in command economies. Market institutions. Primary focus on empirical comparison of growth, productivity, and social institutions in former socialist economies in Asia, Europe, and Central Asia. Prerequisite: minimum grade of 2.0 in ECON 301.",
+    "source": "https://www.washington.edu/students/crscat/econ.html"
   },
   "EDPSY 490": {
     "description": "Introduces core concepts in measurement scales, sampling distributions (frequentist perspective), null hypothesis significance testing, confidence intervals, and power for 1- and 2-group z/t/chi/F tests, simple linear correlation and regression, and scale reliability and validity (foundational classic test theory). Covers basic coding skills for data analysis and visualization. Recommended: coursework in either pre-algebra or algebra.",
@@ -815,8 +1167,28 @@
     "description": "Introduction to data acquisition and analysis using experiments which measure fundamental constants or properties of nature (Planck's constant, Boltzmann's constant, speed of light, charge of electron). Course overlaps with: B PHYS 231. Prerequisite: a minimum 2.0 grade in PHYS 123. Offered: A.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
+  "PHYS 294": {
+    "description": "Provides a survey of contemporary research in experimental and theoretical physics, with an emphasis on subfields seeing revolutionary changes in understanding. Credit/no-credit only. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
   "PHYS 321": {
     "description": "First of a three-quarter sequence. Charges at rest and in motion; dielectric and magnetic media; electromagnetic waves; relativity and electromagnetism; physical optics. Course overlaps with: B PHYS 321. Prerequisite: a minimum grade of 2.0 in PHYS 227; and either PHYS 228, MATH 207, AMATH 351, MATH 208, AMATH 352, MATH 209, AMATH 353, MATH 224, MATH 334, MATH 335, or AMATH 401. Offered: ASp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 322": {
+    "description": "Continuation of PHYS 321. Charges at rest and in motion; dielectric and magnetic media; electromagnetic waves; relativity and electromagnetism; physical optics. Prerequisite: a minimum grade of 2.0 in PHYS 321. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 323": {
+    "description": "Continuation of PHYS 322. Charges at rest and in motion; dielectric and magnetic media; electromagnetic waves; relativity and electromagnetism; physical optics. Course overlaps with: B PHYS 323. Prerequisite: a minimum grade of 2.0 in PHYS 322. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 324": {
+    "description": "First part of a two-quarter sequence. Introduction to nonrelativistic quantum mechanics: need for quantum theory, Schrodinger equation, operators, angular momentum, the hydrogen atom, identical particles, and the periodic table. Course overlaps with: B PHYS 324. Prerequisite: a minimum grade of 2.0 in PHYS 225; and a minimum grade of 2.0 in PHYS 228. Offered: AS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 325": {
+    "description": "Continuation of PHYS 324. Introduction to nonrelativistic quantum mechanics: perturbation theory, the variational principle, radiation; application of quantum mechanics to atomic physics, magnetic resonance, scattering, and various special topics. Course overlaps with: B PHYS 325. Prerequisite: either PHYS 324 or B PHYS 324. Offered: W.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
   "PHYS 328": {
@@ -827,12 +1199,112 @@
     "description": "Mathematical methods applied to classical mechanics, including Lagrangian mechanics. Prerequisite: minimum grade of 2.0 in PHYS 228. Offered: Sp.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
+  "PHYS 331": {
+    "description": "Measurements of interference and diffraction, optical properties of matter, image processing, interferometry, holography. Prerequisite: a minimum grade of 2.0 in PHYS 227; and PHYS 321, which may be taken concurrently. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
   "PHYS 334": {
     "description": "Basic principles of circuit design and analysis; DC, AC, equivalent circuits, analog devices such as transistors, op-amps, and circuits made from them. Prerequisite: a minimum 2.0 grade in PHYS 123. Offered: WS.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
   "PHYS 335": {
     "description": "Principles of digital electronics: switching circuits, logic gates and sequential logic, memory, analog/digital conversion, microprocessor operation and programming. Prerequisite: a minimum grade of 2.0 in PHYS 334. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 401": {
+    "description": "Preparation for teaching introductory physics. Use and critical analysis of instructional materials in a collaborative learning environment. Uses instructional materials related to introductory undergraduate physics courses. Prerequisite: PHYS 123 or PHYS 143. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 402": {
+    "description": "Preparation for teaching introductory physics. Use and critical analysis of instructional materials in a collaborative learning environment. Uses instructional materials related to introductory undergraduate physics courses. Prerequisite: PHYS 123 or PHYS 143. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 403": {
+    "description": "Preparation for teaching introductory physics. Use and critical analysis of instructional materials in a collaborative learning environment. Uses instructional materials related to introductory undergraduate physics courses. Prerequisite: PHYS 123 or PHYS 143. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 407": {
+    "description": "Selected topics in physics, with emphasis on the design and use of experiments and experimental evidence to construct physical models. Focus on promoting a deep understanding of the reasoning and representational skills essential to science. Provides background for teaching physics K-20+ through a process of inquiry and to promote scientific literacy. Development of writing skills. Prerequisite: minimum grade of 2.0 in PHYS 121, PHYS 122, PHYS 123. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 408": {
+    "description": "Selected topics in physics, with emphasis on the design and use of experiments and experimental evidence to construct physical models. Focus on promoting a deep understanding of the reasoning and representational skills essential to science. Provides background for teaching physics K-20+ through a process of inquiry and to promote scientific literacy. Development of writing skills. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 409": {
+    "description": "Selected topics in physics, with emphasis on the design and use of experiments and experimental evidence to construct physical models. Focus on promoting a deep understanding of the reasoning and representational skills essential to science. Provides background for teaching physics K-20+ through a process of inquiry and to promote scientific literacy. Development of writing skills. Prerequisite: a minimum grade of 2.0 in either PHYS 121, PHYS 122, or PHYS 123. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 417": {
+    "description": "Practical introduction to neural networks and their applications in the analysis of signal data common in engineering and physical sciences. Students build computational skills for training neural networks, understand and work with modern algorithms, and complete projects developing neural net models to solve data analysis problems from the frontier of sciences. Prerequisite: either CSE 160, STAT 180, E E 241, ASTR 300, or AMATH 301; recommended: PHYS 434; and working knowledge of Python.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 419": {
+    "description": "Introduction to the theory and practice of quantum computation. Includes physics of information processing, quantum logic, quantum algorithms, quantum error correction, quantum communication, and cryptography. Prerequisite: a minimum grade of 2.0 in PHYS 225; and a minimum grade of 2.0 in PHYS 227.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 421": {
+    "description": "Survey of the principal phenomena of atomic and molecular physics. Prerequisite: PHYS 322; PHYS 325. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 422": {
+    "description": "Survey of the principal phenomena of nuclear and elementary-particle physics. Prerequisite: PHYS 226; PHYS 322; PHYS 325. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 423": {
+    "description": "Survey of the principal phenomena of solid-state physics. Course overlaps with: B PHYS 441 and B PHYS 442. Prerequisite: a minimum 2.0 grade in either PHYS 324 or B PHYS 324. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 429": {
+    "description": "Application of the concepts and methods of physics to biological systems. Prerequisite: PHYS 224; PHYS 225. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 431": {
+    "description": "Experiments in condensed matter physics, e.g., nuclear magnetic resonance, phase transitions, crystal structure, thermal noise, and electronic and optical properties of materials Course overlaps with: B PHYS 432. Prerequisite: PHYS 225 and PHYS 334. Offered: WS.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 432": {
+    "description": "Experiments in atomic physics, e.g., x-ray fluorescence, hydrogen-deuterium spectrum, Zeeman effect, optical pumping, hydrogen fine structure. Prerequisite: PHYS 225 and PHYS 334. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 433": {
+    "description": "Experimental techniques in nuclear and particle physics. Detector design and use, energy and time measurements, cosmic ray measurements, scattering of subatomic particles. Prerequisite: PHYS 225 and PHYS 334. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 434": {
+    "description": "Data analysis using computational tools: curve fitting, statistical and error analysis, handling large data sets. Prerequisite: PHYS 334; and a minimum grade of 2.0 in either AMATH 301 or ASTR 300. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 485": {
+    "description": "Prerequisite: Honors standing; 12 credits of physics. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 486": {
+    "description": "Prerequisite: Honors standing; 12 credits of physics. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 487": {
+    "description": "Prerequisite: Honors standing; 12 credits of physics. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 494": {
+    "description": "Supervised, independent study of topics (chosen by faculty in charge) of current interest in physics. Written and oral presentations summarizing work accomplished are required. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 495": {
+    "description": "Supervised, independent study of topics (chosen by faculty in charge) of current interest in physics. Written and oral presentations summarizing work accomplished are required. Offered: W.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 496": {
+    "description": "Supervised, independent study of topics (chosen by faculty in charge) of current interest in physics. Written and oral presentations summarizing work accomplished are required. Offered: Sp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 498": {
+    "description": "Pairs advanced undergraduate students with graduate students to explore a topic in physics through critical engagement with current academic literature and development of skills to communicate scientific material. Prerequisite: PHYS 123; recommended: PHYS 224; PHYS 225; and PHYS 227. Credit/no-credit only. Offered: AWSp.",
+    "source": "https://www.washington.edu/students/crscat/phys.html"
+  },
+  "PHYS 499": {
+    "description": "Research in physics and study of physics literature. Credit/no-credit only. Offered: AWSpS.",
     "source": "https://www.washington.edu/students/crscat/phys.html"
   },
   "Q SCI 190": {
@@ -877,6 +1349,10 @@
   },
   "STAT 340": {
     "description": "Fundamentals of probability for statistics; axioms of probability, conditional and joint probability, independence; random variables, univariate and multivariate distributions and densities, moments, and moment generating functions; binomial, negative binomial, geometric, Poisson, uniform, normal, exponential distributions; and transformations of a random variable. Course overlaps with: TSTAT 345. Prerequisite: either MATH 126 or MATH 136; and either STAT 311, STAT 390, or Q SCI 381. Offered: A.",
+    "source": "https://www.washington.edu/students/crscat/stat.html"
+  },
+  "STAT 341": {
+    "description": "Brief review of: sample spaces, random variables, probability. Distribution: binomial, normal, Poisson, geometric. Followed by: expectation, variance, central limit theorem. Basic concepts of estimation, testing, and confidence intervals. Maximum likelihood estimators and likelihood ratio tests, efficiency. Introduction to regression. Course overlaps with: TSTAT 346. Prerequisite: STAT 340 or MATH 394/STAT 394; and STAT 311 or STAT 390. Offered: A.",
     "source": "https://www.washington.edu/students/crscat/stat.html"
   },
   "STAT 390": {

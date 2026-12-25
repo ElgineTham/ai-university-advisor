@@ -124,7 +124,13 @@ def test_ac3_toolbox_default_from_another_directory(elsewhere):
         for name in ("get_course", "get_unlocks"):
             res = default.run(name, {"course_id": cid})
             assert res.ok is True, (cid, res.content)
-            assert res.content == merged.run(name, {"course_id": cid}).content, (name, cid)
+            got = dict(res.content)
+            # specs/econ-physics.md: the default toolbox also loads Economics, so it names that
+            # major; the one-file toolbox only has the id in capitals.
+            if "majors_note" in got:
+                got["majors_note"] = got["majors_note"].replace("admitted to Economics",
+                                                                "admitted to ECON")
+            assert got == merged.run(name, {"course_id": cid}).content, (name, cid)
 
 
 def test_ac3_app_default_from_another_directory(elsewhere, monkeypatch):

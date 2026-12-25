@@ -127,7 +127,8 @@
   ],
   "overlaps": [
    "MATH 124"
-  ]
+  ],
+  "counts_as": "MATH 124"
  },
  "MATH 135": {
   "title": "Accelerated [Honors] Calculus",
@@ -148,7 +149,8 @@
   ],
   "overlaps": [
    "MATH 125"
-  ]
+  ],
+  "counts_as": "MATH 125"
  },
  "MATH 136": {
   "title": "Accelerated [Honors] Calculus",
@@ -169,7 +171,8 @@
   ],
   "overlaps": [
    "MATH 126"
-  ]
+  ],
+  "counts_as": "MATH 126"
  },
  "MATH 207": {
   "title": "Introduction to Differential Equations",

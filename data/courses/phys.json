@@ -103,7 +103,8 @@
   ],
   "overlaps": [
    "PHYS 121"
-  ]
+  ],
+  "counts_as": "PHYS 121"
  },
  "PHYS 142": {
   "title": "Honors Electromagnetism",
@@ -128,7 +129,8 @@
   ],
   "overlaps": [
    "PHYS 122"
-  ]
+  ],
+  "counts_as": "PHYS 122"
  },
  "PHYS 143": {
   "title": "Honors Waves, Light and Heat",
@@ -153,7 +155,8 @@
   ],
   "overlaps": [
    "PHYS 123"
-  ]
+  ],
+  "counts_as": "PHYS 123"
  },
  "PHYS 224": {
   "title": "Thermal Physics",
@@ -306,6 +309,20 @@
    "AoI"
   ]
  },
+ "PHYS 294": {
+  "title": "Introduction to Research: Frontiers of Physics",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "PHYS 321": {
   "title": "Electromagnetism I",
   "credits": 4,
@@ -330,6 +347,83 @@
   "offered": [
    "AU",
    "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 322": {
+  "title": "Electromagnetism II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 321"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 323": {
+  "title": "Electromagnetism III",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 322"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 324": {
+  "title": "Quantum Mechanics I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 228"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 325": {
+  "title": "Quantum Mechanics II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 324"
+   ]
+  ],
+  "offered": [
+   "WI"
   ],
   "offered_verified": true,
   "source": "https://www.washington.edu/students/crscat/phys.html",
@@ -377,6 +471,27 @@
    "AoI"
   ]
  },
+ "PHYS 331": {
+  "title": "Advanced Laboratory: Optics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 227"
+   ],
+   [
+    "PHYS 321"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "PHYS 334": {
   "title": "Advanced Laboratory: Analog Electronics",
   "credits": 3,
@@ -413,5 +528,442 @@
    "NSc",
    "AoI"
   ]
+ },
+ "PHYS 401": {
+  "title": "Pedagogy of Physics: Mechanics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123",
+    "PHYS 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 402": {
+  "title": "Pedagogy of Physics: Electromagnetism",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123",
+    "PHYS 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 403": {
+  "title": "Pedagogy of Physics: Waves",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 123",
+    "PHYS 143"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 407": {
+  "title": "Physics by Inquiry I",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 121"
+   ],
+   [
+    "PHYS 122"
+   ],
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 408": {
+  "title": "Physics by Inquiry II",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 409": {
+  "title": "Physics by Inquiry III",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PHYS 121",
+    "PHYS 122",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 417": {
+  "title": "Neural Network Methods for Signals in Engineering and Physical Sciences",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CSE 160",
+    "STAT 180",
+    "E E 241",
+    "ASTR 300",
+    "AMATH 301"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 419": {
+  "title": "Quantum Computing",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 227"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 421": {
+  "title": "Contemporary Atomic Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 322"
+   ],
+   [
+    "PHYS 325"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 422": {
+  "title": "Contemporary Nuclear and Particle Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 226"
+   ],
+   [
+    "PHYS 322"
+   ],
+   [
+    "PHYS 325"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 423": {
+  "title": "Contemporary Condensed Matter Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 324"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 429": {
+  "title": "Biophysics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ],
+   [
+    "PHYS 225"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
+ },
+ "PHYS 431": {
+  "title": "Advanced Laboratory: Condensed Matter",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 334"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 432": {
+  "title": "Advanced Laboratory: Atomic Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 334"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 433": {
+  "title": "Advanced Laboratory: Nuclear and Particle Experiments",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 225"
+   ],
+   [
+    "PHYS 334"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 434": {
+  "title": "Advanced Laboratory: Computational Data Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 334"
+   ],
+   [
+    "AMATH 301",
+    "ASTR 300"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 485": {
+  "title": "Senior Honors Seminar",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 486": {
+  "title": "Senior Honors Seminar",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 487": {
+  "title": "Senior Honors Seminar",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 494": {
+  "title": "Seminar on Current Problems in Physics",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "min_credits": 135
+ },
+ "PHYS 495": {
+  "title": "Seminar on Current Problems in Physics",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "min_credits": 135
+ },
+ "PHYS 496": {
+  "title": "Seminar on Current Problems in Physics",
+  "credits": 1,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "min_credits": 135
+ },
+ "PHYS 498": {
+  "title": "Directed Reading in Physics",
+  "credits": 2,
+  "prereqs": [
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PHYS 499": {
+  "title": "Undergraduate Research",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": []
  }
 }

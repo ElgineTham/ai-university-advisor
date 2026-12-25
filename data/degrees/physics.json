@@ -1,0 +1,516 @@
+{
+ "source": {
+  "urls": [
+   "https://phys.washington.edu/physics-bs-degree-requirements",
+   "https://phys.washington.edu/comprehensive-applied-physics-track-electives",
+   "https://phys.washington.edu/capstone-options",
+   "https://phys.washington.edu/admissions",
+   "https://phys.washington.edu/continuation-major",
+   "https://phys.washington.edu/advising-student-services",
+   "https://www.washington.edu/students/gencat/program/S/Physics-239.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/phys.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/phys.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/phys.html",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/crscat/amath.html",
+   "https://www.washington.edu/students/crscat/appmath.html",
+   "https://www.washington.edu/students/crscat/astro.html",
+   "https://www.washington.edu/students/crscat/atmoscs.html",
+   "https://www.washington.edu/students/crscat/cse.html",
+   "https://www.washington.edu/students/crscat/ee.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/phys.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/stat.html"
+  ],
+  "fetched": "2026-12-25"
+ },
+ "degree": {
+  "id": "physics",
+  "short": "Physics",
+  "title": "Physics",
+  "audience": "Physics B.S.",
+  "adviser": "a Physics academic adviser",
+  "advising": {
+   "label": "Contact Physics advising",
+   "url": "https://phys.washington.edu/advising-student-services"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before PHYS 324?",
+   "How do I apply to the Physics major?"
+  ],
+  "draft": true,
+  "name": "Physics B.S., Comprehensive (University of Washington)",
+  "starting_points": [
+   {
+    "id": "math",
+    "question": "Where are you starting in math?",
+    "default": "MATH 124",
+    "placement": true,
+    "options": [
+     {
+      "course": "MATH 120",
+      "label": "Precalculus",
+      "done_by": []
+     },
+     {
+      "course": "MATH 124",
+      "label": "Calculus",
+      "done_by": [
+       "MATH 134"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Intro physics: mechanics",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "PHYS 121",
+     "PHYS 141"
+    ],
+    "suggested": [
+     "PHYS 121"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Intro physics: electromagnetism",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "PHYS 122",
+     "PHYS 142"
+    ],
+    "suggested": [
+     "PHYS 122"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Intro physics: waves, light and heat",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "PHYS 123",
+     "PHYS 143"
+    ],
+    "suggested": [
+     "PHYS 123"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Calculus I",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "MATH 124",
+     "MATH 134"
+    ],
+    "suggested": [
+     "MATH 124"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Calculus II",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "MATH 125",
+     "MATH 135"
+    ],
+    "suggested": [
+     "MATH 125"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Calculus III",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "MATH 126",
+     "MATH 136"
+    ],
+    "suggested": [
+     "MATH 126"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Physics core courses",
+    "type": "all_of",
+    "courses": [
+     "PHYS 224",
+     "PHYS 225",
+     "PHYS 226",
+     "PHYS 227",
+     "PHYS 228",
+     "PHYS 294",
+     "PHYS 321",
+     "PHYS 322",
+     "PHYS 324",
+     "PHYS 334"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "More physics: 3 courses",
+    "type": "n_of",
+    "n": 3,
+    "courses": [
+     "PHYS 323",
+     "PHYS 325",
+     "PHYS 328",
+     "PHYS 329",
+     "ASTR 321",
+     "ASTR 322",
+     "ASTR 323"
+    ],
+    "suggested": [
+     "PHYS 323",
+     "PHYS 325",
+     "PHYS 328"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "More math: 2 courses",
+    "type": "n_of",
+    "n": 2,
+    "courses": [
+     "MATH 207",
+     "MATH 208",
+     "MATH 209",
+     "MATH 224",
+     "MATH 334",
+     "MATH 335",
+     "MATH 336",
+     "AMATH 351",
+     "AMATH 352",
+     "AMATH 353",
+     "AMATH 401"
+    ],
+    "suggested": [
+     "MATH 207",
+     "MATH 208"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Advanced laboratory: 2 courses",
+    "type": "n_of",
+    "n": 2,
+    "courses": [
+     "PHYS 331",
+     "PHYS 335",
+     "PHYS 417",
+     "PHYS 431",
+     "PHYS 432",
+     "PHYS 433",
+     "PHYS 434",
+     "ASTR 480",
+     "ASTR 481"
+    ],
+    "suggested": [
+     "PHYS 331",
+     "PHYS 335"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Electives: 6 credits",
+    "type": "credits",
+    "min": 6,
+    "courses": [
+     "PHYS 323",
+     "PHYS 324",
+     "PHYS 325",
+     "PHYS 328",
+     "PHYS 329",
+     "PHYS 407",
+     "PHYS 408",
+     "PHYS 409",
+     "PHYS 417",
+     "PHYS 419",
+     "PHYS 421",
+     "PHYS 422",
+     "PHYS 423",
+     "PHYS 429",
+     "ASTR 301",
+     "ASTR 321",
+     "ASTR 322",
+     "ASTR 323",
+     "ASTR 419",
+     "ASTR 421",
+     "ASTR 423",
+     "ASTR 425",
+     "ASTR 427",
+     "AMATH 383",
+     "AMATH 402",
+     "AMATH 481",
+     "AMATH 482",
+     "ATMOS 301"
+    ],
+    "suggested": [
+     "PHYS 329",
+     "PHYS 419",
+     "PHYS 423"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Capstone: 3 credits",
+    "type": "credits",
+    "min": 3,
+    "courses": [
+     "PHYS 401",
+     "PHYS 402",
+     "PHYS 403",
+     "PHYS 485",
+     "PHYS 486",
+     "PHYS 487",
+     "PHYS 494",
+     "PHYS 495",
+     "PHYS 496",
+     "PHYS 498",
+     "PHYS 499",
+     "ASTR 481",
+     "ASTR 499"
+    ],
+    "suggested": [
+     "PHYS 494",
+     "PHYS 495",
+     "PHYS 496"
+    ],
+    "own_courses": true
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to the Physics major?",
+   "default": "standard",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "standard",
+     "label": "Not yet, applying after the first-year series",
+     "requirements": [
+      {
+       "name": "Mechanics",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 121",
+        "PHYS 141"
+       ],
+       "suggested": [
+        "PHYS 121"
+       ]
+      },
+      {
+       "name": "Electromagnetism",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 122",
+        "PHYS 142"
+       ],
+       "suggested": [
+        "PHYS 122"
+       ]
+      },
+      {
+       "name": "Waves, light and heat",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 123",
+        "PHYS 143"
+       ],
+       "suggested": [
+        "PHYS 123"
+       ]
+      },
+      {
+       "name": "Calculus I",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 124",
+        "MATH 134"
+       ],
+       "suggested": [
+        "MATH 124"
+       ]
+      },
+      {
+       "name": "Calculus II",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 125",
+        "MATH 135"
+       ],
+       "suggested": [
+        "MATH 125"
+       ]
+      },
+      {
+       "name": "Calculus III",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 126",
+        "MATH 136"
+       ],
+       "suggested": [
+        "MATH 126"
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "SU"
+      },
+      {
+       "starts": "AU",
+       "done_by": "WI"
+      }
+     ]
+    },
+    {
+     "id": "early",
+     "label": "Not yet, applying early (grades of about 3.2 or higher)",
+     "requirements": [
+      {
+       "name": "Mechanics",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 121",
+        "PHYS 141"
+       ],
+       "suggested": [
+        "PHYS 121"
+       ]
+      },
+      {
+       "name": "Electromagnetism",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "PHYS 122",
+        "PHYS 142"
+       ],
+       "suggested": [
+        "PHYS 122"
+       ]
+      },
+      {
+       "name": "Calculus I",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 124",
+        "MATH 134"
+       ],
+       "suggested": [
+        "MATH 124"
+       ]
+      },
+      {
+       "name": "Calculus II",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 125",
+        "MATH 135"
+       ],
+       "suggested": [
+        "MATH 125"
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "SU"
+      },
+      {
+       "starts": "AU",
+       "done_by": "WI"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ],
+  "department_limit": {
+   "department": "PHYS",
+   "credits": 15,
+   "categories": [
+    "A&H",
+    "SSc",
+    "NSc",
+    "AoI"
+   ]
+  },
+  "foreign_language": 15
+ }
+}

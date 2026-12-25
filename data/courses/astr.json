@@ -1,4 +1,24 @@
 {
+ "ASTR 300": {
+  "title": "Introduction to Programming for Astronomical Applications",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ASTR 321",
+    "ASTR 322",
+    "ASTR 323"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
  "ASTR 301": {
   "title": "Astronomy for Scientists and Engineers",
   "credits": 3,
@@ -18,5 +38,210 @@
    "NSc",
    "AoI"
   ]
+ },
+ "ASTR 321": {
+  "title": "The Solar System",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 322": {
+  "title": "The Contents of Our Galaxy",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 323": {
+  "title": "Extragalactic Astronomy and Cosmology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ASTR 322"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 419": {
+  "title": "Exoplanets",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ASTR 321"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 421": {
+  "title": "Stellar Observations and Theory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ASTR 322"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 423": {
+  "title": "High-Energy Astrophysics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ],
+   [
+    "PHYS 225"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 425": {
+  "title": "Cosmology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 224"
+   ],
+   [
+    "PHYS 225"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ },
+ "ASTR 427": {
+  "title": "Methods of Computational Astrophysics",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 480": {
+  "title": "Introduction to Astronomical Data Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ASTR 300"
+   ],
+   [
+    "ASTR 323"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 481": {
+  "title": "Introduction to Astronomical Observation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ASTR 480"
+   ]
+  ],
+  "offered": [
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ASTR 499": {
+  "title": "Undergraduate Research",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/astro.html",
+  "gen_ed": []
  }
 }

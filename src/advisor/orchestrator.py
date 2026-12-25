@@ -44,7 +44,7 @@ def _route_prompt(major) -> str:
     short = major.short
     return (
         "You are the front desk of an advising assistant for University of "
-        f"Washington {short} B.S. students. For each student message do "
+        f"Washington {short} {major.degree_type} students. For each student message do "
         "exactly one of these: (1) Greetings, thanks and questions about what "
         "you can do: reply starting with the word CHAT, then one or two "
         "sentences. You can help with course facts, prerequisites, degree "

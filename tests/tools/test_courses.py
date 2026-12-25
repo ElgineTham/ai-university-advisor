@@ -30,7 +30,20 @@ def expected_keys(cid):
         keys |= {"overlaps", "credit_note"}
     if COURSES[cid].get("majors_only"):
         keys |= {"majors_only", "majors_note"}
+    if has_honors_note(cid):
+        keys |= {"honors_note"}
     return keys
+
+
+def has_honors_note(cid):
+    """specs/econ-physics.md, section 5b: the course has `counts_as`, or one of its prerequisite
+    groups names a regular course but not its honors version."""
+    course = COURSES[cid]
+    if course.get("counts_as"):
+        return True
+    return any(v["counts_as"] in group and honors not in group
+               for group in course["prereqs"]
+               for honors, v in COURSES.items() if v.get("counts_as"))
 
 
 def api_course(client, cid):
@@ -126,7 +139,10 @@ def test_ac5_ambiguous_compact_form_requires_exact_match(tmp_path):
 def test_ac6_unlocks_every_course(tb, cid):
     res = call(tb, "get_unlocks", {"course_id": cid})
     assert res.ok is True
-    assert set(res.content) - {"other_unlocks", "note"} == {"id", "unlocks", "recommended_for"}
+    keys = {"id", "unlocks", "recommended_for"}
+    if COURSES[cid].get("counts_as"):  # specs/econ-physics.md, section 5b
+        keys.add("honors_note")
+    assert set(res.content) - {"other_unlocks", "note"} == keys
     assert res.content["id"] == cid
     exp = expected_unlocks(COURSES, cid)
     got = res.content["unlocks"]

@@ -1,0 +1,395 @@
+{
+ "source": {
+  "urls": [
+   "https://econ.washington.edu/bachelor-arts",
+   "https://econ.washington.edu/admissions",
+   "https://econ.washington.edu/preliminary-course-offerings",
+   "https://econ.washington.edu/resources-students",
+   "https://www.washington.edu/students/gencat/program/S/Economics-135.html",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/crscat/acctg.html",
+   "https://www.washington.edu/students/crscat/csss.html",
+   "https://www.washington.edu/students/crscat/econ.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/qmeth.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/soc.html",
+   "https://www.washington.edu/students/crscat/stat.html"
+  ],
+  "fetched": "2026-12-25"
+ },
+ "degree": {
+  "id": "econ",
+  "short": "Economics",
+  "title": "Economics",
+  "audience": "Economics B.A.",
+  "adviser": "an Economics academic adviser",
+  "advising": {
+   "label": "Contact Economics advising",
+   "url": "https://econ.washington.edu/resources-students"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before ECON 482?",
+   "How do I apply to the Economics major?"
+  ],
+  "draft": true,
+  "name": "Economics B.A. (University of Washington)",
+  "starting_points": [
+   {
+    "id": "math",
+    "question": "Where are you starting in math?",
+    "default": "MATH 124",
+    "placement": true,
+    "options": [
+     {
+      "course": "MATH 120",
+      "label": "Precalculus",
+      "done_by": []
+     },
+     {
+      "course": "MATH 124",
+      "label": "Calculus",
+      "done_by": [
+       "MATH 134"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Calculus: MATH 124 or 134",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "MATH 124",
+     "MATH 134"
+    ],
+    "suggested": [
+     "MATH 124"
+    ]
+   },
+   {
+    "name": "Statistics: one course",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "STAT 311",
+     "STAT 390",
+     "Q SCI 381"
+    ],
+    "suggested": [
+     "STAT 311"
+    ]
+   },
+   {
+    "name": "Economics core courses",
+    "type": "all_of",
+    "courses": [
+     "ECON 200",
+     "ECON 201",
+     "ECON 300",
+     "ECON 301"
+    ]
+   },
+   {
+    "name": "Econometrics: one course",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "ECON 382",
+     "ECON 424",
+     "ECON 482",
+     "ECON 483",
+     "ECON 484"
+    ],
+    "suggested": [
+     "ECON 382"
+    ]
+   },
+   {
+    "name": "400-level Economics: 5 courses",
+    "type": "n_of",
+    "n": 5,
+    "courses": [
+     "ECON 400",
+     "ECON 401",
+     "ECON 402",
+     "ECON 403",
+     "ECON 404",
+     "ECON 405",
+     "ECON 406",
+     "ECON 408",
+     "ECON 409",
+     "ECON 410",
+     "ECON 411",
+     "ECON 412",
+     "ECON 421",
+     "ECON 422",
+     "ECON 423",
+     "ECON 424",
+     "ECON 425",
+     "ECON 426",
+     "ECON 427",
+     "ECON 431",
+     "ECON 432",
+     "ECON 435",
+     "ECON 436",
+     "ECON 437",
+     "ECON 438",
+     "ECON 442",
+     "ECON 443",
+     "ECON 444",
+     "ECON 446",
+     "ECON 447",
+     "ECON 448",
+     "ECON 450",
+     "ECON 451",
+     "ECON 452",
+     "ECON 454",
+     "ECON 455",
+     "ECON 464",
+     "ECON 471",
+     "ECON 472",
+     "ECON 473",
+     "ECON 475",
+     "ECON 476",
+     "ECON 481",
+     "ECON 482",
+     "ECON 483",
+     "ECON 484",
+     "ECON 485",
+     "ECON 486",
+     "ECON 487",
+     "ECON 488",
+     "ECON 490",
+     "ECON 491",
+     "ECON 492",
+     "ECON 493",
+     "ECON 494",
+     "ECON 495"
+    ],
+    "suggested": [
+     "ECON 485",
+     "ECON 404",
+     "ECON 411",
+     "ECON 412",
+     "ECON 471",
+     "ECON 472",
+     "ECON 406",
+     "ECON 408",
+     "ECON 410",
+     "ECON 421",
+     "ECON 425",
+     "ECON 432",
+     "ECON 435",
+     "ECON 436",
+     "ECON 443",
+     "ECON 448",
+     "ECON 450",
+     "ECON 451",
+     "ECON 491",
+     "ECON 492"
+    ]
+   },
+   {
+    "name": "Economics in total: 50 credits",
+    "type": "credits",
+    "min": 50,
+    "courses": [
+     "ECON 200",
+     "ECON 201",
+     "ECON 216",
+     "ECON 222",
+     "ECON 230",
+     "ECON 235",
+     "ECON 282",
+     "ECON 300",
+     "ECON 301",
+     "ECON 344",
+     "ECON 345",
+     "ECON 346",
+     "ECON 382",
+     "ECON 400",
+     "ECON 401",
+     "ECON 402",
+     "ECON 403",
+     "ECON 404",
+     "ECON 405",
+     "ECON 406",
+     "ECON 408",
+     "ECON 409",
+     "ECON 410",
+     "ECON 411",
+     "ECON 412",
+     "ECON 421",
+     "ECON 422",
+     "ECON 423",
+     "ECON 424",
+     "ECON 425",
+     "ECON 426",
+     "ECON 427",
+     "ECON 431",
+     "ECON 432",
+     "ECON 435",
+     "ECON 436",
+     "ECON 437",
+     "ECON 438",
+     "ECON 442",
+     "ECON 443",
+     "ECON 444",
+     "ECON 446",
+     "ECON 447",
+     "ECON 448",
+     "ECON 450",
+     "ECON 451",
+     "ECON 452",
+     "ECON 454",
+     "ECON 455",
+     "ECON 464",
+     "ECON 471",
+     "ECON 472",
+     "ECON 473",
+     "ECON 475",
+     "ECON 476",
+     "ECON 481",
+     "ECON 482",
+     "ECON 483",
+     "ECON 484",
+     "ECON 485",
+     "ECON 486",
+     "ECON 487",
+     "ECON 488",
+     "ECON 490",
+     "ECON 491",
+     "ECON 492",
+     "ECON 493",
+     "ECON 494",
+     "ECON 495"
+    ]
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to the Economics major?",
+   "default": "other",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "other",
+     "label": "Not yet",
+     "requirements": [
+      {
+       "name": "Introductory economics: ECON 200 and 201",
+       "type": "all_of",
+       "courses": [
+        "ECON 200",
+        "ECON 201"
+       ]
+      },
+      {
+       "name": "Calculus: MATH 124 or 134",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 124",
+        "MATH 134"
+       ],
+       "suggested": [
+        "MATH 124"
+       ]
+      },
+      {
+       "name": "Statistics: one course",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "STAT 311",
+        "STAT 390",
+        "Q SCI 381"
+       ],
+       "suggested": [
+        "STAT 311"
+       ]
+      }
+     ],
+     "min_credits": 45,
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "SU"
+      },
+      {
+       "starts": "SP",
+       "done_by": "AU"
+      },
+      {
+       "starts": "AU",
+       "done_by": "WI"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ],
+  "department_limit": {
+   "department": "ECON",
+   "credits": 15,
+   "categories": [
+    "A&H",
+    "SSc",
+    "NSc",
+    "AoI"
+   ]
+  },
+  "foreign_language": 15
+ }
+}

@@ -80,6 +80,7 @@ def _major_summary(degree: _Degree) -> dict:
         "short": major.short,
         "title": major.title,
         "draft": major.draft,
+        "foreign_language": major.foreign_language,
         "examples": list(major.examples),
         "advising": {"label": major.advising_label, "url": major.advising_url},
         "starting_points": degree.starting_points,

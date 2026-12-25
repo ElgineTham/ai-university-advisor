@@ -67,6 +67,9 @@ function PlanView({ plan, major, onOpenCourse }: { plan: Plan } & Pick<Props, "m
       {plan.suggested && plan.suggested.length > 0 && (
         <p className="note">{`These courses are suggestions, and others count too: ${plan.suggested.join(", ")}.`}</p>
       )}
+      {major.foreign_language != null && (
+        <p className="note">{`Your degree also needs a foreign language: up to ${major.foreign_language} credits, or none if you took enough in high school. This plan doesn't include it. You can use elective slots for it.`}</p>
+      )}
       {major.draft && (
         <p className="note">{`${major.short} plans are a draft. No ${major.short} adviser has checked them yet, so confirm yours with one.`}</p>
       )}

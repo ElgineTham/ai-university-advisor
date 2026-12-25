@@ -1,0 +1,30 @@
+{
+ "ACCTG 215": {
+  "title": "Introduction to Accounting and Financial Reporting",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/acctg.html",
+  "gen_ed": []
+ },
+ "ACCTG 219": {
+  "title": "Essentials of Accounting",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/acctg.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ }
+}

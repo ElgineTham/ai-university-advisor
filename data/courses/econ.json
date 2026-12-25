@@ -1,0 +1,1385 @@
+{
+ "ECON 200": {
+  "title": "Introduction to Microeconomics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "ECON 201": {
+  "title": "Introduction to Macroeconomics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "ECON 216": {
+  "title": "Economics of Sports",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 222": {
+  "title": "Economic Analysis of Everyday Decisions: Microeconomics in Action",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 230": {
+  "title": "Economics of Fisheries and Oceans",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "SSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "ECON 235": {
+  "title": "Introduction to Environmental Economics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 282": {
+  "title": "Using Econometrics: A Practical Approach",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 300": {
+  "title": "Intermediate Microeconomics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 200"
+   ],
+   [
+    "MATH 124",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 301": {
+  "title": "Intermediate Macroeconomics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 201"
+   ],
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 344": {
+  "title": "Introduction to Health Economics",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 345": {
+  "title": "Global Health Economics",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 346": {
+  "title": "Using Economics to Solve Today's Healthcare Problems",
+  "credits": 4,
+  "prereqs": [
+   [
+    "ECON 200"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 382": {
+  "title": "Introduction to Econometrics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "majors_only": [
+   "econ"
+  ]
+ },
+ "ECON 400": {
+  "title": "Advanced Microeconomics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "MATH 126"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 401": {
+  "title": "Advanced Macroeconomics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 402": {
+  "title": "Microeconomics: Methods and Applications",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "ECON 486"
+  ]
+ },
+ "ECON 403": {
+  "title": "The Economics of Property Rights",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 404": {
+  "title": "Industrial Organization and Price Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 405": {
+  "title": "Analytical Framework for Policy and Decisions",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 207"
+   ],
+   [
+    "ECON 301"
+   ],
+   [
+    "ECON 400",
+    "ECON 401"
+   ],
+   [
+    "ECON 382",
+    "ECON 424",
+    "ECON 482",
+    "ECON 483"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 406": {
+  "title": "Undergraduate Seminar in Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 408": {
+  "title": "Economic Analysis of the Law",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": []
+ },
+ "ECON 409": {
+  "title": "Undergraduate Seminar in Political Economy",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 410": {
+  "title": "Economics of Networks",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 411": {
+  "title": "Behavioral Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 412": {
+  "title": "Macroeconomics and Inequality",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "ECON 421": {
+  "title": "Money, Credit, and the Economy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 422": {
+  "title": "Investment, Capital, and Finance",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "STAT 311",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 423": {
+  "title": "Topics in Financial Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ],
+   [
+    "ACCTG 215",
+    "ACCTG 219"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 424": {
+  "title": "Computational Finance and Financial Econometrics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "STAT 311",
+    "STAT 341",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 425": {
+  "title": "Topics in Monetary Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 426": {
+  "title": "Advanced Financial Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "MATH 124"
+   ],
+   [
+    "ECON 300"
+   ],
+   [
+    "ECON 422",
+    "ECON 424"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 427": {
+  "title": "Central Banking",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 431": {
+  "title": "Government and Business",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 432": {
+  "title": "Empirical Industrial Organization",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": []
+ },
+ "ECON 435": {
+  "title": "Natural Resource Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 436": {
+  "title": "Economics of the Environment",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 437": {
+  "title": "Economics of Biological Resources",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 438": {
+  "title": "Economics of Energy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 442": {
+  "title": "Economics of Human Resource Management",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": []
+ },
+ "ECON 443": {
+  "title": "Labor Market Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 444": {
+  "title": "Topics in Labor Market Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 446": {
+  "title": "Economics of Education",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 447": {
+  "title": "Economics of Gender",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "ECON 448": {
+  "title": "Population and Development",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "ECON 450": {
+  "title": "Public Finance: Expenditure Policy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 451": {
+  "title": "Public Finance: Tax Policy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 452": {
+  "title": "Economic Theory as Applied to the Political System",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 454": {
+  "title": "Cost-Benefit Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 455": {
+  "title": "Microeconomics of Public Policy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 464": {
+  "title": "Financial Crisis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 471": {
+  "title": "International Trade",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 472": {
+  "title": "International Finance",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 473": {
+  "title": "Topics in International Trade",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ],
+   [
+    "ECON 471"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 475": {
+  "title": "Economics of the European Union",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 476": {
+  "title": "Trade, Foreign Direct Investment, and Labor Migration",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 481": {
+  "title": "Data Science Computing for Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "MATH 126"
+   ],
+   [
+    "ECON 382",
+    "ECON 482"
+   ],
+   [
+    "STAT 311",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 482": {
+  "title": "Econometric Theory and Practice",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "STAT 311",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 483": {
+  "title": "Econometric Applications",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ],
+   [
+    "STAT 311",
+    "STAT 341",
+    "STAT 390",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 484": {
+  "title": "Econometrics and Data Science",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 482"
+   ],
+   [
+    "MATH 126"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 485": {
+  "title": "Game Theory with Applications to Economics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 486": {
+  "title": "Economics of Information",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "ECON 402"
+  ]
+ },
+ "ECON 487": {
+  "title": "Data Science for Strategic Pricing",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 300"
+   ],
+   [
+    "ECON 382",
+    "ECON 482"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 488": {
+  "title": "Causal Inference",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 482"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ECON 490": {
+  "title": "Comparative Economic Systems",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 491": {
+  "title": "Issues in Economic Development",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 492": {
+  "title": "Macroeconomics of Emerging Markets",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 493": {
+  "title": "Economy of Modern China",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 494": {
+  "title": "Economy of Japan",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 201"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ECON 495": {
+  "title": "Economies in Transition",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ECON 301"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/econ.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ }
+}

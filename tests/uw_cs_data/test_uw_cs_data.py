@@ -160,6 +160,15 @@ def test_ac07_no_orphans(raw, courses):
     named = [c for r in hcde["requirements"] for c in r["courses"]]
     named += [c for p in hcde["admission"]["paths"] for r in p.get("requirements", [])
               for c in r["courses"]]
+    # specs/econ-physics.md: or by Economics or Physics.
+    for major in ("econ", "physics"):
+        degree = json.loads((REAL_PATH.parent / f"{major}.json").read_text("utf-8"))["degree"]
+        rules = degree["requirements"] + [r for p in degree["admission"]["paths"]
+                                          for r in p.get("requirements", [])]
+        named += [c for r in rules for c in r["courses"]]
+        for point in degree["starting_points"]:
+            for option in point["options"]:
+                named += [option["course"], *option.get("done_by", [])]
     needed |= closure(courses, named)
     orphans = sorted(set(courses) - needed)
     assert not orphans, f"orphan courses: {orphans}"

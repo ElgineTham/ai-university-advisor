@@ -9,11 +9,24 @@ pytest.register_assert_rewrite("hcde_helpers")  # readable failures from the rec
 from hcde_helpers import (CALCULUS, DESCRIPTIONS, HCDE_PATH, LEFT_OUT, REPORT_PATH, all_courses,
                           all_requirements, allowed_url, course_files, cs_ids, hcde, hcde_ids,
                           load, overlap_map, urls_in)
-from real_catalog import REAL_PATH
+from real_catalog import REAL_PATH, closure
 
 # specs/split-course-data.md: the SHA-256 of the CS data before specs/planner-major-rules.md.
 OLD_SHA256 = "28d32a78241022dcde1849a82a0c32559f0b1f304ee7e5c63689c8546b173f11"
 LABELS = {"C", "RSN", "W", "A&H", "SSc", "NSc", "AoI", "DIV"}
+
+
+def used_ids(major):
+    """The courses a major uses: requirements, admission paths, starting points, prerequisites."""
+    degree = load(REAL_PATH.parent / f"{major}.json")["degree"]
+    rules = list(degree["requirements"])
+    for path in degree.get("admission", {}).get("paths", []):
+        rules += path.get("requirements", [])
+    named = [c for r in rules for c in r["courses"]]
+    for point in degree.get("starting_points", []):
+        for option in point["options"]:
+            named += [option["course"], *option.get("done_by", [])]
+    return closure(all_courses(), named)
 
 
 def new_ids():
@@ -136,7 +149,9 @@ def test_ac6_every_url_is_uw():
 # ---------------------------------------------------------------- AC-7
 
 def test_ac7_no_course_that_no_degree_needs():
-    extra = sorted(set(all_courses()) - cs_ids() - hcde_ids())
+    # specs/econ-physics.md adds two more majors' courses to the same folder.
+    extra = sorted(set(all_courses()) - cs_ids() - hcde_ids() - used_ids("econ")
+                   - used_ids("physics"))
     assert not extra, extra
 
 
@@ -160,11 +175,12 @@ def test_ac8_old_courses_and_cs_json_are_unchanged_except_for_overlaps():
     courses, degree = all_courses(), load(REAL_PATH)
     old = {}
     for cid in sorted(cs_ids()):
-        old[cid] = {k: v for k, v in courses[cid].items() if k != "overlaps"}
+        old[cid] = {k: v for k, v in courses[cid].items() if k not in ("overlaps", "counts_as", "min_credits")}
     assert len(old) == 103
     # specs/major-choice.md section 1 adds these to `degree`.
     for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
         degree["degree"].pop(key)
+    degree["gen_ed"].pop("foreign_language")  # specs/econ-physics.md section 5
     data = {"source": degree["source"], "degree": degree["degree"], "courses": old,
             "gen_ed": degree["gen_ed"]}
     assert list(degree) == ["source", "degree", "gen_ed"]
@@ -214,4 +230,5 @@ def test_contract_names_of_one_statistics_course_overlap():
 
 def test_contract_only_302_and_303_are_majors_only():
     got = {c: v["majors_only"] for c, v in all_courses().items() if "majors_only" in v}
-    assert got == {"HCDE 302": ["hcde"], "HCDE 303": ["hcde"]}
+    # specs/econ-physics.md section 3 adds ECON 382.
+    assert got == {"ECON 382": ["econ"], "HCDE 302": ["hcde"], "HCDE 303": ["hcde"]}

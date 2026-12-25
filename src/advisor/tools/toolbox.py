@@ -41,6 +41,20 @@ TOOL_NAMES: tuple[str, ...] = (
     "get_course", "get_unlocks", "make_plan", "search_knowledge")
 
 
+def _short_names(catalog_path) -> dict[str, str]:
+    """Id to short name, for the degree files next to `catalog_path`."""
+    names = {}
+    for f in Path(catalog_path).resolve().parent.glob("*.json"):
+        try:
+            degree = json.loads(f.read_text(encoding="utf-8"))["degree"]
+            major, short = degree.get("id"), degree.get("short")
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            continue  # not a degree file
+        if isinstance(major, str) and isinstance(short, str):
+            names[major] = short
+    return names
+
+
 @dataclass(frozen=True)
 class ToolResult:
     ok: bool
@@ -318,6 +332,8 @@ class Toolbox:
         except Exception as e:
             raise CatalogError(f"invalid catalog: {e}") from e
         self.major = load_major(raw)
+        self._short_names = {**_short_names(catalog_path),
+                             self.major.id: self.major.short}
         self._courses: dict = raw["courses"]
         self._used = set(_used_courses(raw))
         self._degree_credits: int = raw.get("gen_ed", {}).get(
@@ -358,7 +374,12 @@ class Toolbox:
         schemas = copy.deepcopy(_SCHEMAS)
         tool = next(s for s in schemas if s["name"] == "make_plan")
         tool["description"] = tool["description"].replace(
-            "UW CS B.S.", f"UW {self.major.short} B.S.")
+            "UW CS B.S.", f"UW {self.major.short} {self.major.degree_type}")
+        if self.major.id != "cs" and self.major.example_course:
+            # The example is a CS course.
+            lookup = next(s for s in schemas if s["name"] == "get_course")
+            lookup["description"] = lookup["description"].replace(
+                "CSE 332", self.major.example_course)
         areas = list(self._catalog.gen_ed_names)
         if areas:
             item = tool["input_schema"]["properties"]["area_credits"]["items"]
@@ -472,8 +493,25 @@ class Toolbox:
             result["majors_only"] = list(majors)
             result["majors_note"] = (
                 "Only students admitted to "
-                f"{_either([m.upper() for m in majors])} can take this course.")
+                + _either([self._short_names.get(m, m.upper())
+                           for m in majors])
+                + " can take this course.")
+        self._add_honors_note(result, cid, c["prereqs"])
         return result
+
+    def _add_honors_note(self, result: dict, cid: str, prereqs=()) -> None:
+        sentences = []
+        regular = self._courses[cid].get("counts_as")
+        if regular is not None:
+            sentences.append(f"{cid} counts as {regular} wherever {regular} "
+                             "is needed as a prerequisite.")
+        pairs = [(honors, p) for group in prereqs for p in group
+                 for honors in sorted(self._catalog._stand_ins.get(p, ()))
+                 if honors not in group]
+        sentences += [f"{honors} also meets the {p} prerequisite."
+                      for honors, p in dict.fromkeys(pairs)]
+        if sentences:
+            result["honors_note"] = " ".join(sentences)
 
     def _get_unlocks(self, input) -> dict:
         cid = self._course_id(input)
@@ -498,6 +536,7 @@ class Toolbox:
                 f"Say in one sentence that it also unlocks {len(others)} other "
                 f"{courses} part of the {self.major.short} degree, naming at "
                 "most three.")
+        self._add_honors_note(result, cid)
         return result
 
     def _make_plan(self, input) -> dict:
@@ -659,6 +698,11 @@ class Toolbox:
         shown = ([result["plan"]] if result["feasible"] else
                  [o["plan"] for o in result["options"] if o["plan"]])
         result["notes"] += self._plan_notes(shown)
+        if self.major.foreign_language is not None and shown:
+            result["notes"].append(
+                "Say that the degree also needs a foreign language (up to "
+                f"{self.major.foreign_language} credits, or none with enough "
+                "high school classes), and that the plan doesn't include it.")
         if self.major.draft and shown:
             result["notes"].append(
                 f"Say that {self.major.short} plans are a draft that no "

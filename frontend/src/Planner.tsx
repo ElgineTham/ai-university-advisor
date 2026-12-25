@@ -351,6 +351,7 @@ export default function Planner({ hidden, major, onUsed }: Props) {
             courses={courses}
             failed={coursesFailed}
             selected={form.completed}
+            example={major.starting_points[0]?.default}
             onAdd={(id) => change((f) => (f.completed.includes(id) ? f : { ...f, completed: [...f.completed, id] }))}
             onRemove={(id) => change((f) => ({ ...f, completed: f.completed.filter((c) => c !== id) }))}
           />

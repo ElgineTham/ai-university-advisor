@@ -121,6 +121,30 @@
    "RSN"
   ]
  },
+ "STAT 341": {
+  "title": "Introduction to Probability and Mathematical Statistics II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "STAT 340",
+    "MATH 394",
+    "STAT 394"
+   ],
+   [
+    "STAT 311",
+    "STAT 390"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/stat.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "STAT 390": {
   "title": "Statistical Methods in Engineering and Science",
   "credits": 4,

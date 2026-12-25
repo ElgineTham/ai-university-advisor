@@ -44,6 +44,7 @@ def test_ac1_majors_cs_then_hcde_exactly():
         "starting_points": [public(REAL_STARTING_POINTS[0])],
         "admission": None,
         "areas": [{"code": c, "name": n} for c, n in zip(CS_CODES, CS_NAMES)],
+        "foreign_language": 15,
     }
     assert hcde == {
         "id": "hcde", "short": "HCDE", "title": "Human Centered Design & Engineering",
@@ -55,12 +56,13 @@ def test_ac1_majors_cs_then_hcde_exactly():
                       "options": [{"id": p["id"], "label": p["label"]}
                                   for p in admission["paths"]]},
         "areas": areas_of(HCDE_PATH),
+        "foreign_language": None,
     }
     assert [a["code"] for a in hcde["areas"]] == HCDE_CODES
     names = {a["code"]: a["name"] for a in hcde["areas"]}
     assert (names["W"], names["AoI"]) == ("Writing", AOI_NAME)
     assert [o["id"] for o in hcde["admission"]["options"]] == ["admitted", "engineering", "other"]
-    assert set(cs) == set(hcde) == KEYS
+    assert set(cs) == set(hcde) == KEYS | {"foreign_language"}
 
 
 def test_ac1_load_order_is_the_list_order():
@@ -103,8 +105,8 @@ def reloaded(monkeypatch):
 
 def test_contract_default_app_loads_every_degree_file(reloaded):
     c = reloaded()
-    assert [m["id"] for m in majors(c)] == ["cs", "hcde"]
-    assert c.get("/health").json()["majors"] == ["cs", "hcde"]
+    assert [m["id"] for m in majors(c)] == ["cs", "econ", "hcde", "physics"]
+    assert c.get("/health").json()["majors"] == ["cs", "econ", "hcde", "physics"]
 
 
 @pytest.mark.parametrize("path,mid", [(CS_PATH, "cs"), (HCDE_PATH, "hcde")])
@@ -156,6 +158,7 @@ def planned(body):
     return [x for q in body["plan"]["quarters"] for x in q["courses"]]
 
 
+@pytest.mark.smoke
 def test_ac2_the_same_body_gives_each_degrees_plan():
     both = client()
     cs, hcde = plan(both, major="cs"), plan(both, major="hcde")

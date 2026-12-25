@@ -52,6 +52,27 @@
    "AoI"
   ]
  },
+ "E E 241": {
+  "title": "Programming for Signal and Information Processing Applications",
+  "credits": 2,
+  "prereqs": [
+   [
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 143",
+    "CSE 160"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ },
  "E E 271": {
   "title": "Digital Circuits and Systems",
   "credits": 5,

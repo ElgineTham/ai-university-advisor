@@ -39,7 +39,8 @@ def test_ac7_no_other_new_keys():
                                   "examples"}
     known = {"title", "credits", "prereqs", "offered", "offered_verified", "gen_ed",
              "source", "notes", "recommended",
-             "overlaps"}  # specs/planner-major-rules.md, section 6
+             "overlaps",  # specs/planner-major-rules.md, section 6
+             "counts_as", "min_credits"}  # specs/econ-physics.md, section 5b
     # Only the courses CS had: specs/hcde-data.md adds others, with fields such as `majors_only`.
     old = cs_data()["courses"]
     assert {k for c in old.values() for k in c} <= known
