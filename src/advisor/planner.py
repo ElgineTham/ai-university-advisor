@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass, field
+from heapq import heapify, heappop, heappush
 from types import MappingProxyType
 from typing import Iterable, Mapping
 
@@ -96,6 +97,7 @@ class _Req:
     courses: tuple[str, ...]
     amount: int = 0
     suggested: tuple[str, ...] = ()
+    own: bool = False  # "own_courses": shares none with other such ones
 
 
 @dataclass(frozen=True)
@@ -254,6 +256,7 @@ def _is_str_list(value) -> bool:
 
 def _parse_requirements(value: list, courses: dict) -> tuple:
     reqs = []
+    reserved: set[str] = set()  # courses of the all_of with own_courses
     for i, r in enumerate(value):
         if not isinstance(r, dict):
             _fail("requirement must be an object")
@@ -269,18 +272,28 @@ def _parse_requirements(value: list, courses: dict) -> tuple:
                 or any(x not in cl for x in suggested)
                 or (t == "all_of" and "suggested" in r)):
             _fail(f"{r.get('name') or f'requirement {i + 1}'}: bad suggested")
+        own = r.get("own_courses", False)
+        if not isinstance(own, bool):
+            _fail(f"{r.get('name') or f'requirement {i + 1}'}: "
+                  "bad own_courses")
         if t == "all_of":
-            reqs.append(_Req(t, tuple(cl)))
+            if own:
+                if not reserved.isdisjoint(cl):
+                    _fail(f"{r.get('name') or f'requirement {i + 1}'}: "
+                          f"{sorted(reserved & set(cl))} already needed by "
+                          "another requirement with own_courses")
+                reserved.update(cl)
+            reqs.append(_Req(t, tuple(cl), own=own))
         elif t == "n_of":
             n = r.get("n")
             if not _is_int(n) or not 1 <= n <= len(cl):
                 _fail("bad n")
-            reqs.append(_Req(t, tuple(cl), n, tuple(suggested)))
+            reqs.append(_Req(t, tuple(cl), n, tuple(suggested), own))
         elif t == "credits":
             m = r.get("min")
             if not _is_int(m) or m < 1 or m > sum(courses[x].credits for x in cl):
                 _fail("bad min")
-            reqs.append(_Req(t, tuple(cl), m, tuple(suggested)))
+            reqs.append(_Req(t, tuple(cl), m, tuple(suggested), own))
         else:
             _fail(f"bad requirement type {t!r}")
     return tuple(reqs)
@@ -315,6 +328,8 @@ def _parse_admission(value, courses: dict, codes: set) -> _Admission:
         reqs = p.get("requirements")
         if not isinstance(reqs, list):
             _fail(f"{pid}: bad requirements")
+        if any(isinstance(r, dict) and "own_courses" in r for r in reqs):
+            _fail(f"{pid}: own_courses is not allowed before admission")
         gen_ed = p.get("gen_ed", [])
         if not _is_str_list(gen_ed) or any(c not in codes for c in gen_ed):
             _fail(f"{pid}: bad gen_ed")
@@ -374,6 +389,277 @@ def _needing(courses: dict, unlocks: dict, limited: frozenset,
                 found.add(d)
                 stack.append(d)
     return frozenset(found)
+
+
+def _flow(usable: dict, demand: dict, capacity) -> dict | None:
+    """Let every requirement draw its demand from its usable items, where an
+    item can be split between requirements up to its capacity. Returns
+    {item: {requirement: amount}}, or None if the demands can't all be met.
+    """
+    used: dict = {}
+    held: dict = {}
+
+    def draw(j, want: int, seen: set) -> int:
+        for k in usable[j]:
+            if k in seen:
+                continue
+            seen.add(k)
+            got = min(want, capacity(k) - used.get(k, 0))
+            if got > 0:
+                used[k] = used.get(k, 0) + got
+            else:
+                # Full: take it from a holder that can draw elsewhere.
+                for other, amount in list(held.get(k, {}).items()):
+                    if other == j or not amount:
+                        continue
+                    got = draw(other, min(want, amount), seen)
+                    if got:
+                        held[k][other] -= got
+                        break
+            if got > 0:
+                mine = held.setdefault(k, {})
+                mine[j] = mine.get(j, 0) + got
+                return got
+        return 0
+
+    for j, want in demand.items():
+        while want > 0:
+            got = draw(j, want, set())
+            if not got:
+                return None
+            want -= got
+    return held
+
+
+def _bits(mask: int):
+    while mask:
+        low = mask & -mask
+        yield low.bit_length() - 1
+        mask ^= low
+
+
+def _can_share(courses: dict, overlaps: dict, reqs: list, needs: list,
+               available: set, reserved: frozenset, exempt: set) -> bool:
+    """Whether the available courses can be shared out so that requirement j
+    gets needs[j] (courses for n_of, else credits) and no course goes to two.
+
+    reserved courses are taken. Overlapping courses don't both count, except
+    a (course, j) pair in exempt, which counts for requirement j regardless.
+
+    The search is exact. In each state it first checks bounds that rule the
+    state out, then tries to turn one of them into a full sharing-out, and
+    only then splits on whether one course goes to one requirement.
+    """
+    by_count = [r.type == "n_of" for r in reqs]
+    items = sorted({c for r in reqs for c in r.courses
+                    if c in available and c not in reserved})
+    index = {c: i for i, c in enumerate(items)}
+    credits = [courses[c].credits for c in items]
+    conflicts = [sum(1 << index[o] for o in overlaps.get(c, ()) if o in index)
+                 for c in items]
+    free = [0] * len(reqs)  # the items that are exempt for requirement j
+    first = [0] * len(reqs)  # the items that requirement j can use
+    for j, r in enumerate(reqs):
+        for c in r.courses:
+            if c not in index:
+                continue
+            if (c, j) in exempt:
+                free[j] |= 1 << index[c]
+            elif not reserved.isdisjoint(overlaps.get(c, ())):
+                continue
+            first[j] |= 1 << index[c]
+
+    # Items that all overlap each other form a unit, which counts only once.
+    exempted = 0
+    for mask in free:
+        exempted |= mask
+    units: list[int] = []
+    unit_of: list[int] = []
+    for i in range(len(items)):
+        u = len(units)
+        if not exempted >> i & 1:
+            u = next((n for n, members in enumerate(units)
+                      if not members & exempted
+                      and members & conflicts[i] == members), u)
+        if u == len(units):
+            units.append(0)
+        units[u] |= 1 << i
+        unit_of.append(u)
+
+    # Items that any requirement could swap for each other.
+    kinds: dict[tuple, int] = {}
+    kind = [(credits[i], tuple((first[j] >> i & 1, free[j] >> i & 1)
+                               for j in range(len(reqs))),
+             i + 1 if conflicts[i] else 0) for i in range(len(items))]
+    for i, k in enumerate(kind):
+        kinds[k] = kinds.get(k, 0) | 1 << i
+    # Requirements with the same choices can swap what they still need.
+    alike: dict[tuple, list[int]] = {}
+    for j in range(len(reqs)):
+        alike.setdefault((by_count[j], first[j], free[j]), []).append(j)
+
+    def value(i: int, j: int) -> int:
+        return 1 if by_count[j] else credits[i]
+
+    def share(left: tuple, cand: tuple, usable: dict, held: dict) -> bool:
+        """Whether the matching of units, topped up, meets every need."""
+        rest = list(left)
+        taken = blocked = 0
+
+        def give(i: int, j: int) -> bool:
+            nonlocal taken, blocked
+            bit = 1 << i
+            if taken & bit or (blocked & bit and not free[j] & bit):
+                return False
+            taken |= bit
+            if not free[j] & bit:
+                blocked |= conflicts[i]
+            rest[j] -= value(i, j)
+            return True
+
+        for u, holders in held.items():
+            for j, amount in holders.items():
+                if amount:
+                    any(give(i, j) for i in usable[j] if unit_of[i] == u)
+        for j in usable:
+            for i in usable[j]:
+                if rest[j] <= 0:
+                    break
+                give(i, j)
+        return all(n <= 0 for n in rest)
+
+    stack = [(tuple(needs), tuple(first))]
+    seen: set = set()
+    while stack:
+        left, cand = stack.pop()
+        unmet = [j for j, n in enumerate(left) if n > 0]
+        if not unmet:
+            return True
+        key = tuple(tuple(sorted((max(left[j], 0), cand[j] if left[j] > 0 else 0)
+                                 for j in group))
+                    for group in alike.values())
+        if key in seen:
+            continue
+        seen.add(key)
+
+        # Each requirement needs at least so many courses and credits.
+        usable = {j: sorted(_bits(cand[j]), key=lambda i: (-credits[i], i))
+                  for j in unmet}
+        fewest, least = {}, {}
+        for j in unmet:
+            total = count = 0
+            for i in usable[j]:
+                if total >= left[j]:
+                    break
+                total += value(i, j)
+                count += 1
+            if total < left[j]:
+                break
+            fewest[j] = count
+            if by_count[j]:
+                least[j] = sum(credits[i] for i in usable[j][-count:])
+                continue
+            sums = 1  # bit n: some of the courses add up to n credits
+            for i in usable[j]:
+                sums |= sums << credits[i]
+            over = sums >> left[j]
+            least[j] = left[j] + (over & -over).bit_length() - 1
+        if len(fewest) < len(unmet):
+            continue
+        in_units = {j: list(dict.fromkeys(unit_of[i] for i in usable[j]))
+                    for j in unmet}
+        held = _flow(in_units, fewest, lambda u: 1)
+        if held is None:
+            continue
+        if share(left, cand, usable, held):
+            return True
+        worth = [max(credits[i] for i in _bits(members)) for members in units]
+        if _flow(in_units, least, lambda u: worth[u]) is None:
+            continue
+
+        # Split on a course for the requirement with the least to spare.
+        j = min(unmet, key=lambda h: (len(usable[h]) - fewest[h], h))
+        i = min(usable[j], key=lambda k: (
+            sum(cand[h] >> k & 1 for h in unmet), -credits[k], k))
+        without = list(cand)
+        without[j] &= ~kinds[kind[i]]
+        stack.append((left, tuple(without)))
+        rest = list(left)
+        rest[j] -= value(i, j)
+        with_it = [mask & ~(1 << i) for mask in cand]
+        if not free[j] >> i & 1:
+            with_it = [mask & ~(conflicts[i] & ~free[h])
+                       for h, mask in enumerate(with_it)]
+        stack.append((tuple(rest), tuple(with_it)))
+    return False
+
+
+# Every way of giving out completed courses is searched when this many of them
+# are on several lists or have overlaps. With more, only so many ways are kept
+# and filled.
+_EXACT_CONTESTED = 10
+_MAX_WAYS_KEPT = 200
+_MAX_WAYS_FILLED = 100
+# A course with only one place to go is also tried as not given out, which can
+# change what gets picked for the rest. This many such tries are filled.
+_MAX_WITHHELD = 100
+
+
+def _ways(courses: dict, overlaps: dict, reqs: list, completed: set,
+          reserved: frozenset) -> tuple[list, bool]:
+    """The ways to give completed courses to the labeled n_of and credits
+    requirements, and whether none was left out.
+
+    A way is (levels, the courses given that have overlaps or several lists),
+    where levels[j] are the amounts reqs[j] can get, the largest first: they
+    differ in which of the courses that only it lists are given to it.
+    """
+    listed = reserved.union(*(r.courses for r in reqs))
+
+    def value(j: int, c: str) -> int:
+        return 1 if reqs[j].type == "n_of" else courses[c].credits
+
+    only = [{0} for _ in reqs]  # sums of the courses that only reqs[j] lists
+    contested = []  # (course, the requirements that list it)
+    for c in sorted(completed):
+        takers = [j for j, r in enumerate(reqs) if c in r.courses]
+        others = overlaps.get(c, frozenset())
+        if not takers or c in reserved or not reserved.isdisjoint(others):
+            continue
+        if len(takers) == 1 and listed.isdisjoint(others):
+            j = takers[0]
+            only[j] |= {min(a + value(j, c), reqs[j].amount) for a in only[j]}
+        else:
+            contested.append((c, takers))
+
+    def order(key: tuple) -> tuple:
+        """The least left to plan first."""
+        now, shut = key
+        return (sum(max(r.amount - g - max(o), 0)
+                    for r, g, o in zip(reqs, now, only)), now, sorted(shut))
+
+    exact = len(contested) <= _EXACT_CONTESTED
+    # (what each one gets, the courses that no longer count) -> courses given
+    ways = {((0,) * len(reqs), frozenset()): frozenset()}
+    for c, takers in contested:
+        for (now, shut), held in list(ways.items()):
+            if c in shut:
+                continue
+            for j in takers:
+                if now[j] >= reqs[j].amount:
+                    continue
+                more = list(now)
+                more[j] = min(now[j] + value(j, c), reqs[j].amount)
+                key = (tuple(more),
+                       shut | (overlaps.get(c, frozenset()) & listed))
+                ways.setdefault(key, held | {c})
+        if not exact and len(ways) > _MAX_WAYS_KEPT:
+            ways = {k: ways[k]
+                    for k in sorted(ways, key=order)[:_MAX_WAYS_KEPT]}
+    return [(tuple(tuple(sorted({min(g + a, r.amount) for a in o},
+                                reverse=True))
+                   for r, g, o in zip(reqs, key[0], only)), ways[key])
+            for key in sorted(ways, key=order)], exact
 
 
 def parse_catalog(data: dict) -> Catalog:
@@ -791,40 +1077,46 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
         sim(x)
         return len(added)
 
-    def pick(r: _Req) -> str | None:
+    def preference(r: _Req, c: str, taken=None) -> tuple:
         """Suggested courses first, in their order. Overlapping ones last, and
         after them those that need another major's course."""
-        best = None
-        for pos, c in enumerate(r.courses):
-            if have(c):
-                continue
-            if c in r.suggested:
-                rank = (0, r.suggested.index(c), 0)
-            else:
-                rank = (1, cost(c), pos)
-            key = (c in barred, before_admission and c in gated,
-                   overlapping(c), *rank)
-            if best is None or key < best[0]:
-                best = (key, c)
-        return None if best is None else best[1]
+        if c in r.suggested:
+            rank = (0, r.suggested.index(c), 0)
+        else:
+            rank = (1, cost(c), r.courses.index(c))
+        return (c in barred, before_admission and c in gated,
+                overlapping(c, taken), *rank)
+
+    def pick(r: _Req, taken=frozenset()) -> str | None:
+        """The best course that isn't planned yet, or in taken."""
+        return min((c for c in r.courses if not have(c) and c not in taken),
+                   key=lambda c: preference(r, c, taken), default=None)
 
     suggested: list[str] = []
 
-    def fill(r: _Req) -> list[str]:
-        """Plan the courses for a requirement; return those that count."""
+    def counted_for(r: _Req, forced: list) -> list[str]:
+        """The courses that count for a requirement without own_courses."""
+        return catalog._count_once(
+            [c for c in r.courses if c in C],
+            [c for c in S if c in r.courses and c not in forced])[0] + forced
+
+    def amount_of(r: _Req, counted: list) -> int:
+        return (len(counted) if r.type == "n_of"
+                else sum(courses[c].credits for c in counted))
+
+    def fill(r: _Req, forced: list | None = None) -> list[str]:
+        """Plan the courses for a requirement; return those that count.
+
+        forced gets the ones picked because nothing else was left.
+        """
         if r.type == "all_of":
             for c in r.courses:
                 add(c)
             return list(r.courses)
-        forced: list[str] = []  # picked because nothing else was left
+        forced = [] if forced is None else forced
         while True:
-            counted = catalog._count_once(
-                [c for c in r.courses if c in C],
-                [c for c in S if c in r.courses and c not in forced])[0]
-            counted += forced
-            total = (len(counted) if r.type == "n_of"
-                     else sum(courses[c].credits for c in counted))
-            if total >= r.amount:
+            counted = counted_for(r, forced)
+            if amount_of(r, counted) >= r.amount:
                 return counted
             best = pick(r)
             if best is None:
@@ -834,6 +1126,225 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
             if best in r.suggested:
                 suggested.append(best)
             add(best)
+
+    # Requirements with own_courses are met together. With only one of them
+    # there is nothing to keep apart, so it is filled like any other.
+    labeled = [r for r in catalog._requirements if r.own]
+    if len(labeled) < 2:
+        labeled = []
+    reserved = frozenset(c for r in labeled if r.type == "all_of"
+                         for c in r.courses)
+    shared = [r for r in labeled if r.type != "all_of"]
+    # Set by build() for one way of giving out the completed courses.
+    taken = reserved  # reserved, and the completed courses given out
+    shut: frozenset = frozenset()  # the courses that overlap one of taken
+    needs: list[int] = []  # what each of shared met so far gets from S
+    exempt: set[tuple[str, int]] = set()  # picked as nothing else was left
+    added: list[str] = []  # planned for a labeled requirement
+    answers: dict = {}  # of fits(): the ways ask many of the same questions
+
+    def fits(amounts: list, extra=(), also=frozenset()) -> bool:
+        """Whether the first of shared can get these amounts."""
+        available, free = frozenset(S).union(extra), frozenset(exempt) | also
+        key = tuple(amounts), available, free, shut
+        if key not in answers:
+            answers[key] = _can_share(courses, overlaps, shared[:len(amounts)],
+                                      amounts, available, taken, free)
+        return answers[key]
+
+    def plan_own(j: int, c: str) -> None:
+        """Plan a course from the list of shared[j]."""
+        if have(c):
+            return
+        if overlapping(c, taken):
+            exempt.add((c, j))
+        if c in shared[j].suggested:
+            suggested.append(c)
+        before = len(S)
+        add(c)
+        added.extend(list(S)[before:])
+
+    def most() -> int:
+        """The most that the last one can get, when short of its amount."""
+        low, high = 0, needs[-1] - 1
+        while low < high:
+            mid = (low + high + 1) // 2
+            if fits(needs[:-1] + [mid]):
+                low = mid
+            else:
+                high = mid - 1
+        return low
+
+    def make_room() -> bool:
+        """When the last one has no course left to add: add courses for the
+        earlier ones, so that they can give up one that it lists."""
+        more = needs[:-1] + [most() + 1]
+        for overlapped in (False, True):
+            found = [
+                (j, c) for j, r in enumerate(shared[:len(needs) - 1])
+                for c in sorted(r.courses, key=lambda c: preference(r, c, taken))
+                if not have(c) and c not in taken
+                and (overlapped or not overlapping(c, taken))
+            ]
+
+            def helps(pairs) -> bool:
+                return fits(more, [c for _j, c in pairs],
+                            {(c, j) for j, c in pairs if overlapping(c, taken)})
+
+            if not helps(found):
+                continue
+            # Drop every course that isn't needed, the least wanted first.
+            for pair in reversed(list(found)):
+                rest = [p for p in found if p != pair]
+                if helps(rest):
+                    found = rest
+            for j, c in found:
+                plan_own(j, c)
+            return True
+        return False
+
+    def fill_own(r: _Req, got: int) -> None:
+        needs.append(r.amount - got)
+        while not fits(needs):
+            best = pick(r, taken)
+            if best is not None:
+                plan_own(len(needs) - 1, best)
+            elif not make_room():
+                needs[-1] = most()  # treated as met with what it can get
+                return
+
+    def drop_unneeded(others: list) -> None:
+        """Take out the courses that nothing needs, the last added first.
+
+        others has (requirement, forced, total) of those without own_courses.
+        """
+        kept = {c for r in catalog._requirements if r.type == "all_of"
+                for c in r.courses}
+        nonlocal exempt
+        changed = True
+        while changed:
+            changed = False
+            for x in reversed(added):
+                if x not in S or x in kept:
+                    continue
+                before, had_exempt = dict(S), exempt
+                # Without x, something else is left on the lists that have it,
+                # unless it was itself one picked for want of anything else.
+                if not overlapping(x, taken):
+                    exempt = {(c, j) for c, j in exempt
+                              if x not in shared[j].courses}
+                del S[x]
+                if (all(any(have(p) for p in g)
+                        for d in S for g in courses[d].prereqs if x in g)
+                        and all(amount_of(r, counted_for(
+                                    r, [] if x in r.courses and x not in forced
+                                    else [c for c in forced if have(c)]))
+                                >= min(r.amount, had)
+                                for r, forced, had in others)
+                        and fits(needs)):
+                    changed = True
+                else:
+                    S.clear()
+                    S.update(before)
+                    exempt = had_exempt
+
+    def build(got: tuple, given: frozenset) -> tuple:
+        """Plan the degree requirements with these completed courses given.
+
+        Returns what each of shared is short, when it can't be met.
+        """
+        nonlocal taken, shut
+        taken = reserved | given
+        shut = frozenset().union(*(overlaps.get(c, ()) for c in taken))
+        needs.clear()
+        exempt.clear()
+        added.clear()
+        others = []
+        for r in catalog._requirements:
+            if r in labeled and r.type != "all_of":
+                fill_own(r, got[len(needs)])
+                continue
+            forced: list[str] = []
+            before = len(S)
+            counted = fill(r, forced)
+            if r in labeled:  # an all_of, whose prerequisites may not stay
+                added.extend(list(S)[before:])
+            if r.type != "all_of":
+                others.append((r, forced, amount_of(r, counted)))
+        drop_unneeded(others)
+        return tuple(r.amount - g - n for r, g, n in zip(shared, got, needs))
+
+    def build_shortest() -> None:
+        """Build with each way, and keep the best plan: the one that leaves the
+        requirements least short, earlier ones first, then has the fewest
+        courses."""
+        ways, exact = _ways(courses, overlaps, shared, C, reserved)
+        base, base_suggested = dict(S), list(suggested)
+        # Every plan has these.
+        fixed = set(base).union(
+            c for r in catalog._requirements if r.type == "all_of"
+            for c in r.courses if c not in C)
+        open_to = [[c for c in r.courses if c not in C and c not in reserved]
+                   for r in shared]
+        anyway = len(fixed.difference(*open_to))  # count for none of shared
+        # If new courses alone can meet all of shared, then each way's plan
+        # has a different one for everything that it still needs.
+        can_bound = _can_share(
+            courses, overlaps, shared, [r.amount for r in shared],
+            set(base).union(*open_to), reserved, set())
+        largest = [sorted((1 if r.type == "n_of" else courses[c].credits
+                           for c in cs), reverse=True)
+                   for r, cs in zip(shared, open_to)]
+
+        def got(i: int, down: tuple) -> tuple:
+            return tuple(levels[k] for levels, k in zip(ways[i][0], down))
+
+        def entry(i: int, down: tuple) -> tuple:
+            """(lower bound on the courses in the plan, order, way)."""
+            count = 0
+            for r, g, values in (zip(shared, got(i, down), largest)
+                                 if can_bound else ()):
+                left = r.amount - g
+                for v in values:
+                    if left <= 0:
+                        break
+                    left -= v
+                    count += 1
+            return max(len(fixed), anyway + count), sum(down), i, down
+
+        # The ways as they are, and then with less given out, step by step.
+        queue = [entry(i, (0,) * len(shared)) for i in range(len(ways))]
+        heapify(queue)
+        seen = {(got(i, down), ways[i][1]) for _, _, i, down in queue}
+        best = None  # (short, number of courses), then the plan
+        enough = (0,) * len(shared)
+        filled = withheld = 0
+        while queue:
+            bound, steps, i, down = heappop(queue)
+            if best is not None and (
+                    best[0][0] == enough and bound >= best[0][1]
+                    or not exact and filled >= _MAX_WAYS_FILLED):
+                break
+            if steps and withheld >= _MAX_WITHHELD:
+                continue
+            filled += 1
+            withheld += steps > 0
+            S.clear()
+            S.update(base)
+            suggested[:] = base_suggested
+            rank = build(got(i, down), ways[i][1]), len(S)
+            if best is None or rank < best[0]:
+                best = rank, dict(S), [c for c in suggested if c in S]
+            for j, levels in enumerate(ways[i][0]):
+                if down[j] + 1 < len(levels):
+                    less = down[:j] + (down[j] + 1,) + down[j + 1:]
+                    key = got(i, less), ways[i][1]
+                    if key not in seen:
+                        seen.add(key)
+                        heappush(queue, entry(i, less))
+        S.clear()
+        S.update(best[1])
+        suggested[:] = best[2]
 
     sequences: list[list[str]] = []
     for sp, resolved in zip(catalog._starting_points, starts):
@@ -858,8 +1369,11 @@ def make_plan(catalog: Catalog, start: str, graduate_by: str,
                 needed.add(c)
     before_admission = False
 
-    for r in catalog._requirements:
-        fill(r)
+    if shared:
+        build_shortest()
+    else:
+        for r in catalog._requirements:
+            fill(r)
 
     counted, skipped = catalog._count_once(C, S)
     slot_queue: list[str] = []
