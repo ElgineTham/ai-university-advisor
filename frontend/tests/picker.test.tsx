@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { BASE } from "./fixtures";
-import { norm, optionNames, pick, screen, setupApp, typeQuery, ui, within } from "./helpers";
+import {
+  norm, openGroup, optionNames, pick, posted, screen, setupApp, typeQuery, ui, within,
+} from "./helpers";
 
-const selectedList = () => screen.getByRole("list", { name: "Selected courses" });
+const selectedList = () => {
+  openGroup("What you've finished"); // redesign, section 5
+  return screen.getByRole("list", { name: "Selected courses" });
+};
 const selectedIds = () =>
   within(selectedList())
     .getAllByRole("listitem")
@@ -86,10 +91,11 @@ describe("AC-07 keyboard selection and order", () => {
     await screen.findByRole("heading", { level: 2, name: "Your plan" });
     expect(api.bodies()[0].completed).toEqual(["CSE 123", "CSE 121"]);
 
+    openGroup("What you've finished");
     await user.click(screen.getByRole("button", { name: "Remove CSE 123" }));
     expect(screen.queryByRole("button", { name: "Remove CSE 123" })).toBeNull();
-    await user.click(ui.build());
-    await screen.findByRole("heading", { level: 2, name: "Your plan" });
+    // redesign, section 6: the change is sent by itself
+    await posted(api, 2);
     expect(api.bodies()).toHaveLength(2);
     expect(api.bodies()[1].completed).toEqual(["CSE 121"]);
   });

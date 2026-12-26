@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AREA_CODES, AREA_LABELS } from "./fixtures";
-import { built, screen, setNum, setupApp, ui } from "./helpers";
+import { built, openGroup, screen, setNum, setupApp, ui } from "./helpers";
 
 function expectLinked(field: HTMLElement, msg: string) {
   expect(field).toHaveAttribute("aria-invalid", "true");
@@ -55,6 +55,7 @@ describe("AC-08 credits from elsewhere", () => {
 
   it("AC-08 help text explains the total and Advanced", async () => {
     await setupApp();
+    openGroup("What you've finished"); // redesign, section 5
     const text = document.body.textContent ?? "";
     expect(text).toMatch(/AP/);
     expect(text).toMatch(/transfer/i);
@@ -69,9 +70,9 @@ describe("AC-09 Advanced inputs", () => {
     const { user } = await setupApp();
     await user.click(ui.advanced());
     const spins = screen.getAllByRole("spinbutton");
-    // max credits, total, then the 8 areas
-    expect(spins).toHaveLength(10);
-    AREA_LABELS.forEach((label, i) => expect(spins[2 + i]).toHaveAccessibleName(label));
+    // total, then the 8 areas (max credits is a slider: redesign, section 5)
+    expect(spins).toHaveLength(9);
+    AREA_LABELS.forEach((label, i) => expect(spins[1 + i]).toHaveAccessibleName(label));
   });
 
   it("AC-09 entering 1..8 maps to C, RSN, W, A&H, SSc, NSc, AoI, DIV", async () => {
@@ -122,17 +123,18 @@ describe("AC-10 summer", () => {
   });
 });
 
-describe("AC-21 max credits validation", () => {
+// Redesign, section 5: max credits is a slider from 1 to 20, so a wrong number can't be entered.
+describe("AC-21 max credits limits", () => {
   const MSG = "Enter a whole number from 1 to 20.";
-  it.each(["0", "21", "15.5", ""])("AC-21 max credits %j is rejected", async (v) => {
+  it.each([
+    ["0", 1],
+    ["21", 20],
+  ])("AC-21 %s can't be set: the slider stops at %i", async (typed, sent) => {
     const { api, user } = await setupApp();
-    setNum(ui.maxCredits(), v);
-    await user.click(ui.build());
-    expect(await screen.findByText(MSG)).toBeInTheDocument();
-    expectLinked(ui.maxCredits(), MSG);
-    expectNotLinked(ui.total(), MSG);
-    expect(api.posts()).toHaveLength(0);
-    expect(screen.queryByRole("table")).toBeNull();
+    setNum(ui.maxCredits(), typed);
+    expect(ui.maxCredits()).toHaveValue(String(sent));
+    await submit(user);
+    expect(api.bodies()[0].max_credits).toBe(sent);
   });
 
   it.each([1, 20])("AC-21 max credits %i is accepted", async (v) => {

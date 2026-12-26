@@ -32,8 +32,8 @@ describe("AC-33 no other network use and no persistence", () => {
     setNum(ui.total(), 30);
     await user.click(ui.advanced());
     await openDetails(user);
-    await screen.findByRole("dialog", { name: "CSE 311 Foundations of Computing I" });
-    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));
+    await screen.findByRole("region", { name: "CSE 311 Foundations of Computing I" });
+    await user.click(within(screen.getByRole("region", { name: /^CSE 311/ })).getByRole("button", { name: "Close" }));
 
     const allowed = new Set([
       `${BASE}/courses`,

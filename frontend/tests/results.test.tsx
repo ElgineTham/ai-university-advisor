@@ -2,11 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { CS_AREAS, INFEASIBLE, PLAN_A, feasible } from "./fixtures";
 import {
   built,
+  classButton,
   deferred,
   jsonResponse,
   norm,
   occurrences,
   okJson,
+  posted,
   readBlob,
   screen,
   setNum,
@@ -52,24 +54,27 @@ describe("AC-11 feasible plan", () => {
     expect(norm(c[0])).toBe("Autumn 2026");
     const names = within(c[1]).getAllByRole("button");
     expect(names).toHaveLength(2);
-    expect(names[0]).toHaveAccessibleName("CSE 121");
-    expect(names[1]).toHaveAccessibleName("MATH 124");
+    // redesign, section 9: the id and the title
+    expect(names[0]).toHaveAccessibleName("CSE 121 Introduction to Computer Programming I");
+    expect(names[1]).toHaveAccessibleName("MATH 124 Calculus with Analytic Geometry I");
     expect(norm(c[2])).toContain("Arts and Humanities");
     expect(occurrences(norm(c[2]), "Free elective")).toBe(0);
     expect(norm(c[3])).toBe("14");
   });
 
-  it("AC-11 Winter 2027 row has No classes and individual slots in order", async () => {
+  it("AC-11 Winter 2027 row has gen-eds only, equal slots joined and in order", async () => {
     const { user } = await setupApp();
     await built(user);
     const c = cells(rows()[1]);
     expect(norm(c[0])).toBe("Winter 2027");
-    expect(norm(c[1])).toContain("No classes");
+    expect(norm(c[1])).toContain("Gen-eds and electives only"); // redesign, section 9
     expect(within(c[1]).queryAllByRole("button")).toHaveLength(0);
     const slots = norm(c[2]);
     const aoi = "Areas of Inquiry (any of A&H, SSc, NSc)";
     expect(slots).toContain(aoi);
-    expect(occurrences(slots, "Free elective")).toBe(2);
+    expect(occurrences(slots, "Free elective")).toBe(1);
+    expect(slots).toContain("Free elective ×2"); // redesign, section 9
+    expect(occurrences(slots, "×")).toBe(1);
     expect(slots.indexOf(aoi)).toBeLessThan(slots.indexOf("Free elective"));
     expect(norm(c[3])).toBe("15");
   });
@@ -81,8 +86,9 @@ describe("AC-11 feasible plan", () => {
     expect(norm(c[0])).toBe("Spring 2027");
     const names = within(c[1]).getAllByRole("button");
     expect(names).toHaveLength(1);
-    expect(names[0]).toHaveAccessibleName("CSE 311");
-    expect(norm(c[1])).not.toContain("No classes");
+    expect(names[0]).toHaveAccessibleName("CSE 311 Foundations of Computing I");
+    expect(norm(rows()[2])).not.toContain("Gen-eds and electives only");
+    expect(norm(rows()[2])).not.toContain("Nothing planned");
     SLOT_NAMES.forEach((n) => expect(norm(c[2])).not.toContain(n));
     expect(norm(c[2])).toBe("");
     expect(norm(c[3])).toBe("4");
@@ -100,6 +106,7 @@ describe("AC-11 feasible plan", () => {
     await built(user);
     expect(norm(cells(rows()[0])[0])).toBe("Summer 2027");
     expect(norm(cells(rows()[1])[0])).toBe("Winter 2028");
+    for (const row of rows()) expect(norm(row)).toContain("Nothing planned");
   });
 });
 
@@ -148,6 +155,8 @@ describe("AC-14 infeasible", () => {
   async function infeasible() {
     const ctx = await setupApp({ plan: () => okJson(INFEASIBLE) });
     await ctx.user.click(ui.build());
+    // redesign, section 8: the view appears when the search up to 20 has found nothing
+    await screen.findByText("It doesn't fit with 20 credits per quarter either.");
     const alert = await within(ui.results()).findByRole("alert");
     return { ...ctx, alert };
   }
@@ -162,9 +171,18 @@ describe("AC-14 infeasible", () => {
     expect(t).toContain(
       "Gen-ed and elective slots that didn't fit: Arts and Humanities, Free elective ×2",
     );
-    expect(t).toContain("Try more credits per quarter or a later graduation date.");
-    expect(within(alert).getByRole("button", { name: "Raise max credits to 18" })).toBeInTheDocument();
-    expect(within(alert).getByRole("button", { name: "Graduate one quarter later" })).toBeInTheDocument();
+    // redesign, section 8: the raise button is gone, the site searches instead
+    expect(screen.queryByRole("button", { name: /Raise max credits/ })).toBeNull();
+    // section 6, settled: only the heading and what didn't fit are in the alert
+    const later = screen.getByRole("button", { name: "Graduate one quarter later" });
+    expect(alert).not.toContainElement(later);
+    expect(later.closest('[aria-live], [role="status"]')).toBeNull();
+    expect(within(alert).queryAllByRole("button")).toHaveLength(0);
+    const none = "It doesn't fit with 20 credits per quarter either.";
+    expect(t).not.toContain(none);
+    const said = screen.getByText(none);
+    expect(alert).not.toContainElement(said);
+    expect(said.closest('[aria-live="polite"], [role="status"]')).not.toBeNull();
     expect(screen.queryByRole("table")).toBeNull();
   });
 
@@ -196,13 +214,19 @@ describe("AC-14 infeasible", () => {
 describe("AC-15 fix buttons", () => {
   const infeasibleOpts = { plan: () => okJson(INFEASIBLE) };
 
-  it("AC-15 Raise max credits to 18 updates the field and re-submits", async () => {
-    const { api, user } = await setupApp(infeasibleOpts);
+  // Redesign, section 8: "Use <n> credits" takes the place of "Raise max credits to <M>".
+  it("AC-15 Use 16 credits sets the slider and shows the found plan", async () => {
+    const { api, user } = await setupApp({
+      plan: (b) => okJson(b.max_credits >= 16 ? feasible(PLAN_A) : INFEASIBLE),
+    });
+    // redesign, section 8: the button is there when the student has moved the slider
+    setNum(ui.maxCredits(), 14);
+    setNum(ui.maxCredits(), 15);
     await user.click(ui.build());
-    await user.click(await screen.findByRole("button", { name: "Raise max credits to 18" }));
-    await waitFor(() => expect(api.bodies()).toHaveLength(2));
-    expect(api.bodies()[1].max_credits).toBe(18);
-    expect(ui.maxCredits()).toHaveValue(18);
+    await user.click(await screen.findByRole("button", { name: "Use 16 credits" }));
+    expect(api.bodies().map((b) => b.max_credits)).toEqual([15, 16]);
+    expect(ui.maxCredits()).toHaveValue("16");
+    expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
   it.each([
@@ -218,9 +242,18 @@ describe("AC-15 fix buttons", () => {
       if (summer) await user.click(ui.summer());
       await user.selectOptions(ui.gradQ(), from);
       await user.click(ui.build());
-      await user.click(await screen.findByRole("button", { name: "Graduate one quarter later" }));
-      await waitFor(() => expect(api.bodies()).toHaveLength(2));
-      expect(api.bodies()[1].graduate_by).toBe(expected);
+      // redesign, section 8: first the search for a higher limit (16 to 20) finishes
+      await screen.findByText("It doesn't fit with 20 credits per quarter either.");
+      await user.click(screen.getByRole("button", { name: "Graduate one quarter later" }));
+      // nothing ever fits here, so the click is followed by its own search: 6 and 6, no more
+      await posted(api, 12);
+      // a Summer quarter at either end turns summer on (planner-website.md, section 3)
+      expect(api.bodies()[6]).toEqual({
+        ...api.bodies()[0], graduate_by: expected, include_summer: summer || newQ === "SU",
+      });
+      expect(api.bodies().slice(6)).toEqual(
+        [15, 16, 17, 18, 19, 20].map((n) => ({ ...api.bodies()[6], max_credits: n })),
+      );
       expect(ui.gradQ()).toHaveValue(newQ);
       expect(ui.gradY()).toHaveValue(expected.slice(2));
     },
@@ -277,7 +310,7 @@ describe("AC-24/25 errors", () => {
 });
 
 describe("AC-28 pending state", () => {
-  it("AC-28 button disabled while pending, double-click sends one request, re-enabled after", async () => {
+  it("AC-28 button disabled while pending, double-click sends one request, gone after", async () => {
     const d = deferred<Response>();
     const { api, user } = await setupApp({ plan: () => d.promise });
     await user.dblClick(ui.build());
@@ -285,21 +318,22 @@ describe("AC-28 pending state", () => {
     expect(api.posts()).toHaveLength(1);
     d.resolve(okJson(feasible(PLAN_A)));
     await screen.findByRole("heading", { level: 2, name: "Your plan" });
-    expect(ui.build()).toBeEnabled();
+    // redesign, section 5: after the first plan the button is gone
+    expect(screen.queryByRole("button", { name: "Build plan" })).toBeNull();
     expect(api.posts()).toHaveLength(1);
   });
 
-  it("AC-28 a new submission clears the previous result before the response arrives", async () => {
+  // Redesign, section 6: the last plan stays visible while a new one is on its way.
+  it("AC-28 the previous plan stays until the new response arrives", async () => {
     const d = deferred<Response>();
     const { api, user } = await setupApp({
       plan: (_b, i) => (i === 0 ? okJson(feasible(PLAN_A)) : d.promise),
     });
     await built(user);
+    setNum(ui.maxCredits(), 18);
+    await posted(api, 2);
     expect(screen.getByRole("table")).toBeInTheDocument();
-    await user.click(ui.build());
-    await waitFor(() => expect(api.posts()).toHaveLength(2));
-    expect(screen.queryByRole("table")).toBeNull();
-    expect(screen.queryByRole("heading", { level: 2, name: "Your plan" })).toBeNull();
+    expect(classButton("CSE 311")).toBeEnabled();
     d.resolve(okJson(feasible(PLAN_A)));
     await screen.findByRole("heading", { level: 2, name: "Your plan" });
   });
@@ -323,27 +357,15 @@ describe("AC-28 pending state", () => {
 describe("AC-30 fix button visibility", () => {
   const opts = { plan: () => okJson(INFEASIBLE) };
 
-  it("AC-30 Raise is hidden at max 20", async () => {
-    const { user } = await setupApp(opts);
-    setNum(ui.maxCredits(), 20);
-    await user.click(ui.build());
-    await screen.findByRole("heading", { level: 2, name: "This plan doesn't fit" });
-    expect(screen.queryByRole("button", { name: /Raise max credits/ })).toBeNull();
-    expect(screen.getByRole("button", { name: "Graduate one quarter later" })).toBeInTheDocument();
-  });
-
-  it.each([
-    [19, 20],
-    [18, 20],
-    [17, 20],
-    [16, 19],
-  ])("AC-30 max %i offers Raise max credits to %i", async (cur, target) => {
+  // Redesign, section 8: no raise button at any limit (the search is in uiFit.test.tsx).
+  it.each([15, 16, 17, 18, 19, 20])("AC-30 max %i has no Raise button", async (cur) => {
     const { user } = await setupApp(opts);
     setNum(ui.maxCredits(), cur);
     await user.click(ui.build());
-    expect(
-      await screen.findByRole("button", { name: `Raise max credits to ${target}` }),
-    ).toBeInTheDocument();
+    await screen.findByText("It doesn't fit with 20 credits per quarter either.");
+    expect(screen.queryByRole("button", { name: /Raise max credits/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Use \d+ credits$/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Graduate one quarter later" })).toBeInTheDocument();
   });
 
   it("AC-30 Graduate one quarter later is hidden at Autumn of the last year", async () => {

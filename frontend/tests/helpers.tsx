@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { vi } from "vitest";
+import { expect, vi } from "vitest";
 import App from "../src/App";
 import {
   BASE, CS_MAJOR, DETAILS_311, HCDE_MAJOR, MINI_COURSES, PLAN_A, PROGRAMMING, feasible,
@@ -190,20 +190,82 @@ export async function setupApp(opts: ApiOpts = {}) {
   return { api, user };
 }
 
+// specs/website-redesign.md, section 5: the settings are in three groups, one open at a time.
+export const GROUPS = ["When", "What you've finished", "Where you start"] as const;
+export type Group = (typeof GROUPS)[number];
+
+export const groupButton = (g: Group) =>
+  screen
+    .queryAllByRole("button", { name: new RegExp(`^${g}\\b`) })
+    .find((b) => b.hasAttribute("aria-expanded"));
+
+/** Open a settings group if it is there and closed. */
+export function openGroup(g: Group): boolean {
+  const b = groupButton(g);
+  if (!b) return false;
+  if (b.getAttribute("aria-expanded") !== "true") fireEvent.click(b);
+  return true;
+}
+
+/** The first result of `query`, opening the groups one after another until there is one. */
+export function findInGroups<T>(query: () => T | null): T | null {
+  let found = query();
+  for (const g of GROUPS) {
+    if (found) break;
+    if (openGroup(g)) found = query();
+  }
+  return found;
+}
+
+/** A select by its label, wherever it is in the settings. */
+export const selectIn = (name: string) =>
+  findInGroups(() => screen.queryByRole("combobox", { name })) as HTMLSelectElement | null;
+
+const inGroup = <T,>(g: Group, get: () => T): T => {
+  openGroup(g);
+  return get();
+};
+const when = (label: string) => () =>
+  inGroup("When", () => screen.getByLabelText(label) as HTMLSelectElement);
+const finished = <T,>(get: () => T) => () => inGroup("What you've finished", get);
+
 export const ui = {
   build: () => screen.getByRole("button", { name: "Build plan" }),
-  combo: () => screen.getByRole("combobox", { name: "Courses already taken" }),
-  maxCredits: () => screen.getByRole("spinbutton", { name: "Max credits per quarter" }),
-  total: () => screen.getByRole("spinbutton", { name: "Credits already earned elsewhere" }),
-  advanced: () => screen.getByRole("button", { name: "Advanced" }),
-  area: (label: string) => screen.getByRole("spinbutton", { name: label }),
+  combo: finished(() => screen.getByRole("combobox", { name: "Courses already taken" })),
+  maxCredits: () => screen.getByRole("slider", { name: "Credits per quarter" }),
+  total: finished(() =>
+    screen.getByRole("spinbutton", { name: "Credits already earned elsewhere" })),
+  advanced: finished(() => screen.getByRole("button", { name: "Advanced" })),
+  area: (label: string) =>
+    inGroup("What you've finished", () => screen.getByRole("spinbutton", { name: label })),
   summer: () => screen.getByRole("checkbox", { name: "Include summer quarters" }),
-  startQ: () => screen.getByLabelText("Start quarter") as HTMLSelectElement,
-  startY: () => screen.getByLabelText("Start year") as HTMLSelectElement,
-  gradQ: () => screen.getByLabelText("Graduate by quarter") as HTMLSelectElement,
-  gradY: () => screen.getByLabelText("Graduate by year") as HTMLSelectElement,
+  startQ: when("Start quarter"),
+  startY: when("Start year"),
+  gradQ: when("Graduate by quarter"),
+  gradY: when("Graduate by year"),
   results: () => screen.getByRole("region", { name: "Results" }),
 };
+
+/** A class's button in the plan: its name is the id and the title (section 9). */
+export const classButton = (id: string) =>
+  within(within(ui.results()).getByRole("table")).getByRole("button", {
+    name: new RegExp(`^${id}(?![\\w])`),
+  });
+
+/**
+ * Wait for the `n`th POST (a change is sent 400 ms later), then stay quiet for longer than that:
+ * there must be exactly `n`. Real timers.
+ */
+export async function posted(api: { posts: () => unknown[] }, n: number) {
+  await waitFor(() => {
+    if (api.posts().length < n) throw new Error(`only ${api.posts().length} of ${n} requests`);
+  }, { timeout: 3000 });
+  await act(async () => {
+    await new Promise((r) => setTimeout(r, 650));
+  });
+  await settle();
+  expect(api.posts(), "no request after the expected ones").toHaveLength(n);
+}
 
 export function setNum(el: HTMLElement, value: string | number) {
   fireEvent.change(el, { target: { value: String(value) } });
@@ -239,8 +301,9 @@ export async function built(user: User) {
 
 export async function openDetails(user: User, id = "CSE 311") {
   await built(user);
-  await user.click(within(ui.results()).getByRole("button", { name: id }));
-  return screen.findByRole("dialog");
+  await user.click(classButton(id));
+  // Section 10: the details are a region beside the plan, not a dialog.
+  return screen.findByRole("region", { name: new RegExp(`^${id}(?![\\w])`) });
 }
 
 export function readBlob(b: Blob): Promise<string> {

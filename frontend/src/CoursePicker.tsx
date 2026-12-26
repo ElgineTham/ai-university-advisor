@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { CourseSummary } from "./types";
 
@@ -21,6 +21,7 @@ export default function CoursePicker({ courses, failed, selected, example = "CSE
   const errorId = `${uid}-error`;
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase().replace(/\s+/g, " ");
@@ -36,10 +37,28 @@ export default function CoursePicker({ courses, failed, selected, example = "CSE
 
   const open = matches.length > 0;
 
-  function choose(id: string) {
-    onAdd(id);
+  function clear() {
     setQuery("");
     setActive(-1);
+  }
+
+  // The open list closes first on Escape, wherever the focus is.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      // Not when it can't be seen, or under the switch question.
+      if (inputRef.current?.closest("[hidden]") || document.querySelector('[aria-modal="true"]')) return;
+      e.preventDefault();
+      clear();
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [open]);
+
+  function choose(id: string) {
+    onAdd(id);
+    clear();
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
@@ -53,8 +72,8 @@ export default function CoursePicker({ courses, failed, selected, example = "CSE
       e.preventDefault();
       if (open && active >= 0 && active < matches.length) choose(matches[active].id);
     } else if (e.key === "Escape" && query) {
-      setQuery("");
-      setActive(-1);
+      e.preventDefault();
+      clear();
     }
   }
 
@@ -62,6 +81,7 @@ export default function CoursePicker({ courses, failed, selected, example = "CSE
     <div className="picker">
       <label htmlFor={inputId}>Courses already taken</label>
       <input
+        ref={inputRef}
         id={inputId}
         type="text"
         role="combobox"

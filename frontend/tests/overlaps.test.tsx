@@ -15,10 +15,13 @@ const plannedText = (x: string, y: string) =>
 const pair = (course: string, other: string) => ({ course, with: other });
 
 // PLAN_A's quarters hold CSE 121, MATH 124 and CSE 311.
-const overlapNotes = () =>
-  Array.from(ui.results().querySelectorAll("p.note")).filter((p) =>
-    /overlap/i.test(p.textContent ?? ""),
+// The innermost elements that speak of an overlap: one per note.
+const overlapNotes = () => {
+  const all = Array.from(ui.results().querySelectorAll("*")).filter((e) =>
+    /overlap/i.test(e.textContent ?? ""),
   );
+  return all.filter((e) => !all.some((o) => o !== e && e.contains(o)));
+};
 const texts = () => overlapNotes().map((p) => p.textContent);
 
 async function show(plan: unknown) {
@@ -42,7 +45,7 @@ describe("AC-25 overlap notes", () => {
     expect(texts()).toEqual([completedText("CSE 142", "CSE 121")]);
   });
 
-  it("AC-25 several notes, one each, in order and under the plan", async () => {
+  it("AC-25 several notes, one each, in order, outside the table", async () => {
     await show({
       ...PLAN_A,
       overlaps: [
@@ -58,8 +61,9 @@ describe("AC-25 overlap notes", () => {
     ]);
     const table = within(ui.results()).getByRole("table");
     for (const p of overlapNotes()) {
-      expect(table.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      // redesign, section 9: in "Before you rely on this plan", not in the closed group
       expect(table.contains(p)).toBe(false);
+      expect(p.closest("details:not([open])")).toBeNull();
     }
   });
 

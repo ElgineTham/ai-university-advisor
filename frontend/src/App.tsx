@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { fetchMajors } from "./api";
 import Chat from "./Chat";
+import Figure from "./Figure";
 import Planner from "./Planner";
 import SwitchDialog from "./SwitchDialog";
 import type { Major } from "./types";
@@ -19,7 +20,11 @@ export default function App() {
   const [wanted, setWanted] = useState(() => new URLSearchParams(window.location.search).get("major"));
   /** The major waiting for the student to confirm the switch. */
   const [pending, setPending] = useState<Major | null>(null);
-  const [tab, setTab] = useState<TabId>("chat");
+  const [tab, setTab] = useState<TabId>(() =>
+    new URLSearchParams(window.location.search).get("tab") === "plan" ? "plan" : "chat",
+  );
+  /** Set when a button of the chat opened the plan; its heading gets the focus. */
+  const focusPlan = useRef(false);
   const chatScroll = useRef(0);
   const pendingScroll = useRef<number | null>(null);
   /** Whether switching majors would clear anything. */
@@ -51,10 +56,12 @@ export default function App() {
     if (!major) return;
     const url = new URL(window.location.href);
     url.searchParams.set("major", major.id);
+    if (tab === "plan") url.searchParams.set("tab", tab);
+    else url.searchParams.delete("tab");
     window.history.replaceState(window.history.state, "", url);
     if (focusSelect.current) selectRef.current?.focus();
     focusSelect.current = false;
-  }, [major?.id]);
+  }, [major?.id, tab]);
 
   function openTab(next: TabId) {
     if (next === tab) return;
@@ -64,8 +71,17 @@ export default function App() {
     setTab(next);
   }
 
+  function openPlan() {
+    focusPlan.current = true;
+    openTab("plan");
+  }
+
   // After the views have switched and before paint.
   useLayoutEffect(() => {
+    if (focusPlan.current) {
+      focusPlan.current = false;
+      document.querySelector<HTMLElement>("[data-plan-heading]")?.focus({ preventScroll: true });
+    }
     if (pendingScroll.current === null) return;
     window.scrollTo(0, pendingScroll.current);
     pendingScroll.current = null;
@@ -99,22 +115,33 @@ export default function App() {
       // The keys remount both views for another major, which empties them.
       return (
         <>
-          <Chat key={`chat-${major.id}`} hidden={tab !== "chat"} major={major} onUsed={markUsed} />
-          <Planner key={`plan-${major.id}`} hidden={tab !== "plan"} major={major} onUsed={markUsed} />
+          <Chat key={`chat-${major.id}`} hidden={tab !== "chat"} major={major} onUsed={markUsed} onPlan={openPlan} />
+          <Planner
+            key={`plan-${major.id}`}
+            hidden={tab !== "plan"}
+            major={major}
+            onUsed={markUsed}
+            paused={pending !== null}
+          />
         </>
       );
     }
     if (majors) {
       return (
-        <section className="start" aria-labelledby={`${uid}-choose`}>
-          <h2 id={`${uid}-choose`}>What's your major?</h2>
-          <div className="majors">
-            {majors.map((m) => (
-              <button key={m.id} type="button" className="secondary" onClick={() => choose(m.id)}>
-                {m.title}
-              </button>
-            ))}
+        <section className="start choose" aria-labelledby={`${uid}-choose`}>
+          <div className="choose-text">
+            <h2 id={`${uid}-choose`}>What's your major?</h2>
+            <p className="lede">Plan your classes quarter by quarter, or ask a question.</p>
+            <div className="majors">
+              {majors.map((m) => (
+                <button key={m.id} type="button" className="secondary" onClick={() => choose(m.id)}>
+                  {m.title}
+                </button>
+              ))}
+            </div>
+            <p className="independent">An independent student project, not an official UW site.</p>
           </div>
+          <Figure />
         </section>
       );
     }

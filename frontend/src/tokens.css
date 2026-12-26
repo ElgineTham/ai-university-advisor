@@ -1,0 +1,23 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* The kept brand: UW purple for actions and selection, gold for rules only, never text. */
+  --color-paper: #f7f6fa; --color-paper-2: #fdfcff; --color-paper-3: #efecf6;
+  --color-ink: #1f1b2e; --color-ink-2: #2c1a52; --color-muted: #5c5770;
+  --color-rule: #d9d5e4; --color-field: #827c95;
+  --color-accent: #4b2e83; --color-accent-ink: #fdfcff; --color-focus: #4b2e83;
+  --color-gold: #b7a57a;
+  --color-error: #8f1d33; --color-error-ink: #4a1420; --color-error-wash: #fbeef0; --color-error-rule: #e3b3bc;
+  --color-scrim: rgb(31 27 46 / 0.55);
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-outlier: var(--font-body);
+  --radius-card: 6px; --radius-control: 4px; --target: 2.75rem; --color-shadow: rgb(31 27 46 / 0.18); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+}

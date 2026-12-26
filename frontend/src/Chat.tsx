@@ -105,9 +105,11 @@ interface Props {
   major: Major;
   /** Called once there is something that switching majors would clear. */
   onUsed: () => void;
+  /** Opens the Plan section. */
+  onPlan: () => void;
 }
 
-export default function Chat({ hidden, major, onUsed }: Props) {
+export default function Chat({ hidden, major, onUsed, onPlan }: Props) {
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [draft, setDraft] = useState("");
   const [waiting, setWaiting] = useState(false);
@@ -264,10 +266,13 @@ export default function Chat({ hidden, major, onUsed }: Props) {
           <div className="examples">
             {major.examples.map((text) => (
               <button key={text} type="button" className="example" onClick={() => send(text)}>
-                {text}
+                <span>{text}</span>
               </button>
             ))}
           </div>
+          <button type="button" className="secondary to-plan" onClick={onPlan}>
+            Build a plan step by step
+          </button>
         </div>
       ) : (
         <button type="button" className="secondary new-chat" onClick={newChat}>

@@ -39,3 +39,6 @@ coverage/
 
 # Knowledge base build artifact
 data/knowledge/chroma/
+
+# Hallmark run records
+.hallmark/

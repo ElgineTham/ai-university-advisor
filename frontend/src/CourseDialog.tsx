@@ -1,13 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
-import { fetchCourse } from "./api";
+import { useEffect, useId, useRef } from "react";
+import type { RefObject } from "react";
 import { slotName, termName } from "./labels";
 import type { Area, CourseDetail } from "./types";
 
 interface Props {
   id: string;
+  /** "BIOL 180 Introductory Biology", or the id alone. */
+  name: string;
+  /** Null until the details are in. */
+  detail: CourseDetail | null;
+  failed: boolean;
   areas: Area[];
-  opener: HTMLElement | null;
+  /** The linked classes that are in the plan, in plan order. */
+  before: string[];
+  after: string[];
+  suggested: boolean;
+  nameOf: (id: string) => string;
+  /** The Plan section is showing. */
+  active: boolean;
+  panelRef: RefObject<HTMLElement>;
+  onOpen: (id: string) => void;
   onClose: () => void;
 }
 
@@ -18,80 +30,65 @@ function prereqText(groups: string[][]): string {
     .join(" and ");
 }
 
-export default function CourseDialog({ id, areas, opener, onClose }: Props) {
-  const [detail, setDetail] = useState<CourseDetail | null>(null);
-  const [failed, setFailed] = useState(false);
+function Links(props: { title: string; ids: string[]; nameOf: (id: string) => string; onOpen: (id: string) => void }) {
+  const uid = useId();
+  return (
+    <div className="links">
+      <h4 id={uid}>{props.title}</h4>
+      {props.ids.length === 0 ? (
+        <p className="links-none">None</p>
+      ) : (
+        <ul aria-labelledby={uid}>
+          {props.ids.map((id) => (
+            <li key={id}>
+              <button type="button" className="course-link" onClick={() => props.onOpen(id)}>
+                {props.nameOf(id)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** A class's details beside the plan. The plan stays usable, so this isn't a dialog. */
+export default function CourseDetails(props: Props) {
+  const { id, detail, failed, areas, active, onClose } = props;
+  const uid = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    let cancelled = false;
-    fetchCourse(id).then(
-      (d) => {
-        if (!cancelled) setDetail(d);
-      },
-      () => {
-        if (!cancelled) setFailed(true);
-      },
-    );
-    return () => {
-      cancelled = true;
-    };
+    closeRef.current?.focus({ preventScroll: true });
+    if (props.panelRef.current) props.panelRef.current.scrollTop = 0;
   }, [id]);
 
   useEffect(() => {
-    closeRef.current?.focus();
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      // The course search and the switch question use Escape themselves.
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
+      onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-      opener?.focus();
-    };
-  }, [opener]);
-
-  function trapTab(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key !== "Tab" || !panelRef.current) return;
-    const items = panelRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), [href]");
-    if (items.length === 0) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-
-  const titleId = `course-dialog-title-${id.replace(/\s+/g, "-")}`;
+    return () => document.removeEventListener("keydown", onKey);
+  }, [active]);
 
   return (
-    <div
-      className="backdrop"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        ref={panelRef}
-        className="dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onKeyDown={trapTab}
-      >
-        <h2 id={titleId}>{detail ? `${detail.id} ${detail.title}` : id}</h2>
-        {!detail && !failed && <p>Loading…</p>}
-        {failed && <p>Couldn't load course details.</p>}
-        {detail && (
+    <section ref={props.panelRef} className="details" aria-labelledby={`${uid}-name`}>
+      <div className="details-head">
+        <h3 id={`${uid}-name`}>{detail ? `${detail.id} ${detail.title}` : props.name}</h3>
+        <button ref={closeRef} type="button" className="secondary" onClick={onClose}>
+          Close
+        </button>
+      </div>
+      {!detail && !failed && <p>Loading…</p>}
+      {failed && <p role="alert">Couldn't load course details.</p>}
+      {detail && (
+        <>
+          {props.suggested && <p className="suggestion">This is a suggestion. Other classes count too.</p>}
           <div className="facts">
             <p>{`${detail.credits} credits`}</p>
             <p>{`Offered: ${detail.offered.map(termName).join(", ")}`}</p>
@@ -108,11 +105,10 @@ export default function CourseDialog({ id, areas, opener, onClose }: Props) {
               <p>{`Counts toward: ${detail.gen_ed.map((code) => slotName(code, areas)).join(", ")}`}</p>
             )}
           </div>
-        )}
-        <button ref={closeRef} type="button" className="secondary" onClick={onClose}>
-          Close
-        </button>
-      </div>
-    </div>
+          <Links title="Before this, in your plan" ids={props.before} nameOf={props.nameOf} onOpen={props.onOpen} />
+          <Links title="After this, in your plan" ids={props.after} nameOf={props.nameOf} onOpen={props.onOpen} />
+        </>
+      )}
+    </section>
   );
 }

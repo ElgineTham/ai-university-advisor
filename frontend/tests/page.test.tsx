@@ -69,7 +69,7 @@ describe("AC-03 defaults", () => {
   it("AC-03 summer unchecked, max credits 15, credits elsewhere empty, Advanced collapsed", async () => {
     await setupApp();
     expect(ui.summer()).not.toBeChecked();
-    expect(ui.maxCredits()).toHaveValue(15);
+    expect(ui.maxCredits()).toHaveValue("15"); // section 5: a slider
     expect(ui.total()).toHaveValue(null);
     expect(ui.advanced()).toHaveAttribute("aria-expanded", "false");
     const area = screen.queryByLabelText("English Composition");

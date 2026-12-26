@@ -144,7 +144,7 @@ describe("contract: tabs and layout", () => {
     expect(logText()).toContain("first reply");
 
     await user.click(tab("Plan"));
-    expect(ui.maxCredits()).toHaveValue(18);
+    expect(ui.maxCredits()).toHaveValue("18"); // redesign, section 5: a slider
     expect(ui.summer()).toBeChecked();
     expect(screen.getByRole("heading", { level: 2, name: "Your plan" })).toBeInTheDocument();
     expect(api.posts()).toHaveLength(2);
@@ -935,16 +935,23 @@ describe("AC-22 memory only", () => {
     await exchange(user, "private question", "remember me");
     await send(user, "failing one");
     await waitFor(() => expect(retry()).not.toBeNull());
+    // website-redesign.md, section 3: while Plan is open, and only then, the address has tab=plan.
+    const written = (from: number) =>
+      replace.mock.calls.slice(from).map(([, , url]) => new URL(String(url ?? href), href).href);
+    for (const url of written(0)) expect(url).toBe(href);
+    expect(window.location.href).toBe(href);
+    let from = replace.mock.calls.length;
     await user.click(tab("Plan"));
+    expect(window.location.href).toBe(`${href}&tab=plan`);
+    for (const url of written(from)) expect(url).toBe(`${href}&tab=plan`);
+    from = replace.mock.calls.length;
     await user.click(tab("Chat"));
+    for (const url of written(from)) expect(url).toBe(href);
 
     expect(setItem).not.toHaveBeenCalled();
     expect(cookie).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
-    // specs/major-choice.md: the major is written with replaceState; the address stays the same.
-    for (const [, , url] of replace.mock.calls) {
-      expect(new URL(String(url ?? href), href).href).toBe(href);
-    }
+    // specs/major-choice.md: the major is written with replaceState; checked above.
     expect(localStorage.length).toBe(0);
     expect(sessionStorage.length).toBe(0);
     expect(document.cookie).toBe("");

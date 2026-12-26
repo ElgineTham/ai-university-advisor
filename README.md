@@ -11,7 +11,8 @@ An AI advisor for University of Washington students. The AI handles routine ques
 - Says when a degree also needs a foreign language, which the plan doesn't include.
 - Looks up a course's prerequisites and what it unlocks.
 - Answers questions about each major's admissions, degree requirements and policies from official UW pages (`/ask`), citing its sources and refusing when it doesn't know.
-- Has a website with a chat (the home page) and a Plan tab. Chat answers stream in as they are written, with progress messages, and you can ask follow-up questions.
+- Has a website with a chat (the first screen) and a Plan section. Chat answers stream in as they are written, with progress messages, and you can ask follow-up questions.
+- In the Plan section the plan updates as you change the settings and says what moved. If a plan doesn't fit, the site looks for a credit limit that does; on the first try, with the credit slider untouched, it shows that plan right away and says so. Choosing a class shows which planned classes come before and after it.
 
 ## Quick start
 
@@ -70,10 +71,12 @@ npm --prefix frontend run dev
 
 Then open http://localhost:5173 with the API running. The site expects the API on port 8000; set `VITE_API_URL` to change that. The API only accepts the site from port 5173.
 
+The address keeps the section (`?major=biology&tab=plan`). The figure on the start page runs on the engine of [`@lucasmarkes/hairline`](https://www.npmjs.com/package/@lucasmarkes/hairline), copied into `frontend/src/hairline/`.
+
 Run the tests with `python3 -m pytest tests/` and `npm --prefix frontend test`.
 
 ## Status
 
-The planner, UW CS data, draft HCDE, Economics, Physics, Mathematics, Chemistry and Biology data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan tab) are done. Appointment booking is planned.
+The planner, UW CS data, draft HCDE, Economics, Physics, Mathematics, Chemistry and Biology data, web API, knowledge base, course and planner tools, orchestrator and advisor agents, streamed answers, and the website (chat and Plan section) are done. Appointment booking is planned.
 
 This is not an official UW tool. Confirm your plan with an advisor.

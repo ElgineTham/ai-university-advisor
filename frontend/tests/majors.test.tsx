@@ -11,7 +11,8 @@ import {
 } from "./fixtures";
 import {
   chatReply, deferred, fireEvent, jsonResponse, liveStream, mockApi, norm, okJson, okStream,
-  openDetails, pick, readBlob, screen, setNum, settle, ui, waitFor, within, type ApiOpts, type User,
+  openDetails, openGroup, pick, posted, readBlob, screen, selectIn, setNum, settle, ui, waitFor,
+  within, type ApiOpts, type User,
 } from "./helpers";
 
 const QUESTION = "What's your major?";
@@ -121,8 +122,9 @@ function expectEmptyChat(id: Id) {
 
 // ---------- plan ----------
 
-const admission = () =>
-  screen.queryByRole("combobox", { name: ADMISSION_Q }) as HTMLSelectElement | null;
+// redesign, section 5: the selects are in groups
+const admission = () => selectIn(ADMISSION_Q);
+const START_Q = "Where are you starting in programming?";
 const planHeading = () => screen.queryByRole("heading", { level: 2, name: "Your plan" });
 
 async function build(user: User) {
@@ -140,6 +142,7 @@ async function expectFreshPlan(user: User, id: Id) {
   expect(screen.queryByRole("table")).toBeNull();
   expect(within(ui.results()).queryByRole("alert")).toBeNull();
   expect(norm(ui.results())).not.toContain("credits planned");
+  openGroup("What you've finished");
   expect(screen.queryByRole("button", { name: /^Remove / })).toBeNull();
   expect(ui.combo()).toHaveValue("");
   expect(ui.startQ()).toHaveValue("AU");
@@ -147,21 +150,17 @@ async function expectFreshPlan(user: User, id: Id) {
   expect(ui.gradQ()).toHaveValue("SP");
   expect(ui.gradY()).toHaveValue("2030");
   expect(ui.summer()).not.toBeChecked();
-  expect(ui.maxCredits()).toHaveValue(15);
+  expect(ui.maxCredits()).toHaveValue("15");
   expect(ui.total()).toHaveValue(null);
   await openAdvanced(user);
   expect(ui.area("English Composition")).toHaveValue(null);
   expect(ui.area("Diversity")).toHaveValue(null);
   if (id === "hcde") {
     expect(admission()).toHaveValue("other");
-    expect(
-      screen.queryByRole("combobox", { name: "Where are you starting in programming?" }),
-    ).toBeNull();
+    expect(selectIn(START_Q)).toBeNull();
   } else {
     expect(admission()).toBeNull();
-    expect(
-      screen.getByRole("combobox", { name: "Where are you starting in programming?" }),
-    ).toHaveValue("CSE 121");
+    expect(selectIn(START_Q)).toHaveValue("CSE 121");
   }
 }
 
@@ -195,10 +194,7 @@ async function useEverything(user: User) {
   await user.selectOptions(ui.gradY(), "2031");
   if (admission()) await user.selectOptions(admission()!, "admitted");
   else {
-    await user.selectOptions(
-      screen.getByRole("combobox", { name: "Where are you starting in programming?" }),
-      "CSE 123",
-    );
+    await user.selectOptions(selectIn(START_Q)!, "CSE 123");
   }
   await build(user);
   expect(planHeading()).not.toBeNull();
@@ -398,18 +394,18 @@ describe("requests carry the chosen major", () => {
       ]);
     });
 
-  it.each(["cs", "hcde"] as Id[])("contract: plan and both fix buttons (%s)", async (id) => {
+  // redesign, section 8: the raise button is gone, the site asks for 16 to 20 by itself
+  it.each(["cs", "hcde"] as Id[])("contract: plan, credit search and Graduate later (%s)", async (id) => {
     const { api, user } = await openAt(id, { plan: () => okJson(INFEASIBLE) });
     await goTo(user, "Plan");
     await build(user);
-    await user.click(screen.getByRole("button", { name: "Raise max credits to 18" }));
-    await flush();
+    await screen.findByText("It doesn't fit with 20 credits per quarter either.");
     await user.click(screen.getByRole("button", { name: "Graduate one quarter later" }));
-    await flush();
+    await posted(api, 12);
+    const limits = [15, 16, 17, 18, 19, 20];
     expect(api.bodies()).toEqual([
-      defaultBody(id),
-      { ...defaultBody(id), max_credits: 18 },
-      { ...defaultBody(id), max_credits: 18, graduate_by: "AU2030" },
+      ...limits.map((n) => ({ ...defaultBody(id), max_credits: n })),
+      ...limits.map((n) => ({ ...defaultBody(id), max_credits: n, graduate_by: "AU2030" })),
     ]);
   });
 
@@ -638,8 +634,9 @@ describe("AC-10 / AC-22 Cancel and Escape change nothing", () => {
       expect(api.fn.mock.calls.length).toBe(requests);
       expect(tab("Plan")).toHaveAttribute("aria-current", "page");
       expect(norm(ui.results())).toBe(results);
+      openGroup("What you've finished");
       expect(screen.getByRole("button", { name: "Remove CSE 121" })).toBeInTheDocument();
-      expect(ui.maxCredits()).toHaveValue(18);
+      expect(ui.maxCredits()).toHaveValue("18");
       expect(ui.summer()).toBeChecked();
       expect(ui.total()).toHaveValue(30);
       expect(ui.area("English Composition")).toHaveValue(5);
@@ -725,7 +722,7 @@ describe("AC-10 each kind of use asks first", () => {
       setNum(ui.area("Diversity"), 3);
     })],
     ["starting course changed", "cs", select(
-      () => screen.getByRole("combobox", { name: "Where are you starting in programming?" }),
+      () => selectIn(START_Q)!,
       "CSE 123",
     )],
     ["admission changed", "hcde", select(() => admission()!, "admitted")],
@@ -779,7 +776,7 @@ describe("AC-21 nothing to lose, or the same major", () => {
       expectOn(id);
       expect(api.fn.mock.calls.length).toBe(requests);
       expect(norm(ui.results())).toBe(results);
-      expect(ui.maxCredits()).toHaveValue(18);
+      expect(ui.maxCredits()).toHaveValue("18");
       await goTo(user, "Chat");
       expect(logText()).toContain("old answer");
     },
@@ -944,21 +941,21 @@ describe("AC-11 / AC-25 notes under the plan", () => {
     check("plans are a draft", DRAFT_NOTE, want.draft);
   }
 
-  it("AC-11 all three notes, below the table, after the overlap note, in order", async () => {
+  // redesign, section 9: draft, admission, then overlaps; suggestions are in "More about this plan"
+  it("AC-11 all three notes and the overlap note, outside the table, in the new order", async () => {
     const t = await show("hcde", {
       overlaps: [OVERLAP],
       admission: opens("AU2027"),
       suggested: ["MATH 124", "STAT 220"],
     });
     expectNotes(t, { opens: true, suggested: true, draft: true });
-    const at = [OVERLAP_NOTE, OPENS_NOTE, SUGGESTED_NOTE, DRAFT_NOTE].map((s) => t.indexOf(s));
+    const at = [DRAFT_NOTE, OPENS_NOTE, OVERLAP_NOTE, SUGGESTED_NOTE].map((s) => t.indexOf(s));
     expect(at.every((n) => n >= 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     const table = within(ui.results()).getByRole("table");
     for (const note of [OPENS_NOTE, SUGGESTED_NOTE, DRAFT_NOTE]) {
       const el = within(ui.results()).getByText(note);
       expect(table.contains(el)).toBe(false);
-      expect(table.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
   });
 
@@ -1065,10 +1062,12 @@ async function expectNames(user: User, id: Id) {
   await openAdvanced(user);
   const areas = id === "cs" ? CS_AREAS : HCDE_AREAS;
   for (const a of areas) expect(screen.getByRole("spinbutton", { name: a.name })).toBeVisible();
-  // max credits, total, then one field per area of this major
-  expect(screen.getAllByRole("spinbutton")).toHaveLength(2 + areas.length);
+  // total, then one field per area of this major (max credits is a slider)
+  expect(screen.getAllByRole("spinbutton")).toHaveLength(1 + areas.length);
   const { cell, csv } = await planAndCsv(user);
-  expectInOrder(cell, SHOWN[id]);
+  // redesign, section 9: equal gen-eds are joined in the table; the CSV keeps each
+  expectInOrder(cell, [...new Set(SHOWN[id])]);
+  expect(cell).toContain("Free elective ×2");
   if (id === "hcde") {
     expect(cell).not.toContain("Areas of Inquiry");
     expect(cell).not.toContain("Additional Writing");
@@ -1114,13 +1113,14 @@ describe("AC-26 requirement names", () => {
     await openAdvanced(user);
     expect(screen.getByRole("spinbutton", { name: "Zz Writing" })).toBeVisible();
     expect(screen.getByRole("spinbutton", { name: "Zz Breadth" })).toBeVisible();
-    expect(screen.getAllByRole("spinbutton")).toHaveLength(4);
+    expect(screen.getAllByRole("spinbutton")).toHaveLength(3); // total and two areas
     const { cell, csv } = await planAndCsv(user);
     // C isn't one of this major's areas, so it gets the fixed name; XYZ is unknown, shown as it is
     const names = [
       "English Composition", "Zz Writing", "Zz Breadth", "Free elective", "Free elective", "XYZ",
     ];
-    expectInOrder(cell, names);
+    expectInOrder(cell, [...new Set(names)]);
+    expect(cell).toContain("Free elective ×2");
     expect(cell).not.toContain("Additional Writing");
     expect(cell).not.toContain("Areas of Inquiry");
     expect(csv).toBe(csvOf(names));
@@ -1151,7 +1151,7 @@ const detailsWith = (genEd: string[]): ApiOpts => ({
 /** From the Plan tab: build, open CSE 311, return the "Counts toward" line and the dialog text. */
 async function countsToward(user: User) {
   await openDetails(user);
-  const box = await screen.findByRole("dialog", { name: "CSE 311 Foundations of Computing I" });
+  const box = await screen.findByRole("region", { name: "CSE 311 Foundations of Computing I" });
   const line = Array.from(box.querySelectorAll("*")).find((e) => norm(e).startsWith("Counts toward"));
   expect(line, "a 'Counts toward' line").toBeDefined();
   const result = { line: norm(line), all: norm(box) };
@@ -1216,12 +1216,13 @@ describe("AC-28 course details names", () => {
     const { user } = await openAt("hcde", detailsWith(["NSc", "RSN"]));
     await goTo(user, "Plan");
     const check = () => {
+      openGroup("What you've finished");
       for (const name of ["Natural Sciences", "Reasoning", "NSc", "RSN"]) {
         expect(screen.queryByRole("spinbutton", { name }), name).toBeNull();
       }
       for (const a of HCDE_AREAS) expect(ui.area(a.name)).toBeVisible();
-      // max credits, total, then one field per HCDE area
-      expect(screen.getAllByRole("spinbutton")).toHaveLength(2 + HCDE_AREAS.length);
+      // total, then one field per HCDE area
+      expect(screen.getAllByRole("spinbutton")).toHaveLength(1 + HCDE_AREAS.length);
     };
     await openAdvanced(user);
     check();

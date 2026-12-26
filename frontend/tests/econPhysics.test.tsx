@@ -8,7 +8,8 @@ import { describe, expect, it } from "vitest";
 import App from "../src/App";
 import { CS_AREAS, CS_MAJOR, HCDE_MAJOR, feasible } from "./fixtures";
 import {
-  mockApi, norm, okJson, screen, settle, ui, within, type ApiOpts, type User,
+  classButton, mockApi, norm, okJson, openGroup, screen, selectIn, settle, ui, within,
+  type ApiOpts, type User,
 } from "./helpers";
 
 const MATH_Q = "Where are you starting in math?";
@@ -120,7 +121,7 @@ async function build(user: User) {
   await flush();
 }
 
-const select = (name: string) => screen.getByRole("combobox", { name }) as HTMLSelectElement;
+const select = (name: string) => selectIn(name)!; // redesign, section 5
 
 // ---------- AC-20 ----------
 
@@ -205,7 +206,11 @@ describe("AC-21 the Plan tab of a new major", () => {
       const ids = PLANS[id].courses.map((c) => c[0]);
       for (const [i, pair] of [ids.slice(0, 2), ids.slice(2)].entries()) {
         for (const cid of pair) {
-          expect(within(cells[i][1]).getByRole("button", { name: cid })).toBeInTheDocument();
+          // redesign, section 9: id and title
+          const title = PLANS[id].courses.find((c) => c[0] === cid)![1];
+          expect(
+            within(cells[i][1]).getByRole("button", { name: `${cid} ${title}` }),
+          ).toBeInTheDocument();
         }
       }
       expect(norm(cells[0][2])).toContain("Social Sciences");
@@ -222,6 +227,7 @@ describe("AC-21 the course search box of a new major", () => {
     "AC-21 %s: the placeholder uses its starting point's default, MATH 124",
     async (id) => {
       await openPlan(id, { courses: courseList(id) });
+      openGroup("What you've finished");
       const box = screen.getByRole("combobox", { name: "Courses already taken" });
       const placeholder = box.getAttribute("placeholder") ?? "";
       expect(placeholder).toContain("MATH 124");
@@ -252,8 +258,8 @@ describe("AC-22 course details", () => {
           },
         });
         await build(user);
-        await user.click(within(ui.results()).getByRole("button", { name: cid }));
-        const dialog = await screen.findByRole("dialog", { name: `${cid} ${title}` });
+        await user.click(classButton(cid));
+        const dialog = await screen.findByRole("region", { name: `${cid} ${title}` });
         const text = norm(dialog);
         expect(text).toContain(`${credits} credit`);
         expect(text).toContain("Prerequisites: MATH 120");
@@ -301,23 +307,23 @@ describe("AC-23 notes", () => {
     },
   );
 
-  it("AC-23 the language note comes after the suggested note and before the draft note", async () => {
+  // redesign, section 9: draft, admission, language; suggestions are in "More about this plan"
+  it("AC-23 the notes are in the new order, the language note outside the table", async () => {
     const t = await notes("econ", {
       suggested: ["MATH 124", "ECON 382"],
       admission: { path: "other", assumed: false, opens: "WI2028" },
     });
     const at = [
-      "This plan assumes you're admitted for Winter 2028. That's the earliest possible, and it isn't guaranteed.",
-      "These courses are suggestions, and others count too: MATH 124, ECON 382.",
-      LANGUAGE,
       draft("Economics"),
+      "This plan assumes you're admitted for Winter 2028. That's the earliest possible, and it isn't guaranteed.",
+      LANGUAGE,
+      "These courses are suggestions, and others count too: MATH 124, ECON 382.",
     ].map((s) => t.indexOf(s));
     expect(at.every((n) => n >= 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
     const note = within(ui.results()).getByText(LANGUAGE);
     const table = within(ui.results()).getByRole("table");
     expect(table.contains(note)).toBe(false);
-    expect(table.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it.each([

@@ -21,11 +21,14 @@ export default function SwitchDialog({ short, opener, onSwitch, onCancel }: Prop
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Escape") onCancelRef.current();
+      if (e.key !== "Escape") return;
+      // The question is on top: nothing under it closes with the same key.
+      e.preventDefault();
+      onCancelRef.current();
     };
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey, true);
       document.body.style.overflow = previousOverflow;
       opener?.focus();
     };

@@ -17,10 +17,7 @@ Chosen by the user on 2026-12-25: a plan that responds (option B), no Astryx, ch
 ### 2. Start page (no major chosen)
 - Heading `What's your major?`, one line `Plan your classes quarter by quarter, or ask a question.`, one button per major (name = `title`, API order), the line about independence, and the Hairline figure.
 - The figure is decoration: `aria-hidden="true"`, not focusable, no text of its own. On screens under 600 px it's below the buttons or left out. The page works the same if it fails to load.
-- **Figure (the user picks one, recommended: Steps):**
-  - *Steps.* A staircase of twelve blocks, one per quarter, in four flights. Pointing at a block raises it and the ones after it.
-  - *Drawer.* A drawer of index cards, one per class. The cards near the pointer tip open.
-  - *Shelf.* A shelf of books. The one under the pointer slides out and its neighbors lean in.
+- **Figure: Steps.** A staircase of twelve blocks, one per quarter, in four flights. Pointing at a block raises it and the ones after it. (The user approved the spec without naming a figure, so the recommended one is used.)
 
 ### 3. Frame
 - Header: `UW Advisor`, the major select (label `Major`), and the sections `Chat` and `Plan`. Chat is first and is what opens.
@@ -43,7 +40,7 @@ Three groups, each a heading with a button (`aria-expanded`). At most one is ope
 - All labels, options, defaults, help texts and error messages of the fields stay as today.
 - An open group ends with `Next: <name of the next group>`, which opens it and moves focus to its heading. The last group has none.
 - A closed group shows a one-line summary of its values:
-  - `When`: `Autumn 2026 to Spring 2030`, then `, ` and the chosen admission option's label in lower case at the first letter, if the major asks.
+  - `When`: `Autumn 2026 to Spring 2030`, then, if the major asks, `. Admitted: ` and the chosen option's label with a lower-case first letter (`Autumn 2026 to Spring 2030. Admitted: not yet`). (Changed 2026-12-25 after seeing it: "2030, not yet" was unclear.)
   - `What you've finished`: `Nothing yet`, or `2 classes`, `30 other credits`, or `2 classes, 30 other credits` (`1 class`, `1 other credit`). 0 credits count as nothing.
   - `Where you start`: the course ids of the starting questions, then the choice's label of each sequence question that isn't `Choose for me`, joined with `; `.
 - Always visible below the groups:
@@ -62,6 +59,35 @@ Three groups, each a heading with a button (`aria-expanded`). At most one is ope
 - If the request fails, the last plan stays, with today's error message and the button `Try again`, which sends the current form at once.
 - Leaving the Plan section or switching majors cancels a waiting update. Coming back to the section sends it if the form still differs from the last request.
 
+**Settled during the work (2026-12-25):**
+- The Plan section's heading is `Plan your quarters`.
+- If only area fields under Advanced are filled, `other credits` is their sum.
+- The credit search stops when the request body would differ. If the form returns to the same body before anything was sent, it goes on.
+- Enter sends nothing if the body equals that of the last request. `Try again` always sends.
+- Opening details moves focus to `Close`.
+- Groups with an invalid field stay open after the first answer. A change that makes a field invalid opens its group, but the student may close it again. **A closed group with an invalid field shows `Needs a fix` instead of its summary**, not by color alone.
+- The admission label keeps a capital `I` when its first word is `I` or `I'm` (`Admitted: I'm in Engineering Undeclared`).
+- When a search goes on after an undone change, the limit it was waiting for may be asked again.
+- In the "doesn't fit" view only the heading and what didn't fit are in the `role="alert"`; the search's texts are in a polite live region, and the buttons are beside them, so nothing is read out twice.
+- An older answer that arrives while a newer change is still waiting its 400 ms is shown.
+- With `?tab=plan` and no major, Plan opens after the major is chosen.
+
+- First search (section 8): after a change of something other than the slider, `Building your plan…` stands until the changed form is answered; `Build plan` goes and the groups close with that answer. A change while the very first request is unanswered also ends the automatic step. If the change is undone within 400 ms, nothing is sent, and the usual "doesn't fit" view with the search and its button appears. If the changed request fails, the usual "doesn't fit" view stands with the error and `Try again`.
+
+**Settled after the review (2026-12-25):**
+- R1. The automatic first plan (section 8) needs that the student changed **nothing** since pressing `Build plan`. Any change before that answer, also one that was undone or sent with Enter, ends it for good, and the button is shown instead. "First answer" means the first plan or "doesn't fit": a failed first try doesn't count, and the next `Build plan` starts afresh.
+- R2. Focus never falls back to the page body. If the focused element goes away with an answer (`Graduate one quarter later`, `Use N credits`, `Try again`, a class button), focus goes to the results' heading once the answer is shown; while waiting it stays on an element that is still there.
+- R3. An error message and `Needs a fix` go away as soon as the field is valid, also before the first plan.
+- R4. `Graduate one quarter later` and `Try again` with an invalid field change nothing and send nothing: the group opens (and Advanced for an area field) and focus goes to the first invalid field.
+- R5. During the first search, any change of the form that leaves it invalid or different ends the view of the old answer: `Building your plan…` stands until the changed form is answered; while the form is invalid, `Fix the marked field to update the plan.` stands instead.
+- R6. A closed Advanced with an invalid area field shows `Needs a fix` next to its button. An existing error never reopens a group; only a new one does.
+- R7. While the question about switching majors is open, a waiting update isn't sent. `Cancel` starts its 400 ms again.
+- R8. `aria-valuetext` is `Up to 1 credit` at 1.
+- R9. Escape closes only the topmost thing: the course search's list or the switch question first, then the details.
+- R10. A change made before the first answer is sent 400 ms after the later of the two: the change or that answer. The old "doesn't fit" may stand meanwhile, with `Updating…`, without a search.
+- R11. Before the first plan, a new error doesn't have to open its group: every field that can be invalid is in the same group, so nobody can type in it while it's closed. `Build plan` opens it.
+- R12. After the first answer, Enter with an error that was already there doesn't reopen a group the student closed.
+
 ### 7. What changed
 After an update that gives a plan, compared with the last plan shown:
 - A sentence in a polite live region above the plan, with only the parts that aren't zero, in this order: `1 class added, 2 removed, 3 moved.` (`added` = in the new plan only; `removed` = in the old one only; `moved` = another quarter). The noun follows the first number: `1 class`, `2 classes`. The first part names the noun, the others don't.
@@ -75,6 +101,7 @@ After an update that gives a plan, compared with the last plan shown:
   - Found: `It fits with up to 18 credits per quarter.` and the button `Use 18 credits`, which sets the slider and shows that plan without a new request.
   - None: `It doesn't fit with 20 credits per quarter either.` No raise button. With the limit already at 20 no search is made, and the same sentence is shown.
   - A failed request during the search ends it, with the sentence `Try more credits per quarter or a later graduation date.`
+- **The first plan is shown right away (chosen by the user on 2026-12-25).** If the first answer after `Build plan` is "doesn't fit" and the student hasn't moved the slider, the search runs as above, but its result is used without a click: the slider moves to the limit found, the plan is shown without a new request, and above the plan stands `15 credits per quarter doesn't fit, so this plan uses up to 18.` (15 = the limit asked for). While it searches, only `Checking higher credit limits…` is shown, not `This plan doesn't fit`. The sentence is in the polite live region and goes away with the next update that gives an answer. It counts as the first plan: no marks, no sentence of section 7. If nothing up to 20 fits, or a request of the search fails, the usual "doesn't fit" view appears. The groups close and `Build plan` goes away when the plan or that view appears. If the student moves the slider or changes anything during the search, this no longer applies: the search stops, and the change is sent as a normal update. In every other case the button `Use 18 credits` stays.
 - `Graduate one quarter later` stays, with today's rules. The old button `Raise max credits to …` is gone.
 
 ### 9. The plan
@@ -91,7 +118,7 @@ After an update that gives a plan, compared with the last plan shown:
 ### 10. Class connections
 Clicking a class in the plan opens its details **beside the plan** (on phones: a sheet at the bottom, at most 60% of the height, the plan stays scrollable). It isn't a modal dialog: the plan stays usable. It's a `region` named by the class's id and title.
 - Facts and texts as in today's dialog (loading, error, credits, offered, prerequisites, recommended first, unlocks, counts toward).
-- **In the plan, linked classes are marked** while it's open: classes that the class's prerequisites or recommendations name get the word `Before`, planned classes it unlocks get `After`, the class itself is `aria-pressed="true"`. All others are quieter but still readable (contrast at least 4.5:1). Only direct links count.
+- **In the plan, linked classes are marked** while it's open: classes that the class's prerequisites or recommendations name get the word `Before`, planned classes it unlocks get `After`, the class itself is `aria-pressed="true"`. All others are quieter but still readable (contrast at least 4.5:1). Only direct links count, and only in the right direction: `Before` needs an earlier quarter than the open class, `After` a later one. (Changed 2026-12-25: BIOL 200 names CHEM 237 as one of several alternatives, but the plan has it later, so it isn't `Before`.)
 - In the region, two lists of buttons: `Before this, in your plan` and `After this, in your plan`, in plan order; `None` if empty. Clicking one opens that class.
 - If the class is in `suggested`: `This is a suggestion. Other classes count too.`
 - Clicking the same class again, `Close`, or Escape closes it; focus goes back to the class's button in the plan, or to the plan's heading if it's no longer planned.
@@ -120,7 +147,8 @@ Clicking a class in the plan opens its details **beside the plan** (on phones: a
 - AC-5: `Build plan` with nothing filled in sends today's default body, with `max_credits: 15`. For any form, the body equals what the site sent before the redesign.
 - AC-6: After the first answer a change sends one request 400 ms later; five quick changes send one; changing something back sends none.
 - AC-7: Section 7's sentences and marks: added only, removed only, moved only, all three, one and several, gen-eds only, nothing changed.
-- AC-8: Doesn't fit at 15, fits at 18: requests for 16, 17, 18 in this order and no more; the text; `Use 18 credits` shows the plan without another request and sets the slider.
+- AC-8a: First `Build plan` with the slider untouched, doesn't fit at 15, fits at 18: requests for 15, 16, 17, 18 and no more; the plan, the sentence, slider at 18, no marks; the sentence goes with the next answer. Nothing fits; a failed request; a change during the search; the slider moved before (also back to 15): each as in section 8.
+- AC-8: A later update, or a slider the student has moved: doesn't fit at 15, fits at 18: requests for 16, 17, 18 in this order and no more; the text; `Use 18 credits` shows the plan without another request and sets the slider.
 - AC-9: The plan: button names, joined gen-eds, both texts for quarters without classes, both groups of notes with their exact texts.
 - AC-10: Details beside the plan: facts, `Before` and `After` in the plan and in the lists, the suggestion line, moving from class to class.
 
@@ -133,7 +161,7 @@ Clicking a class in the plan opens its details **beside the plan** (on phones: a
 ### Edge cases
 - AC-15: Order of answers: A sent, B sent, B answers, A answers late (plan, "doesn't fit" or error): B stays. The same for the credit search and for class details.
 - AC-16: A change during the credit search, while an update waits, on the way to another section, or right before switching majors: no stale answer appears and nothing is sent for the wrong major.
-- AC-17: The open class disappears from the plan; it moves; it's the only class; it has no links; it has links that aren't planned (not listed).
+- AC-17: A named prerequisite planned later, or in the same quarter, has no `Before`, and a class it unlocks that is planned earlier or in the same quarter has no `After`. The open class disappears from the plan; it moves; it's the only class; it has no links; it has links that aren't planned (not listed).
 - AC-18: A plan with no quarters left (`You've already met every requirement. Nothing left to plan.`), before and after an update.
 - AC-19: Slider at 1 and 20. Dates in the wrong order: today's server message.
 - AC-20: `Updating…` isn't shown for a fast answer (under 300 ms) and is for a slow one.

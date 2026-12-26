@@ -3,14 +3,17 @@ import { describe, expect, it } from "vitest";
 import { BASE, DETAILS_311, INFEASIBLE, PLAN_A, PROGRAMMING, feasible } from "./fixtures";
 import {
   built,
+  groupButton,
   norm,
   occurrences,
   okJson,
   openDetails,
+  posted,
+  selectIn,
   screen,
+  setNum,
   setupApp,
   ui,
-  waitFor,
   within,
 } from "./helpers";
 
@@ -20,7 +23,7 @@ const OPTIONS = [
   "CSE 122: Some experience",
   "CSE 123: A lot of experience",
 ];
-const select = () => screen.findByRole("combobox", { name: QUESTION }) as Promise<HTMLSelectElement>;
+const select = async () => selectIn(QUESTION)!; // redesign, section 5: in "Where you start"
 const follows = (a: Element, b: Element) =>
   Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
@@ -34,9 +37,10 @@ const LANG = {
   ],
 };
 
-// First POST is infeasible so that the fix buttons appear.
+// redesign, section 8: a first "doesn't fit" is solved by itself, so nothing may fit here
+// The first request and the search from 16 to 20 fail, so that the fix buttons appear.
 const infeasibleThenOk = (_body: unknown, i: number) =>
-  okJson(i === 0 ? INFEASIBLE : feasible(PLAN_A));
+  okJson(i < 6 ? INFEASIBLE : feasible(PLAN_A));
 
 describe("AC-16 starting course select", () => {
   it("AC-16 shows the question, the three options in order and the default chosen", async () => {
@@ -50,12 +54,14 @@ describe("AC-16 starting course select", () => {
     expect(api.urls().filter((u) => u === `${BASE}/majors`)).toHaveLength(1);
   });
 
+  // Redesign, section 5: the select is in the group "Where you start", after "When".
   it("AC-16 is inside the form, after Graduate by, with the help text", async () => {
     await setupApp();
     const el = await select();
     const form = screen.getByRole("form", { name: "Plan settings" });
     expect(form).toContainElement(el);
-    expect(follows(ui.gradY(), el)).toBe(true);
+    expect(follows(groupButton("When")!, groupButton("Where you start")!)).toBe(true);
+    expect(follows(groupButton("Where you start")!, el)).toBe(true);
     expect(follows(el, ui.build())).toBe(true);
     expect(norm(form)).toContain("Courses you've already taken are skipped.");
   });
@@ -83,15 +89,20 @@ describe("AC-16 starting course select", () => {
     expect(api.bodies()[0].starting_points).toEqual({ programming: "CSE 123" });
   });
 
-  it.each(["Graduate one quarter later", "Raise max credits to 18"])(
+  // Redesign, section 8: the raise button is gone; the slider and the search take its place.
+  it.each(["Graduate one quarter later", "the slider"])(
     "AC-16 %s keeps the chosen course",
-    async (button) => {
+    async (how) => {
       const { api, user } = await setupApp({ plan: infeasibleThenOk });
       await user.selectOptions(await select(), "CSE 123");
       await user.click(ui.build());
-      await user.click(await screen.findByRole("button", { name: button }));
-      await waitFor(() => expect(api.bodies()).toHaveLength(2));
-      expect(api.bodies()[1].starting_points).toEqual({ programming: "CSE 123" });
+      await screen.findByText("It doesn't fit with 20 credits per quarter either.");
+      if (how === "the slider") setNum(ui.maxCredits(), 18);
+      else await user.click(screen.getByRole("button", { name: how }));
+      await posted(api, 7);
+      for (const body of api.bodies()) {
+        expect(body.starting_points).toEqual({ programming: "CSE 123" });
+      }
       expect(await select()).toHaveValue("CSE 123");
     },
   );
@@ -134,9 +145,10 @@ describe("AC-24 no starting points", () => {
   it("AC-24 fix buttons still omit the field", async () => {
     const { api, user } = await setupApp({ startingPoints: [], plan: infeasibleThenOk });
     await user.click(ui.build());
-    await user.click(await screen.findByRole("button", { name: "Graduate one quarter later" }));
-    await waitFor(() => expect(api.bodies()).toHaveLength(2));
-    expect("starting_points" in api.bodies()[1]).toBe(false);
+    await screen.findByText("It doesn't fit with 20 credits per quarter either."); // redesign, section 8
+    await user.click(screen.getByRole("button", { name: "Graduate one quarter later" }));
+    await posted(api, 7);
+    for (const body of api.bodies()) expect("starting_points" in body).toBe(false);
   });
 });
 
@@ -144,7 +156,7 @@ describe("AC-17 recommended courses in the dialog", () => {
   async function dialogText(recommended: string[][]) {
     const { user } = await setupApp({ details: () => okJson({ ...DETAILS_311, recommended }) });
     await openDetails(user);
-    const dialog = await screen.findByRole("dialog", { name: "CSE 311 Foundations of Computing I" });
+    const dialog = await screen.findByRole("region", { name: "CSE 311 Foundations of Computing I" });
     return norm(dialog);
   }
 

@@ -9,7 +9,8 @@ import { describe, expect, it, vi } from "vitest";
 import App from "../src/App";
 import { CS_AREAS, CS_MAJOR, HCDE_MAJOR, INFEASIBLE, feasible } from "./fixtures";
 import {
-  mockApi, norm, okJson, readBlob, screen, settle, ui, waitFor, within, type ApiOpts, type User,
+  classButton, mockApi, norm, okJson, posted, readBlob, screen, selectIn, setNum, settle, ui,
+  within, type ApiOpts, type User,
 } from "./helpers";
 
 const MATH_POINT = {
@@ -170,8 +171,9 @@ async function switchTo(user: User, id: Id) {
   }
 }
 
-const select = (name: string) => screen.getByRole("combobox", { name }) as HTMLSelectElement;
-const maybe = (name: string) => screen.queryByRole("combobox", { name });
+// redesign, section 5: the selects are in groups
+const select = (name: string) => selectIn(name)!;
+const maybe = (name: string) => selectIn(name);
 const optionTexts = (el: HTMLElement) => within(el).getAllByRole("option").map((o) => norm(o));
 const follows = (a: Element, b: Element) =>
   Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -284,8 +286,8 @@ describe("AC-23 seven majors", () => {
         await build(user);
         expect(within(ui.results()).getAllByRole("row")).toHaveLength(3);
         expect(norm(ui.results())).toContain("26 credits planned over 2 quarters");
-        await user.click(within(ui.results()).getByRole("button", { name: cid }));
-        const dialog = await screen.findByRole("dialog", { name: `${cid} ${title}` });
+        await user.click(classButton(cid));
+        const dialog = await screen.findByRole("region", { name: `${cid} ${title}` });
         expect(norm(dialog)).toContain(`${credits} credit`);
         expect(norm(dialog)).toContain("Prerequisites: MATH 120");
         expect(norm(dialog)).toContain("Offered: Autumn, Spring");
@@ -371,8 +373,10 @@ describe("AC-14 the question about the sequence", () => {
       expect(maybe(SEQUENCE.question)).toBeNull();
       expect(norm(form())).not.toContain(HELP);
       await build(user);
-      expect(api.bodies()).toHaveLength(1);
-      expect("sequences" in api.bodies()[0]).toBe(false);
+      // redesign, section 8: the first request and the search from 16 to 20
+      await screen.findByText("It doesn't fit with 20 credits per quarter either.");
+      expect(api.bodies()).toHaveLength(6);
+      for (const body of api.bodies()) expect("sequences" in body).toBe(false);
     },
   );
 
@@ -414,23 +418,27 @@ describe("AC-14 the question about the sequence", () => {
       await build(user);
       await user.selectOptions(sequenceSelect(), AUTO);
       expect(within(form()).getByText(HELP)).toBeInTheDocument();
-      await build(user);
+      await posted(api, 2); // redesign, section 6: sent by itself
       expect(api.bodies()[1].major).toBe("biology");
       expect("sequences" in api.bodies()[1]).toBe(false);
     },
   );
 
+  // redesign, section 8: the raise button is gone; the slider and the search take its place
   it.each(
-    ["Graduate one quarter later", "Raise max credits to 18"].flatMap((button) =>
-      [AUTO, "full", "middle", "short"].map((choice) => [button, choice])),
-  )("AC-27 '%s' keeps the choice %s", async (button, choice) => {
+    ["Graduate one quarter later", "the slider"].flatMap((how) =>
+      [AUTO, "full", "middle", "short"].map((choice) => [how, choice])),
+  )("AC-27 '%s' keeps the choice %s", async (how, choice) => {
     const { api, user } = await openPlan("biology", {
-      plan: (body, i) => (i === 0 ? okJson(INFEASIBLE) : bioServer(body)),
+      // redesign, section 8: nothing up to 20 fits, so the usual view with its button appears
+      plan: (body, i) => (i < 6 ? okJson(INFEASIBLE) : bioServer(body)),
     });
     await user.selectOptions(sequenceSelect(), choice);
     await user.click(ui.build());
-    await user.click(await screen.findByRole("button", { name: button }));
-    await waitFor(() => expect(api.bodies()).toHaveLength(2));
+    await screen.findByText("It doesn't fit with 20 credits per quarter either.");
+    if (how === "the slider") setNum(ui.maxCredits(), 18);
+    else await user.click(screen.getByRole("button", { name: how }));
+    await posted(api, 7);
     for (const body of api.bodies()) {
       if (choice === AUTO) expect("sequences" in body).toBe(false);
       else expect(body.sequences).toEqual({ chemistry: choice });
@@ -456,10 +464,10 @@ describe("AC-14 the question about the sequence", () => {
     await build(user);
     expect(api.bodies()[0].sequences).toEqual({ physics: "b" });
     await user.selectOptions(sequenceSelect(), "middle");
-    await build(user);
+    await posted(api, 2);
     expect(api.bodies()[1].sequences).toEqual({ chemistry: "middle", physics: "b" });
     await user.selectOptions(select(other.question), "a");
-    await build(user);
+    await posted(api, 3);
     expect(api.bodies()[2].sequences).toEqual({ chemistry: "middle", physics: "a" });
   });
 });
@@ -484,11 +492,11 @@ describe("AC-14 the line that names the sequence", () => {
   );
 
   it("AC-14 the line follows the latest answer", async () => {
-    const { user } = await openPlan("biology", { plan: bioServer });
+    const { api, user } = await openPlan("biology", { plan: bioServer });
     await build(user);
     expect(norm(ui.results())).toContain("Chemistry sequence: Label of full.");
     await user.selectOptions(sequenceSelect(), "short");
-    await build(user);
+    await posted(api, 2);
     expect(norm(ui.results())).toContain("Chemistry sequence: Label of short.");
     expect(norm(ui.results())).not.toContain("Label of full");
   });
