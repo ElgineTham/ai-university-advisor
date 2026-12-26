@@ -277,12 +277,12 @@ def test_ac16_sure_plus_undecided_over_the_room_is_included(tb):
 
 # ---------------------------------------------------------------- AC-17: unknown courses
 
-MIXED = ["PSYCH 101", "CSE 121"]
+MIXED = ["ZZZ 101", "CSE 121"]
 
 
 def test_ac17_unknown_course_included_beyond_is_added(tb):
     c = planned(tb, request(MIXED, None, [("SSc", 5, "included")]), {"SSc": 5})
-    assert c["plan"]["ignored_completed"] == ["PSYCH 101"]
+    assert c["plan"]["ignored_completed"] == ["ZZZ 101"]
 
 
 def test_ac17_all_known_included_beyond_is_not_added(tb):

@@ -1,0 +1,81 @@
+{
+ "PSYCH 101": {
+  "title": "Introduction to Psychology",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/psych.html",
+  "gen_ed": [
+   "SSc",
+   "AoI"
+  ]
+ },
+ "PSYCH 202": {
+  "title": "Biopsychology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PSYCH 101"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/psych.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "PSYCH 209": {
+  "title": "Fundamentals of Psychological Research",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PSYCH 101"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/psych.html",
+  "gen_ed": []
+ },
+ "PSYCH 333": {
+  "title": "Sensory and Perceptual Processes",
+  "credits": 5,
+  "prereqs": [
+   [
+    "PSYCH 202"
+   ],
+   [
+    "PSYCH 209"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/psych.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

@@ -21,6 +21,8 @@ interface FormState {
   completed: string[];
   /** Chosen starting course per starting point id; empty if the major has none. */
   starting: Record<string, string>;
+  /** Selected choice per sequence id; none for "Choose for me". */
+  sequences: Record<string, string>;
   /** Chosen admission path; empty if the major doesn't ask. */
   admission: string;
 }
@@ -96,6 +98,7 @@ function build(form: FormState, major: string): { body: PlanRequest } | { errors
   }
   if (Object.keys(credits).length > 0) body.completed_credits = credits;
   if (Object.keys(form.starting).length > 0) body.starting_points = { ...form.starting };
+  if (Object.keys(form.sequences).length > 0) body.sequences = { ...form.sequences };
   if (form.admission) body.admission = form.admission;
   return { body };
 }
@@ -177,6 +180,7 @@ export default function Planner({ hidden, major, onUsed }: Props) {
     completed: [],
     starting: Object.fromEntries(major.starting_points.map((p) => [p.id, p.default])),
     admission: major.admission?.default ?? "",
+    sequences: {},
   }));
   const [errors, setErrors] = useState<Errors>({ areas: {} });
   const [advanced, setAdvanced] = useState(false);
@@ -237,6 +241,16 @@ export default function Planner({ hidden, major, onUsed }: Props) {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     void submit(form);
+  }
+
+  /** An empty choice is "Choose for me", which isn't sent. */
+  function pickSequence(id: string, choice: string) {
+    change((f) => {
+      const sequences = { ...f.sequences };
+      if (!choice) delete sequences[id];
+      else sequences[id] = choice;
+      return { ...f, sequences };
+    });
   }
 
   const loading = result.kind === "loading";
@@ -322,6 +336,34 @@ export default function Planner({ hidden, major, onUsed }: Props) {
               </p>
             </div>
           ))}
+
+          {(major.sequences ?? []).map((sequence) => {
+            const value = form.sequences[sequence.id] ?? "";
+            const id = `${uid}-sequence-${sequence.id}`;
+            return (
+              <div className="field" key={sequence.id}>
+                <label htmlFor={id}>{sequence.question}</label>
+                <select
+                  id={id}
+                  value={value}
+                  aria-describedby={value ? undefined : `${id}-help`}
+                  onChange={(e) => pickSequence(sequence.id, e.target.value)}
+                >
+                  <option value="">Choose for me</option>
+                  {sequence.choices.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+                {!value && (
+                  <p id={`${id}-help`} className="help">
+                    The plan continues a sequence you've already started, or uses the first one in this list.
+                  </p>
+                )}
+              </div>
+            );
+          })}
 
           <div className="row">
             <div className="field">

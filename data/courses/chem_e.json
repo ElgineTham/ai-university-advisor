@@ -1,4 +1,80 @@
 {
+ "CHEM E 310": {
+  "title": "Material and Energy Balances",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 122",
+    "PHYS 142"
+   ],
+   [
+    "MATH 207"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cheng.html",
+  "gen_ed": []
+ },
+ "CHEM E 325": {
+  "title": "Energy and Entropy",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM E 310"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cheng.html",
+  "gen_ed": []
+ },
+ "CHEM E 326": {
+  "title": "Chemical Engineering Thermodynamics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM E 325"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cheng.html",
+  "gen_ed": []
+ },
+ "CHEM E 456": {
+  "title": "Quantum Mechanics for Chemical Engineers",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 162"
+   ],
+   [
+    "MATH 207"
+   ],
+   [
+    "MATH 208"
+   ],
+   [
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/cheng.html",
+  "gen_ed": [],
+  "overlaps": [
+   "CHEM 455"
+  ]
+ },
  "CHEM E 476": {
   "title": "Introduction to Synthetic Biology",
   "credits": 3,

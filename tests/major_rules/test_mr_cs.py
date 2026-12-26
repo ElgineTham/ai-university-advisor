@@ -19,7 +19,7 @@ from advisor.planner import InfeasiblePlanError, load_catalog, make_plan
 from advisor.tools import Toolbox
 from mc_helpers import LANGUAGE_NOTE
 from mr_helpers import CALCULUS_PAIRS, OVERLAP_PAIRS, real_overlaps
-from real_catalog import REAL_PATH, cs_course_ids, cs_data
+from real_catalog import REAL_PATH, before_math_sequence, cs_course_ids, cs_data
 
 REAL_OVERLAPS = real_overlaps()
 # The same value as OLD_SHA256 in tests/catalog_files/test_cf_real_data.py.
@@ -36,6 +36,8 @@ def stripped():
     for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
         content["degree"].pop(key)
     content["gen_ed"].pop("foreign_language")  # specs/econ-physics.md section 5
+    # specs/math-chem-bio.md section 4: the mathematics requirement is a sequence now
+    content["degree"]["requirements"] = before_math_sequence(content["degree"]["requirements"])
     return content
 
 

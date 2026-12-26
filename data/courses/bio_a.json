@@ -1,0 +1,18 @@
+{
+ "BIO A 201": {
+  "title": "Principles of Biological Anthropology",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/bioanth.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

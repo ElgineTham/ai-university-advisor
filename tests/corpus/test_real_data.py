@@ -20,8 +20,9 @@ def built(tmp_path_factory):
     base = tmp_path_factory.mktemp("real")
     manifest = base / "chunks.jsonl"
     # specs/major-choice.md: one index for all majors.
-    # specs/econ-physics.md: four degree files.
-    degrees = [REAL_CATALOG.parent / f"{m}.json" for m in ("cs", "econ", "hcde", "physics")]
+    # specs/math-chem-bio.md: seven degree files.
+    degrees = [REAL_CATALOG.parent / f"{m}.json"
+               for m in ("biology", "chemistry", "cs", "econ", "hcde", "math", "physics")]
     report = build_index(degrees, REAL_DESC,
                          REAL_SOURCES, base / "db", manifest,
                          embed=fake_embed, embedder_name="fake-real")
@@ -42,7 +43,7 @@ def test_ac28_build_index_real(built):
     assert report.course_cards == sum(r["type"] == "course_card" for r in rows)
     assert sum(r["type"] == "requirement" and r["degrees"] == ["cs"] for r in rows) == 8
     assert report.requirements > 8
-    assert report.gen_ed == 4  # one per major
+    assert report.gen_ed == 7  # one per major
     assert report.prose >= 10
     assert report.sources >= 4
     assert report.total == (report.course_cards + report.requirements
@@ -67,7 +68,9 @@ def test_ac29_required_sources_load_with_degrees():
         doc = load_source(REAL_SOURCES / name)
         # specs/major-choice.md, section 4: uw-gen-ed.md is tagged cs too.
         # specs/econ-physics.md section 6: uw-gen-ed.md is tagged cs, econ, physics.
-        want = ["cs", "econ", "physics"] if name == "uw-gen-ed.md" else ["cs"]
+        # specs/math-chem-bio.md section 5: all six College majors.
+        college = ["biology", "chemistry", "cs", "econ", "math", "physics"]
+        want = college if name == "uw-gen-ed.md" else ["cs"]
         assert sorted(doc.degrees) == want, name
 
 

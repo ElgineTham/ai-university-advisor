@@ -1,4 +1,155 @@
 {
+ "PHYS 114": {
+  "title": "Mechanics",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 121",
+   "PHYS 141"
+  ]
+ },
+ "PHYS 115": {
+  "title": "Heat, Fluids and Electricity and Magnetism",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 114",
+    "PHYS 121",
+    "PHYS 141"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 122",
+   "PHYS 142"
+  ]
+ },
+ "PHYS 116": {
+  "title": "Waves, Optics, Atoms and Nuclei",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PHYS 115",
+    "PHYS 122",
+    "PHYS 142"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 123",
+   "PHYS 143"
+  ]
+ },
+ "PHYS 117": {
+  "title": "General Physics Laboratory: Mechanics",
+  "credits": 1,
+  "prereqs": [
+   [
+    "PHYS 114"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 121",
+   "PHYS 141"
+  ]
+ },
+ "PHYS 118": {
+  "title": "General Physics Laboratory: Heat and Electromagnetism",
+  "credits": 1,
+  "prereqs": [
+   [
+    "PHYS 115"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 122",
+   "PHYS 142"
+  ]
+ },
+ "PHYS 119": {
+  "title": "General Physics Laboratory: Sound, Light, and Modern Physics",
+  "credits": 1,
+  "prereqs": [
+   [
+    "PHYS 116"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/phys.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "PHYS 123",
+   "PHYS 143"
+  ]
+ },
  "PHYS 121": {
   "title": "Mechanics",
   "credits": 5,
@@ -22,6 +173,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 114",
+   "PHYS 117",
    "PHYS 141"
   ]
  },
@@ -51,6 +204,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 115",
+   "PHYS 118",
    "PHYS 142"
   ]
  },
@@ -80,6 +235,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 116",
+   "PHYS 119",
    "PHYS 143"
   ]
  },
@@ -102,6 +259,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 114",
+   "PHYS 117",
    "PHYS 121"
   ],
   "counts_as": "PHYS 121"
@@ -128,6 +287,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 115",
+   "PHYS 118",
    "PHYS 122"
   ],
   "counts_as": "PHYS 122"
@@ -154,6 +315,8 @@
    "AoI"
   ],
   "overlaps": [
+   "PHYS 116",
+   "PHYS 119",
    "PHYS 123"
   ],
   "counts_as": "PHYS 123"

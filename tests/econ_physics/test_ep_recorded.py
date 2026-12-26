@@ -11,7 +11,8 @@ from advisor.planner import parse_catalog
 
 from ep_helpers import git_files, git_show
 from oc_record import answer
-from test_oc_unchanged import MAJORS, RECORDED, differences, has_completed_honors, real
+from test_oc_unchanged import (MAJORS, RECORDED, differences, has_completed_chem_label,
+                               has_completed_honors, real)
 
 
 def old_overlaps():
@@ -20,6 +21,13 @@ def old_overlaps():
         for cid, course in json.loads(git_show(name)).items():
             out[cid] = course.get("overlaps", [])
     return out
+
+
+def completed_math_honors(request):
+    done = request.get("completed")
+    return isinstance(done, list) and any(
+        isinstance(c, str) and " ".join(c.split()).upper() in ("MATH 134", "MATH 135", "MATH 136")
+        for c in done)
 
 
 def without_new_overlaps(content):
@@ -46,9 +54,17 @@ def test_ac24_recorded_requests_give_the_same_plans(major):
     changed = differences(major, content)
     if not changed:
         return
-    no_honors = [(i, request) for i, request, _, _ in changed if not has_completed_honors(request)]
+    # CHEM 143 and 145 have `counts_as` too (specs/math-chem-bio.md); what differs must still be
+    # explained below
+    no_honors = [(i, request) for i, request, _, _ in changed
+                 if not (has_completed_honors(request) or has_completed_chem_label(request))]
     assert not no_honors, (f"{len(no_honors)} requests without a completed honors course differ",
                            no_honors[:5])
+    # specs/math-chem-bio.md AC-22: CS plans of students with completed MATH 134-136 may differ
+    if major == "cs":
+        changed = [c for c in changed if not completed_math_honors(c[1])]
+        if not changed:
+            return
     catalog = parse_catalog(without_new_overlaps(content))
     recorded = RECORDED[major]
     from oc_record import digest

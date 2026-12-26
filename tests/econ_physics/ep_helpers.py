@@ -8,7 +8,7 @@ import subprocess
 from functools import lru_cache
 from itertools import product
 
-from real_catalog import COURSES_DIR, REAL_PATH, ROOT, closure
+from real_catalog import COURSES_DIR, REAL_PATH, ROOT, closure, listed
 
 DEGREES = REAL_PATH.parent
 MAJORS = ["cs", "econ", "hcde", "physics"]
@@ -87,7 +87,8 @@ def requirement_lists(data):
     reqs = list(data["degree"]["requirements"])
     for path in data["degree"].get("admission", {}).get("paths", []):
         reqs += path.get("requirements", [])
-    return reqs
+    # specs/math-chem-bio.md: a `sequence` requirement has no `courses` of its own
+    return [r if "courses" in r else dict(r, courses=listed(r)) for r in reqs]
 
 
 def used_ids(major):
@@ -299,6 +300,19 @@ def starting_needs(data, choice, completed):
     return needs
 
 
+def as_today(req, have):
+    """A sequence as the `all_of` of the first option the courses hold (CS mathematics)."""
+    if req["type"] != "sequence":
+        return req
+    option = next((o for o in req["options"] if all(set(slot) & have for slot in o["slots"])),
+                  req["options"][0])
+    out = {"type": "all_of", "name": req.get("name", req["id"]),
+           "courses": [next((c for c in slot if c in have), slot[0]) for slot in option["slots"]]}
+    if req.get("own_courses"):
+        out["own_courses"] = True
+    return out
+
+
 def admission_opens(data, courses, plan, path, completed):
     """(waiting, the first quarter a major-only course may be in, or None)."""
     if "admission" not in data["degree"]:
@@ -406,6 +420,7 @@ def problems(data, courses, plan, completed=(), path=None, starting=None, max_cr
     if waiting:
         entry = next(p for p in data["degree"]["admission"]["paths"] if p["id"] == path)
         requirements += entry.get("requirements", [])
+    requirements = [as_today(r, have) for r in requirements]
     labeled = [r for r in requirements if r.get("own_courses")]
     for req in requirements:
         if not req.get("own_courses") and not met(req, have, courses, overlaps, completed):
@@ -425,7 +440,7 @@ def problems(data, courses, plan, completed=(), path=None, starting=None, max_cr
     if first_only and bad:
         return bad
     if gen_ed:
-        required = {c for r in data["degree"]["requirements"] for c in r["courses"]}
+        required = {c for r in data["degree"]["requirements"] for c in as_today(r, have)["courses"]}
         if not gen_ed_met(gen_ed, courses, counted, slots, required):
             bad.append("gen-ed is not met (with the department limit)")
 

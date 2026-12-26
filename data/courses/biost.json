@@ -1,0 +1,17 @@
+{
+ "BIOST 310": {
+  "title": "Biostatistics for the Health Sciences",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biostat.html",
+  "gen_ed": [
+   "RSN"
+  ]
+ }
+}

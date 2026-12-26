@@ -1,4 +1,20 @@
 {
+ "ESS 100": {
+  "title": "Dinosaurs",
+  "credits": 2,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ess.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "ESS 101": {
   "title": "Introduction to Geology and Societal Impacts",
   "credits": 5,

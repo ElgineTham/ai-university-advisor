@@ -2,7 +2,10 @@
 the change (oc_recorded.json.gz, made by oc_record.py from commit 1c5b0ff).
 
 specs/econ-physics.md section 5b and AC-39: every request without a completed honors course must
-get the identical answer. Only a request with one may differ."""
+get the identical answer. Only a request with one may differ.
+
+specs/math-chem-bio.md, section 5 and AC-26: CHEM 143 and 145 count as CHEM 142 now. A request with
+one of them completed may differ only if the answer without those two labels is the recorded one."""
 import copy
 import gzip
 import json
@@ -28,6 +31,22 @@ def has_completed_honors(request):
         isinstance(c, str) and " ".join(c.split()).upper() in HONORS_COURSES for c in done)
 
 
+CHEM_LABELLED = ("CHEM 143", "CHEM 145")
+
+
+def has_completed_chem_label(request):
+    done = request.get("completed")
+    return isinstance(done, list) and any(
+        isinstance(c, str) and " ".join(c.split()).upper() in CHEM_LABELLED for c in done)
+
+
+def without_chem_labels(content):
+    content = copy.deepcopy(content)
+    for cid in CHEM_LABELLED:
+        content["courses"].get(cid, {}).pop("counts_as", None)
+    return content
+
+
 @lru_cache(maxsize=None)
 def real(major):
     return json.dumps(read_catalog(ROOT / "data" / "degrees" / f"{major}.json"))
@@ -44,9 +63,23 @@ def differences(major, content):
     return bad
 
 
-def check(major, bad):
+def explained_by_chem_label(major, content, bad):
+    """The indices of the differences that go away without the labels of CHEM 143 and 145."""
+    rows = [b for b in bad if has_completed_chem_label(b[1])]
+    if not rows:
+        return set()
+    catalog = parse_catalog(without_chem_labels(content))
+    out = {i for i, request, _, _ in rows
+           if digest(answer(catalog, request)) == RECORDED[major]["sha256"][i]}
+    print(f"\nAC-26 {major}: {len(out)} recorded answers differ because of CHEM 143/145: "
+          f"{sorted(out)}")
+    return out
+
+
+def check(major, bad, content):
     """Fail if a request without a completed honors course got another answer."""
-    bad = [b for b in bad if not has_completed_honors(b[1])]
+    explained = explained_by_chem_label(major, content, bad)
+    bad = [b for b in bad if not has_completed_honors(b[1]) and b[0] not in explained]
     if not bad:
         return
     i, request, expected, actual = next((b for b in bad if b[2] is not None), bad[0])
@@ -58,7 +91,8 @@ def check(major, bad):
 
 @pytest.mark.parametrize("major", MAJORS)
 def test_ac11_every_answer_is_byte_for_byte_the_same(major):
-    check(major, differences(major, json.loads(real(major))))
+    content = json.loads(real(major))
+    check(major, differences(major, content), content)
 
 
 @pytest.mark.parametrize("major", MAJORS)
@@ -67,7 +101,7 @@ def test_ac13_own_courses_false_everywhere_changes_no_answer(major):
     assert content["degree"]["requirements"]
     for req in content["degree"]["requirements"]:
         req["own_courses"] = False
-    check(major, differences(major, content))
+    check(major, differences(major, content), content)
 
 
 def test_ac11_which_requests_have_a_completed_honors_course():

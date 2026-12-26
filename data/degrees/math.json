@@ -1,0 +1,379 @@
+{
+ "source": {
+  "urls": [
+   "https://math.washington.edu/ba-mathematics-standard-major-requirements-0",
+   "https://math.washington.edu/math-major-declaration",
+   "https://math.washington.edu/advising-academic-support",
+   "https://www.washington.edu/students/gencat/program/S/Mathematics-206.html",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/math.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/math.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/math.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/math.html",
+   "https://www.washington.edu/students/crscat/amath.html",
+   "https://www.washington.edu/students/crscat/appmath.html",
+   "https://www.washington.edu/students/crscat/cse.html",
+   "https://www.washington.edu/students/crscat/csss.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/qmeth.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/soc.html",
+   "https://www.washington.edu/students/crscat/stat.html"
+  ],
+  "fetched": "2026-12-25"
+ },
+ "degree": {
+  "id": "math",
+  "short": "Mathematics",
+  "title": "Mathematics",
+  "audience": "Mathematics B.A.",
+  "adviser": "a Mathematics academic adviser",
+  "advising": {
+   "label": "Contact Mathematics advising",
+   "url": "https://math.washington.edu/advising-academic-support"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before MATH 424?",
+   "How do I declare the Mathematics major?"
+  ],
+  "draft": true,
+  "name": "Mathematics B.A., Standard option (University of Washington)",
+  "starting_points": [
+   {
+    "id": "math",
+    "question": "Where are you starting in math?",
+    "default": "MATH 124",
+    "placement": true,
+    "options": [
+     {
+      "course": "MATH 120",
+      "label": "Precalculus",
+      "done_by": []
+     },
+     {
+      "course": "MATH 124",
+      "label": "Calculus",
+      "done_by": [
+       "MATH 134"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Calculus",
+    "type": "sequence",
+    "id": "calculus",
+    "options": [
+     {
+      "id": "regular",
+      "label": "Calculus, linear algebra and differential equations: MATH 124, 125, 126, 207 and 208",
+      "slots": [
+       [
+        "MATH 124"
+       ],
+       [
+        "MATH 125"
+       ],
+       [
+        "MATH 126"
+       ],
+       [
+        "MATH 207"
+       ],
+       [
+        "MATH 208"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors calculus: MATH 134, 135 and 136",
+      "slots": [
+       [
+        "MATH 134"
+       ],
+       [
+        "MATH 135"
+       ],
+       [
+        "MATH 136"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Core courses",
+    "type": "all_of",
+    "courses": [
+     "MATH 200",
+     "MATH 224",
+     "MATH 300"
+    ]
+   },
+   {
+    "name": "400-level electives: 3 courses",
+    "type": "n_of",
+    "n": 3,
+    "courses": [
+     "MATH 402",
+     "MATH 403",
+     "MATH 404",
+     "MATH 407",
+     "MATH 408",
+     "MATH 409",
+     "MATH 411",
+     "MATH 412",
+     "MATH 424",
+     "MATH 425",
+     "MATH 426",
+     "MATH 427",
+     "MATH 428",
+     "MATH 441",
+     "MATH 442",
+     "MATH 443",
+     "MATH 444",
+     "MATH 445",
+     "MATH 461",
+     "MATH 462",
+     "MATH 464",
+     "MATH 465",
+     "MATH 491",
+     "MATH 492",
+     "MATH 493"
+    ],
+    "suggested": [
+     "MATH 407",
+     "MATH 411",
+     "MATH 412"
+    ]
+   },
+   {
+    "name": "Electives: 7 courses",
+    "type": "n_of",
+    "n": 7,
+    "courses": [
+     "MATH 301",
+     "MATH 303",
+     "MATH 318",
+     "MATH 327",
+     "MATH 334",
+     "MATH 335",
+     "MATH 336",
+     "MATH 340",
+     "MATH 342",
+     "MATH 381",
+     "MATH 394",
+     "MATH 395",
+     "MATH 396",
+     "MATH 402",
+     "MATH 403",
+     "MATH 404",
+     "MATH 407",
+     "MATH 408",
+     "MATH 409",
+     "MATH 411",
+     "MATH 412",
+     "MATH 420",
+     "MATH 424",
+     "MATH 425",
+     "MATH 426",
+     "MATH 427",
+     "MATH 428",
+     "MATH 441",
+     "MATH 442",
+     "MATH 443",
+     "MATH 444",
+     "MATH 445",
+     "MATH 461",
+     "MATH 462",
+     "MATH 464",
+     "MATH 465",
+     "MATH 491",
+     "MATH 492",
+     "MATH 493"
+    ],
+    "suggested": [
+     "MATH 407",
+     "MATH 411",
+     "MATH 412",
+     "MATH 327",
+     "MATH 318",
+     "MATH 394",
+     "MATH 395"
+    ]
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to the Mathematics major?",
+   "default": "standard",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "standard",
+     "label": "Not yet",
+     "requirements": [
+      {
+       "name": "Calculus and proof",
+       "type": "sequence",
+       "id": "calculus",
+       "options": [
+        {
+         "id": "regular",
+         "slots": [
+          [
+           "MATH 124"
+          ],
+          [
+           "MATH 125"
+          ],
+          [
+           "MATH 126"
+          ],
+          [
+           "MATH 208"
+          ],
+          [
+           "MATH 300",
+           "MATH 200"
+          ]
+         ]
+        },
+        {
+         "id": "honors",
+         "slots": [
+          [
+           "MATH 134"
+          ],
+          [
+           "MATH 135"
+          ],
+          [
+           "MATH 136"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "AU"
+      },
+      {
+       "starts": "SP",
+       "done_by": "WI"
+      },
+      {
+       "starts": "AU",
+       "done_by": "SU"
+      }
+     ]
+    },
+    {
+     "id": "early",
+     "label": "Not yet, declaring early (grades of 3.8 or higher)",
+     "requirements": [
+      {
+       "name": "Matrix algebra",
+       "type": "all_of",
+       "courses": [
+        "MATH 208"
+       ]
+      },
+      {
+       "name": "Reasoning or discrete mathematics",
+       "type": "n_of",
+       "n": 1,
+       "courses": [
+        "MATH 300",
+        "MATH 200"
+       ],
+       "suggested": [
+        "MATH 300"
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "AU"
+      },
+      {
+       "starts": "SP",
+       "done_by": "WI"
+      },
+      {
+       "starts": "AU",
+       "done_by": "SU"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ],
+  "department_limit": {
+   "department": "MATH",
+   "credits": 15,
+   "categories": [
+    "A&H",
+    "SSc",
+    "NSc",
+    "AoI"
+   ]
+  },
+  "foreign_language": 15
+ }
+}

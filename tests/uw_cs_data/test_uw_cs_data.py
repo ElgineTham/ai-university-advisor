@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 import pytest
 
 from advisor.planner import load_catalog, make_plan
-from real_catalog import (REAL_PATH, REPORT_PATH, closure, cs_course_ids, real_data,
+from real_catalog import (REAL_PATH, REPORT_PATH, closure, cs_course_ids, listed, real_data,
                           real_files)
 
 JSON_PATH = REAL_PATH
@@ -166,6 +166,15 @@ def test_ac07_no_orphans(raw, courses):
         rules = degree["requirements"] + [r for p in degree["admission"]["paths"]
                                           for r in p.get("requirements", [])]
         named += [c for r in rules for c in r["courses"]]
+        for point in degree["starting_points"]:
+            for option in point["options"]:
+                named += [option["course"], *option.get("done_by", [])]
+    # specs/math-chem-bio.md: or by Mathematics, Chemistry or Biology (with their sequences).
+    for major in ("math", "chemistry", "biology"):
+        degree = json.loads((REAL_PATH.parent / f"{major}.json").read_text("utf-8"))["degree"]
+        rules = degree["requirements"] + [r for p in degree["admission"]["paths"]
+                                          for r in p.get("requirements", [])]
+        named += [c for r in rules for c in listed(r)]
         for point in degree["starting_points"]:
             for option in point["options"]:
                 named += [option["course"], *option.get("done_by", [])]

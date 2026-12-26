@@ -7,7 +7,7 @@ import json
 import re
 from urllib.parse import urlparse
 
-from real_catalog import COURSES_DIR, REAL_PATH, ROOT, closure
+from real_catalog import COURSES_DIR, REAL_PATH, ROOT, closure, listed
 
 HCDE_PATH = REAL_PATH.parent / "hcde.json"
 REPORT_PATH = REAL_PATH.parent / "hcde.verification.md"
@@ -81,7 +81,7 @@ def hcde_ids():
 
 def cs_ids():
     """The courses CS had before this spec."""
-    named = [c for r in load(REAL_PATH)["degree"]["requirements"] for c in r["courses"]]
+    named = [c for r in load(REAL_PATH)["degree"]["requirements"] for c in listed(r)]
     return closure(all_courses(), named)
 
 

@@ -12,7 +12,7 @@ from advisor.planner import load_catalog
 from ep_helpers import (ADMISSION_PATHS, DEFAULT_PATH, DEGREES, NEW, all_courses, degree_file,
                         department, git_files, git_show, level, span, used_ids)
 from hcde_helpers import DESCRIPTIONS, allowed_url, load, urls_in
-from real_catalog import COURSES_DIR, REAL_PATH
+from real_catalog import COURSES_DIR, REAL_PATH, before_math_sequence
 
 ALL_QUARTERS = {"AU", "WI", "SP", "SU"}
 LABELS = {"C", "RSN", "W", "A&H", "SSc", "NSc", "AoI", "DIV"}
@@ -556,6 +556,9 @@ def test_ac4_cs_json_changes_only_by_foreign_language():
     now = degree_file("cs")
     assert now["gen_ed"].get("foreign_language") == 15
     changed = dict(before, gen_ed=dict(before["gen_ed"], foreign_language=15))
+    # specs/math-chem-bio.md: CS's mathematics requirement is now a sequence
+    now = dict(now, degree=dict(now["degree"], requirements=before_math_sequence(
+        now["degree"]["requirements"])))
     differ = [k for k in set(changed) | set(now) if changed.get(k) != now.get(k)]
     assert not differ, differ
 

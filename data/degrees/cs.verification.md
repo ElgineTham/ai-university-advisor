@@ -111,7 +111,7 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 
 ## Requirements
 
-- Mathematics: MATH 124, 125, 126 and MATH 208 (all required): OK, https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf
+- Mathematics: one whole sequence, either MATH 124, 125, 126 and MATH 208, or the honors MATH 134, 135, 136 (General Catalog: "one of the following options", read 2026-12-25): OK, https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf and https://www.washington.edu/students/gencat/program/S/ComputerScience-210.html
 - Natural Science: 5 credits from PHYS 121, PHYS 141, CHEM 142, CHEM 143, CHEM 145, BIOL 180: OK, https://www.cs.washington.edu/academics/undergraduate/degree-requirements/courses/
 - Fundamentals: CSE 123 or CSE 143 (one of): OK, https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf
 - Fundamentals: CSE 311, 312, 331, 332, 351 (all required): OK, https://s3-us-west-2.amazonaws.com/www-cse-public/ugrad/curriculum/CS__Fall23.pdf
@@ -135,7 +135,7 @@ Verified: 2026-12-19 (gen-ed section and all 103 course tags re-checked against 
 - General education is not part of degree.requirements; it is modeled in the gen_ed section (see the Gen-ed lines under Requirements and the Gen-ed bullets below)
 - Major admission process and the prerequisites flagged with an asterisk as needed before applying
 - Non-CSE technical/senior electives (the approved AMATH, BIOEN, DXARTS/MUSIC, E E, ENGR, ENTRE, GEOG, INFO, LING, MATH, STAT lists)
-- Honors math track: the waiver of MATH 208 when MATH 136 is taken. MATH 134-136 have `counts_as` MATH 124-126, from "(or MATH 134, MATH 135, MATH 136)" in the General Catalog, so completed honors courses meet those requirements and prerequisites
+- Honors math track: it is planned only for a student who has completed one of MATH 134-136. MATH 134-136 have `counts_as` MATH 124-126, from "(or MATH 134, MATH 135, MATH 136)" in the General Catalog, so completed honors courses meet those requirements and prerequisites
 - AP- or test-based routes: BIOL 162 (AP credit) and PHYS 116 with PHYS 119 for the natural science requirement
 - Natural science petitions for advanced or other highly relevant coursework
 - Up to 2 credits of CSE 301, CSE 394, CSE 492, ENGR 321 and GEN ST 350 counting as CSE senior electives (credit cap cannot be expressed)

@@ -63,7 +63,7 @@ socket.getaddrinfo = _guard_getaddrinfo
 
 def pytest_configure(config):
     config.addinivalue_line(
-        "markers", "smoke: a few quick checks of all four majors: pytest tests -m smoke")
+        "markers", "smoke: a few quick checks of all seven majors: pytest tests -m smoke")
 
 
 @pytest.fixture(autouse=True)

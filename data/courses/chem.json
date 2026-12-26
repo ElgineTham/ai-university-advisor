@@ -1,4 +1,20 @@
 {
+ "CHEM 110": {
+  "title": "Preparation for General Chemistry",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "CHEM 120": {
   "title": "Principles of Chemistry I",
   "credits": 5,
@@ -60,7 +76,8 @@
    "CHEM 120",
    "CHEM 142",
    "CHEM 145"
-  ]
+  ],
+  "counts_as": "CHEM 142"
  },
  "CHEM 145": {
   "title": "Honors General Chemistry",
@@ -85,7 +102,8 @@
    "CHEM 120",
    "CHEM 142",
    "CHEM 143"
-  ]
+  ],
+  "counts_as": "CHEM 142"
  },
  "CHEM 152": {
   "title": "General Chemistry II",
@@ -232,6 +250,29 @@
    "CHEM 257"
   ]
  },
+ "CHEM 221": {
+  "title": "Principles of Chemistry III",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 220"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 224",
+   "CHEM 239",
+   "CHEM 259"
+  ]
+ },
  "CHEM 223": {
   "title": "Organic Chemistry - Short Program",
   "credits": 4,
@@ -277,6 +318,7 @@
    "AoI"
   ],
   "overlaps": [
+   "CHEM 221",
    "CHEM 239",
    "CHEM 259"
   ]
@@ -356,6 +398,7 @@
    "AoI"
   ],
   "overlaps": [
+   "CHEM 221",
    "CHEM 224",
    "CHEM 259"
   ]
@@ -421,6 +464,9 @@
   "gen_ed": [
    "NSc",
    "AoI"
+  ],
+  "overlaps": [
+   "CHEM 262"
   ]
  },
  "CHEM 257": {
@@ -487,6 +533,7 @@
    "AoI"
   ],
   "overlaps": [
+   "CHEM 221",
    "CHEM 224",
    "CHEM 239"
   ]
@@ -513,6 +560,904 @@
   ],
   "overlaps": [
    "CHEM 241"
+  ]
+ },
+ "CHEM 262": {
+  "title": "Honors Organic Chemistry Laboratory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 258"
+   ],
+   [
+    "CHEM 261"
+   ],
+   [
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 242"
+  ]
+ },
+ "CHEM 312": {
+  "title": "Inorganic Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ],
+   [
+    "CHEM 223",
+    "CHEM 237",
+    "CHEM 257"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 317": {
+  "title": "Inorganic Chemistry Laboratory",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CHEM 165",
+    "CHEM 312"
+   ],
+   [
+    "CHEM 242",
+    "CHEM 262"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 321": {
+  "title": "Quantitative Analysis",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 416": {
+  "title": "Transition Metals",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 165",
+    "CHEM 312"
+   ],
+   [
+    "CHEM 223",
+    "CHEM 237",
+    "CHEM 257"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 417": {
+  "title": "Inorganic Reaction Mechanisms",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 224",
+    "CHEM 239",
+    "CHEM 259"
+   ],
+   [
+    "CHEM 312"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 418": {
+  "title": "Nuclear Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 453",
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 422": {
+  "title": "Analytical Spectroscopy",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 321"
+   ],
+   [
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 425": {
+  "title": "Meso and Microfluidics in Chemical Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 426": {
+  "title": "Instrumental Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 321"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 427": {
+  "title": "Data Science for Chemical Measurements",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 428": {
+  "title": "Biomolecular Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOC 405",
+    "BIOC 440",
+    "CHEM 321"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 429": {
+  "title": "Chemical Separation Techniques",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 224",
+    "CHEM 239",
+    "CHEM 259"
+   ],
+   [
+    "CHEM 241",
+    "CHEM 321",
+    "CHEM 261"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 430": {
+  "title": "Advanced Physical Organic Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 239",
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 431": {
+  "title": "Advanced Synthetic Organic Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 430"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 432": {
+  "title": "Advanced Bio-Organic Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 239",
+    "CHEM 259"
+   ],
+   [
+    "CHEM 242",
+    "CHEM 262"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 434": {
+  "title": "Polymer Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 239",
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 435": {
+  "title": "Polymer Physics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "M E 323"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": []
+ },
+ "CHEM 436": {
+  "title": "Chemical Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 224",
+    "CHEM 239",
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 441": {
+  "title": "Data Science and Materials Informatics",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": []
+ },
+ "CHEM 442": {
+  "title": "Materials and Device Modeling",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 441"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": []
+ },
+ "CHEM 443": {
+  "title": "Big Data for Materials Science",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 441"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": []
+ },
+ "CHEM 452": {
+  "title": "Thermodynamics and Kinetics for Biochemists",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 116",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 456"
+  ]
+ },
+ "CHEM 453": {
+  "title": "Quantum and Statistical Mechanics for Biochemists",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 452",
+    "CHEM 456"
+   ],
+   [
+    "MATH 126",
+    "MATH 135"
+   ],
+   [
+    "PHYS 116",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 455",
+   "CHEM 457",
+   "CHEM 475"
+  ]
+ },
+ "CHEM 454": {
+  "title": "Introduction to Biomolecular Spectroscopy",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 452",
+    "CHEM 456"
+   ],
+   [
+    "CHEM 453",
+    "CHEM 455"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 455": {
+  "title": "Quantum Mechanics of Atoms and Molecules",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 116",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 453",
+   "CHEM 475",
+   "CHEM E 456"
+  ]
+ },
+ "CHEM 456": {
+  "title": "Chemical Thermodynamics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 116",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 452"
+  ]
+ },
+ "CHEM 457": {
+  "title": "Statistical Mechanics of Atoms, Molecules, and Materials",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 455",
+    "CHEM 475"
+   ],
+   [
+    "CHEM 452",
+    "CHEM 456",
+    "CHEM E 326"
+   ]
+  ],
+  "offered": [
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 453"
+  ]
+ },
+ "CHEM 458": {
+  "title": "Air Pollution Chemistry",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 460": {
+  "title": "Spectroscopic Molecular Identification",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 224",
+    "CHEM 239",
+    "CHEM 259"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 461": {
+  "title": "Physical Chemistry Laboratory",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 453",
+    "CHEM 455",
+    "CHEM 475"
+   ],
+   [
+    "CHEM 453",
+    "CHEM 456",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 462": {
+  "title": "Techniques of Synthetic Organic Chemistry",
+  "credits": 2,
+  "prereqs": [
+   [
+    "CHEM 242",
+    "CHEM 262"
+   ],
+   [
+    "CHEM 460"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 463": {
+  "title": "Spectroscopic Techniques for Structural Identification",
+  "credits": 2,
+  "prereqs": [
+   [
+    "CHEM 460"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 464": {
+  "title": "Computers in Data Acquisition and Analysis",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 453",
+    "CHEM 455",
+    "CHEM 475"
+   ],
+   [
+    "MATH 136",
+    "MATH 207"
+   ],
+   [
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 465": {
+  "title": "Computational Chemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 466": {
+  "title": "Energy Materials, Devices, and Systems",
+  "credits": 3,
+  "prereqs": [
+   [
+    "PHYS 431",
+    "E E 421",
+    "MSE 311",
+    "MSE 312",
+    "MSE 313",
+    "MSE 351",
+    "MSE 352",
+    "CHEM E 456",
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": []
+ },
+ "CHEM 475": {
+  "title": "Honors Quantum Mechanics of Atoms and Molecules",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 153",
+    "CHEM 162",
+    "CHEM 165"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 116",
+    "PHYS 123"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "CHEM 453",
+   "CHEM 455"
+  ]
+ },
+ "CHEM 484": {
+  "title": "Electronic and Optoelectronic Polymers",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 453",
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 485": {
+  "title": "Electronic Structure and Application of Materials",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 455",
+    "CHEM 475"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "CHEM 486": {
+  "title": "Electronic Dynamics in Organic and Inorganic Materials",
+  "credits": 3,
+  "prereqs": [
+   [
+    "CHEM 453",
+    "CHEM 455",
+    "CHEM 475",
+    "PHYS 324",
+    "CHEM E 456"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/chem.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
   ]
  }
 }

@@ -94,7 +94,7 @@ def test_ac16_labeled_all_of_without_a_common_course_is_fine():
 def test_contract_make_plan_signature_and_output_keys_are_unchanged():
     assert list(inspect.signature(make_plan).parameters) == [
         "catalog", "start", "graduate_by", "completed", "max_credits", "include_summer",
-        "completed_credits", "starting_points", "admission"]
+        "completed_credits", "starting_points", "admission", "sequences"]
     content = data(courses(4), [n_of(1, P(1, 2), True), n_of(1, P(1, 3), True)])
     out = run(content).to_dict()
     assert set(out) == {"degree_name", "quarters", "ignored_completed", "total_credits"}

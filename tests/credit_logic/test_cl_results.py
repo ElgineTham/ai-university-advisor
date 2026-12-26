@@ -9,7 +9,11 @@ import pytest
 from cl_helpers import (FOUR, SIX, call, check, decide, listed_credits, lowest_limits, options,
                         plan_with, request)
 
-PRECHANGE = json.loads((Path(__file__).parent / "prechange_results.json").read_text("utf-8"))
+# specs/math-chem-bio.md: PSYCH 101, the unknown course of the recording, is a known course now. An
+# unknown course takes its place when the recording is read; the recording itself is unchanged.
+UNKNOWN = "ZZZ 101"
+PRECHANGE = json.loads((Path(__file__).parent / "prechange_results.json").read_text("utf-8")
+                       .replace("PSYCH 101", UNKNOWN))
 
 
 # ---------------------------------------------------------------- notes (AC-9 and N1 to N4)
@@ -19,7 +23,7 @@ def test_ac9_no_courses_and_no_credits_has_no_notes(tb):
     assert c["notes"] == []
 
 
-@pytest.mark.parametrize("completed", [["PSYCH 101"], []], ids=["unknown-only", "zero-total"])
+@pytest.mark.parametrize("completed", [[UNKNOWN], []], ids=["unknown-only", "zero-total"])
 def test_ac9_nothing_earned_has_no_notes(tb, completed):
     c, _ = check(tb, request(completed, 0 if not completed else None))
     assert c["notes"] == []
@@ -181,7 +185,7 @@ def test_ac10_options_use_the_credits(tb):
 
 # ---------------------------------------------------------------- AC-19: sweep
 
-COURSES = {"none": [], "four": FOUR, "six": SIX, "unknown": ["PSYCH 101", "CSE 121"]}
+COURSES = {"none": [], "four": FOUR, "six": SIX, "unknown": [UNKNOWN, "CSE 121"]}
 AREAS = [[], [("NSc", 10)], [("NSc", 40)], [("SSc", 10)], [("RSN", 5), ("NSc", 10)],
          [("AoI", 15), ("DIV", 5)]]
 
@@ -231,7 +235,7 @@ def test_ac20_identical_to_the_recorded_version_before_the_change(tb, case):
     assert {k: c[k] for k in old} == old
 
 
-@pytest.mark.parametrize("completed", [[], FOUR, SIX, ["PSYCH 101", "CSE 121"]], ids=repr)
+@pytest.mark.parametrize("completed", [[], FOUR, SIX, [UNKNOWN, "CSE 121"]], ids=repr)
 @pytest.mark.parametrize("over", [{}, {"include_summer": True, "max_credits": 15},
                                   {"max_credits": 12}], ids=repr)
 def test_ac20_same_as_the_planner_called_directly(tb, completed, over):

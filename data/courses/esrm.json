@@ -1,0 +1,130 @@
+{
+ "ESRM 201": {
+  "title": "Sustaining Pacific Northwest Ecosystems",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "SSc",
+   "AoI"
+  ]
+ },
+ "ESRM 350": {
+  "title": "Wildlife Biology and Conservation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180",
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESRM 351": {
+  "title": "Wildlife Research Techniques",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180",
+    "ESRM 350"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESRM 450": {
+  "title": "Wildlife Ecology and Conservation",
+  "credits": 5,
+  "prereqs": [
+   [
+    "ESRM 350"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESRM 451": {
+  "title": "Analytical Methods in Wildlife Science",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ESRM 351"
+   ],
+   [
+    "Q SCI 482"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "Q SCI 451"
+  ]
+ },
+ "ESRM 458": {
+  "title": "Management of Endangered, Threatened, and Sensitive Species",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "ESRM 459": {
+  "title": "Wildlife Conservation in Northwest Ecosystems",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ESRM 350"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/esrm.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

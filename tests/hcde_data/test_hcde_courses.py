@@ -9,7 +9,7 @@ pytest.register_assert_rewrite("hcde_helpers")  # readable failures from the rec
 from hcde_helpers import (CALCULUS, DESCRIPTIONS, HCDE_PATH, LEFT_OUT, REPORT_PATH, all_courses,
                           all_requirements, allowed_url, course_files, cs_ids, hcde, hcde_ids,
                           load, overlap_map, urls_in)
-from real_catalog import REAL_PATH, closure
+from real_catalog import REAL_PATH, before_math_sequence, closure, listed
 
 # specs/split-course-data.md: the SHA-256 of the CS data before specs/planner-major-rules.md.
 OLD_SHA256 = "28d32a78241022dcde1849a82a0c32559f0b1f304ee7e5c63689c8546b173f11"
@@ -22,7 +22,7 @@ def used_ids(major):
     rules = list(degree["requirements"])
     for path in degree.get("admission", {}).get("paths", []):
         rules += path.get("requirements", [])
-    named = [c for r in rules for c in r["courses"]]
+    named = [c for r in rules for c in listed(r)]
     for point in degree.get("starting_points", []):
         for option in point["options"]:
             named += [option["course"], *option.get("done_by", [])]
@@ -149,9 +149,11 @@ def test_ac6_every_url_is_uw():
 # ---------------------------------------------------------------- AC-7
 
 def test_ac7_no_course_that_no_degree_needs():
-    # specs/econ-physics.md adds two more majors' courses to the same folder.
+    # specs/econ-physics.md adds two more majors' courses to the same folder,
+    # specs/math-chem-bio.md three more.
     extra = sorted(set(all_courses()) - cs_ids() - hcde_ids() - used_ids("econ")
-                   - used_ids("physics"))
+                   - used_ids("physics") - used_ids("math") - used_ids("chemistry")
+                   - used_ids("biology"))
     assert not extra, extra
 
 
@@ -181,7 +183,9 @@ def test_ac8_old_courses_and_cs_json_are_unchanged_except_for_overlaps():
     for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
         degree["degree"].pop(key)
     degree["gen_ed"].pop("foreign_language")  # specs/econ-physics.md section 5
-    data = {"source": degree["source"], "degree": degree["degree"], "courses": old,
+    # specs/math-chem-bio.md: CS's mathematics requirement is now a sequence
+    degree["degree"]["requirements"] = before_math_sequence(degree["degree"]["requirements"])
+    data ={"source": degree["source"], "degree": degree["degree"], "courses": old,
             "gen_ed": degree["gen_ed"]}
     assert list(degree) == ["source", "degree", "gen_ed"]
     text = json.dumps(data, ensure_ascii=False)

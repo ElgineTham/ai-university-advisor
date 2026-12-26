@@ -174,6 +174,22 @@
   ],
   "counts_as": "MATH 126"
  },
+ "MATH 200": {
+  "title": "Discrete Mathematics I",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
  "MATH 207": {
   "title": "Introduction to Differential Equations",
   "credits": 4,
@@ -307,6 +323,37 @@
    "AoI"
   ]
  },
+ "MATH 303": {
+  "title": "Introduction to Mathematical Thinking",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 318": {
+  "title": "Advanced Linear Algebra Tools and Applications",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": []
+ },
  "MATH 327": {
   "title": "Introductory Real Analysis I",
   "credits": 4,
@@ -415,6 +462,49 @@
    "AoI"
   ]
  },
+ "MATH 342": {
+  "title": "Art of Problem Solving",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 381": {
+  "title": "Discrete Mathematical Modeling",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 121",
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 143",
+    "AMATH 301"
+   ],
+   [
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "MATH 394": {
   "title": "Probability I",
   "credits": 4,
@@ -463,6 +553,591 @@
   ],
   "overlaps": [
    "STAT 395"
+  ]
+ },
+ "MATH 396": {
+  "title": "Finite Markov Chains and Monte-Carlo Methods",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 208"
+   ],
+   [
+    "MATH 394",
+    "STAT 394",
+    "CSE 312",
+    "STAT 340"
+   ],
+   [
+    "STAT 395",
+    "MATH 395",
+    "STAT 341",
+    "STAT 391"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 402": {
+  "title": "Introduction to Modern Algebra",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 208",
+    "MATH 136",
+    "MATH 334"
+   ],
+   [
+    "MATH 300",
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 411",
+   "MATH 412"
+  ]
+ },
+ "MATH 403": {
+  "title": "Introduction to Modern Algebra",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 402"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 411",
+   "MATH 412"
+  ]
+ },
+ "MATH 404": {
+  "title": "Introduction to Modern Algebra",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 403"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 407": {
+  "title": "Linear Optimization",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 136",
+    "MATH 208",
+    "AMATH 352"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 408": {
+  "title": "Nonlinear Optimization",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 327",
+    "MATH 334"
+   ],
+   [
+    "MATH 407",
+    "MATH 464"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 409": {
+  "title": "Discrete Optimization",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 407"
+   ],
+   [
+    "MATH 300",
+    "MATH 334"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 411": {
+  "title": "Introduction to Modern Algebra with Applications I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 402",
+   "MATH 403"
+  ]
+ },
+ "MATH 412": {
+  "title": "Introduction to Modern Algebra with Applications II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 411"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MATH 402",
+   "MATH 403"
+  ]
+ },
+ "MATH 420": {
+  "title": "History of Mathematics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "MATH 424": {
+  "title": "Fundamental Concepts of Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 327",
+    "MATH 335"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 425": {
+  "title": "Fundamental Concepts of Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 136",
+    "MATH 208"
+   ],
+   [
+    "MATH 335",
+    "MATH 424"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 426": {
+  "title": "Fundamental Concepts of Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 425"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 427": {
+  "title": "Complex Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 327",
+    "MATH 335"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 428": {
+  "title": "Complex Analysis",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 427"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 441": {
+  "title": "Topology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 327",
+    "MATH 335"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 442": {
+  "title": "Differential Geometry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 334",
+    "MATH 208"
+   ],
+   [
+    "MATH 334",
+    "MATH 224"
+   ],
+   [
+    "MATH 441"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 443": {
+  "title": "Differential Geometry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 442"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 444": {
+  "title": "Introduction to Geometries I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 334",
+    "MATH 208"
+   ],
+   [
+    "MATH 334",
+    "MATH 300"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 445": {
+  "title": "Introduction to Geometries II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 444"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 461": {
+  "title": "Combinatorial Theory I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 334",
+    "MATH 300"
+   ],
+   [
+    "MATH 334",
+    "MATH 136",
+    "MATH 208"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 462": {
+  "title": "Combinatorial Theory II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 461",
+    "CSE 421"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 464": {
+  "title": "Numerical Analysis I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "MATH 208",
+    "MATH 136"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 465": {
+  "title": "Numerical Analysis II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 464"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 491": {
+  "title": "Introduction to Stochastic Processes I",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 394",
+    "STAT 394",
+    "STAT 340"
+   ],
+   [
+    "STAT 395",
+    "MATH 395",
+    "MATH 396"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "MATH 492": {
+  "title": "Introduction to Stochastic Processes II",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 491"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": []
+ },
+ "MATH 493": {
+  "title": "Stochastic Calculus for Option Pricing",
+  "credits": 4,
+  "prereqs": [
+   [
+    "MATH 491"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/math.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
   ]
  }
 }

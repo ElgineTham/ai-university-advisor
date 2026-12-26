@@ -5,6 +5,7 @@ import type {
   CourseSummary,
   Infeasible,
   Major,
+  PickedSequence,
   Plan,
   PlanRequest,
 } from "./types";
@@ -14,7 +15,7 @@ const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
 export const API_BASE: string = fromEnv ? fromEnv : "http://127.0.0.1:8000";
 
 export type PlanOutcome =
-  | { kind: "plan"; plan: Plan }
+  | { kind: "plan"; plan: Plan; sequences?: PickedSequence[] }
   | { kind: "infeasible"; data: Infeasible }
   | { kind: "error"; message: string };
 
@@ -75,7 +76,7 @@ export async function requestPlan(body: PlanRequest): Promise<PlanOutcome> {
         },
       };
     }
-    return { kind: "plan", plan: data.plan };
+    return { kind: "plan", plan: data.plan, ...(data.sequences && { sequences: data.sequences }) };
   } catch {
     return { kind: "error", message: generic };
   }

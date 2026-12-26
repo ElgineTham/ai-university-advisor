@@ -121,6 +121,444 @@
    "AoI"
   ]
  },
+ "BIOL 280": {
+  "title": "The History of Life",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 302": {
+  "title": "Laboratory Techniques in Cell and Molecular Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 311": {
+  "title": "Biology of Fishes",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 315": {
+  "title": "Biological Impacts of Climate Change",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 331": {
+  "title": "Landscape Plant Recognition",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 340": {
+  "title": "Genetics and Molecular Ecology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "FISH 340"
+  ]
+ },
+ "BIOL 350": {
+  "title": "Foundations in Physiology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 354": {
+  "title": "Foundations in Evolution and Systematics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 180",
+    "BIO A 201"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 355": {
+  "title": "Foundations in Molecular Cell Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 356": {
+  "title": "Foundations in Ecology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 359": {
+  "title": "Foundations in Quantitative Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "RSN",
+   "AoI"
+  ]
+ },
+ "BIOL 385": {
+  "title": "Evolutionary Medicine and Public Health",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIO A 201",
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 400": {
+  "title": "Experiments in Molecular Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 401": {
+  "title": "Current Topics in Cell and Developmental Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 402": {
+  "title": "Functional Genomics",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 403": {
+  "title": "Knowledge Synthesis in Cell Biology",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 404": {
+  "title": "Animal Physiology: Cellular Aspects",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 405": {
+  "title": "Cellular and Molecular Biology of Human Disease",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 406": {
+  "title": "Conservation of Large Vertebrates",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 315",
+    "BIOL 356",
+    "BIOL 433",
+    "BIOL 476",
+    "ESRM 350",
+    "ESRM 450",
+    "ESRM 458",
+    "ESRM 459",
+    "FISH 323",
+    "FISH 464"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 407": {
+  "title": "Stem Cell Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 408": {
+  "title": "Neuroethology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "PSYCH 333",
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 411": {
+  "title": "Developmental Biology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 412": {
+  "title": "Developmental Biology Lab",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
  "BIOL 413": {
   "title": "Survey of Human Anatomy",
   "credits": 5,
@@ -144,6 +582,1018 @@
   "overlaps": [
    "B STR 301",
    "NURS 301"
+  ]
+ },
+ "BIOL 416": {
+  "title": "Molecular Genetics of Plant Development",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 417": {
+  "title": "Comparative Reproductive Physiology of Vertebrates",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 418": {
+  "title": "Biological Clocks and Rhythms",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 421": {
+  "title": "Ecological and Evolutionary Physiology of Animals",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 422": {
+  "title": "Neurogenetics",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 423": {
+  "title": "Marine Ecological Processes",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ],
+   [
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 424": {
+  "title": "Plant Ecophysiology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180",
+    "ESRM 201"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 425": {
+  "title": "Plant Physiology and Development",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ],
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 426": {
+  "title": "Comparative Immunology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 354",
+    "BIOL 355",
+    "GENOME 361",
+    "GENOME 371"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 427": {
+  "title": "Biomechanics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ],
+   [
+    "MATH 125",
+    "Q SCI 292"
+   ],
+   [
+    "PHYS 114",
+    "PHYS 121"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 428": {
+  "title": "Sensory Neurophysiology and Ecology Lab",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 429": {
+  "title": "Organ Development, Homeostasis and Regeneration",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ],
+   [
+    "BIOL 401",
+    "BIOL 405",
+    "BIOL 411",
+    "BIOC 405",
+    "BIOC 440"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 433": {
+  "title": "Marine Ecology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "FISH 270",
+    "OCEAN 270",
+    "MARBIO 270",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 434": {
+  "title": "Invertebrate Zoology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 436": {
+  "title": "Molecular Parasitology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 438": {
+  "title": "Analytical Paleobiology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 280",
+    "BIOL 354"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 439": {
+  "title": "Functional Morphology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 443",
+    "BIOL 448",
+    "BIOL 452",
+    "BIOL 453"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 441": {
+  "title": "Trends in Land Plant Evolution",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ],
+   [
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 355",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 442": {
+  "title": "Genetics of Plant Innovations",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 443": {
+  "title": "Evolution of Mammals and their Ancestors",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 354",
+    "BIOL 453",
+    "ESS 100"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 444": {
+  "title": "Ornithology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 446": {
+  "title": "Plant Classification and Identification",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 447": {
+  "title": "The Greening of the Earth: Influence of Plants on the Evolution of Terrestrial Ecosystems",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 354"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 448": {
+  "title": "Mammalogy",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 449": {
+  "title": "Video Storytelling in Biology: Science Communication",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "A&H",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 450": {
+  "title": "Vertebrate Paleontology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 354",
+    "BIOL 452",
+    "BIOL 453",
+    "ESS 100"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 451": {
+  "title": "Invertebrate Paleontology",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 452": {
+  "title": "Vertebrate Biology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 453": {
+  "title": "Comparative Anatomy of Vertebrates",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355",
+    "BIOL 452",
+    "BIOL 467"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 454": {
+  "title": "Molecular Mechanisms of Somatosensation: Itch, Touch, Heat, and Pain",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 457": {
+  "title": "Chemical Communication",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 350"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 459": {
+  "title": "Developmental Neurobiology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 460": {
+  "title": "Systems Biology I",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 461": {
+  "title": "Neurobiology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ],
+   [
+    "PHYS 115",
+    "PHYS 122"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 462": {
+  "title": "Advanced Animal Physiology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 463": {
+  "title": "Advanced Animal Physiology Lab",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 462"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 464": {
+  "title": "Molecular Mechanisms of Cancer Seminar",
+  "credits": 2,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 465": {
+  "title": "Comparative Endocrinology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 466": {
+  "title": "Pathobiology of Emerging Diseases",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 355",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 467": {
+  "title": "Comparative Animal Physiology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 220"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 468": {
+  "title": "Ecology of Animal Movement",
+  "credits": 4,
+  "prereqs": [
+   [
+    "CSE 121",
+    "CSE 122",
+    "CSE 123",
+    "CSE 142",
+    "CSE 160",
+    "CSE 180",
+    "ESRM 451",
+    "Q SCI 451",
+    "FISH 458",
+    "Q SCI 458",
+    "Q SCI 482",
+    "Q SCI 483",
+    "QERM 514"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 469": {
+  "title": "Evolution and Medicine",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 470": {
+  "title": "Systems Biology II",
+  "credits": 2,
+  "prereqs": [
+   [
+    "BIOL 460"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": []
+ },
+ "BIOL 473": {
+  "title": "Limnology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 474": {
+  "title": "Limnology Laboratory",
+  "credits": 2,
+  "prereqs": [
+   [
+    "BIOL 473"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 476": {
+  "title": "Conservation Biology",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 478": {
+  "title": "Topics in Sustainable Fisheries",
+  "credits": 3,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "SSc",
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 480": {
+  "title": "Field Ecology",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 481": {
+  "title": "Experimental Evolutionary Ecology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOL 492": {
+  "title": "Teaching Biology Inclusively to Diverse Audiences",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 355",
+    "BIOL 356"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "SSc",
+   "DIV",
+   "AoI"
+  ]
+ },
+ "BIOL 495": {
+  "title": "Biology of Fermentation",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 340",
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 355",
+    "BIOL 356",
+    "BIOC 405",
+    "BIOC 426",
+    "BIOC 440",
+    "BIOC 450"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/biology.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "BIOC 495"
   ]
  }
 }

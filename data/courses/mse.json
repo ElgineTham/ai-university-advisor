@@ -21,5 +21,98 @@
    "NSc",
    "AoI"
   ]
+ },
+ "MSE 311": {
+  "title": "Integrated Undergraduate Laboratory I",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 170"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
+ },
+ "MSE 312": {
+  "title": "Integrated Undergraduate Laboratory II",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 311"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
+ },
+ "MSE 313": {
+  "title": "Integrated Undergraduate Laboratory III",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 312"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
+ },
+ "MSE 331": {
+  "title": "Crystallography and Structure",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 170"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
+ },
+ "MSE 351": {
+  "title": "Electronic Properties of Materials",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 170"
+   ],
+   [
+    "MSE 331"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
+ },
+ "MSE 352": {
+  "title": "Functional Properties of Materials I",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MSE 351"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/mse.html",
+  "gen_ed": []
  }
 }

@@ -1,0 +1,188 @@
+{
+ "BIOC 405": {
+  "title": "Introduction to Biochemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ],
+   [
+    "CHEM 223",
+    "CHEM 237"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOC 406": {
+  "title": "Introduction to Biochemistry",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOC 405"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOC 426": {
+  "title": "Basic Techniques in Biochemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOC 440"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOC 440": {
+  "title": "Biochemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ],
+   [
+    "CHEM 224",
+    "CHEM 239"
+   ],
+   [
+    "MATH 124",
+    "MATH 134"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "BIOC 450"
+  ]
+ },
+ "BIOC 441": {
+  "title": "Biochemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOC 440"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOC 442": {
+  "title": "Biochemistry",
+  "credits": 4,
+  "prereqs": [
+   [
+    "BIOC 406",
+    "BIOC 441",
+    "BIOC 451"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "BIOC 450": {
+  "title": "Honors Biochemistry: Visualizing Biochemical Concepts",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "BIOC 440"
+  ]
+ },
+ "BIOC 451": {
+  "title": "Honors Introduction to Biochemistry",
+  "credits": 4,
+  "prereqs": [],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": []
+ },
+ "BIOC 495": {
+  "title": "Biology of Fermentation",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 340",
+    "BIOL 350",
+    "BIOL 354",
+    "BIOL 355",
+    "BIOL 356",
+    "BIOC 405",
+    "BIOC 426",
+    "BIOC 440",
+    "BIOC 450"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/bioch.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "BIOL 495"
+  ]
+ }
+}

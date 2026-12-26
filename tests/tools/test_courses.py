@@ -163,9 +163,12 @@ def test_ac6_known_values(tb):
     assert [u["id"] for u in res.content["unlocks"]] == [
         "CSE 421", "CSE 422", "CSE 426", "CSE 427", "CSE 428", "CSE 431", "CSE 434",
         "CSE 438", "CSE 446", "CSE 447", "CSE 473", "CSE 481", "STAT 391"]
-    none = call(tb, "get_unlocks", {"course_id": "CSE 421"}).content
-    assert none.pop("other_unlocks", []) == []
-    assert none == {"id": "CSE 421", "unlocks": [], "recommended_for": []}
+    # CSE 421 unlocks nothing for CS; MATH 462 (specs/math-chem-bio.md) is another major's course
+    last = call(tb, "get_unlocks", {"course_id": "CSE 421"}).content
+    assert last.pop("other_unlocks") == ["MATH 462"]
+    assert last.pop("note") == ("Say in one sentence that it also unlocks 1 other course that isn't "
+                                "part of the CS degree, naming at most three.")
+    assert last == {"id": "CSE 421", "unlocks": [], "recommended_for": []}
     # direct only: CSE 421 is two steps from CSE 311 and must not appear
     ids = [u["id"] for u in call(tb, "get_unlocks", {"course_id": "CSE 311"}).content["unlocks"]]
     assert "CSE 332" in ids and "CSE 421" not in ids

@@ -1,0 +1,626 @@
+{
+ "source": {
+  "urls": [
+   "https://chem.washington.edu/bs-chemistry",
+   "https://chem.washington.edu/undergraduate-prerequisites-and-admissions-chemistry",
+   "https://chem.washington.edu/advising-academic-support",
+   "https://www.washington.edu/students/gencat/program/S/Chemistry-117.html",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/chem.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/chem.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/chem.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/chem.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/math.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/math.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/math.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/math.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/phys.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/phys.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/phys.html",
+   "https://www.washington.edu/students/crscat/amath.html",
+   "https://www.washington.edu/students/crscat/bioanth.html",
+   "https://www.washington.edu/students/crscat/bioch.html",
+   "https://www.washington.edu/students/crscat/biol.html",
+   "https://www.washington.edu/students/crscat/biology.html",
+   "https://www.washington.edu/students/crscat/chem.html",
+   "https://www.washington.edu/students/crscat/cheng.html",
+   "https://www.washington.edu/students/crscat/csss.html",
+   "https://www.washington.edu/students/crscat/ee.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/meche.html",
+   "https://www.washington.edu/students/crscat/mse.html",
+   "https://www.washington.edu/students/crscat/ocean.html",
+   "https://www.washington.edu/students/crscat/phys.html",
+   "https://www.washington.edu/students/crscat/qmeth.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/soc.html",
+   "https://www.washington.edu/students/crscat/stat.html"
+  ],
+  "fetched": "2026-12-25"
+ },
+ "degree": {
+  "id": "chemistry",
+  "short": "Chemistry",
+  "title": "Chemistry",
+  "audience": "Chemistry B.S.",
+  "adviser": "a Chemistry academic adviser",
+  "advising": {
+   "label": "Contact Chemistry advising",
+   "url": "https://chem.washington.edu/advising-academic-support"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before CHEM 455?",
+   "How do I declare the Chemistry major?"
+  ],
+  "draft": true,
+  "name": "Chemistry B.S., not ACS-certified (University of Washington)",
+  "starting_points": [
+   {
+    "id": "math",
+    "question": "Where are you starting in math?",
+    "default": "MATH 124",
+    "placement": true,
+    "options": [
+     {
+      "course": "MATH 120",
+      "label": "Precalculus",
+      "done_by": []
+     },
+     {
+      "course": "MATH 124",
+      "label": "Calculus",
+      "done_by": [
+       "MATH 134"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chemistry",
+    "question": "Where are you starting in chemistry?",
+    "default": "CHEM 142",
+    "placement": true,
+    "options": [
+     {
+      "course": "CHEM 110",
+      "label": "Preparation for general chemistry",
+      "done_by": []
+     },
+     {
+      "course": "CHEM 142",
+      "label": "General chemistry",
+      "done_by": [
+       "CHEM 143",
+       "CHEM 145"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Math",
+    "type": "sequence",
+    "id": "math",
+    "own_courses": true,
+    "options": [
+     {
+      "id": "regular",
+      "label": "Calculus and one more math course: MATH 124, 125, 126 and MATH 208, MATH 207, AMATH 351 or AMATH 352",
+      "slots": [
+       [
+        "MATH 124"
+       ],
+       [
+        "MATH 125"
+       ],
+       [
+        "MATH 126"
+       ],
+       [
+        "MATH 208",
+        "MATH 207",
+        "AMATH 351",
+        "AMATH 352"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors calculus: MATH 134, 135 and 136",
+      "slots": [
+       [
+        "MATH 134"
+       ],
+       [
+        "MATH 135"
+       ],
+       [
+        "MATH 136"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Physics",
+    "type": "sequence",
+    "id": "physics",
+    "own_courses": true,
+    "options": [
+     {
+      "id": "calculus",
+      "label": "Calculus-based physics: PHYS 121, 122 and 123",
+      "slots": [
+       [
+        "PHYS 121"
+       ],
+       [
+        "PHYS 122"
+       ],
+       [
+        "PHYS 123"
+       ]
+      ]
+     },
+     {
+      "id": "algebra",
+      "label": "Algebra-based physics: PHYS 114, 115, 116 and one lab (PHYS 117, 118 or 119)",
+      "slots": [
+       [
+        "PHYS 114"
+       ],
+       [
+        "PHYS 115"
+       ],
+       [
+        "PHYS 116"
+       ],
+       [
+        "PHYS 117",
+        "PHYS 118",
+        "PHYS 119"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors physics: PHYS 141, 142 and 143",
+      "slots": [
+       [
+        "PHYS 141"
+       ],
+       [
+        "PHYS 142"
+       ],
+       [
+        "PHYS 143"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "General chemistry",
+    "type": "sequence",
+    "id": "general",
+    "own_courses": true,
+    "options": [
+     {
+      "id": "regular",
+      "label": "General chemistry: CHEM 142, 152 and 162",
+      "slots": [
+       [
+        "CHEM 142"
+       ],
+       [
+        "CHEM 152"
+       ],
+       [
+        "CHEM 162"
+       ]
+      ]
+     },
+     {
+      "id": "accelerated",
+      "label": "Accelerated general chemistry: CHEM 143 and 153",
+      "slots": [
+       [
+        "CHEM 143"
+       ],
+       [
+        "CHEM 153"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors general chemistry: CHEM 145, 155 and 165",
+      "slots": [
+       [
+        "CHEM 145"
+       ],
+       [
+        "CHEM 155"
+       ],
+       [
+        "CHEM 165"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Inorganic chemistry",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "CHEM 312",
+     "CHEM 416"
+    ],
+    "suggested": [
+     "CHEM 312"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Organic chemistry",
+    "type": "sequence",
+    "id": "organic",
+    "own_courses": true,
+    "options": [
+     {
+      "id": "regular",
+      "label": "Organic chemistry: CHEM 237, 238, 239 and the lab CHEM 241",
+      "slots": [
+       [
+        "CHEM 237"
+       ],
+       [
+        "CHEM 238"
+       ],
+       [
+        "CHEM 239"
+       ],
+       [
+        "CHEM 241"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors organic chemistry: CHEM 257, 258, 259 and the lab CHEM 261",
+      "slots": [
+       [
+        "CHEM 257"
+       ],
+       [
+        "CHEM 258"
+       ],
+       [
+        "CHEM 259"
+       ],
+       [
+        "CHEM 261"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Physical chemistry",
+    "type": "all_of",
+    "courses": [
+     "CHEM 455",
+     "CHEM 456",
+     "CHEM 457"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Chemistry labs: 2 courses",
+    "type": "n_of",
+    "n": 2,
+    "courses": [
+     "CHEM 317",
+     "CHEM 321",
+     "CHEM 461"
+    ],
+    "suggested": [
+     "CHEM 321",
+     "CHEM 317"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "More labs: 5 credits",
+    "type": "credits",
+    "min": 5,
+    "courses": [
+     "CHEM 242",
+     "CHEM 262",
+     "CHEM 317",
+     "CHEM 321",
+     "CHEM 426",
+     "CHEM 428",
+     "CHEM 461",
+     "CHEM 462",
+     "CHEM 463",
+     "CHEM 464",
+     "CHEM 466",
+     "BIOC 426"
+    ],
+    "suggested": [
+     "CHEM 242",
+     "CHEM 426"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Science electives: 11 credits",
+    "type": "credits",
+    "min": 11,
+    "courses": [
+     "BIOC 405",
+     "BIOC 406",
+     "BIOC 426",
+     "BIOC 440",
+     "BIOC 441",
+     "BIOC 442",
+     "BIOC 450",
+     "BIOC 451",
+     "BIOC 495",
+     "CHEM 416",
+     "CHEM 417",
+     "CHEM 418",
+     "CHEM 422",
+     "CHEM 425",
+     "CHEM 426",
+     "CHEM 427",
+     "CHEM 428",
+     "CHEM 429",
+     "CHEM 430",
+     "CHEM 431",
+     "CHEM 432",
+     "CHEM 434",
+     "CHEM 435",
+     "CHEM 436",
+     "CHEM 441",
+     "CHEM 442",
+     "CHEM 443",
+     "CHEM 452",
+     "CHEM 453",
+     "CHEM 454",
+     "CHEM 455",
+     "CHEM 456",
+     "CHEM 457",
+     "CHEM 458",
+     "CHEM 460",
+     "CHEM 461",
+     "CHEM 463",
+     "CHEM 464",
+     "CHEM 465",
+     "CHEM 466",
+     "CHEM 475",
+     "CHEM 484",
+     "CHEM 485",
+     "CHEM 486",
+     "MATH 207",
+     "AMATH 351",
+     "STAT 311"
+    ],
+    "suggested": [
+     "MATH 207",
+     "CHEM 416",
+     "CHEM 417",
+     "CHEM 425"
+    ],
+    "own_courses": true
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to the Chemistry major?",
+   "default": "other",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "other",
+     "label": "Not yet",
+     "requirements": [
+      {
+       "name": "General chemistry",
+       "type": "sequence",
+       "id": "general",
+       "options": [
+        {
+         "id": "regular",
+         "slots": [
+          [
+           "CHEM 142"
+          ],
+          [
+           "CHEM 152"
+          ],
+          [
+           "CHEM 162"
+          ]
+         ]
+        },
+        {
+         "id": "accelerated",
+         "slots": [
+          [
+           "CHEM 143"
+          ],
+          [
+           "CHEM 153"
+          ]
+         ]
+        },
+        {
+         "id": "honors",
+         "slots": [
+          [
+           "CHEM 145"
+          ],
+          [
+           "CHEM 155"
+          ],
+          [
+           "CHEM 165"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Physics",
+       "type": "sequence",
+       "id": "physics",
+       "options": [
+        {
+         "id": "calculus",
+         "slots": [
+          [
+           "PHYS 121"
+          ],
+          [
+           "PHYS 122"
+          ]
+         ]
+        },
+        {
+         "id": "algebra",
+         "slots": [
+          [
+           "PHYS 114"
+          ],
+          [
+           "PHYS 115"
+          ]
+         ]
+        },
+        {
+         "id": "honors",
+         "slots": [
+          [
+           "PHYS 141"
+          ],
+          [
+           "PHYS 142"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Math",
+       "type": "sequence",
+       "id": "math",
+       "options": [
+        {
+         "id": "regular",
+         "slots": [
+          [
+           "MATH 124"
+          ],
+          [
+           "MATH 125"
+          ]
+         ]
+        },
+        {
+         "id": "honors",
+         "slots": [
+          [
+           "MATH 134"
+          ],
+          [
+           "MATH 135"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "AU"
+      },
+      {
+       "starts": "SP",
+       "done_by": "WI"
+      },
+      {
+       "starts": "AU",
+       "done_by": "SU"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ],
+  "department_limit": {
+   "department": "CHEM",
+   "credits": 15,
+   "categories": [
+    "A&H",
+    "SSc",
+    "NSc",
+    "AoI"
+   ]
+  },
+  "foreign_language": 15
+ }
+}

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from advisor.catalog_files import read_catalog
 from advisor.majors import load_major
-from advisor.planner import CatalogError
+from advisor.planner import CatalogError, _courses_of
 
 from .chunks import chunk_document, load_sources, make_structured_chunks
 from .errors import IngestError, KnowledgeError, SourceError
@@ -77,7 +77,7 @@ def _used_courses(catalog: dict) -> dict:
     requirements = list(degree["requirements"])
     for path in (degree.get("admission") or {}).get("paths", []):
         requirements += path.get("requirements", [])
-    todo = [cid for req in requirements for cid in req["courses"]]
+    todo = [cid for req in requirements for cid in _courses_of(req)]
     for point in degree.get("starting_points", []):
         for option in point["options"]:
             todo += [option["course"], *option["done_by"]]

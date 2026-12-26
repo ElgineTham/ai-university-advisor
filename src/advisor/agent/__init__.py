@@ -68,14 +68,21 @@ def _starting_rules(major) -> str:
     return first + _STARTING_RULE
 
 
+_SEQUENCE_RULE = "- When the student answers {questions}, or says which course sequence they want, pass sequences to make_plan. Do not reply with ASK only because they haven't said.\n"
+
+
 def _agent_prompt(major) -> str:
     points = major.has_starting_points
     names = major.area_names
+    starting_rules = _starting_rules(major) if points else ""
+    if major.sequence_questions:
+        starting_rules += _SEQUENCE_RULE.format(questions=" or ".join(
+            f'"{q}"' for q in major.sequence_questions))
     return _PROMPT.format(
         aoi=names.get("AoI", "Areas of Inquiry"),
         writing=names.get("W", "Writing"),
         audience=major.audience, short=major.short,
-        starting_rules=_starting_rules(major) if points else "",
+        starting_rules=starting_rules,
         example_course=(major.id != "cs" and major.example_course
                         or "CSE 403"),
         starting_course="starting course, " if points else "")

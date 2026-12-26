@@ -54,7 +54,10 @@ def completed_pool(data):
     reqs = list(degree["requirements"])
     for path in degree.get("admission", {}).get("paths", []):
         reqs += path.get("requirements", [])
-    stack = [c for r in reqs for c in r["courses"]]
+    # specs/math-chem-bio.md: a `sequence` requirement names its courses in its options' slots
+    stack = [c for r in reqs
+             for c in r.get("courses", [x for o in r.get("options", []) for s in o["slots"]
+                                        for x in s])]
     seen = set()
     while stack:
         cid = stack.pop()

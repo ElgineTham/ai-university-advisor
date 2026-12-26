@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from advisor.majors import load_major
+from advisor.planner import _courses_of
 
 from .errors import SourceError
 
@@ -111,12 +112,21 @@ def make_structured_chunks(catalog: dict, descriptions: dict) -> list[Chunk]:
             rule = f"Take {req['n']} of these courses."
         elif req["type"] == "credits":
             rule = f"Earn at least {req['min']} credits from these courses."
+        elif req["type"] == "sequence":
+            rule = ("Complete one whole sequence. Courses from different "
+                    "sequences can't be combined.")
         else:
             raise ValueError(f"unknown requirement type: {req['type']!r}")
         heading = (f"{major.short} {major.degree_type} requirement: "
                    f"{req['name']}")
-        lines = [heading, f"Rule: {rule}",
-                 f"Courses: {', '.join(req['courses'])}"]
+        lines = [heading, f"Rule: {rule}"]
+        if req["type"] == "sequence":
+            lines += [
+                f"{o['label']}: "
+                + ", ".join(" or ".join(slot) for slot in o["slots"])
+                for o in req["options"]]
+        else:
+            lines.append(f"Courses: {', '.join(_courses_of(req))}")
         if req.get("own_courses") is True:
             lines.append("A course can count for only one of these "
                          "requirements.")

@@ -1,0 +1,43 @@
+{
+ "GENOME 361": {
+  "title": "Fundamentals of Genetics and Genomics",
+  "credits": 3,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "WI",
+   "SP",
+   "SU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/genome.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "GENOME 371": {
+  "title": "Introductory Genetics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ],
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/genome.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

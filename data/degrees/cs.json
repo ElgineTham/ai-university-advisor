@@ -97,12 +97,28 @@
   "requirements": [
    {
     "name": "Mathematics: MATH 124, 125, 126 and MATH 208",
-    "type": "all_of",
-    "courses": [
-     "MATH 124",
-     "MATH 125",
-     "MATH 126",
-     "MATH 208"
+    "type": "sequence",
+    "id": "mathematics",
+    "options": [
+     {
+      "id": "regular",
+      "label": "MATH 124, 125, 126 and 208",
+      "slots": [
+       ["MATH 124"],
+       ["MATH 125"],
+       ["MATH 126"],
+       ["MATH 208"]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors: MATH 134, 135 and 136",
+      "slots": [
+       ["MATH 134"],
+       ["MATH 135"],
+       ["MATH 136"]
+      ]
+     }
     ]
    },
    {

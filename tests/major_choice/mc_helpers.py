@@ -20,7 +20,10 @@ CS_PATH = REAL_PATH
 HCDE_PATH = REAL_PATH.parent / "hcde.json"
 BOTH = [CS_PATH, HCDE_PATH]
 # specs/econ-physics.md: every degree file, in the order the default app and the index load them.
-ALL_MAJORS = [CS_PATH, REAL_PATH.parent / "econ.json", HCDE_PATH, REAL_PATH.parent / "physics.json"]
+# specs/math-chem-bio.md: seven, in the same (alphabetical) order.
+ALL_MAJORS = [REAL_PATH.parent / "biology.json", REAL_PATH.parent / "chemistry.json", CS_PATH,
+              REAL_PATH.parent / "econ.json", HCDE_PATH, REAL_PATH.parent / "math.json",
+              REAL_PATH.parent / "physics.json"]
 # specs/econ-physics.md section 5: make_plan's note for a major with a foreign language (CS too).
 LANGUAGE_NOTE = ("Say that the degree also needs a foreign language (up to 15 credits, or none "
                  "with enough high school classes), and that the plan doesn't include it.")
@@ -77,7 +80,9 @@ def majors_mod():
 
 MAJOR_EXTRA_FIELDS = {"area_names",  # section 3, "Gen-ed names"
                       # specs/econ-physics.md
-                      "foreign_language", "starting_questions", "example_course"}
+                      "foreign_language", "starting_questions", "example_course",
+                      # specs/math-chem-bio.md
+                      "sequence_questions"}
 
 
 def areas_of(path):

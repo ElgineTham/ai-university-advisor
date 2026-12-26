@@ -45,6 +45,7 @@ def test_ac1_majors_cs_then_hcde_exactly():
         "admission": None,
         "areas": [{"code": c, "name": n} for c, n in zip(CS_CODES, CS_NAMES)],
         "foreign_language": 15,
+        "sequences": [],  # specs/math-chem-bio.md, section 2
     }
     assert hcde == {
         "id": "hcde", "short": "HCDE", "title": "Human Centered Design & Engineering",
@@ -57,12 +58,13 @@ def test_ac1_majors_cs_then_hcde_exactly():
                                   for p in admission["paths"]]},
         "areas": areas_of(HCDE_PATH),
         "foreign_language": None,
+        "sequences": [],
     }
     assert [a["code"] for a in hcde["areas"]] == HCDE_CODES
     names = {a["code"]: a["name"] for a in hcde["areas"]}
     assert (names["W"], names["AoI"]) == ("Writing", AOI_NAME)
     assert [o["id"] for o in hcde["admission"]["options"]] == ["admitted", "engineering", "other"]
-    assert set(cs) == set(hcde) == KEYS | {"foreign_language"}
+    assert set(cs) == set(hcde) == KEYS | {"foreign_language", "sequences"}
 
 
 def test_ac1_load_order_is_the_list_order():
@@ -105,8 +107,10 @@ def reloaded(monkeypatch):
 
 def test_contract_default_app_loads_every_degree_file(reloaded):
     c = reloaded()
-    assert [m["id"] for m in majors(c)] == ["cs", "econ", "hcde", "physics"]
-    assert c.get("/health").json()["majors"] == ["cs", "econ", "hcde", "physics"]
+    # specs/math-chem-bio.md: seven majors
+    seven = ["biology", "chemistry", "cs", "econ", "hcde", "math", "physics"]
+    assert [m["id"] for m in majors(c)] == seven
+    assert c.get("/health").json()["majors"] == seven
 
 
 @pytest.mark.parametrize("path,mid", [(CS_PATH, "cs"), (HCDE_PATH, "hcde")])

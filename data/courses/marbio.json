@@ -1,0 +1,26 @@
+{
+ "MARBIO 270": {
+  "title": "Aquatic Ecophysiology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/marbio.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "FISH 270",
+   "OCEAN 270"
+  ]
+ }
+}

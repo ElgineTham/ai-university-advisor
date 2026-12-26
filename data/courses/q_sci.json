@@ -94,5 +94,84 @@
    "RSN",
    "AoI"
   ]
+ },
+ "Q SCI 451": {
+  "title": "Analytical Methods in Wildlife Science",
+  "credits": 3,
+  "prereqs": [
+   [
+    "ESRM 351"
+   ],
+   [
+    "Q SCI 482"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "ESRM 451"
+  ]
+ },
+ "Q SCI 458": {
+  "title": "Quantitative Conservation and Management",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "FISH 458"
+  ]
+ },
+ "Q SCI 482": {
+  "title": "Statistical Inference in Applied Research I: Hypothesis Testing and Estimation for Ecologists and Resource Managers",
+  "credits": 5,
+  "prereqs": [
+   [
+    "STAT 311",
+    "Q SCI 381"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "Q SCI 483": {
+  "title": "Statistical Inference in Applied Research II: Regression Analysis for Ecologists and Resource Managers",
+  "credits": 5,
+  "prereqs": [
+   [
+    "Q SCI 482"
+   ]
+  ],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/quantsci.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
  }
 }

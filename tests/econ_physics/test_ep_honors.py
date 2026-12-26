@@ -173,8 +173,9 @@ def test_ac40_zero_is_a_good_minimum():
 
 def test_ac35_the_courses_have_exactly_the_fields_of_the_table():
     courses = all_courses()
-    assert {c: v["counts_as"] for c, v in courses.items() if "counts_as" in v} == dict(
-        zip(HONORS, REGULAR))
+    # specs/math-chem-bio.md, section 5: CHEM 143 and 145 count as CHEM 142
+    assert {c: v["counts_as"] for c, v in courses.items() if "counts_as" in v} == {
+        **dict(zip(HONORS, REGULAR)), "CHEM 143": "CHEM 142", "CHEM 145": "CHEM 142"}
     assert {c: v["min_credits"] for c, v in courses.items() if "min_credits" in v} == {
         c: 135 for c in SENIOR}
 

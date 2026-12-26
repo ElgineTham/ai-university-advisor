@@ -98,6 +98,23 @@
    "CSE 369"
   ]
  },
+ "E E 421": {
+  "title": "Quantum Mechanics for Engineers",
+  "credits": 3,
+  "prereqs": [
+   [
+    "MATH 135",
+    "MATH 207",
+    "AMATH 351"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/ee.html",
+  "gen_ed": []
+ },
  "E E 423": {
   "title": "Introduction to Synthetic Biology",
   "credits": 3,

@@ -1,0 +1,744 @@
+{
+ "source": {
+  "urls": [
+   "https://biology.washington.edu/degree-requirements-fall-2026-onwards",
+   "https://biology.washington.edu/elective-lists",
+   "https://biology.washington.edu/admissions-major-requirements",
+   "https://biology.washington.edu/advising",
+   "https://www.washington.edu/students/gencat/program/S/Biology-112.html",
+   "https://www.washington.edu/students/gencat/program/S/college_arts_sciences.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/biology.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/biology.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/biology.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/biology.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/chem.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/chem.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/chem.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/chem.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/math.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/math.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/math.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/math.html",
+   "https://www.washington.edu/students/timeschd/AUT2026/phys.html",
+   "https://www.washington.edu/students/timeschd/WIN2027/phys.html",
+   "https://www.washington.edu/students/timeschd/SPR2026/phys.html",
+   "https://www.washington.edu/students/timeschd/SUM2026/phys.html",
+   "https://www.washington.edu/students/crscat/bioanth.html",
+   "https://www.washington.edu/students/crscat/bioch.html",
+   "https://www.washington.edu/students/crscat/biol.html",
+   "https://www.washington.edu/students/crscat/biology.html",
+   "https://www.washington.edu/students/crscat/biostat.html",
+   "https://www.washington.edu/students/crscat/chem.html",
+   "https://www.washington.edu/students/crscat/cse.html",
+   "https://www.washington.edu/students/crscat/csss.html",
+   "https://www.washington.edu/students/crscat/esrm.html",
+   "https://www.washington.edu/students/crscat/ess.html",
+   "https://www.washington.edu/students/crscat/fish.html",
+   "https://www.washington.edu/students/crscat/genome.html",
+   "https://www.washington.edu/students/crscat/marbio.html",
+   "https://www.washington.edu/students/crscat/math.html",
+   "https://www.washington.edu/students/crscat/nursing.html",
+   "https://www.washington.edu/students/crscat/ocean.html",
+   "https://www.washington.edu/students/crscat/phys.html",
+   "https://www.washington.edu/students/crscat/psych.html",
+   "https://www.washington.edu/students/crscat/qmeth.html",
+   "https://www.washington.edu/students/crscat/quante.html",
+   "https://www.washington.edu/students/crscat/quantsci.html",
+   "https://www.washington.edu/students/crscat/soc.html",
+   "https://www.washington.edu/students/crscat/stat.html"
+  ],
+  "fetched": "2026-12-25"
+ },
+ "degree": {
+  "id": "biology",
+  "short": "Biology",
+  "title": "Biology",
+  "audience": "Biology B.S.",
+  "adviser": "a Biology academic adviser",
+  "advising": {
+   "label": "Contact Biology advising",
+   "url": "https://biology.washington.edu/advising"
+  },
+  "examples": [
+   "Make me a plan from autumn 2026 to spring 2030 with 18 credits a quarter.",
+   "What do I need to take before BIOL 355?",
+   "How do I apply to the Biology major?"
+  ],
+  "draft": true,
+  "name": "Biology B.S. (University of Washington)",
+  "starting_points": [
+   {
+    "id": "math",
+    "question": "Where are you starting in math?",
+    "default": "MATH 124",
+    "placement": true,
+    "options": [
+     {
+      "course": "MATH 120",
+      "label": "Precalculus",
+      "done_by": []
+     },
+     {
+      "course": "MATH 124",
+      "label": "Calculus",
+      "done_by": [
+       "MATH 134"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chemistry",
+    "question": "Where are you starting in chemistry?",
+    "default": "CHEM 142",
+    "placement": true,
+    "options": [
+     {
+      "course": "CHEM 110",
+      "label": "Preparation for general chemistry",
+      "done_by": []
+     },
+     {
+      "course": "CHEM 142",
+      "label": "General chemistry",
+      "done_by": [
+       "CHEM 143",
+       "CHEM 145"
+      ]
+     }
+    ]
+   }
+  ],
+  "requirements": [
+   {
+    "name": "Chemistry",
+    "type": "sequence",
+    "id": "chemistry",
+    "question": "Which chemistry sequence do you want?",
+    "choices": [
+     {
+      "id": "full",
+      "label": "Full organic series: 6 courses, keeps most options open"
+     },
+     {
+      "id": "middle",
+      "label": "Shorter organic series: CHEM 223 and 224"
+     },
+     {
+      "id": "short",
+      "label": "Short series: CHEM 120, 220 and 221"
+     }
+    ],
+    "options": [
+     {
+      "id": "full-regular",
+      "choice": "full",
+      "label": "Full organic series: CHEM 142, 152, 162, then CHEM 237, 238 and 239 (or honors 257, 258, 259)",
+      "slots": [
+       [
+        "CHEM 142"
+       ],
+       [
+        "CHEM 152"
+       ],
+       [
+        "CHEM 162"
+       ],
+       [
+        "CHEM 237",
+        "CHEM 257"
+       ],
+       [
+        "CHEM 238",
+        "CHEM 258"
+       ],
+       [
+        "CHEM 239",
+        "CHEM 259"
+       ]
+      ]
+     },
+     {
+      "id": "full-accelerated",
+      "choice": "full",
+      "label": "Full organic series after accelerated general chemistry: CHEM 143, 153, then CHEM 237, 238 and 239 (or 257, 258, 259)",
+      "slots": [
+       [
+        "CHEM 143"
+       ],
+       [
+        "CHEM 153"
+       ],
+       [
+        "CHEM 237",
+        "CHEM 257"
+       ],
+       [
+        "CHEM 238",
+        "CHEM 258"
+       ],
+       [
+        "CHEM 239",
+        "CHEM 259"
+       ]
+      ]
+     },
+     {
+      "id": "full-honors",
+      "choice": "full",
+      "label": "Full organic series after honors general chemistry: CHEM 145, 155, 165, then CHEM 237, 238 and 239 (or 257, 258, 259)",
+      "slots": [
+       [
+        "CHEM 145"
+       ],
+       [
+        "CHEM 155"
+       ],
+       [
+        "CHEM 165"
+       ],
+       [
+        "CHEM 237",
+        "CHEM 257"
+       ],
+       [
+        "CHEM 238",
+        "CHEM 258"
+       ],
+       [
+        "CHEM 239",
+        "CHEM 259"
+       ]
+      ]
+     },
+     {
+      "id": "middle-regular",
+      "choice": "middle",
+      "label": "Shorter organic series: CHEM 142, 152, 223 and 224",
+      "slots": [
+       [
+        "CHEM 142"
+       ],
+       [
+        "CHEM 152"
+       ],
+       [
+        "CHEM 223"
+       ],
+       [
+        "CHEM 224"
+       ]
+      ]
+     },
+     {
+      "id": "middle-accelerated",
+      "choice": "middle",
+      "label": "Shorter organic series after accelerated general chemistry: CHEM 143, 153, 223 and 224",
+      "slots": [
+       [
+        "CHEM 143"
+       ],
+       [
+        "CHEM 153"
+       ],
+       [
+        "CHEM 223"
+       ],
+       [
+        "CHEM 224"
+       ]
+      ]
+     },
+     {
+      "id": "middle-honors",
+      "choice": "middle",
+      "label": "Shorter organic series after honors general chemistry: CHEM 145, 155, 223 and 224",
+      "slots": [
+       [
+        "CHEM 145"
+       ],
+       [
+        "CHEM 155"
+       ],
+       [
+        "CHEM 223"
+       ],
+       [
+        "CHEM 224"
+       ]
+      ]
+     },
+     {
+      "id": "short",
+      "choice": "short",
+      "label": "Short series: CHEM 120, 220 and 221",
+      "slots": [
+       [
+        "CHEM 120"
+       ],
+       [
+        "CHEM 220"
+       ],
+       [
+        "CHEM 221"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Introductory biology",
+    "type": "all_of",
+    "courses": [
+     "BIOL 180",
+     "BIOL 200",
+     "BIOL 220"
+    ]
+   },
+   {
+    "name": "Statistics",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "Q SCI 381",
+     "BIOST 310",
+     "STAT 220",
+     "STAT 311",
+     "BIOL 359"
+    ],
+    "suggested": [
+     "Q SCI 381"
+    ]
+   },
+   {
+    "name": "Calculus",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "MATH 124",
+     "MATH 134",
+     "Q SCI 291"
+    ],
+    "suggested": [
+     "MATH 124"
+    ]
+   },
+   {
+    "name": "Physics",
+    "type": "sequence",
+    "id": "physics",
+    "options": [
+     {
+      "id": "algebra",
+      "label": "Algebra-based physics: PHYS 114 and 115",
+      "slots": [
+       [
+        "PHYS 114"
+       ],
+       [
+        "PHYS 115"
+       ]
+      ]
+     },
+     {
+      "id": "calculus",
+      "label": "Calculus-based physics: PHYS 121 and 122",
+      "slots": [
+       [
+        "PHYS 121"
+       ],
+       [
+        "PHYS 122"
+       ]
+      ]
+     },
+     {
+      "id": "honors",
+      "label": "Honors physics: PHYS 141 and 142",
+      "slots": [
+       [
+        "PHYS 141"
+       ],
+       [
+        "PHYS 142"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Genetics",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "GENOME 361",
+     "GENOME 371",
+     "BIOL 340",
+     "FISH 340"
+    ],
+    "suggested": [
+     "GENOME 361",
+     "GENOME 371",
+     "BIOL 340",
+     "FISH 340"
+    ]
+   },
+   {
+    "name": "Biology foundations: 1 course",
+    "type": "n_of",
+    "n": 1,
+    "courses": [
+     "BIOL 350",
+     "BIOL 354",
+     "BIOL 355",
+     "BIOL 356"
+    ],
+    "suggested": [
+     "BIOL 350"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Ecology and evolution: 6 credits",
+    "type": "credits",
+    "min": 6,
+    "courses": [
+     "BIOL 406",
+     "BIOL 423",
+     "BIOL 433",
+     "BIOL 434",
+     "BIOL 438",
+     "BIOL 441",
+     "BIOL 442",
+     "BIOL 443",
+     "BIOL 446",
+     "BIOL 447",
+     "BIOL 448",
+     "BIOL 449",
+     "BIOL 450",
+     "BIOL 451",
+     "BIOL 452",
+     "BIOL 453",
+     "BIOL 468",
+     "BIOL 473",
+     "BIOL 474",
+     "BIOL 476",
+     "BIOL 480",
+     "BIOL 481"
+    ],
+    "suggested": [
+     "BIOL 434",
+     "BIOL 441"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Molecular, cellular and developmental biology: 6 credits",
+    "type": "credits",
+    "min": 6,
+    "courses": [
+     "BIOL 302",
+     "BIOL 400",
+     "BIOL 401",
+     "BIOL 402",
+     "BIOL 403",
+     "BIOL 405",
+     "BIOL 407",
+     "BIOL 411",
+     "BIOL 412",
+     "BIOL 416",
+     "BIOL 422",
+     "BIOL 426",
+     "BIOL 428",
+     "BIOL 429",
+     "BIOL 436",
+     "BIOL 454",
+     "BIOL 457",
+     "BIOL 459",
+     "BIOL 464",
+     "BIOL 466",
+     "BIOL 495"
+    ],
+    "suggested": [
+     "BIOL 426",
+     "BIOL 428"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Organismal physiology: 6 credits",
+    "type": "credits",
+    "min": 6,
+    "courses": [
+     "BIOL 315",
+     "BIOL 385",
+     "BIOL 404",
+     "BIOL 408",
+     "BIOL 413",
+     "BIOL 417",
+     "BIOL 418",
+     "BIOL 421",
+     "BIOL 424",
+     "BIOL 425",
+     "BIOL 427",
+     "BIOL 439",
+     "BIOL 444",
+     "BIOL 461",
+     "BIOL 462",
+     "BIOL 463",
+     "BIOL 465",
+     "BIOL 467",
+     "BIOL 469"
+    ],
+    "suggested": [
+     "BIOL 413",
+     "BIOL 404"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Electives: 18 credits",
+    "type": "credits",
+    "min": 18,
+    "courses": [
+     "BIOL 406",
+     "BIOL 423",
+     "BIOL 433",
+     "BIOL 434",
+     "BIOL 438",
+     "BIOL 441",
+     "BIOL 442",
+     "BIOL 443",
+     "BIOL 446",
+     "BIOL 447",
+     "BIOL 448",
+     "BIOL 449",
+     "BIOL 450",
+     "BIOL 451",
+     "BIOL 452",
+     "BIOL 453",
+     "BIOL 468",
+     "BIOL 473",
+     "BIOL 474",
+     "BIOL 476",
+     "BIOL 480",
+     "BIOL 481",
+     "BIOL 302",
+     "BIOL 400",
+     "BIOL 401",
+     "BIOL 402",
+     "BIOL 403",
+     "BIOL 405",
+     "BIOL 407",
+     "BIOL 411",
+     "BIOL 412",
+     "BIOL 416",
+     "BIOL 422",
+     "BIOL 426",
+     "BIOL 428",
+     "BIOL 429",
+     "BIOL 436",
+     "BIOL 454",
+     "BIOL 457",
+     "BIOL 459",
+     "BIOL 464",
+     "BIOL 466",
+     "BIOL 495",
+     "BIOL 315",
+     "BIOL 385",
+     "BIOL 404",
+     "BIOL 408",
+     "BIOL 413",
+     "BIOL 417",
+     "BIOL 418",
+     "BIOL 421",
+     "BIOL 424",
+     "BIOL 425",
+     "BIOL 427",
+     "BIOL 439",
+     "BIOL 444",
+     "BIOL 461",
+     "BIOL 462",
+     "BIOL 463",
+     "BIOL 465",
+     "BIOL 467",
+     "BIOL 469",
+     "BIOC 405",
+     "BIOC 406",
+     "BIOC 426",
+     "BIOC 440",
+     "BIOC 441",
+     "BIOC 442",
+     "BIOC 450",
+     "BIOC 451",
+     "BIOL 280",
+     "BIOL 350",
+     "BIOL 354",
+     "BIOL 355",
+     "BIOL 356",
+     "BIOL 359",
+     "BIOL 460",
+     "BIOL 470",
+     "BIOL 492",
+     "BIOL 311",
+     "BIOL 331",
+     "BIOL 478",
+     "NURS 301",
+     "ESRM 350",
+     "ESRM 458",
+     "FISH 464",
+     "Q SCI 482",
+     "Q SCI 483"
+    ],
+    "suggested": [
+     "BIOL 354",
+     "BIOL 355",
+     "BIOL 421",
+     "BIOL 465",
+     "BIOL 280"
+    ],
+    "own_courses": true
+   },
+   {
+    "name": "Laboratory courses: 2",
+    "type": "n_of",
+    "n": 2,
+    "courses": [
+     "BIOC 426",
+     "BIOL 302",
+     "BIOL 311",
+     "BIOL 400",
+     "BIOL 402",
+     "BIOL 412",
+     "BIOL 413",
+     "BIOL 421",
+     "BIOL 424",
+     "BIOL 425",
+     "BIOL 427",
+     "BIOL 428",
+     "BIOL 433",
+     "BIOL 434",
+     "BIOL 438",
+     "BIOL 439",
+     "BIOL 441",
+     "BIOL 443",
+     "BIOL 444",
+     "BIOL 446",
+     "BIOL 447",
+     "BIOL 448",
+     "BIOL 450",
+     "BIOL 451",
+     "BIOL 452",
+     "BIOL 453",
+     "BIOL 463",
+     "BIOL 468",
+     "BIOL 474",
+     "BIOL 480",
+     "BIOL 481",
+     "BIOL 495"
+    ],
+    "suggested": [
+     "BIOL 413",
+     "BIOL 434",
+     "BIOL 441"
+    ]
+   }
+  ],
+  "admission": {
+   "question": "Are you already admitted to the Biology major?",
+   "default": "other",
+   "paths": [
+    {
+     "id": "admitted",
+     "label": "Yes"
+    },
+    {
+     "id": "other",
+     "label": "Not yet",
+     "requirements": [
+      {
+       "name": "Introductory biology: BIOL 180, 200 and 220",
+       "type": "all_of",
+       "courses": [
+        "BIOL 180",
+        "BIOL 200",
+        "BIOL 220"
+       ]
+      }
+     ],
+     "starts": [
+      {
+       "starts": "WI",
+       "done_by": "SU"
+      },
+      {
+       "starts": "SP",
+       "done_by": "AU"
+      },
+      {
+       "starts": "AU",
+       "done_by": "WI"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gen_ed": {
+  "slot_credits": 5,
+  "total_credits": 180,
+  "categories": [
+   {
+    "code": "C",
+    "name": "English Composition",
+    "credits": 5
+   },
+   {
+    "code": "RSN",
+    "name": "Reasoning",
+    "credits": 5
+   },
+   {
+    "code": "W",
+    "name": "Additional Writing",
+    "credits": 10
+   },
+   {
+    "code": "A&H",
+    "name": "Arts and Humanities",
+    "credits": 20
+   },
+   {
+    "code": "SSc",
+    "name": "Social Sciences",
+    "credits": 20
+   },
+   {
+    "code": "NSc",
+    "name": "Natural Sciences",
+    "credits": 20
+   },
+   {
+    "code": "AoI",
+    "name": "Areas of Inquiry (any of A&H, SSc, NSc)",
+    "credits": 15
+   },
+   {
+    "code": "DIV",
+    "name": "Diversity",
+    "credits": 5
+   }
+  ],
+  "department_limit": {
+   "department": "BIOL",
+   "credits": 15,
+   "categories": [
+    "A&H",
+    "SSc",
+    "NSc",
+    "AoI"
+   ]
+  },
+  "foreign_language": 15
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "FISH 270": {
+  "title": "Aquatic Ecophysiology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/fish.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "MARBIO 270",
+   "OCEAN 270"
+  ]
+ },
+ "FISH 323": {
+  "title": "Conservation and Management of Aquatic Resources",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/fish.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ },
+ "FISH 340": {
+  "title": "Genetics and Molecular Ecology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/fish.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "BIOL 340"
+  ]
+ },
+ "FISH 458": {
+  "title": "Quantitative Conservation and Management",
+  "credits": 5,
+  "prereqs": [],
+  "offered": [
+   "SP"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/fish.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "Q SCI 458"
+  ]
+ },
+ "FISH 464": {
+  "title": "Arctic Marine Vertebrate Ecology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 180"
+   ]
+  ],
+  "offered": [
+   "WI"
+  ],
+  "offered_verified": true,
+  "source": "https://www.washington.edu/students/crscat/fish.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ]
+ }
+}

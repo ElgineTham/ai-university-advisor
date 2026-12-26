@@ -27,8 +27,8 @@ Checked 2026-12-23 by a second developer, from pages downloaded again and a list
 | CEE 220 | OK | quarters: catalog Offered: AWSp | https://www.washington.edu/students/crscat/cee.html |
 | CHEM 120 | OK | placement exam is the only prerequisite: dropped; in the data as a prerequisite alternative (some only through another such course); quarters: saved Time Schedules | https://www.washington.edu/students/crscat/chem.html |
 | CHEM 142 | OK | already in the data; title, credits, prerequisites and gen-ed match the catalog; only overlaps added, if any | https://www.washington.edu/students/crscat/chem.html |
-| CHEM 143 | OK | already in the data; title, credits, prerequisites and gen-ed match the catalog; only overlaps added, if any | https://www.washington.edu/students/crscat/chem.html |
-| CHEM 145 | OK | already in the data; title, credits, prerequisites and gen-ed match the catalog; only overlaps added, if any | https://www.washington.edu/students/crscat/chem.html |
+| CHEM 143 | OK | already in the data; title, credits, prerequisites and gen-ed match the catalog; only overlaps added, if any; `counts_as` CHEM 142 added: the catalog accepts it instead of CHEM 142 before CHEM 152 | https://www.washington.edu/students/crscat/chem.html |
+| CHEM 145 | OK | already in the data; title, credits, prerequisites and gen-ed match the catalog; only overlaps added, if any; `counts_as` CHEM 142 added: the catalog accepts it instead of CHEM 142 before CHEM 152 | https://www.washington.edu/students/crscat/chem.html |
 | CHEM 152 | OK | quarters: saved Time Schedules | https://www.washington.edu/students/crscat/chem.html |
 | CHEM 153 | OK | quarters: saved Time Schedules | https://www.washington.edu/students/crscat/chem.html |
 | CHEM 155 | OK | quarters: saved Time Schedules | https://www.washington.edu/students/crscat/chem.html |

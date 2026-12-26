@@ -119,14 +119,16 @@ def test_ac12_majors_in_order():
     assert [m["id"] for m in body["majors"]] == MAJORS
 
 
-def test_ac12_the_default_app_loads_all_four(monkeypatch):
+def test_ac12_the_default_app_loads_all_seven(monkeypatch):
     import advisor.api as api
 
     monkeypatch.delenv("ADVISOR_CATALOG", raising=False)
     try:
         client = TestClient(importlib.reload(api).app)
-        assert [m["id"] for m in client.get("/majors").json()["majors"]] == MAJORS
-        assert client.get("/health").json()["majors"] == MAJORS
+        # specs/math-chem-bio.md: seven majors
+        seven = ["biology", "chemistry", "cs", "econ", "hcde", "math", "physics"]
+        assert [m["id"] for m in client.get("/majors").json()["majors"]] == seven
+        assert client.get("/health").json()["majors"] == seven
     finally:
         importlib.reload(api)
 
@@ -154,6 +156,7 @@ def test_ac12_majors_entry_of_a_new_major(major):
                       "options": [{"id": p["id"], "label": p["label"]}
                                   for p in degree["admission"]["paths"]]},
         "areas": areas_of(PATHS_BY_MAJOR[major]), "foreign_language": 15,
+        "sequences": [],  # specs/math-chem-bio.md, section 2
     }
 
 

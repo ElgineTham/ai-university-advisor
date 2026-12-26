@@ -33,5 +33,32 @@
   "offered_verified": false,
   "source": "https://www.washington.edu/students/crscat/meche.html",
   "gen_ed": []
+ },
+ "M E 323": {
+  "title": "Engineering Thermodynamics",
+  "credits": 5,
+  "prereqs": [
+   [
+    "CHEM 142",
+    "CHEM 143",
+    "CHEM 145"
+   ],
+   [
+    "MATH 126",
+    "MATH 136"
+   ],
+   [
+    "PHYS 121",
+    "PHYS 141"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/meche.html",
+  "gen_ed": []
  }
 }

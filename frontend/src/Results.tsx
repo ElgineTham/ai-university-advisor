@@ -1,11 +1,11 @@
 import { planToCsv } from "./csv";
 import { slotName, termLabel } from "./labels";
-import type { Area, Infeasible, Major, Plan } from "./types";
+import type { Area, Infeasible, Major, PickedSequence, Plan } from "./types";
 
 export type ResultState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "plan"; plan: Plan }
+  | { kind: "plan"; plan: Plan; sequences?: PickedSequence[] }
   | { kind: "infeasible"; data: Infeasible }
   | { kind: "error"; message: string };
 
@@ -48,7 +48,9 @@ function download(plan: Plan, areas: Area[]) {
   setTimeout(() => URL.revokeObjectURL?.(url), 1000);
 }
 
-function PlanView({ plan, major, onOpenCourse }: { plan: Plan } & Pick<Props, "major" | "onOpenCourse">) {
+type PlanViewProps = { plan: Plan; sequences?: PickedSequence[] } & Pick<Props, "major" | "onOpenCourse">;
+
+function PlanView({ plan, sequences, major, onOpenCourse }: PlanViewProps) {
   const n = plan.quarters.length;
   const planned = new Set(plan.quarters.flatMap((q) => q.courses));
   const overlapNotes = plan.overlaps?.map((o) => (
@@ -61,6 +63,10 @@ function PlanView({ plan, major, onOpenCourse }: { plan: Plan } & Pick<Props, "m
   const opens = plan.admission?.opens;
   const majorNotes = (
     <>
+      {sequences?.map((s) => (
+        // The id is the requirement's name in lower case.
+        <p className="note" key={s.id}>{`${s.id.charAt(0).toUpperCase()}${s.id.slice(1)} sequence: ${s.label}.`}</p>
+      ))}
       {opens && (
         <p className="note">{`This plan assumes you're admitted for ${termLabel(opens)}. That's the earliest possible, and it isn't guaranteed.`}</p>
       )}
@@ -175,7 +181,7 @@ export default function Results({
       body = <p className="empty">Building your plan…</p>;
       break;
     case "plan":
-      body = <PlanView plan={state.plan} major={major} onOpenCourse={onOpenCourse} />;
+      body = <PlanView plan={state.plan} sequences={state.sequences} major={major} onOpenCourse={onOpenCourse} />;
       break;
     case "error":
       body = (

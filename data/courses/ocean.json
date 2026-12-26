@@ -1,4 +1,28 @@
 {
+ "OCEAN 270": {
+  "title": "Aquatic Ecophysiology",
+  "credits": 5,
+  "prereqs": [
+   [
+    "BIOL 200"
+   ]
+  ],
+  "offered": [
+   "AU",
+   "WI",
+   "SP"
+  ],
+  "offered_verified": false,
+  "source": "https://www.washington.edu/students/crscat/ocean.html",
+  "gen_ed": [
+   "NSc",
+   "AoI"
+  ],
+  "overlaps": [
+   "FISH 270",
+   "MARBIO 270"
+  ]
+ },
  "OCEAN 295": {
   "title": "Chemistry of Marine Organic Carbon",
   "credits": 5,

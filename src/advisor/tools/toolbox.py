@@ -22,6 +22,9 @@ from advisor.planner import (
     InfeasiblePlanError,
     InputError,
     _categories_of,
+    _resolve_sequences,
+    _shared_preparation,
+    _sequence_questions,
     make_plan,
     parse_catalog,
     resolve_starting_points,
@@ -399,6 +402,22 @@ class Toolbox:
             tool["description"] += (
                 " Optionally pass starting_points, an object mapping an id to "
                 "the course the student starts in: " + ". ".join(texts) + ".")
+        questions = _sequence_questions(self._catalog)
+        if questions:
+            tool["input_schema"]["properties"]["sequences"] = {
+                "type": ["object", "null"],
+                "additionalProperties": {"type": "string"},
+            }
+            texts = []
+            for q in questions:
+                choices = ", ".join(f"'{c['id']}' ({c['label']})"
+                                    for c in q["choices"])
+                texts.append(f"'{q['id']}' ({q['question']}) takes one of "
+                             f"{choices}")
+            tool["description"] += (
+                " Optionally pass sequences, an object mapping an id to the "
+                "choice the student named, and leave out the others: "
+                + ". ".join(texts) + ".")
         admission = self._catalog._admission
         if admission is not None:
             ids = [p.id for p in admission.paths]
@@ -540,9 +559,14 @@ class Toolbox:
         return result
 
     def _make_plan(self, input) -> dict:
+        # The search for a fitting credit limit plans the same courses often.
+        with _shared_preparation():
+            return self._planned(input)
+
+    def _planned(self, input) -> dict:
         props = ("start", "graduate_by", "completed", "max_credits",
                  "include_summer", "area_credits", "other_credits",
-                 "starting_points", "total_credits_earned")
+                 "starting_points", "sequences", "total_credits_earned")
         rules = self._catalog._admission
         if rules is not None:
             props += ("admission",)
@@ -593,6 +617,15 @@ class Toolbox:
                 "invalid_input",
                 "starting_points must be an object of strings or null")
 
+        sequences = input.get("sequences")
+        if sequences is not None and (
+                not isinstance(sequences, dict)
+                or not all(isinstance(k, str) and isinstance(v, str)
+                           for k, v in sequences.items())):
+            raise _ToolError(
+                "invalid_input",
+                "sequences must be an object of strings or null")
+
         admission = input.get("admission")
         if rules is not None:
             if "admission" not in input:
@@ -629,7 +662,8 @@ class Toolbox:
                              input["graduate_by"], completed=resolved,
                              max_credits=limit, include_summer=summer,
                              completed_credits=copy.deepcopy(credits),
-                             starting_points=sp, admission=admission)
+                             starting_points=sp, admission=admission,
+                             sequences=sequences)
 
         # Decide which of the reported credits are on top of the courses.
         if total is not None and total < listed:
@@ -669,9 +703,10 @@ class Toolbox:
                     f"Are your {self._area_list(asked)} credits from the "
                     "courses you listed, or extra credits on top of them?")}
 
+        built = []  # the plans that the student is shown
         try:
-            plan = build(planner_cc)
-            result = {"feasible": True, "plan": plan.to_dict()}
+            built.append(build(planner_cc))
+            result = {"feasible": True, "plan": built[0].to_dict()}
         except InfeasiblePlanError as e:
             result = {
                 "feasible": False,
@@ -682,6 +717,9 @@ class Toolbox:
         if self._catalog.starting_points:
             result["starting_points"] = resolve_starting_points(
                 self._catalog, sp, resolved)
+        if _sequence_questions(self._catalog):
+            result["sequences"] = _resolve_sequences(
+                self._catalog, sequences, resolved, *built)
         build_with = functools.partial(build, planner_cc)
         facts = self._plan_facts(build_with, max_credits, include_summer,
                                  result.get("plan"))
@@ -693,11 +731,14 @@ class Toolbox:
         if not result["feasible"]:
             result["options"] = self._options(
                 build_with, max_credits, include_summer,
-                facts["lowest_credit_limit"])
+                facts["lowest_credit_limit"], built)
         # The student sees the plan, or else the plans among the options.
         shown = ([result["plan"]] if result["feasible"] else
                  [o["plan"] for o in result["options"] if o["plan"]])
         result["notes"] += self._plan_notes(shown)
+        used = [_resolve_sequences(self._catalog, sequences, resolved, p)
+                for p in built]
+        result["notes"] += self._choice_notes(result, shown, used, done)
         if self.major.foreign_language is not None and shown:
             result["notes"].append(
                 "Say that the degree also needs a foreign language (up to "
@@ -709,6 +750,39 @@ class Toolbox:
                 f"{self.major.short} adviser has checked yet, so the student "
                 "should confirm the plan with an adviser.")
         return result
+
+    def _choice_notes(self, result: dict, shown: list, used: list,
+                      done: set) -> list:
+        """Instructions about starting courses and sequences.
+
+        used has, for each plan in shown, the option of each sequence.
+        """
+        notes = []
+        planned = {c for plan in shown for q in plan["quarters"]
+                   for c in q["courses"]}
+        planned.update(result.get("unscheduled", ()))
+        for point, resolved in zip(self._catalog.starting_points,
+                                   result.get("starting_points", ())):
+            options = {o["course"] for o in point["options"]}
+            if (shown and resolved["start"] is not None
+                    and options.isdisjoint(planned | done)):
+                notes.append(
+                    "Don't say that a starting course was assumed for "
+                    f"\"{point['question']}\": this plan needs none of them.")
+        for i, question in enumerate(_sequence_questions(self._catalog)):
+            # Plans with different credit limits can use different options.
+            for resolved in {u[i]["option"]: u[i] for u in used}.values():
+                if not resolved["assumed"]:
+                    continue
+                others = _either([c["label"] for c in question["choices"]
+                                  if c["id"] != resolved["choice"]])
+                note = (
+                    f"Say that the plan assumes \"{resolved['label']}\" "
+                    f"for the {question['id']} sequence, and that the student "
+                    f"can choose instead: {others}.")
+                if note not in notes:
+                    notes.append(note)
+        return notes
 
     def _area_list(self, credits: dict) -> str:
         """{area: credits} as '10 Natural Sciences and 5 Social Sciences'."""
@@ -770,8 +844,12 @@ class Toolbox:
         return notes
 
     @staticmethod
-    def _options(build, max_credits, include_summer, lowest) -> list[dict]:
-        """Ways to fit a plan that doesn't, without summer first."""
+    def _options(build, max_credits, include_summer, lowest,
+                 built: list) -> list[dict]:
+        """Ways to fit a plan that doesn't, without summer first.
+
+        built gets the plans among them.
+        """
         candidates = []
         if lowest["without_summer"] is not None:
             candidates.append((lowest["without_summer"], False))
@@ -785,9 +863,11 @@ class Toolbox:
             plan = facts = None
             if limit <= max(_MAX_UNASKED_LIMIT, max_credits):
                 try:
-                    plan = build(limit, summer).to_dict()
+                    found = build(limit, summer)
                 except (InfeasiblePlanError, InputError):
                     continue
+                built.append(found)
+                plan = found.to_dict()
                 facts = _quarter_facts(plan)
             options.append({"credit_limit": limit, "include_summer": summer,
                             "plan": plan, "facts": facts})

@@ -32,6 +32,8 @@ from advisor.planner import (
     CatalogError,
     InfeasiblePlanError,
     InputError,
+    _resolve_sequences,
+    _sequence_questions,
     make_plan,
     parse_catalog,
     resolve_starting_points,
@@ -47,7 +49,7 @@ _OFFERED_ORDER = ("AU", "WI", "SP", "SU")
 _ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 _ALLOWED_FIELDS = {"start", "graduate_by", "completed", "max_credits",
                    "include_summer", "completed_credits", "starting_points",
-                   "admission", "major"}
+                   "admission", "major", "sequences"}
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,7 @@ def _major_summary(degree: _Degree) -> dict:
         "examples": list(major.examples),
         "advising": {"label": major.advising_label, "url": major.advising_url},
         "starting_points": degree.starting_points,
+        "sequences": _sequence_questions(degree.catalog),
         "admission": None if rules is None else {
             "question": rules.question,
             "default": rules.default,
@@ -157,13 +160,19 @@ def _validate_plan_body(data) -> dict:
                 or not all(isinstance(v, str) for v in sp.values())):
             raise ValueError(
                 "starting_points must be an object of strings or null")
+    sequences = data.get("sequences")
+    if sequences is not None:
+        if (not isinstance(sequences, dict)
+                or not all(isinstance(v, str) for v in sequences.values())):
+            raise ValueError("sequences must be an object of strings or null")
     admission = data.get("admission")
     if admission is not None and not isinstance(admission, str):
         raise ValueError("admission must be a string or null")
     return {"start": data["start"], "graduate_by": data["graduate_by"],
             "completed": completed, "max_credits": max_credits,
             "include_summer": include_summer, "completed_credits": cc,
-            "starting_points": sp, "admission": admission}
+            "starting_points": sp, "admission": admission,
+            "sequences": sequences}
 
 
 def _validate_ask_body(data) -> tuple[str, list | None]:
@@ -355,11 +364,15 @@ def create_app(
         except ValueError as e:
             return _error(422, "invalid_input", str(e))
         chosen, completed = kwargs["starting_points"], kwargs["completed"]
+        sequences = kwargs["sequences"]
 
-        def respond(result: dict) -> Response:
+        def respond(result: dict, plan=None) -> Response:
             if degree.starting_points:
                 result["starting_points"] = resolve_starting_points(
                     degree.catalog, chosen, completed)
+            if _sequence_questions(degree.catalog):
+                result["sequences"] = _resolve_sequences(
+                    degree.catalog, sequences, completed, plan)
             return _json(200, result)
 
         try:
@@ -374,7 +387,7 @@ def create_app(
                 "unscheduled": list(e.unscheduled),
                 "unscheduled_slots": list(e.unscheduled_slots),
             })
-        return respond({"feasible": True, "plan": plan.to_dict()})
+        return respond({"feasible": True, "plan": plan.to_dict()}, plan)
 
     orchestrators: dict[str, Orchestrator] = {}
     build_lock = threading.Lock()

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from advisor.planner import CatalogError
+from advisor.planner import CatalogError, _courses_of
 
 __all__ = ["Major", "load_major"]
 
@@ -26,6 +26,7 @@ class Major:
     # Credits of a foreign language the degree needs, at most; None: none.
     foreign_language: int | None = None
     starting_questions: tuple = ()
+    sequence_questions: tuple = ()
     # For the examples in prompts and tool texts: a course of the degree, or
     # None to keep the usual CSE ones.
     example_course: str | None = None
@@ -92,11 +93,20 @@ def _starting_questions(degree: dict) -> tuple:
                  if isinstance(p, dict) and isinstance(p.get("question"), str))
 
 
+def _sequence_questions(degree: dict) -> tuple:
+    requirements = degree.get("requirements")
+    if not isinstance(requirements, list):
+        return ()
+    return tuple(r["question"] for r in requirements
+                 if isinstance(r, dict) and r.get("type") == "sequence"
+                 and isinstance(r.get("question"), str))
+
+
 def _example_course(degree: dict) -> str | None:
     """The first required course, if the degree requires no CSE course."""
     try:
-        courses = [c for r in degree["requirements"] for c in r["courses"]]
-    except (KeyError, TypeError):
+        courses = [c for r in degree["requirements"] for c in _courses_of(r)]
+    except (KeyError, TypeError, AttributeError):
         return None
     if (not courses or not all(isinstance(c, str) for c in courses)
             or any(c.startswith("CSE ") for c in courses)):
@@ -128,5 +138,6 @@ def load_major(catalog: dict) -> Major:
         area_names=_area_names(catalog),
         foreign_language=_foreign_language(catalog),
         starting_questions=_starting_questions(degree),
+        sequence_questions=_sequence_questions(degree),
         example_course=_example_course(degree),
     )

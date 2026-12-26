@@ -117,14 +117,13 @@ def waits(done, path):
     return path == "new" and not any(x.startswith("M ") for x in done)
 
 
-def with_extra_requirements(content, done, chosen, path):
+def with_extra_requirements(content, done, start, path):
     """The content with the admission and starting courses added as unlabeled requirements, so
     that the checker sees that something needs them."""
     out = copy.deepcopy(content)
     reqs = out["degree"]["requirements"]
     if waits(done, path):
         reqs += copy.deepcopy(out["degree"]["admission"]["paths"][1]["requirements"])
-    start = to_add(content, done, chosen)
     if start:
         reqs.append(all_of(start))
     return out
@@ -162,7 +161,8 @@ def earliest_open(content, plan):
 def check(content, done, chosen, path, plan):
     got = planned(plan)
     courses = content["courses"]
-    full = with_extra_requirements(content, done, chosen, path)
+    start = to_add(content, done, chosen)
+    full = with_extra_requirements(content, done, start, path)
     why = problems(full, done, got)
     extra = unnecessary(full, done, got)
     if extra:
@@ -176,7 +176,6 @@ def check(content, done, chosen, path, plan):
             if not any(x in done or term_of.get(x, quarter) < quarter for x in group):
                 why.append(f"{cid} has no prerequisite {group} in an earlier quarter")
 
-    start = to_add(content, done, chosen)
     if not set(start) <= set(got) | set(done):
         why.append(f"starting courses {start} are not all planned")
     order = [term_of[x] for x in start if x in term_of]

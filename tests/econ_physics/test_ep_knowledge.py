@@ -15,8 +15,12 @@ from ep_helpers import (ALL_PATHS, CARD_SENTENCE, MAJORS, NEW, PATHS_BY_MAJOR, d
                         git_show, used_ids)
 from mc_helpers import DESCRIPTIONS, ROOT, SOURCES, fake_store, manifest_rows
 from test_mc_sources import EMAIL
+from cs_math_card import CS_MATH_CARD, assert_cs_math_card
 
-GEN_ED_TAGS = ["cs", "econ", "physics"]
+# specs/math-chem-bio.md section 5: all six College majors; its index is built from all seven.
+GEN_ED_TAGS = ["biology", "chemistry", "cs", "econ", "math", "physics"]
+SEVEN = [ALL_PATHS[0].parent / f"{m}.json"
+         for m in ("biology", "chemistry", "cs", "econ", "hcde", "math", "physics")]
 QUERIES = ["How do I apply to the major?", "admission requirements", "degree requirements",
            "advising", "general education credits", "which quarter is it offered",
            "Economics courses", "intro physics", "capstone", "electives",
@@ -25,11 +29,11 @@ QUERIES = ["How do I apply to the major?", "admission requirements", "degree req
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
-    missing = [p.name for p in ALL_PATHS if not p.is_file()]
+    missing = [p.name for p in SEVEN if not p.is_file()]
     assert not missing, f"degree files that do not exist yet: {missing}"
-    base = tmp_path_factory.mktemp("four")
+    base = tmp_path_factory.mktemp("seven-ep")
     manifest, db = base / "chunks.jsonl", base / "db"
-    build_index(ALL_PATHS, DESCRIPTIONS, SOURCES, db, manifest,
+    build_index(SEVEN, DESCRIPTIONS, SOURCES, db, manifest,
                 embed=fake_embed, embedder_name="fake-ep")
     return {"rows": manifest_rows(manifest), "db": db, "manifest": manifest}
 
@@ -78,7 +82,10 @@ def test_contract_only_labeled_requirement_cards_have_the_sentence(built):
     names = [x["name"] for x in degree_file("physics")["degree"]["requirements"]]
     for name in names:
         assert any(name in r["title"] + r["text"] for r in labeled), name
-    bad = [r["id"] for r in reqs if r["degrees"] != ["physics"] and CARD_SENTENCE in r["text"]]
+    # specs/math-chem-bio.md: Chemistry and Biology have labeled requirements too
+    bad = [r["id"] for r in reqs
+           if r["degrees"] not in (["physics"], ["chemistry"], ["biology"])
+           and CARD_SENTENCE in r["text"]]
     assert not bad, bad
 
 
@@ -101,6 +108,11 @@ def test_ac25_cs_and_hcde_chunks_are_as_before_except_the_gen_ed_page(built):
     for cid, want in old.items():
         if want["type"] == "prose" and cid.startswith("uw-gen-ed-"):
             want = dict(want, degrees=GEN_ED_TAGS)
+        # specs/math-chem-bio.md section 4: CS's mathematics requirement is now a sequence, so
+        # the text of its card, and only that, may differ.
+        if cid == CS_MATH_CARD:
+            assert_cs_math_card(now[cid]["text"])
+            want = dict(want, text=now[cid]["text"])
         if now[cid] != want:
             bad.append((cid, sorted(k for k in want if now[cid].get(k) != want[k])))
     assert not bad, f"{len(bad)} chunks changed: {bad[:10]}"

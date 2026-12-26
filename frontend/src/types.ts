@@ -39,6 +39,22 @@ export interface StartingPoint {
   options: { course: string; label: string }[];
 }
 
+/** A course sequence the student is asked about. Without a choice, the planner picks one. */
+export interface SequenceQuestion {
+  id: string;
+  question: string;
+  choices: { id: string; label: string }[];
+}
+
+/** What the planner picked for such a sequence. */
+export interface PickedSequence {
+  id: string;
+  choice: string;
+  option: string;
+  label: string;
+  assumed: boolean;
+}
+
 /** One entry of GET /majors. */
 export interface Major {
   id: string;
@@ -50,6 +66,7 @@ export interface Major {
   examples: string[];
   advising: { label: string; url: string };
   starting_points: StartingPoint[];
+  sequences?: SequenceQuestion[];
   admission: { question: string; default: string; options: { id: string; label: string }[] } | null;
   /** The gen-ed areas this degree has. */
   areas: Area[];
@@ -75,6 +92,7 @@ export type PlanRequest = {
   include_summer: boolean;
   completed_credits?: Record<string, number>;
   starting_points?: Record<string, string>;
+  sequences?: Record<string, string>;
   admission?: string;
 };
 

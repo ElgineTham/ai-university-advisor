@@ -6,8 +6,8 @@ import re
 import pytest
 
 from advisor.catalog_files import read_catalog
-from real_catalog import (COURSES_DIR, REAL_PATH, REPORT_PATH, ROOT, cs_course_ids, cs_data,
-                          real_data, real_files)
+from real_catalog import (COURSES_DIR, REAL_PATH, REPORT_PATH, ROOT, before_math_sequence,
+                          cs_course_ids, cs_data, real_data, real_files)
 
 # Both values come from specs/split-course-data.md and describe the OLD data file:
 # the SHA-256 from AC-1, the indent (spaces per level) from section 1.
@@ -41,7 +41,9 @@ def test_ac1_read_catalog_equals_old_file_exactly():
     for key in ("id", "short", "title", "audience", "adviser", "advising", "examples"):
         data["degree"].pop(key)
     data["gen_ed"].pop("foreign_language")  # specs/econ-physics.md section 5
-    text = json.dumps(data, ensure_ascii=False)
+    # specs/math-chem-bio.md: CS's mathematics requirement is now a sequence
+    data["degree"]["requirements"] = before_math_sequence(data["degree"]["requirements"])
+    text =json.dumps(data, ensure_ascii=False)
     assert hashlib.sha256(text.encode("utf-8")).hexdigest() == OLD_SHA256
 
 
